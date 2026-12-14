@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SCPY159">
+<title>SCPY159 สไลด์ประกอบการสอน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#12151b);--ink:light-dark(#10131a,#eceff4);--soft:light-dark(#4a5263,#a9b2c1);--pale:light-dark(#eef3f9,#1a2029);--line:light-dark(#d6dbe2,#2c333f);--blue:light-dark(#0b4f8a,#72b6ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Sarabun,Thonburi,sans-serif}
+header{background:#0b4f8a;color:#f3f7fb;padding:48px max(5vw,20px) 40px}
+header p{margin:0;font:500 18px Kanit,sans-serif;color:#c9dcef}
+h1{font:600 clamp(32px,5vw,52px)/1.1 Kanit,sans-serif;margin:8px 0 6px}
+main{padding:32px max(5vw,20px) 48px;max-width:1240px;margin:0 auto}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+li a,li span{display:block;padding:18px 22px;border-radius:16px;background:var(--pale);color:var(--ink);text-decoration:none;min-height:96px;border:2px solid transparent}
+li a:hover,li a:focus-visible{border-color:var(--blue);outline:none}
+li b{display:block;font:600 16px Kanit,sans-serif;color:var(--blue)}
+li span{opacity:.5}
+li small{display:block;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<header><p>SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p><h1>สไลด์ประกอบการสอน</h1><p>Elementary Physics for Health Science</p></header>
+<main><ol id="list"></ol></main>
+<script>
+{
+const ch=[['บทนำ: หน่วยและเวกเตอร์','ch01.html'],['การเคลื่อนที่'],['แรงและสมดุล'],['งานและพลังงาน'],['ความร้อน'],['ของไหลสถิต'],['ของไหลพลศาสตร์'],['คลื่น'],['เสียง'],['ไฟฟ้าสถิต'],['ไฟฟ้ากระแส'],['แม่เหล็ก'],['คลื่นแม่เหล็กไฟฟ้า'],['ทัศนศาสตร์']];
+document.getElementById('list').innerHTML=ch.map((c,i)=>'<li>'+(c[1]?'<a href="'+c[1]+'">':'<span>')+'<b>บทที่ '+(i+1)+'</b>'+c[0]+(c[1]?'</a>':'<small>เร็ว ๆ นี้</small></span>')+'</li>').join('');
+}
+</script>
+</body>
+</html>
