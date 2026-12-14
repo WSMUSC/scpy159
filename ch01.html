@@ -70,6 +70,7 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 input[type=range]{width:100%;height:56px;accent-color:var(--red)}
 svg{display:block;overflow:visible}
+.slide svg{width:100%;height:auto;max-height:640px}
 svg text{font-family:Sarabun,sans-serif}
 .foot{position:absolute;left:96px;bottom:34px;font:500 22px Kanit,sans-serif;color:var(--soft)}
 .pg{position:absolute;right:96px;bottom:34px;font:500 22px Kanit,sans-serif;color:var(--soft)}
@@ -644,7 +645,7 @@ svg text{font-family:Sarabun,sans-serif}
   <h2>ตัวอย่าง: แรงลัพธ์จากเชือกสองเส้น</h2>
   <p class="lead">เชือกสองเส้นดึงข้อเท้าผู้ป่วยในการดึงถ่วง (traction) เส้นละ 40 N ทำมุม 30° เหนือและใต้แนวราบ แรงลัพธ์เป็นเท่าใด?</p>
   <div class="two r" style="align-items:start">
-    <svg viewBox="0 0 640 420" aria-label="แรงสองแรง 40 นิวตัน ทำมุม 30 องศาเหนือและใต้แนวราบ ผลรวมอยู่ในแนวราบ">
+    <svg viewBox="0 0 640 420" style="max-height:430px" aria-label="แรงสองแรง 40 นิวตัน ทำมุม 30 องศาเหนือและใต้แนวราบ ผลรวมอยู่ในแนวราบ">
       <line x1="40" y1="210" x2="620" y2="210" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 8"/>
       <line x1="80" y1="210" x2="357" y2="50" stroke="var(--blue)" stroke-width="8" stroke-linecap="round"/><path d="M383 35 L345 40 L362 70Z" fill="var(--blue)"/>
       <line x1="80" y1="210" x2="357" y2="370" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/><path d="M383 385 L362 350 L345 380Z" fill="var(--red)"/>
@@ -758,6 +759,8 @@ let cur=0,step=0;
 /* page numbers and footers */
 S.forEach((s,i)=>{if(i>0){const f=document.createElement('div');f.className='foot';f.textContent='SCPY159 · บทที่ 1 · '+(i+1)+' / '+N;s.appendChild(f)}});
 
+/* Safari: size every drawing from its viewBox */
+document.querySelectorAll('.slide svg[viewBox]').forEach(v=>{const b=v.viewBox.baseVal;if(b&&b.width)v.style.aspectRatio=b.width+' / '+b.height});
 /* scale stage to window */
 function fit(){const w=view.clientWidth,h=view.clientHeight,k=Math.min(w/1600,h/1000);stage.style.transform='scale('+k+') translate(-50%,-50%)';stage.style.transformOrigin='0 0'}
 addEventListener('resize',fit);fit();
