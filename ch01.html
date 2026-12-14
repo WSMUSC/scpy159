@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SCPY159 บท 1">
 <title>SCPY159 บทที่ 1 บทนำ</title>
-<meta name="claude:search" content="Lecture slides for Chapter 1 of an elementary physics course for health-science students, in Thai with English terms: physics in medicine, models and laws, SI units and prefixes, dimensional analysis, unit conversion, scalars and vectors. Presented full screen and paged by swipe, keyboard or buttons, with interactive vector and unit-conversion simulations and pen annotation. Similar to a reveal.js or PowerPoint deck.">
+<meta name="claude:search" content="Lecture slides for Chapter 1 of an elementary physics course for health-science students, in Thai: physics in the body, models and laws, SI units, powers of ten, prefixes, dimensional analysis, unit conversion, scalars and vectors, medical measurements. Mostly animations and touch simulations: a powers-of-ten zoom, a pendulum experiment, a unit balance, vector dragging, a traction force model, a vital-signs monitor, dose and IV drip calculators. Paged like a reveal.js deck with pen annotation and teacher notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
@@ -18,101 +18,136 @@
 --ink:light-dark(#10131a,#eceff4);--soft:light-dark(#4a5263,#a9b2c1);
 --line:light-dark(#d6dbe2,#2c333f);--pale:light-dark(#eef3f9,#1a2029);
 --red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#72b6ff);
---ok:light-dark(#0b6b3a,#5fd394);
+--ok:light-dark(#0b6b3a,#5fd394);--sand:light-dark(#b07a2a,#e0b066);
 --deep:#0b4f8a;--deepink:#f3f7fb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--frame);color:var(--ink);font:400 30px/1.5 Sarabun,"Thonburi","Leelawadee UI",Tahoma,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+body{background:var(--frame);color:var(--ink);font:400 30px/1.45 Sarabun,"Thonburi","Leelawadee UI",Tahoma,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 #view{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1600px;height:1000px;background:var(--bg);transform-origin:0 0;touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden}
-.slide{position:absolute;inset:0;padding:64px 96px 110px;display:none;flex-direction:column;gap:22px;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:56px 90px 100px;display:none;flex-direction:column;gap:18px;background:var(--bg)}
 .slide.on{display:flex}
-.sec{font:500 26px/1.2 Kanit,sans-serif;color:var(--blue);margin:0}
+.sec{font:500 24px/1.2 Kanit,sans-serif;color:var(--blue);margin:0}
 h1,h2,h3{font-family:Kanit,"Thonburi",sans-serif;font-weight:600;margin:0;line-height:1.15;color:var(--ink)}
-h1{font-size:76px}h2{font-size:52px}h3{font-size:34px;font-weight:500}
+h1{font-size:80px}h2{font-size:50px}h3{font-size:32px;font-weight:500}
 p{margin:0}
-.lead{font-size:34px;color:var(--soft);max-width:1250px}
-.small{font-size:24px;color:var(--soft)}
+.cap{font-size:28px;color:var(--soft)}
+.small{font-size:22px;color:var(--soft)}
+.hint{position:absolute;top:20px;right:44px;margin:0;font:400 19px/1.3 Sarabun,sans-serif;color:var(--soft);opacity:.8;pointer-events:none;text-align:right;max-width:640px}
 .m{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic}
 .u{font-family:"STIX Two Text","Times New Roman",serif;font-style:normal}
-.vb{font-family:"STIX Two Text","Times New Roman",serif;font-weight:600;font-style:normal}
+.eq{font-family:"STIX Two Text","Times New Roman",serif;font-size:40px;line-height:1.35}
 .red{color:var(--red)}.blue{color:var(--blue)}.ok{color:var(--ok)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;flex:1;align-items:center}
-.two.l{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.two.r{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-ul.pts{margin:0;padding:0 0 0 1.1em;display:flex;flex-direction:column;gap:14px}
-ul.pts li::marker{color:var(--red)}
-.card{background:var(--pale);border-radius:18px;padding:28px 32px}
-.card h3{margin-bottom:10px}
-.eq{font-family:"STIX Two Text","Times New Roman",serif;font-size:40px;line-height:1.4}
-.eq.big{font-size:52px}
-.step{display:flex;gap:22px;align-items:baseline}
-.step b.n{font:600 26px Kanit,sans-serif;color:#fff;background:var(--blue);border-radius:50%;width:44px;height:44px;flex:none;display:grid;place-items:center;transform:translateY(-4px)}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.fill{flex:1;min-height:0;display:grid;gap:36px}
+.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cR{grid-template-columns:minmax(0,1fr) 470px}
+.cL{grid-template-columns:470px minmax(0,1fr)}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+.card{background:var(--pale);border-radius:20px;padding:24px 28px}
+.big{font:600 64px/1.1 "STIX Two Text",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
 .frac>span{padding:0 .2em}
-.x{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
-table{border-collapse:collapse;width:100%;font-size:28px}
-th{font:500 24px Kanit,sans-serif;color:var(--soft);text-align:left;padding:10px 16px;border-bottom:2px solid var(--ink)}
-td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-tr.hi td{background:var(--pale)}
-table.tight td{padding:7px 16px}
 .f{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
 .f.v{opacity:1;transform:none}
 .dark{background:var(--deep);color:var(--deepink)}
 .dark h1,.dark h2,.dark .sec{color:var(--deepink)}
-.dark .lead{color:#c9dcef}
-button{font:500 26px Kanit,sans-serif;color:var(--ink);background:var(--pale);border:2px solid var(--line);border-radius:14px;padding:10px 22px;min-height:56px;cursor:pointer}
+.dark .cap{color:#c9dcef}
+button{font:500 25px Kanit,sans-serif;color:var(--ink);background:var(--pale);border:2px solid var(--line);border-radius:14px;padding:8px 20px;min-height:56px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-input[type=range]{width:100%;height:56px;accent-color:var(--red)}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;height:52px;accent-color:var(--red)}
+label.sl{display:flex;flex-direction:column;font-size:24px;color:var(--soft)}
+label.sl b{color:var(--ink);font:600 30px "STIX Two Text",serif}
 svg{display:block;overflow:visible}
 .slide svg{width:100%;height:auto;max-height:640px}
 svg text{font-family:Sarabun,sans-serif}
-.foot{position:absolute;left:96px;bottom:34px;font:500 22px Kanit,sans-serif;color:var(--soft)}
-.pg{position:absolute;right:96px;bottom:34px;font:500 22px Kanit,sans-serif;color:var(--soft)}
-.dark .foot,.dark .pg{color:#c9dcef}
-.dark ul.pts li::marker{color:#8cc8ff}
+canvas.cv{display:block;width:100%;border-radius:16px}
+.foot{position:absolute;left:90px;bottom:30px;font:500 21px Kanit,sans-serif;color:var(--soft)}
+.dark .foot{color:#c9dcef}
+aside.note{display:none}
 /* controls */
-#bar{position:absolute;right:20px;bottom:16px;display:flex;gap:8px;z-index:5;opacity:.55;transition:opacity .2s}
+#bar{position:absolute;right:18px;bottom:14px;display:flex;gap:8px;z-index:6;opacity:.55;transition:opacity .2s}
 #bar:hover,#bar:focus-within{opacity:1}
-#bar button{width:64px;height:64px;padding:0;display:grid;place-items:center;border-radius:16px;background:var(--bg)}
-#bar button.on{background:var(--red);border-color:var(--red)}
+#bar button{width:62px;height:62px;padding:0;display:grid;place-items:center;border-radius:16px;background:var(--bg)}
+#bar button.on{background:var(--red);border-color:var(--red);color:#fff}
 #bar svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#ink{position:absolute;inset:0;width:1600px;height:1000px;pointer-events:none;z-index:4}
+#ink{position:absolute;inset:0;width:1600px;height:1000px;pointer-events:none;z-index:5}
 #stage.pen #ink{pointer-events:auto;cursor:crosshair}
-.pgnum{display:none}
+#notePanel{position:absolute;left:90px;right:520px;bottom:92px;z-index:7;background:var(--ink);color:var(--bg);border-radius:18px;padding:20px 26px;font-size:24px;line-height:1.5;display:none;max-height:420px;overflow:auto}
+#notePanel.open{display:block}
+#notePanel b{font-family:Kanit,sans-serif}
 #ov{position:fixed;inset:0;background:color-mix(in srgb,var(--frame) 94%,transparent);z-index:10;display:none;overflow:auto;padding:24px}
 #ov.open{display:block}
 #ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1300px;margin:0 auto}
 #ov button{font:400 17px/1.35 Sarabun,sans-serif;text-align:left;min-height:84px;padding:12px 14px;background:var(--bg)}
 #ov button b{display:block;font:600 15px Kanit,sans-serif;color:var(--blue)}
 #ov button.cur{border-color:var(--red)}
-#ov .top{display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:0 auto 16px;font:600 22px Kanit,sans-serif}
-#ov .top button{min-height:48px;font:500 18px Kanit,sans-serif;padding:8px 18px}
-/* specific */
+#ov .top{display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:0 auto 16px;font:600 22px Kanit,sans-serif;gap:10px}
+#ov .top button,#ov .top a{min-height:48px;font:500 18px Kanit,sans-serif;padding:8px 18px}
+/* motion helpers */
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}26%{transform:scale(1)}}
+@keyframes ring{0%{transform:scale(.15);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes runx{from{transform:translateX(0)}to{transform:translateX(250px)}}
+@keyframes breathe{0%,100%{transform:scale(.82)}50%{transform:scale(1.04)}}
+@keyframes lift{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-50deg)}}
+@keyframes rise{0%{transform:translateY(16px);opacity:0}30%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-44}}
+@keyframes kibble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(0deg)}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes popin{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes kgseq{0%,10%{opacity:0}20%,100%{opacity:1}}
+@keyframes kgx{0%,35%{stroke-dashoffset:1}50%,100%{stroke-dashoffset:0}}
+@keyframes kgh{0%,55%{opacity:0;transform:translateY(12px)}70%,100%{opacity:1;transform:none}}
+.flowl{stroke-dasharray:14 8;animation:flow 1s linear infinite}
 .hot{cursor:pointer}
-.hot circle.ring{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
-.hot.sel circle.dot{fill:var(--blue)}
-.chip{font:400 28px Sarabun,sans-serif;min-height:64px;padding:8px 24px;border-radius:40px}
+.hot .ring{animation:ring 2s ease-out infinite}
+.hot.sel .dot{fill:var(--blue)}
+/* specific */
+.chip{font:400 27px Sarabun,sans-serif;min-height:60px;padding:6px 22px;border-radius:40px}
 .chip.s{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.v{background:var(--red);border-color:var(--red);color:#fff}
-.qc{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:30px;text-align:left;width:100%;min-height:76px;padding:10px 24px}
-.qc .why{font:400 24px Sarabun,sans-serif;color:var(--soft);opacity:0}
-.qc.done .why{opacity:1}
-.qc.yes{border-color:var(--ok)}.qc.no{border-color:var(--red)}
-.mark{font:600 30px Kanit,sans-serif;width:150px;text-align:right;flex:none}
-.read{font-family:"STIX Two Text",serif;font-size:32px;line-height:1.5}
-.read .k{font-family:Sarabun,sans-serif;font-size:24px;color:var(--soft)}
-.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1s ease forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-.flow{stroke-dasharray:10 12;animation:fl 1.2s linear infinite}
-@keyframes fl{to{stroke-dashoffset:-22}}
-@media (prefers-reduced-motion:reduce){.f{transition:none}.hot circle.ring,.flow{animation:none}.draw{animation:none;stroke-dashoffset:0}}
+.bin{border:3px dashed var(--line);border-radius:22px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;min-height:330px}
+.bin h3{width:100%;font-size:34px}
+.un{position:relative;display:inline-block}
+.un::after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.un.cut::after{transform:scaleX(1)}
+.un.cut{opacity:.5;transition:opacity .45s}
+.chain{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:"STIX Two Text",serif;font-size:52px;min-height:200px}
+.chain .fc{animation:popin .5s ease both}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder button{display:grid;grid-template-columns:80px 1fr 150px;align-items:center;text-align:left;min-height:62px;padding:4px 18px;font:400 26px Sarabun,sans-serif}
+.ladder button b{font:600 34px "STIX Two Text",serif}
+.ladder button.from{background:var(--blue);border-color:var(--blue);color:#fff}
+.ladder button.to{background:var(--red);border-color:var(--red);color:#fff}
+.digits{font:600 120px/1 "STIX Two Text",serif;letter-spacing:.02em;display:flex;align-items:baseline;justify-content:center;min-height:150px}
+.digits .pt{color:var(--red);display:inline-block;transition:transform .2s}
+.ub{display:grid;grid-template-columns:110px 64px 90px 64px;align-items:center;gap:10px;font:600 44px "STIX Two Text",serif}
+.ub button{font-size:36px;min-height:64px;padding:0}
+.ub .e{text-align:center;font-size:40px}
+.kn{font:400 26px Sarabun,sans-serif;border-radius:14px;padding:8px 16px;background:var(--pale);border:2px solid var(--line);transition:background .3s,color .3s,transform .3s}
+.kn.hit{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.08)}
+.mon{background:#0c1117;color:#e8f0f7;border-radius:24px;padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:1}
+.mon .t{background:#151c25;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;min-height:0}
+.mon .t:active{border-color:#4a90d9}
+.mon .k{font:500 22px Kanit,sans-serif;color:#9fb3c8}
+.mon .v{font:600 56px/1.1 "STIX Two Text",serif;transition:opacity .25s}
+.mon .v small{font-size:28px;color:#9fb3c8;margin-left:6px}
+.mon .t.hr{grid-column:span 2;grid-row:span 2}
+.mon .hr .v{color:#6be39b;font-size:96px}
+.mon .bp .v{color:#ff8f8f}
+.mon .tp .v{color:#ffd27a}
+.mon .sp .v{color:#8cc8ff}
+.read{font-family:"STIX Two Text",serif;font-size:31px;line-height:1.45}
+.read .k{font-family:Sarabun,sans-serif;font-size:23px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -120,67 +155,34 @@ svg text{font-family:Sarabun,sans-serif}
 <div id="stage">
 
 <!-- 1 TITLE -->
-<section class="slide dark" id="title" data-t="บทนำ: หน่วยและเวกเตอร์">
-  <div class="two l" style="align-items:center">
-    <div style="display:flex;flex-direction:column;gap:28px">
-      <p class="sec">SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p>
-      <h1>บทที่ 1<br>ฟิสิกส์ หน่วย<br>และเวกเตอร์</h1>
-      <p class="lead">Elementary Physics for Health Science · Introduction, Units &amp; Vectors</p>
-    </div>
-    <svg viewBox="0 0 600 600" aria-label="ภาพเวกเตอร์ A และ B ต่อหางกับหัว ได้ผลรวม R">
-      <g stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5">
-        <path d="M0 60H600M0 120H600M0 180H600M0 240H600M0 300H600M0 360H600M0 420H600M0 480H600M0 540H600M60 0V600M120 0V600M180 0V600M240 0V600M300 0V600M360 0V600M420 0V600M480 0V600M540 0V600"/>
-      </g>
-      <g stroke-width="10" stroke-linecap="round" fill="none">
-        <path pathLength="1" class="draw" d="M60 540 L360 420" stroke="#8cc8ff" style="animation-delay:.2s"/>
-        <path pathLength="1" class="draw" d="M360 420 L480 120" stroke="#ff8f8f" style="animation-delay:1.1s"/>
-        <path pathLength="1" class="draw" d="M60 540 L480 120" stroke="#ffffff" style="animation-delay:2s"/>
-      </g>
-      <g font-family="STIX Two Text,serif" font-size="46" font-weight="600">
-        <text x="190" y="520" fill="#8cc8ff">A</text>
-        <text x="440" y="300" fill="#ff8f8f">B</text>
-        <text x="70" y="330" fill="#ffffff">R = A + B</text>
-      </g>
-      <circle cx="60" cy="540" r="10" fill="#fff"/>
-    </svg>
+<section class="slide dark" id="title" data-t="บทนำ">
+  <div class="col" style="margin-top:40px;gap:22px">
+    <p class="sec">SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p>
+    <h1>บทที่ 1<br>ฟิสิกส์ หน่วย และเวกเตอร์</h1>
+    <p class="cap">Elementary Physics for Health Science</p>
   </div>
-  <aside class="foot">SCPY159 · บทที่ 1</aside>
+  <div style="position:absolute;left:0;right:0;bottom:120px;height:300px">
+    <canvas id="ecg" class="cv" width="3200" height="600" style="height:300px;border-radius:0"></canvas>
+    <div style="position:absolute;right:90px;top:-30px;text-align:right;font:600 30px Kanit,sans-serif;color:#9fd8b4">HR<br><span id="hrv" style="font:600 96px/1 'STIX Two Text',serif;color:#b8f5cf">72</span> <span style="font-size:26px">ครั้ง/นาที</span></div>
+  </div>
+  <aside class="note">เปิดด้วยคำถาม: สัญญาณชีพที่พยาบาลวัดทุกวัน (ชีพจร ความดัน อุณหภูมิ) ทุกค่ามี “ตัวเลข + หน่วย” บทนี้คือเครื่องมือพื้นฐานที่ใช้ตลอดวิชา: หน่วย การแปลงหน่วย และเวกเตอร์</aside>
 </section>
 
 <!-- 2 AGENDA -->
 <section class="slide" id="agenda" data-t="หัวข้อในบทนี้">
-  <h2>หัวข้อในบทนี้</h2>
-  <p class="small">แตะหัวข้อเพื่อข้ามไปยังส่วนนั้น</p>
-  <div id="agendaList" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:10px"></div>
+  <p class="hint" aria-hidden="true">👆 แตะหัวข้อเพื่อข้ามไปส่วนนั้น</p>
+  <h2>บทนี้เรียนอะไรบ้าง</h2>
+  <div id="agendaList" class="ix" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1"></div>
+  <aside class="note">แตะหัวข้อเพื่อข้ามไปส่วนนั้น ปุ่มตาราง (มุมขวาล่าง) เปิดรายการสไลด์ทั้งหมด</aside>
 </section>
 
-<!-- 3 WHY -->
-<section class="slide" id="why" data-t="ฟิสิกส์คืออะไร">
-  <p class="sec">1.1 ฟิสิกส์กับการประยุกต์ด้านต่าง ๆ</p>
-  <h2>ฟิสิกส์คือการศึกษาธรรมชาติ</h2>
-  <div class="two">
-    <div style="display:flex;flex-direction:column;gap:26px">
-      <p class="eq big">φυσικός <span class="u" style="font-size:36px;color:var(--soft)">(physikos)</span></p>
-      <p style="font-size:36px">= “ของธรรมชาติ” (natural)</p>
-      <p class="lead">ฟิสิกส์อธิบายว่าสิ่งต่าง ๆ เคลื่อนที่ ส่งพลังงาน และมีปฏิสัมพันธ์กันอย่างไร ตั้งแต่อะตอมจนถึงร่างกายมนุษย์</p>
-    </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3>ทำไมนักวิทยาศาสตร์สุขภาพต้องเรียนฟิสิกส์?</h3>
-      <ul class="pts">
-        <li class="f">ร่างกายทำงานตามกฎฟิสิกส์ เช่น แรงที่กระดูกรับ ความดันเลือด การได้ยิน การมองเห็น</li>
-        <li class="f">เครื่องมือแพทย์ทุกชนิดอาศัยหลักฟิสิกส์ เช่น อัลตราซาวนด์ เอกซเรย์ MRI</li>
-        <li class="f">ฝึกคิดอย่างมีเหตุผล ตรวจสอบตัวเลขและหน่วยได้ เช่น ขนาดยา อัตราหยดน้ำเกลือ</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 4 BODY MAP -->
-<section class="slide" id="body" data-t="ฟิสิกส์ในร่างกาย">
-  <p class="sec">1.1 ฟิสิกส์กับการประยุกต์ด้านต่าง ๆ</p>
-  <h2>ฟิสิกส์อยู่ทุกส่วนของร่างกาย</h2>
-  <div class="two r" style="align-items:stretch">
-    <svg id="bodySvg" class="ix" viewBox="0 0 420 700" style="height:720px;margin:-10px auto 0" aria-label="ภาพร่างกายมนุษย์ แตะจุดเพื่อดูหัวข้อฟิสิกส์ที่เกี่ยวข้อง">
+<!-- 3 BODY -->
+<section class="slide" id="body" data-t="1.1 ฟิสิกส์ในร่างกาย">
+  <p class="hint" aria-hidden="true">👆 แตะจุดสีแดง หรือปุ่มด้านล่าง</p>
+  <p class="sec">1.1 ฟิสิกส์กับการประยุกต์</p>
+  <h2>ในร่างกายเรามีฟิสิกส์อยู่ทุกส่วน</h2>
+  <div class="fill cL">
+    <svg id="bodySvg" class="ix" viewBox="0 0 420 700" aria-label="ภาพร่างกาย แตะจุดสีแดงเพื่อดูฟิสิกส์ที่เกี่ยวข้อง">
       <g fill="var(--pale)" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round">
         <path d="M150 150 Q210 135 270 150 L300 175 Q315 260 300 360 L290 420 L130 420 L120 360 Q105 260 120 175 Z"/>
         <path d="M120 178 Q90 190 82 250 L62 390 Q58 410 72 412 Q84 412 88 392 L116 270"/>
@@ -192,561 +194,478 @@ svg text{font-family:Sarabun,sans-serif}
       </g>
       <g id="hots"></g>
     </svg>
-    <div style="display:flex;flex-direction:column;gap:20px;justify-content:center">
-      <div class="card" style="min-height:330px">
-        <p id="bodyCh" class="sec" style="margin-bottom:10px">แตะจุดสีแดงบนร่างกาย</p>
-        <h3 id="bodyT" style="font-size:42px;margin-bottom:14px">ร่างกายคือห้องปฏิบัติการฟิสิกส์</h3>
-        <p id="bodyD" style="color:var(--soft)">แต่ละจุดเชื่อมกับบทเรียนในวิชานี้</p>
+    <div class="col" style="justify-content:center">
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;flex:1;max-height:560px">
+        <p id="bodyCh" class="sec">เลือกจุดบนร่างกาย</p>
+        <h3 id="bodyT" style="font-size:44px">ฟิสิกส์อยู่ตรงไหนบ้าง?</h3>
+        <div id="bodyAnim" style="flex:1;min-height:0;display:grid;place-items:center"></div>
+        <p id="bodyD" class="cap" style="font-size:26px"></p>
       </div>
-      <p class="small">เทคโนโลยีทางการแพทย์</p>
       <div class="row ix" id="techRow"></div>
     </div>
   </div>
+  <aside class="note">ให้นักศึกษาเดาก่อนว่าแต่ละอวัยวะเกี่ยวกับฟิสิกส์เรื่องใด แล้วแตะเฉลย ทุกจุดโยงไปยังบทในวิชานี้ จึงใช้เป็นภาพรวมของทั้งรายวิชาได้</aside>
 </section>
 
-<!-- 5 MAP OF PHYSICS -->
-<section class="slide" id="map" data-t="โครงสร้างของฟิสิกส์">
-  <p class="sec">1.1 ฟิสิกส์กับการประยุกต์ด้านต่าง ๆ</p>
-  <h2>ฟิสิกส์แต่ละสาขาอธิบายโลกคนละขนาดและความเร็ว</h2>
-  <div class="two r">
-    <div style="display:flex;flex-direction:column;gap:22px">
-      <p class="lead">ฟิสิกส์ยุคเก่า (classical physics) ใช้ได้ดีกับสิ่งที่ <b>ใหญ่</b> และ <b>ช้า</b> เมื่อเทียบกับแสง</p>
-      <p class="f">วัตถุเร็วใกล้แสง → <b class="red">ทฤษฎีสัมพัทธภาพ</b></p>
-      <p class="f">วัตถุเล็กระดับอะตอม → <b class="red">ควอนตัมฟิสิกส์</b></p>
-      <p class="f card">เกือบทั้งวิชานี้อยู่ในกรอบสีน้ำเงิน: ร่างกาย เลือด เสียง แสงผ่านเลนส์</p>
+<!-- 4 MAP -->
+<section class="slide" id="map" data-t="1.1 ทฤษฎีไหนใช้ได้">
+  <p class="hint" aria-hidden="true">👆 ลากจุด หรือแตะชื่อตัวอย่าง</p>
+  <p class="sec">1.1 ฟิสิกส์กับการประยุกต์</p>
+  <h2>เล็กแค่ไหน เร็วแค่ไหน ใช้ฟิสิกส์แบบไหน?</h2>
+  <div class="fill cR">
+    <svg id="mapSvg" class="ix" viewBox="0 0 900 620" aria-label="แผนที่ขนาดและความเร็ว ลากจุดเพื่อดูว่าใช้ทฤษฎีใด"></svg>
+    <div class="col" style="justify-content:center">
+      <div class="card"><h3 id="mapT" style="font-size:40px;margin:6px 0"></h3><p id="mapR" class="big" style="font-size:44px"></p></div>
+      <div class="row ix" id="mapBtns"></div>
     </div>
-    <svg viewBox="0 0 760 600" aria-label="แผนภาพขนาดกับความเร็ว แบ่งสี่ส่วน: ฟิสิกส์ยุคเก่า สัมพัทธภาพ ควอนตัม และทฤษฎีสนามควอนตัม">
-      <rect x="80" y="20" width="330" height="270" fill="var(--pale)" stroke="var(--line)" stroke-width="2"/>
-      <rect x="410" y="20" width="330" height="270" fill="var(--pale)" stroke="var(--line)" stroke-width="2"/>
-      <rect x="80" y="290" width="330" height="270" fill="var(--pale)" stroke="var(--line)" stroke-width="2"/>
-      <rect x="410" y="290" width="330" height="270" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)" stroke-width="4"/>
-      <g font-size="30" font-weight="600" fill="var(--ink)" text-anchor="middle">
-        <text x="575" y="400" fill="var(--blue)">ฟิสิกส์ยุคเก่า</text>
-        <text x="575" y="440" font-size="24" font-weight="400" fill="var(--soft)">ร่างกาย ลูกบอล รถยนต์</text>
-        <text x="575" y="130">สัมพัทธภาพ</text>
-        <text x="575" y="170" font-size="24" font-weight="400" fill="var(--soft)">ดาวเทียม GPS อนุภาคเร็ว</text>
-        <text x="245" y="400">ควอนตัมฟิสิกส์</text>
-        <text x="245" y="440" font-size="24" font-weight="400" fill="var(--soft)">อะตอม อิเล็กตรอน</text>
-        <text x="245" y="130">ทฤษฎีสนามควอนตัม</text>
-        <text x="245" y="170" font-size="24" font-weight="400" fill="var(--soft)">อนุภาคมูลฐาน</text>
-      </g>
-      <g stroke="var(--ink)" stroke-width="3" fill="var(--ink)">
-        <line x1="80" y1="570" x2="730" y2="570"/><path d="M740 570 l-16 -8 v16z"/>
-        <line x1="70" y1="560" x2="70" y2="30"/><path d="M70 20 l-8 16 h16z"/>
-      </g>
-      <text x="410" y="600" text-anchor="middle" font-size="24" fill="var(--soft)">ขนาด: เล็ก → ใหญ่</text>
-      <text transform="translate(40 290) rotate(-90)" text-anchor="middle" font-size="24" fill="var(--soft)">ความเร็ว: ช้า → ใกล้แสง</text>
-    </svg>
   </div>
+  <aside class="note">แกนนอน: ขนาด (log) แกนตั้ง: ความเร็วเทียบกับแสง c (log) เส้นแบ่งประมาณ 1 nm และ 0.1c เกือบทั้งวิชานี้อยู่ในช่องฟิสิกส์ยุคเก่า (classical) ยกเว้นบทที่ 13 ที่มีแสงและรังสี</aside>
 </section>
 
-<!-- 6 MODELS -->
-<section class="slide" id="models" data-t="แบบจำลอง ทฤษฎี กฎ การทดลอง">
-  <p class="sec">1.2 แบบจำลอง ทฤษฎี กฎ และการทดลอง</p>
-  <h2>วิทยาศาสตร์เดินเป็นวงจร</h2>
-  <div class="two r">
-    <div style="display:flex;flex-direction:column;gap:20px"><svg viewBox="0 0 620 560" aria-label="วงจร: การทดลองนำไปสู่แบบจำลองและทฤษฎี ซึ่งนำไปสู่กฎและการทำนาย แล้วกลับไปทดสอบด้วยการทดลอง">
-      <g fill="none" stroke="var(--soft)" stroke-width="4" class="flow">
-        <path d="M250 95 Q310 40 370 95"/><path d="M520 210 Q560 280 520 350"/><path d="M370 465 Q310 520 250 465"/><path d="M100 350 Q60 280 100 210"/>
-      </g>
-      <g fill="var(--soft)"><path d="M372 98 l-4 -18 -12 12z"/><path d="M522 352 l-16 -6 2 18z"/><path d="M248 462 l4 18 12 -12z"/><path d="M98 208 l16 6 -2 -18z"/></g>
-      <g font-size="30" text-anchor="middle">
-        <rect x="190" y="100" width="240" height="96" rx="18" fill="var(--blue)"/><text x="310" y="146" fill="#fff" font-weight="600">แบบจำลอง</text><text x="310" y="180" fill="#dbe9f7" font-size="22">Model</text>
-        <rect x="410" y="232" width="200" height="96" rx="18" fill="var(--blue)"/><text x="510" y="278" fill="#fff" font-weight="600">ทฤษฎี</text><text x="510" y="312" fill="#dbe9f7" font-size="22">Theory</text>
-        <rect x="190" y="364" width="240" height="96" rx="18" fill="var(--blue)"/><text x="310" y="410" fill="#fff" font-weight="600">กฎ</text><text x="310" y="444" fill="#dbe9f7" font-size="22">Law</text>
-        <rect x="10" y="232" width="200" height="96" rx="18" fill="var(--red)"/><text x="110" y="278" fill="#fff" font-weight="600">การทดลอง</text><text x="110" y="312" fill="#ffe1e1" font-size="22">Experiment</text>
-      </g>
-    </svg>
-    <p class="f"><b class="red">การทดลอง</b> คือผู้ตัดสินสุดท้าย ใช้ทดสอบแบบจำลอง ทฤษฎี และกฎ</p></div>
-    <div style="display:flex;flex-direction:column;gap:16px;font-size:28px">
-      <div class="card f"><h3>แบบจำลอง (Model)</h3><p>ภาพช่วยคิดถึงสิ่งที่มองไม่เห็น เช่น แบบจำลองอะตอมของบอร์ (Bohr) ที่อิเล็กตรอนโคจรรอบนิวเคลียสคล้ายดาวเคราะห์</p></div>
-      <div class="card f"><h3>ทฤษฎี (Theory)</h3><p>คำอธิบายที่ยอมรับกว้างขวาง เช่น ทฤษฎีคลื่นของแสงอธิบายการแทรกสอด</p></div>
-      <div class="card f"><h3>กฎ (Law)</h3><p>บอกว่าธรรมชาติเป็น <i>อย่างไร</i> แต่ไม่บอกว่า <i>ทำไม</i> เช่น แรงโน้มถ่วง <span class="m">F</span> ∝ <span class="m">m</span><sub>1</sub><span class="m">m</span><sub>2</sub>/<span class="m">r</span><sup>2</sup></p></div>
+<!-- 5 MODEL THEORY LAW -->
+<section class="slide" id="mtl" data-t="1.2 แบบจำลอง ทฤษฎี กฎ">
+  <p class="hint" aria-hidden="true">👆 เลื่อนแถบในช่องกฎ</p>
+  <p class="sec">1.2 แบบจำลอง ทฤษฎี กฎ</p>
+  <h2>แบบจำลอง ทฤษฎี และกฎ ต่างกันอย่างไร</h2>
+  <div class="fill c3">
+    <div class="card col" style="align-items:center;text-align:center">
+      <h3 class="blue" style="font-size:40px">แบบจำลอง</h3>
+      <svg viewBox="0 0 300 300" style="max-height:330px" aria-label="แบบจำลองอะตอมของบอร์ อิเล็กตรอนโคจรรอบนิวเคลียส">
+        <circle cx="150" cy="150" r="70" fill="none" stroke="var(--line)" stroke-width="3"/>
+        <circle cx="150" cy="150" r="125" fill="none" stroke="var(--line)" stroke-width="3"/>
+        <circle cx="150" cy="150" r="22" fill="var(--red)"/>
+        <g style="animation:spin 3s linear infinite;transform-origin:150px 150px"><circle cx="220" cy="150" r="11" fill="var(--blue)"/></g>
+        <g style="animation:spin 7s linear infinite reverse;transform-origin:150px 150px"><circle cx="150" cy="25" r="11" fill="var(--blue)"/></g>
+      </svg>
+      <p class="cap">ภาพช่วยคิดถึงสิ่งที่มองไม่เห็น<br>เช่น แบบจำลองอะตอมของบอร์ (Bohr)</p>
+    </div>
+    <div class="card col" style="align-items:center;text-align:center">
+      <h3 class="blue" style="font-size:40px">ทฤษฎี</h3>
+      <canvas id="ripple" class="cv" width="320" height="320" style="max-width:330px;aspect-ratio:1"></canvas>
+      <p class="cap">คำอธิบายที่ผ่านการทดสอบมาแล้ว<br>เช่น ทฤษฎีคลื่นอธิบายการแทรกสอด</p>
+    </div>
+    <div class="card col ix" style="align-items:center;text-align:center">
+      <h3 class="blue" style="font-size:40px">กฎ</h3>
+      <svg id="lawSvg" viewBox="0 0 300 230" style="max-height:260px" aria-label="แรงโน้มถ่วงระหว่างมวลสองก้อน ลดลงตามระยะห่างกำลังสอง"></svg>
+      <input type="range" id="lawR" min="1" max="3" step="0.05" value="1.5" aria-label="ระยะห่าง">
+      <p class="cap">บอกว่าเป็น <i>อย่างไร</i>: <span class="m">F</span> ∝ 1/<span class="m">r</span><sup>2</sup></p>
     </div>
   </div>
+  <aside class="note">แบบจำลอง = ภาพช่วยคิด (ไม่จำเป็นต้องถูกทุกรายละเอียด) ทฤษฎี = คำอธิบายที่ยอมรับและทดสอบแล้ว กฎ = ความสัมพันธ์ที่พบซ้ำ ๆ บอกว่าเป็นอย่างไรแต่ไม่บอกว่าทำไม ลองเลื่อนระยะ r ในช่องกฎ: r เพิ่ม 2 เท่า แรงลดเหลือ 1/4</aside>
+</section>
+
+<!-- 6 PENDULUM -->
+<section class="slide" id="pend" data-t="1.2 ทดลองหากฎ: ลูกตุ้ม">
+  <p class="hint" aria-hidden="true">👆 เลือกความยาว แล้วกดจับเวลาหลาย ๆ ครั้ง</p>
+  <p class="sec">1.2 การทดลอง (Experiment)</p>
+  <h2>ลองทดลองดู: เชือกยิ่งยาว ลูกตุ้มแกว่งช้าลงแค่ไหน?</h2>
+  <div class="fill" style="grid-template-columns:400px minmax(0,1fr)">
+    <div class="col ix">
+      <svg id="pendSvg" viewBox="0 0 400 520" style="max-height:470px" aria-label="ลูกตุ้มแกว่ง"></svg>
+      <label class="sl">ความยาวเชือก <b id="pendLv"></b><input type="range" id="pendL" min="0.2" max="2" step="0.1" value="1"></label>
+    </div>
+    <div class="col ix">
+      <svg id="graphSvg" viewBox="0 0 760 480" aria-label="กราฟคาบกับความยาว"></svg>
+      <div class="row"><button id="pMeas" class="go">จับเวลา 1 ครั้ง</button><button id="pFit">หากฎ</button><button id="pClr">ล้างข้อมูล</button><span id="pMsg" class="cap"></span></div>
+    </div>
+  </div>
+  <aside class="note">ให้นักศึกษาเลือกความยาวต่าง ๆ แล้วกด “จับเวลา” (มีความคลาดเคลื่อนสุ่มเล็กน้อยเหมือนการทดลองจริง) จุดไม่เป็นเส้นตรง เมื่อกด “หากฎ” จะได้ T ∝ √L ซึ่งเป็นกฎที่ได้จากการทดลอง ส่วนทฤษฎี (กลศาสตร์ของนิวตัน) อธิบายได้ว่าทำไม: T = 2π√(L/g)</aside>
 </section>
 
 <!-- 7 SI -->
-<section class="slide" id="si" data-t="หน่วยฐาน SI">
-  <p class="sec">1.3 หน่วยพื้นฐาน: ความยาว มวล และเวลา</p>
-  <h2>ระบบ SI มีหน่วยฐาน 7 หน่วย</h2>
-  <div class="two l">
-    <table>
-      <tr><th>ปริมาณ</th><th>หน่วย</th><th>สัญลักษณ์</th></tr>
-      <tr class="hi"><td><b>ความยาว</b> (length)</td><td>เมตร</td><td class="u">m</td></tr>
-      <tr class="hi"><td><b>มวล</b> (mass)</td><td>กิโลกรัม</td><td class="u">kg</td></tr>
-      <tr class="hi"><td><b>เวลา</b> (time)</td><td>วินาที</td><td class="u">s</td></tr>
-      <tr><td>กระแสไฟฟ้า</td><td>แอมแปร์</td><td class="u">A</td></tr>
-      <tr><td>อุณหภูมิ</td><td>เคลวิน</td><td class="u">K</td></tr>
-      <tr><td>ปริมาณสาร</td><td>โมล</td><td class="u">mol</td></tr>
-      <tr><td>ความเข้มของการส่องสว่าง</td><td>แคนเดลา</td><td class="u">cd</td></tr>
-    </table>
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <p class="lead">หน่วยอื่นทุกหน่วยสร้างจากหน่วยฐานเหล่านี้</p>
-      <p class="card">ในวิชานี้ใช้ <b class="blue">m</b>, <b class="blue">kg</b> และ <b class="blue">s</b> มากที่สุด จึงเรียกว่าระบบ <b>MKS</b></p>
-      <p class="small">SI = Système International d’Unités (ระบบหน่วยระหว่างประเทศ)</p>
-    </div>
-  </div>
-</section>
-
-<!-- 8 DEFINITIONS -->
-<section class="slide" id="defs" data-t="นิยามของ m kg s">
-  <p class="sec">1.3 หน่วยพื้นฐาน: ความยาว มวล และเวลา</p>
-  <h2>นิยามหน่วยฐานเปลี่ยนจากสิ่งของเป็นค่าคงตัวธรรมชาติ</h2>
-  <div class="three" style="flex:1;align-items:stretch">
-    <div class="card" style="display:flex;flex-direction:column;gap:16px">
-      <h3>เมตร (m)</h3>
-      <p class="small">เดิม</p><p>1/10,000,000 ของระยะจากเส้นศูนย์สูตรถึงขั้วโลก</p>
-      <p class="small f">ปัจจุบัน</p><p class="f">ระยะที่แสงเดินทางได้ใน <b class="red">1/299,792,458</b> วินาที</p>
-    </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:16px">
-      <h3>กิโลกรัม (kg)</h3>
-      <p class="small">เดิม</p><p>มวลของทรงกระบอกแพลทินัม–อิริเดียมที่เก็บไว้ใกล้กรุงปารีส</p>
-      <p class="small f">ปัจจุบัน (ตั้งแต่ ค.ศ. 2019)</p><p class="f">นิยามจาก <b class="red">ค่าคงตัวของพลังค์</b> (Planck constant, <span class="m">h</span>)</p>
-    </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:16px">
-      <h3>วินาที (s)</h3>
-      <p class="small">เดิม</p><p>1/86,400 ของหนึ่งวันโดยเฉลี่ย ซึ่งไม่คงที่</p>
-      <p class="small f">ปัจจุบัน</p><p class="f">เวลาที่อะตอมซีเซียม-133 สั่น <b class="red">9,192,631,770</b> รอบ</p>
-    </div>
-  </div>
-  <p class="small">มวลของวัตถุไม่ขึ้นกับตำแหน่งในจักรวาล; วัตถุมวลมากมีความเฉื่อยมาก เปลี่ยนการเคลื่อนที่ได้ยาก</p>
-</section>
-
-<!-- 9 SCALE -->
-<section class="slide" id="scale" data-t="ขนาดของสิ่งต่าง ๆ">
-  <p class="sec">1.3 หน่วยพื้นฐาน: ความยาว</p>
-  <h2>จากอะตอมถึงโลก: ขนาดต่างกัน 10<sup>17</sup> เท่า</h2>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:48px;flex:1;align-items:center">
-    <div class="ix" style="display:flex;flex-direction:column;gap:18px">
-      <svg id="scaleSvg" viewBox="0 0 900 215" aria-label="แกนลอการิทึมของความยาว ตั้งแต่ 10 ยกกำลังลบ 10 ถึง 10 ยกกำลัง 8 เมตร"></svg>
-      <input type="range" id="scaleR" min="0" max="10" step="1" value="4" aria-label="เลือกวัตถุ">
-      <div class="row"><button id="scaleP">◀ เล็กลง</button><button id="scaleN">ใหญ่ขึ้น ▶</button></div>
-    </div>
-    <div class="card" style="min-height:420px;display:flex;flex-direction:column;gap:14px">
-      <p class="sec" id="scaleI"></p>
-      <h3 id="scaleT" style="font-size:42px"></h3>
-      <p class="eq big blue" id="scaleV"></p>
-      <p class="eq" id="scaleE"></p>
-      <p id="scaleC" style="color:var(--soft)"></p>
-    </div>
-  </div>
-  <p class="small">ค่าโดยประมาณ</p>
-</section>
-
-<!-- 10 PREFIX -->
-<section class="slide" id="prefix" data-t="คำอุปสรรค (prefixes)">
+<section class="slide" id="si" data-t="1.3 หน่วยฐาน SI">
   <p class="sec">1.3 หน่วยพื้นฐาน</p>
-  <h2>คำอุปสรรค (prefix) ย่อตัวเลขที่ใหญ่หรือเล็กมาก</h2>
-  <table class="tight">
-    <tr><th>คำอุปสรรค</th><th>สัญลักษณ์</th><th>ตัวคูณ</th><th>ตัวอย่างทางสุขภาพ</th></tr>
-    <tr><td>giga</td><td class="u">G</td><td class="u">10<sup>9</sup></td><td>ไฟล์ภาพ MRI ขนาดหลาย GB</td></tr>
-    <tr><td>mega</td><td class="u">M</td><td class="u">10<sup>6</sup></td><td>อัลตราซาวนด์ความถี่ 2–15 MHz</td></tr>
-    <tr><td>kilo</td><td class="u">k</td><td class="u">10<sup>3</sup></td><td>น้ำหนักตัว 60 kg, พลังงานอาหาร kcal</td></tr>
-    <tr><td>centi</td><td class="u">c</td><td class="u">10<sup>−2</sup></td><td>ส่วนสูง 165 cm</td></tr>
-    <tr class="hi"><td>milli</td><td class="u">m</td><td class="u">10<sup>−3</sup></td><td>ยา 500 mg, ยาฉีด 2 mL, ความดัน mmHg</td></tr>
-    <tr class="hi"><td>micro</td><td class="u">µ</td><td class="u">10<sup>−6</sup></td><td>เซลล์เม็ดเลือดแดง 8 µm, วิตามิน µg</td></tr>
-    <tr><td>nano</td><td class="u">n</td><td class="u">10<sup>−9</sup></td><td>ความยาวคลื่นแสงสีเขียว 550 nm</td></tr>
-  </table>
-  <p class="card f"><b class="red">ระวัง</b> m (milli) กับ µ (micro) ต่างกัน 1,000 เท่า ใบสั่งยาจึงมักเขียน µg เป็น <b>mcg</b> เพื่อไม่ให้อ่านผิดเป็น mg</p>
-</section>
-
-<!-- 11 DERIVED -->
-<section class="slide" id="derived" data-t="หน่วยอนุพันธ์">
-  <p class="sec">1.4 หน่วยอนุพันธ์ (Derived Units)</p>
-  <h2>หน่วยอนุพันธ์สร้างจากหน่วยฐาน</h2>
-  <div class="two" style="align-items:start">
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <p class="lead">อัตราเร็ว = ระยะทาง ÷ เวลา จึงมีหน่วย <span class="u">m/s</span></p>
-      <p class="lead">หน่วยที่ใช้บ่อยมีชื่อเฉพาะ ตั้งตามนักวิทยาศาสตร์</p>
-      <svg viewBox="0 0 640 300" aria-label="หน่วยฐาน m kg s รวมกันเป็นหน่วยอนุพันธ์">
-        <g font-family="STIX Two Text,serif" font-size="44" text-anchor="middle" font-weight="600">
-          <rect x="20" y="20" width="150" height="80" rx="16" fill="var(--blue)"/><text x="95" y="74" fill="#fff">m</text>
-          <rect x="245" y="20" width="150" height="80" rx="16" fill="var(--blue)"/><text x="320" y="74" fill="#fff">kg</text>
-          <rect x="470" y="20" width="150" height="80" rx="16" fill="var(--blue)"/><text x="545" y="74" fill="#fff">s</text>
-          <rect x="170" y="200" width="300" height="80" rx="16" fill="var(--red)"/><text x="320" y="254" fill="#fff">N = kg·m/s²</text>
-        </g>
-        <g stroke="var(--soft)" stroke-width="4" fill="none" class="flow"><path d="M95 100 L260 200"/><path d="M320 100 L320 200"/><path d="M545 100 L380 200"/></g>
+  <h2>หน่วยฐาน SI ทั้ง 7 นิยามจากค่าคงตัวธรรมชาติ</h2>
+  <div id="siRow" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px"></div>
+  <div class="fill c3">
+    <div class="card col">
+      <h3>เมตร</h3>
+      <svg viewBox="0 0 420 170" aria-label="แสงเดินทาง 1 เมตร">
+        <rect x="10" y="100" width="400" height="34" rx="6" fill="var(--sand)" fill-opacity=".35" stroke="var(--sand)" stroke-width="2"/>
+        <g stroke="var(--sand)" stroke-width="2"><path d="M50 100v14M90 100v14M130 100v14M170 100v14M210 100v22M250 100v14M290 100v14M330 100v14M370 100v14"/></g>
+        <text x="10" y="160" font-size="22" fill="var(--soft)">0</text><text x="385" y="160" font-size="22" fill="var(--soft)">1 m</text>
+        <g id="photon"><circle cx="10" cy="64" r="22" fill="#ffd34d" opacity=".35"/><circle cx="10" cy="64" r="10" fill="#ffb800"/></g>
       </svg>
+      <p class="eq" style="font-size:36px"><span class="m">t</span> = <b id="lightT" class="red">0.00</b> ns</p>
+      <p class="small">ระยะทางที่แสงเดินทางได้ใน 1/299,792,458 s</p>
     </div>
-    <table>
-      <tr><th>ปริมาณ</th><th>หน่วย</th><th>ในหน่วยฐาน</th></tr>
-      <tr class="f"><td>ความเร็ว</td><td class="u">m/s</td><td class="u">m·s<sup>−1</sup></td></tr>
-      <tr class="f"><td>ความเร่ง</td><td class="u">m/s<sup>2</sup></td><td class="u">m·s<sup>−2</sup></td></tr>
-      <tr class="f"><td>แรง</td><td>นิวตัน <span class="u">N</span></td><td class="u">kg·m·s<sup>−2</sup></td></tr>
-      <tr class="f"><td>ความดัน</td><td>พาสคัล <span class="u">Pa</span> = <span class="u">N/m<sup>2</sup></span></td><td class="u">kg·m<sup>−1</sup>·s<sup>−2</sup></td></tr>
-      <tr class="f"><td>พลังงาน</td><td>จูล <span class="u">J</span> = <span class="u">N·m</span></td><td class="u">kg·m<sup>2</sup>·s<sup>−2</sup></td></tr>
-      <tr class="f"><td>กำลัง</td><td>วัตต์ <span class="u">W</span> = <span class="u">J/s</span></td><td class="u">kg·m<sup>2</sup>·s<sup>−3</sup></td></tr>
-    </table>
+    <div class="card col">
+      <h3>วินาที</h3>
+      <svg viewBox="0 0 420 170" aria-label="อะตอมซีเซียมสั่น">
+        <circle cx="90" cy="85" r="70" fill="var(--blue)" opacity=".25" style="animation:glow .5s ease-in-out infinite"/>
+        <circle cx="90" cy="85" r="34" fill="var(--blue)"/>
+        <text x="90" y="95" font-size="28" fill="#fff" text-anchor="middle" font-weight="600">Cs</text>
+        <path d="M190 85 q15 -40 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="var(--blue)" stroke-width="5" class="flowl"/>
+      </svg>
+      <p class="eq" style="font-size:34px"><b id="csN" class="red">0</b></p>
+      <p class="small">นับการสั่นของ Cs-133 ครบ 9,192,631,770 รอบ = 1 s</p>
+    </div>
+    <div class="card col">
+      <h3>กิโลกรัม</h3>
+      <svg viewBox="0 0 420 170" aria-label="ต้นแบบกิโลกรัมเดิมถูกแทนด้วยค่าคงตัวของพลังค์">
+        <g style="animation:kgseq 6s infinite"><rect x="60" y="40" width="90" height="100" rx="10" fill="#c9ccd2" stroke="#8a8f98" stroke-width="3"/><ellipse cx="105" cy="40" rx="45" ry="12" fill="#e2e4e8" stroke="#8a8f98" stroke-width="3"/></g>
+        <path d="M40 30 L170 150 M170 30 L40 150" stroke="var(--red)" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" style="animation:kgx 6s infinite"/>
+        <g style="animation:kgh 6s infinite">
+          <path d="M305 62 L290 140 H320 Z" fill="var(--soft)" opacity=".6"/><rect x="270" y="136" width="70" height="8" rx="4" fill="var(--soft)"/>
+          <g style="transform-origin:305px 62px;animation:kibble 3s ease-in-out infinite">
+            <rect x="222" y="58" width="166" height="7" rx="3.5" fill="var(--ink)"/>
+            <line x1="236" y1="62" x2="236" y2="92" stroke="var(--soft)" stroke-width="2"/><rect x="216" y="92" width="40" height="30" rx="5" fill="#c9ccd2" stroke="#8a8f98" stroke-width="2"/><text x="236" y="113" font-size="17" text-anchor="middle" fill="#333" font-weight="600">kg</text>
+            <line x1="374" y1="62" x2="374" y2="88" stroke="var(--soft)" stroke-width="2"/><rect x="358" y="88" width="32" height="26" rx="4" fill="none" stroke="#e8a33d" stroke-width="3"/><path d="M360 95h28M360 101h28M360 107h28" stroke="#e8a33d" stroke-width="2"/>
+          </g>
+          <path d="M350 98 v32 h48 v-32" fill="none" stroke="var(--blue)" stroke-width="6"/>
+          <text x="395" y="84" font-size="22" style="animation:glow .6s infinite">⚡</text>
+          <text x="305" y="166" font-size="19" text-anchor="middle" fill="var(--soft)">ตาชั่งคิบเบิล (Kibble balance)</text>
+        </g>
+      </svg>
+      <p class="eq" style="font-size:28px"><span class="m">h</span> = 6.626 × 10<sup>−34</sup> <b class="red" style="animation:glow 1.2s infinite">kg</b>·<b class="blue">m</b>²/<b class="blue">s</b></p>
+      <p class="small">กำหนดค่า <span class="m">h</span> (ค่าคงตัวของพลังค์) ให้ตายตัว โดย <b class="blue">m</b> กับ <b class="blue">s</b> รู้ค่าอยู่แล้วจากสองช่องแรก จึงเหลือ <b class="red">kg</b> ตัวเดียวที่ถูกกำหนดตาม</p>
+      <p class="small">วัดจริงด้วยตาชั่งคิบเบิล: ชั่งมวลเทียบกับแรงแม่เหล็กไฟฟ้า แทนก้อนโลหะต้นแบบที่เลิกใช้ปี 2019</p>
+    </div>
   </div>
+  <aside class="note">หน่วยที่ใช้มากที่สุดในวิชานี้คือ m, kg, s (ระบบ MKS) นิยามสมัยใหม่ใช้ค่าคงตัวธรรมชาติ จึงสร้างซ้ำได้ทุกห้องปฏิบัติการในโลก เดิมเมตรคือ 1/10,000,000 ของระยะเส้นศูนย์สูตรถึงขั้วโลก วินาทีคือ 1/86,400 ของวัน และกิโลกรัมคือก้อนแพลทินัม–อิริเดียมใกล้ปารีส ปัญหาคือก้อนต้นแบบมวลเปลี่ยนไปเล็กน้อยตามเวลา (ราว 50 µg ใน 100 ปี) และถ้าเสียหายก็ไม่มีอะไรแทน ปี 2019 จึงเปลี่ยนมากำหนดค่า h = 6.62607015 × 10⁻³⁴ J·s ให้ตายตัว อธิบายนักศึกษาที่ไม่รู้จัก h: ค่าคงตัวของพลังค์ (h) เป็นตัวเลขคงที่ของธรรมชาติ เหมือนอัตราเร็วแสง ไม่ต้องรู้ว่ามาจากไหน รู้แค่ว่าหน่วยของมันคือ kg·m²/s ปี 2019 นักวิทยาศาสตร์ตกลงให้ h มีค่าตายตัว เมื่อ m (จากแสง) กับ s (จากซีเซียม) รู้ค่าแล้ว kg ซึ่งเป็นตัวที่เหลือก็ถูกกำหนดตามไปด้วย ในทางปฏิบัติใช้ตาชั่งคิบเบิล ซึ่งถ่วงน้ำหนักของมวลด้วยแรงแม่เหล็กไฟฟ้าจากขดลวดในสนามแม่เหล็ก แล้ววัดกระแสและแรงดันไฟฟ้า ซึ่งโยงกับ h ได้โดยตรง</aside>
 </section>
 
-<!-- 12 DIM RULES -->
-<section class="slide" id="dimrules" data-t="การวิเคราะห์หน่วย: กฎสองข้อ">
-  <p class="sec">1.5 การวิเคราะห์หน่วย (Dimensional Analysis)</p>
-  <h2>หน่วยช่วยตรวจว่าสมการ “เป็นไปได้” หรือไม่</h2>
-  <div class="two">
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3><span class="red">กฎข้อ 1</span> สองข้างของสมการต้องมีหน่วยเดียวกัน</h3>
-      <p class="eq">[ซ้าย] = [ขวา]</p>
-      <p style="color:var(--soft)">ถ้าซ้ายเป็นเมตร ขวาก็ต้องเป็นเมตร</p>
+<!-- 8 POWERS OF TEN -->
+<section class="slide" id="zoom" data-t="1.3 ซูมจากอะตอมถึงโลก">
+  <p class="hint" aria-hidden="true">👆 ลากแถบ หรือกด ▶ เล่น</p>
+  <p class="sec">1.3 ความยาว</p>
+  <h2>ซูม: จากอะตอมถึงโลก</h2>
+  <div class="fill cR">
+    <div style="position:relative;min-height:0">
+      <svg id="zoomSvg" viewBox="0 0 900 600" style="background:#0e1520;border-radius:20px" aria-label="ภาพซูมขนาดของสิ่งต่าง ๆ"></svg>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3><span class="red">กฎข้อ 2</span> บวกลบได้เฉพาะปริมาณที่มีหน่วยเดียวกัน</h3>
-      <p class="eq">3 m + 2 m = 5 m <span class="ok">✓</span></p>
-      <p class="eq">3 m + 2 s = ? <span class="red">✗</span></p>
+    <div class="col ix" style="justify-content:center">
+      <div class="card col" style="gap:8px">
+        <p class="small">ความกว้างของภาพ</p>
+        <p class="big blue" id="zW"></p>
+        <p class="eq" id="zE" style="font-size:34px"></p>
+        <hr style="border:0;border-top:1px solid var(--line);width:100%">
+        <h3 id="zN" style="font-size:36px"></h3>
+        <p class="cap" id="zS"></p>
+      </div>
+      <input type="range" id="zR" min="-10.6" max="7.6" step="0.01" value="-4.6" aria-label="ซูม">
+      <div class="row"><button id="zIn">◀ เล็กลง</button><button id="zOut">ใหญ่ขึ้น ▶</button><button id="zPlay" class="go">▶ เล่น</button></div>
     </div>
   </div>
-  <p class="lead f">หน่วยถูกต้องไม่ได้แปลว่าสมการถูกเสมอ (ค่าคงที่ที่ไม่มีหน่วย เช่น ½ ตรวจไม่ได้) แต่ถ้าหน่วยผิด สมการผิดแน่นอน</p>
+  <aside class="note">ภาพแต่ละช่วงกว้างขึ้นทีละ 10 เท่า (แกนลอการิทึม) ค่าขนาดเป็นค่าโดยประมาณ ถามนักศึกษา: เซลล์เม็ดเลือดแดงใหญ่กว่าไวรัสกี่เท่า (≈ 80 เท่า) คนสูงกว่าเม็ดเลือดแดงกี่เท่า (≈ 200,000 เท่า)</aside>
 </section>
 
-<!-- 13 EX 1.1 -->
-<section class="slide" id="ex11" data-t="ตัวอย่าง 1.1">
+<!-- 9 PREFIX -->
+<section class="slide" id="prefix" data-t="1.3 คำอุปสรรคและการเลื่อนจุด">
+  <p class="hint" aria-hidden="true">👆 แตะขั้นบันได 2 ขั้น แล้วกด ▶ แปลง</p>
+  <p class="sec">1.3 คำอุปสรรค · 1.6 การแปลงหน่วย</p>
+  <h2>คำอุปสรรค = เลื่อนจุดทศนิยม</h2>
+  <div class="fill cL">
+    <div class="ladder ix" id="ladder"></div>
+    <div class="col ix" style="justify-content:center;gap:24px">
+      <div class="row" id="pxPre"></div>
+      <div class="card col" style="gap:10px;align-items:center">
+        <div class="digits" id="digits"></div>
+        <p class="eq" id="pxNote" style="font-size:34px;min-height:50px"></p>
+      </div>
+      <div class="row"><button id="pxGo" class="go">▶ แปลง</button><span class="cap"><b class="blue">น้ำเงิน</b> = หน่วยตั้งต้น · <b class="red">แดง</b> = หน่วยที่ต้องการ</span></div>
+    </div>
+  </div>
+  <aside class="note">ขึ้นบันได 1 ขั้นของ k, m, µ, n คือ 3 ตำแหน่ง (×1000) ระวัง m (milli) กับ µ (micro) ต่างกัน 1,000 เท่า ใบสั่งยาจึงมักเขียน µg เป็น mcg ตัวอย่างในหนังสือ: 15.0 cm = 0.150 m, 1 cm = 10⁷ nm</aside>
+</section>
+
+<!-- 10 UNIT BUILDER -->
+<section class="slide" id="builder" data-t="1.4 สร้างหน่วยอนุพันธ์">
+  <p class="hint" aria-hidden="true">👆 กด + / − ที่หน่วยฐาน แล้วดูว่าได้หน่วยอะไร</p>
+  <p class="sec">1.4 หน่วยอนุพันธ์ (Derived Units)</p>
+  <h2>เอาหน่วยฐานมาประกอบเป็นหน่วยใหม่</h2>
+  <div class="fill c2">
+    <div class="col ix" style="justify-content:center;gap:22px">
+      <div class="ub" id="ub"></div>
+      <div class="card" style="text-align:center"><p class="eq" id="ubOut" style="font-size:56px;min-height:80px"></p><p id="ubName" class="big red" style="font-size:52px;min-height:64px"></p></div>
+      <div class="row"><button id="ubClr">เริ่มใหม่</button></div>
+    </div>
+    <div class="col" style="justify-content:center">
+      <p class="cap">ลองประกอบให้ได้หน่วยเหล่านี้</p>
+      <div class="row" id="ubKnown" style="gap:12px"></div>
+    </div>
+  </div>
+  <aside class="note">ท้าทายนักศึกษา: สร้างนิวตัน (kg·m/s²) แล้วต่อเป็นพาสคัล (หาร m²) และจูล (คูณ m) วัตต์ = J/s แต่ละชื่อตั้งตามนักวิทยาศาสตร์</aside>
+</section>
+
+<!-- 11 BALANCE -->
+<section class="slide" id="balance" data-t="1.5 ตาชั่งหน่วย">
+  <p class="hint" aria-hidden="true">👆 แตะสมการเพื่อชั่งหน่วย</p>
   <p class="sec">1.5 การวิเคราะห์หน่วย</p>
-  <h2>ตัวอย่าง 1.1 ตรวจหน่วยของสมการ</h2>
-  <p class="lead">แสดงว่า <span class="m">s</span> = ½(<span class="m">v</span> + <span class="m">u</span>)<span class="m">t</span> มีหน่วยถูกต้อง เมื่อ <span class="m">s</span> คือระยะทาง, <span class="m">u</span> และ <span class="m">v</span> คืออัตราเร็ว, <span class="m">t</span> คือเวลา</p>
-  <div style="display:flex;flex-direction:column;gap:26px;margin-top:20px">
-    <div class="step f"><b class="n">1</b><p>ด้านซ้าย: <span class="eq">[<span class="m">s</span>] = m</span></p></div>
-    <div class="step f"><b class="n">2</b><p><span class="m">v</span> + <span class="m">u</span> บวกกันได้ เพราะหน่วย m/s เหมือนกัน (กฎข้อ 2) และ ½ ไม่มีหน่วย</p></div>
-    <div class="step f"><b class="n">3</b><p>ด้านขวา: <span class="eq">[(<span class="m">v</span>+<span class="m">u</span>)<span class="m">t</span>] = <span class="frac"><span>m</span><span><span class="x">s</span></span></span> × <span class="x">s</span> = m</span></p></div>
-    <div class="step f"><b class="n">4</b><p class="ok" style="font-size:36px"><b>m = m ✓</b> หน่วยสองข้างเท่ากัน</p></div>
+  <h2>สมการที่ถูกต้อง หน่วยทั้งสองข้างต้อง “สมดุล”</h2>
+  <div class="fill cR">
+    <svg id="balSvg" viewBox="0 0 900 520" aria-label="ตาชั่งเปรียบเทียบหน่วยสองข้างของสมการ"></svg>
+    <div class="col ix" id="balList" style="justify-content:center"></div>
   </div>
+  <p class="small"><span class="m">x</span> [m] · <span class="m">v</span> [m/s] · <span class="m">a</span> [m/s²] · <span class="m">t</span> [s]</p>
+  <aside class="note">กฎ 2 ข้อ: (1) สองข้างของสมการต้องมีหน่วยเดียวกัน (2) บวกลบได้เฉพาะหน่วยเดียวกัน หน่วยถูกไม่ได้แปลว่าสมการถูกเสมอ (ตัวเลขที่ไม่มีหน่วย เช่น ½ ตรวจด้วยวิธีนี้ไม่ได้) แต่ถ้าหน่วยผิด สมการผิดแน่นอน ตัวอย่าง 1.1: s = ½(v+u)t หน่วยถูก</aside>
 </section>
 
-<!-- 14 EX 1.2 -->
-<section class="slide" id="ex12" data-t="ตัวอย่าง 1.2">
-  <p class="sec">1.5 การวิเคราะห์หน่วย</p>
-  <h2>ตัวอย่าง 1.2 ใช้หน่วยหาสูตร</h2>
-  <p class="lead">ความเร่ง <span class="m">a</span> ของวัตถุที่เคลื่อนที่เป็นวงกลมขึ้นกับรัศมี <span class="m">r</span> และอัตราเร็ว <span class="m">v</span> ในรูป <span class="m">a</span> = <span class="m">k r<sup>p</sup> v<sup>q</sup></span> โดย <span class="m">k</span> ไม่มีหน่วย จงหา <span class="m">p</span> และ <span class="m">q</span></p>
-  <div class="two l" style="align-items:start;margin-top:14px">
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <div class="step f"><b class="n">1</b><p class="eq">m s<sup>−2</sup> = m<sup><span class="m">p</span></sup> (m s<sup>−1</sup>)<sup><span class="m">q</span></sup></p></div>
-      <div class="step f"><b class="n">2</b><p class="eq">m<sup>1</sup> s<sup>−2</sup> = m<sup><span class="m">p</span>+<span class="m">q</span></sup> s<sup>−<span class="m">q</span></sup></p></div>
-      <div class="step f"><b class="n">3</b><p>เทียบเลขชี้กำลังของ s: <span class="eq">−2 = −<span class="m">q</span> → <b class="red"><span class="m">q</span> = 2</b></span></p></div>
-      <div class="step f"><b class="n">4</b><p>เทียบเลขชี้กำลังของ m: <span class="eq">1 = <span class="m">p</span> + 2 → <b class="red"><span class="m">p</span> = −1</b></span></p></div>
-    </div>
-    <div class="card f" style="text-align:center;display:flex;flex-direction:column;gap:14px">
-      <p class="small">ผลลัพธ์</p>
-      <p class="eq big"><span class="m">a</span> = <span class="m">k</span> <span class="frac"><span><span class="m">v</span><sup>2</sup></span><span><span class="m">r</span></span></span></p>
-      <p style="color:var(--soft)">คือความเร่งสู่ศูนย์กลาง ซึ่งจะพบในบทที่ 2–3 (ค่าจริง <span class="m">k</span> = 1)</p>
+<!-- 12 FIND P Q -->
+<section class="slide" id="findpq" data-t="1.5 ใช้หน่วยหาสูตร">
+  <p class="hint" aria-hidden="true">👆 กด + / − ปรับ p และ q จนตาชั่งสมดุล</p>
+  <p class="sec">1.5 การวิเคราะห์หน่วย · ตัวอย่าง 1.2</p>
+  <h2>ใช้หน่วยหาสูตร: <span class="m">a</span> = <span class="m">k r<sup>p</sup> v<sup>q</sup></span></h2>
+  <div class="fill cR">
+    <svg id="pqSvg" viewBox="0 0 900 520" aria-label="ตาชั่งหน่วยของความเร่งเทียบกับ r ยกกำลัง p คูณ v ยกกำลัง q"></svg>
+    <div class="col ix" style="justify-content:center;gap:18px">
+      <div class="ub" style="grid-template-columns:70px 64px 90px 64px"><span class="m">p</span><button id="pM">−</button><span class="e" id="pV">0</span><button id="pP">+</button><span class="m">q</span><button id="qM">−</button><span class="e" id="qV">0</span><button id="qP">+</button></div>
+      <div class="card" id="pqRes" style="min-height:250px;display:flex;flex-direction:column;gap:10px;justify-content:center"></div>
     </div>
   </div>
+  <aside class="note">ความเร่งของวัตถุที่เคลื่อนที่เป็นวงกลมขึ้นกับรัศมี r และอัตราเร็ว v ให้นักศึกษาปรับ p, q จนตาชั่งสมดุล: p = −1, q = 2 ได้ a = k v²/r (ความเร่งสู่ศูนย์กลาง ซึ่งค่าจริง k = 1) วิธีคิด: เทียบเลขชี้กำลังของ s ได้ q = 2 แล้วเทียบของ m ได้ p + q = 1</aside>
 </section>
 
-<!-- 15 DIM QUIZ -->
-<section class="slide" id="dimquiz" data-t="ลองทำ: สมการไหนหน่วยถูก">
-  <p class="sec">1.5 การวิเคราะห์หน่วย · ลองทำ</p>
-  <h2>สมการไหนมีหน่วยถูกต้อง?</h2>
-  <p class="small"><span class="m">x</span> [m] &nbsp; <span class="m">v</span> [m/s] &nbsp; <span class="m">a</span> [m/s²] &nbsp; <span class="m">t</span> [s] · ให้นักศึกษาตอบก่อน แล้วแตะเพื่อเฉลย</p>
-  <div id="quiz" class="ix" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px"></div>
-</section>
-
-<!-- 16 CONVERSION IDEA -->
-<section class="slide" id="conv" data-t="การแปลงหน่วย: คูณด้วย 1">
-  <p class="sec">1.6 การแปลงหน่วย (Unit Conversion)</p>
-  <h2>แปลงหน่วยด้วยการคูณ “1” ในรูปที่เหมาะสม</h2>
-  <div class="two" style="align-items:start">
-    <div style="display:flex;flex-direction:column;gap:22px">
-      <p class="lead">เพราะ 1 h = 3600 s จึงได้</p>
-      <p class="eq big"><span class="frac"><span>1 h</span><span>3600 s</span></span> = 1 = <span class="frac"><span>3600 s</span><span>1 h</span></span></p>
-      <p class="lead">คูณด้วยตัวที่ทำให้ <b class="red">หน่วยเดิมตัดกัน</b> ค่าจริงไม่เปลี่ยน</p>
-      <table style="font-size:26px;margin-top:10px">
-        <tr><th>ปริมาณ</th><th>ไทย</th><th>สหรัฐฯ</th></tr>
-        <tr><td>ส่วนสูง</td><td>cm</td><td>ft, in</td></tr>
-        <tr><td>น้ำหนัก</td><td>kg</td><td>lb</td></tr>
-        <tr><td>ระยะทาง</td><td>km</td><td>mi</td></tr>
-      </table>
-    </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:16px">
-      <h3>หนึ่งปีมีกี่วินาที?</h3>
-      <p class="eq">1 <span class="x">ปี</span></p>
-      <p class="eq f">× <span class="frac"><span>365 <span class="x">วัน</span></span><span>1 <span class="x">ปี</span></span></span></p>
-      <p class="eq f">× <span class="frac"><span>24 <span class="x">h</span></span><span>1 <span class="x">วัน</span></span></span></p>
-      <p class="eq f">× <span class="frac"><span>60 <span class="x">min</span></span><span>1 <span class="x">h</span></span></span> × <span class="frac"><span>60 s</span><span>1 <span class="x">min</span></span></span></p>
-      <p class="eq f"><b class="red">= 31,536,000 s ≈ 3.15 × 10<sup>7</sup> s</b></p>
-    </div>
-  </div>
-</section>
-
-<!-- 17 EX 1.3 -->
-<section class="slide" id="ex13" data-t="ตัวอย่าง 1.3 km/h เป็น m/s">
+<!-- 13 CHAIN -->
+<section class="slide" id="chain" data-t="1.6 แปลงหน่วยด้วยการคูณ 1">
+  <p class="hint" aria-hidden="true">👆 เลือกโจทย์ แล้วกด ▶ เล่น หรือทีละขั้น</p>
   <p class="sec">1.6 การแปลงหน่วย</p>
-  <h2>ตัวอย่าง 1.3 จาก km/h เป็น m/s</h2>
-  <p class="lead">หน้าปัดรถบอกอัตราเร็ว 72 km/h คิดเป็นกี่ m/s?</p>
-  <div style="display:flex;flex-direction:column;gap:30px;margin-top:20px">
-    <p class="eq big f">72 <span class="frac"><span><span class="x">km</span></span><span><span class="x">h</span></span></span> × <span class="frac"><span>1000 m</span><span>1 <span class="x">km</span></span></span> × <span class="frac"><span>1 <span class="x">h</span></span><span>3600 s</span></span></p>
-    <p class="eq big f">= <span class="frac"><span>72 × 1000</span><span>3600</span></span> <span class="frac"><span>m</span><span>s</span></span> = <b class="red">20 m/s</b></p>
-    <p class="card f">ทางลัด: 1 km/h = 1000/3600 m/s ดังนั้น <b>km/h ÷ 3.6 = m/s</b></p>
+  <h2>คูณด้วย “1” จนหน่วยเดิมตัดกันหมด</h2>
+  <div class="row ix" id="chBtns"></div>
+  <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+    <div class="chain" id="chainBox"></div>
   </div>
+  <div class="row ix"><button id="chPlay" class="go">▶ เล่น</button><button id="chStep">ทีละขั้น</button><span class="cap">เพราะ 1 km = 1000 m จึงได้ 1000 m / 1 km = 1</span></div>
+  <aside class="note">หลักคือคูณด้วยเศษส่วนที่มีค่าเท่ากับ 1 โดยวางหน่วยเดิมไว้ฝั่งตรงข้ามเพื่อให้ตัดกัน ทางลัด: km/h ÷ 3.6 = m/s หนึ่งปีประมาณ 3.15 × 10⁷ s (≈ π × 10⁷ s)</aside>
 </section>
 
-<!-- 18 PREFIX CONVERSION -->
-<section class="slide" id="prefconv" data-t="แปลงหน่วยด้วยคำอุปสรรค">
-  <p class="sec">1.6 การแปลงหน่วย</p>
-  <h2>แปลงคำอุปสรรค: แทนคำอุปสรรคด้วยตัวคูณ</h2>
-  <div class="three" style="flex:1;align-items:stretch">
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3>15.0 cm = ? m</h3>
-      <p class="eq f">= 15.0 × 10<sup>−2</sup> m</p>
-      <p class="eq f red"><b>= 0.150 m</b></p>
-    </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3>0.02 m = ? mm</h3>
-      <p class="eq f">1 mm = 10<sup>−3</sup> m</p>
-      <p class="eq f">= <span class="frac"><span>0.02</span><span>10<sup>−3</sup></span></span> mm</p>
-      <p class="eq f red"><b>= 20 mm</b></p>
-    </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3>ตัวอย่าง 1.4<br>1 cm = ? nm</h3>
-      <p class="eq f">1 cm = 10<sup>−2</sup> m</p>
-      <p class="eq f">1 nm = 10<sup>−9</sup> m</p>
-      <p class="eq f">= <span class="frac"><span>10<sup>−2</sup></span><span>10<sup>−9</sup></span></span> nm</p>
-      <p class="eq f red"><b>= 10<sup>7</sup> nm</b></p>
-    </div>
-  </div>
-</section>
-
-<!-- 19 DRILL -->
-<section class="slide" id="drill" data-t="ฝึกแปลงหน่วยทางการแพทย์">
+<!-- 14 DRILL -->
+<section class="slide" id="drill" data-t="1.6 ฝึกแปลงหน่วยทางการแพทย์">
+  <p class="hint" aria-hidden="true">👆 เลือกหมวด คิดในกระดาษก่อน แล้วค่อยกดเฉลย</p>
   <p class="sec">1.6 การแปลงหน่วย · ลองทำ</p>
-  <h2>ฝึกแปลงหน่วยที่พบในงานสุขภาพ</h2>
-  <div class="ix" style="display:flex;flex-direction:column;gap:24px;flex:1">
+  <h2>ฝึกแปลงหน่วยแบบที่เจอในงานสุขภาพ</h2>
+  <div class="ix col" style="flex:1;gap:20px">
     <div class="row" id="drillCats"></div>
     <div class="card" style="flex:1;display:flex;flex-direction:column;gap:22px;justify-content:center">
-      <p class="eq big" id="drillQ"></p>
-      <p class="eq" id="drillS" style="min-height:120px"></p>
+      <p class="eq" id="drillQ" style="font-size:64px"></p>
+      <p class="eq" id="drillS" style="min-height:120px;font-size:44px"></p>
     </div>
-    <div class="row"><button id="drillNew">โจทย์ใหม่</button><button id="drillAns">เฉลย</button><span class="small" id="drillNote"></span></div>
+    <div class="row"><button id="drillNew">โจทย์ใหม่</button><button id="drillAns" class="go">เฉลย</button><span class="cap" id="drillNote"></span></div>
   </div>
+  <aside class="note">ให้นักศึกษาคิดในกระดาษก่อนกดเฉลย ทุกโจทย์ใช้หลักเดียวกันคือคูณ 1 ให้หน่วยตัดกัน ยกเว้น °F → °C ที่ต้องใช้สูตรเพราะจุดศูนย์ต่างกัน</aside>
 </section>
 
-<!-- 20 SCALAR VECTOR -->
-<section class="slide" id="sv" data-t="สเกลาร์และเวกเตอร์">
-  <p class="sec">1.7 ประเภทของปริมาณทางฟิสิกส์</p>
-  <h2>ปริมาณมีสองประเภท: สเกลาร์และเวกเตอร์</h2>
-  <div class="two" style="align-items:stretch">
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3 class="blue" style="font-size:42px">สเกลาร์ (scalar)</h3>
-      <p>มีแต่ <b>ขนาด</b> ใช้ตัวเลขกับหน่วยก็พอ</p>
-      <p class="eq">ส่วนสูง 170 cm, มวล 60 kg, อุณหภูมิ 37 °C</p>
-      <p style="color:var(--soft)">บวกลบได้ตรง ๆ เช่น 2 kg + 3 kg = 5 kg</p>
-    </div>
-    <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <h3 class="red" style="font-size:42px">เวกเตอร์ (vector)</h3>
-      <p>มีทั้ง <b>ขนาด</b> และ <b>ทิศทาง</b></p>
-      <p class="eq">ขับรถ 100 km/h <b>ไปทางทิศเหนือ</b></p>
-      <p style="color:var(--soft)">บวกกันต้องคิดทิศทางด้วย: 3 N + 4 N อาจได้ตั้งแต่ 1 N ถึง 7 N</p>
+<!-- 15 WALK -->
+<section class="slide" id="walk" data-t="1.7 ระยะทาง vs การกระจัด">
+  <p class="hint" aria-hidden="true">👆 ลากจุดเพื่อเปลี่ยนเส้นทาง แล้วกด ▶ เดิน</p>
+  <p class="sec">1.7 สเกลาร์และเวกเตอร์</p>
+  <h2>เดิน 7 m แต่ห่างจากจุดเริ่มแค่ 5 m?</h2>
+  <div class="fill cR">
+    <svg id="walkSvg" class="ix" viewBox="0 0 900 600" aria-label="เส้นทางเดิน ลากจุดเพื่อเปลี่ยนเส้นทาง"></svg>
+    <div class="col ix" style="justify-content:center;gap:18px">
+      <div class="card"><p class="small">ระยะทาง (distance)</p><p class="big blue" id="wD">0.0 m</p><p class="cap">สเกลาร์: ขนาดอย่างเดียว</p></div>
+      <div class="card"><p class="small">การกระจัด (displacement)</p><p class="big red" id="wS">0.0 m</p><p class="cap" id="wA">เวกเตอร์: ขนาด + ทิศทาง</p></div>
+      <div class="row"><button id="wPlay" class="go">▶ เดิน</button></div>
     </div>
   </div>
+  <aside class="note">ผู้ป่วยเดินกายภาพบำบัด 3 m ไปทางตะวันออก แล้ว 4 m ไปทางเหนือ ระยะทาง 7 m (บวกตรง ๆ แบบสเกลาร์) แต่การกระจัด 5 m (ต้องคิดทิศ) ลากจุดให้เดินกลับมาที่จุดเริ่ม: ระยะทางมาก แต่การกระจัดเป็นศูนย์</aside>
 </section>
 
-<!-- 21 SORT -->
-<section class="slide" id="sort" data-t="ลองทำ: สเกลาร์หรือเวกเตอร์">
-  <p class="sec">1.7 ประเภทของปริมาณทางฟิสิกส์ · ลองทำ</p>
-  <h2>สเกลาร์หรือเวกเตอร์?</h2>
-  <p class="small">ถามนักศึกษาก่อน แล้วแตะเพื่อเฉลย: <b class="blue">น้ำเงิน = สเกลาร์</b>, <b class="red">แดง = เวกเตอร์</b></p>
-  <div id="chips" class="row ix" style="gap:18px;margin-top:10px"></div>
-  <div class="row" style="margin-top:auto"><button id="chipAll">เฉลยทั้งหมด</button><button id="chipReset">เริ่มใหม่</button></div>
-</section>
-
-<!-- 22 NOTATION -->
-<section class="slide" id="notation" data-t="การเขียนเวกเตอร์">
-  <p class="sec">1.7 ประเภทของปริมาณทางฟิสิกส์</p>
-  <h2>การเขียนแทนเวกเตอร์</h2>
-  <div class="two r">
-    <div style="display:flex;flex-direction:column;gap:26px">
-      <div><p class="small">ภาษาพูด</p><p>“100 km/h ไปทางทิศเหนือ”</p></div>
-      <div><p class="small">ภาษาเขียน</p><p>ตัวหนา <span class="vb" style="font-size:40px">A</span> หรือมีลูกศร <span class="eq">A⃗</span></p></div>
-      <div><p class="small">ขนาด (magnitude)</p><p class="eq">|<span class="vb">A</span>| หรือ <span class="m">A</span> &nbsp;<span class="small">เป็นสเกลาร์ ค่าบวกเสมอ</span></p></div>
-    </div>
-    <svg viewBox="0 0 700 460" aria-label="ลูกศรเวกเตอร์ ความยาวแทนขนาด หัวลูกศรแทนทิศทาง">
-      <g stroke="var(--line)" stroke-width="1.5"><path d="M0 60H700M0 140H700M0 220H700M0 300H700M0 380H700M60 0V460M140 0V460M220 0V460M300 0V460M380 0V460M460 0V460M540 0V460M620 0V460"/></g>
-      <line x1="140" y1="380" x2="520" y2="140" stroke="var(--blue)" stroke-width="10" stroke-linecap="round"/>
-      <path d="M560 115 L505 120 L530 160 Z" fill="var(--blue)"/>
-      <circle cx="140" cy="380" r="10" fill="var(--blue)"/>
-      <text x="100" y="430" font-size="26" fill="var(--soft)">หาง (tail)</text>
-      <text x="520" y="95" font-size="26" fill="var(--soft)">หัว (head)</text>
-      <text x="300" y="235" font-size="48" font-family="STIX Two Text,serif" font-weight="600" fill="var(--blue)">A</text>
-      <text x="370" y="350" font-size="26" fill="var(--soft)">ความยาว = ขนาด</text>
-      <text x="370" y="385" font-size="26" fill="var(--soft)">ลูกศรชี้ = ทิศทาง</text>
-    </svg>
+<!-- 16 SORT -->
+<section class="slide" id="sort" data-t="1.7 สเกลาร์หรือเวกเตอร์">
+  <p class="hint" aria-hidden="true">👆 แตะคำเพื่อส่งลงกล่อง</p>
+  <p class="sec">1.7 สเกลาร์และเวกเตอร์ · ลองทำ</p>
+  <h2>ปริมาณไหนเป็นสเกลาร์ ปริมาณไหนเป็นเวกเตอร์?</h2>
+  <div class="row ix" id="pool" style="gap:14px;min-height:150px;align-content:flex-start"></div>
+  <div class="fill c2" style="flex:1">
+    <div class="bin" id="binS"><h3 class="blue">สเกลาร์ · ขนาดอย่างเดียว</h3></div>
+    <div class="bin" id="binV"><h3 class="red">เวกเตอร์ · ขนาด + ทิศทาง</h3></div>
   </div>
+  <div class="row ix"><button id="sortReset">เริ่มใหม่</button></div>
+  <aside class="note">ถามก่อนแตะ จุดที่นักศึกษามักสับสน: น้ำหนักเป็นเวกเตอร์ (แรง) แต่มวลเป็นสเกลาร์ ความดันเป็นสเกลาร์ อัตราเร็วเป็นสเกลาร์ แต่ความเร็วเป็นเวกเตอร์ การเขียนเวกเตอร์: ตัวหนา A หรือ A มีลูกศร ขนาดเขียน |A| หรือ A</aside>
 </section>
 
-<!-- 23 V PROPS -->
-<section class="slide" id="vprops" data-t="เวกเตอร์เท่ากันและเวกเตอร์ลบ">
-  <p class="sec">1.8 คุณสมบัติเบื้องต้นของเวกเตอร์</p>
-  <h2>เวกเตอร์เท่ากัน และเวกเตอร์ลบ</h2>
-  <div class="two">
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <svg viewBox="0 0 620 330" aria-label="ลูกศรสามอันยาวเท่ากันชี้ทางเดียวกันคือเวกเตอร์เท่ากัน">
-        <g stroke="var(--blue)" stroke-width="8" stroke-linecap="round"><line x1="40" y1="280" x2="190" y2="130"/><line x1="230" y1="230" x2="380" y2="80"/><line x1="410" y1="300" x2="560" y2="150"/></g>
-        <g fill="var(--blue)"><path d="M210 110 L172 124 L196 148Z"/><path d="M400 60 L362 74 L386 98Z"/><path d="M580 130 L542 144 L566 168Z"/></g>
-      </svg>
-      <p><span class="vb">A</span> = <span class="vb">B</span> เมื่อ <b>ขนาดเท่ากัน</b> และ <b>ทิศเดียวกัน</b> ไม่ว่าจะวางไว้ตรงไหน</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:20px" class="f">
-      <svg viewBox="0 0 620 330" aria-label="เวกเตอร์ A และลบ A ยาวเท่ากันแต่ชี้ตรงข้าม">
-        <g stroke-width="8" stroke-linecap="round"><line x1="80" y1="260" x2="260" y2="110" stroke="var(--blue)"/><line x1="540" y1="110" x2="360" y2="260" stroke="var(--red)"/></g>
-        <path d="M282 92 L242 102 L264 130Z" fill="var(--blue)"/><path d="M338 278 L378 268 L356 240Z" fill="var(--red)"/>
-        <text x="130" y="150" font-size="44" font-family="STIX Two Text,serif" font-weight="600" fill="var(--blue)">A</text>
-        <text x="470" y="250" font-size="44" font-family="STIX Two Text,serif" font-weight="600" fill="var(--red)">−A</text>
-      </svg>
-      <p><span class="vb">−A</span> มีขนาดเท่ากับ <span class="vb">A</span> แต่ <b class="red">ทิศตรงข้าม</b> จึงได้ <span class="vb">A</span> + (<span class="vb">−A</span>) = 0</p>
-    </div>
-  </div>
-</section>
-
-<!-- 24 V ADD -->
-<section class="slide" id="vadd" data-t="การบวกเวกเตอร์ (ลองลาก)">
-  <p class="sec">1.8 คุณสมบัติเบื้องต้นของเวกเตอร์</p>
-  <h2>การบวกเวกเตอร์: ลากหัวลูกศรเพื่อทดลอง</h2>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:40px;flex:1">
-    <svg id="addSvg" class="ix" viewBox="0 0 880 640" aria-label="ระนาบสำหรับลากเวกเตอร์ A และ B และดูผลรวม R"></svg>
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div class="row ix"><button id="mTH" class="on">หางต่อหัว</button><button id="mPG">สี่เหลี่ยมด้านขนาน</button></div>
-      <div class="row ix"><button id="mSW">สลับลำดับ: B + A</button></div>
+<!-- 17 VECTOR ADD -->
+<section class="slide" id="vadd" data-t="1.8 การบวกเวกเตอร์">
+  <p class="hint" aria-hidden="true">👆 ลากหัวลูกศร A และ B</p>
+  <p class="sec">1.8 สมบัติของเวกเตอร์</p>
+  <h2>บวกเวกเตอร์: เอาหางต่อหัว</h2>
+  <div class="fill cR">
+    <svg id="addSvg" class="ix" viewBox="0 0 880 620" aria-label="ระนาบสำหรับลากเวกเตอร์ A และ B"></svg>
+    <div class="col ix">
+      <div class="row"><button id="mTH" class="on">หางต่อหัว</button><button id="mPG">สี่เหลี่ยมด้านขนาน</button></div>
+      <div class="row"><button id="mSW">สลับ: B + A</button></div>
       <div class="card read" id="addRead" style="flex:1"></div>
     </div>
   </div>
+  <aside class="note">กดเปลี่ยนวิธีวาด แล้ว B จะเลื่อนไปต่อที่หัว A ให้เห็นว่าทั้งสองวิธีได้ R เดียวกัน กด B + A เพื่อแสดงว่าสลับลำดับการบวกได้ ลองลากให้ A กับ B ชี้ไปทางเดียวกัน จะได้ |R| = |A| + |B| ถ้าชี้สวนทางกัน |R| เท่ากับผลต่างของขนาด</aside>
 </section>
 
-<!-- 25 V MUL -->
-<section class="slide" id="vmul" data-t="การคูณเวกเตอร์ด้วยสเกลาร์">
-  <p class="sec">1.8 คุณสมบัติเบื้องต้นของเวกเตอร์</p>
-  <h2>คูณเวกเตอร์ด้วยสเกลาร์ <span class="m">k</span></h2>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:40px;flex:1">
-    <svg id="mulSvg" viewBox="0 0 880 600" aria-label="เวกเตอร์ A และ kA"></svg>
-    <div class="ix" style="display:flex;flex-direction:column;gap:20px;justify-content:center">
-      <p class="eq big">k = <b id="kVal" class="red"></b></p>
-      <input type="range" id="kR" min="-2" max="3" step="0.5" value="2" aria-label="ค่า k">
-      <ul class="pts">
-        <li><span class="m">k</span> &gt; 1: ยาวขึ้น ทิศเดิม</li>
-        <li>0 &lt; <span class="m">k</span> &lt; 1: สั้นลง ทิศเดิม</li>
-        <li><span class="m">k</span> &lt; 0: <b class="red">กลับทิศ</b></li>
-      </ul>
+<!-- 17b ANY ORDER -->
+<section class="slide" id="vorder" data-t="1.8 บวกสามเวกเตอร์ ลำดับใดก็ได้">
+  <p class="hint" aria-hidden="true">👆 แตะปุ่มเพื่อเปลี่ยนลำดับการบวก</p>
+  <p class="sec">1.8 สมบัติของเวกเตอร์</p>
+  <h2>บวกสามเวกเตอร์ จะบวกตัวไหนก่อน <span class="m">R</span> ก็ได้เท่าเดิม</h2>
+  <div class="fill cR">
+    <svg id="ordSvg" viewBox="0 0 880 620" aria-label="เวกเตอร์ A B C ต่อหางต่อหัวในลำดับต่าง ๆ"></svg>
+    <div class="col ix">
+      <div class="row" id="ordBtns"></div>
+      <div class="card read" id="ordRead" style="flex:1"></div>
     </div>
   </div>
+  <aside class="note">แตะปุ่มลำดับต่าง ๆ เส้นทางจะเปลี่ยน (เส้นจางคือเส้นทางที่ลองไปแล้ว) แต่ R จากจุดเริ่มถึงจุดปลายเหมือนเดิมทุกครั้ง นี่คือสมบัติการสลับที่และการเปลี่ยนกลุ่ม A + B + C = C + A + B = (A + B) + C ตัวอย่างใกล้ตัว: มีแรงหลายแรงกระทำต่อร่างกาย จะรวมแรงไหนก่อนก็ได้ หรือเหมือนเดินในโรงพยาบาล จะแวะห้องไหนก่อนก็ตาม ถ้าสุดท้ายไปถึงที่เดียวกัน การกระจัดก็เท่ากัน</aside>
 </section>
 
-<!-- 26 COMPONENTS -->
-<section class="slide" id="comp" data-t="องค์ประกอบของเวกเตอร์">
-  <p class="sec">1.8 คุณสมบัติเบื้องต้นของเวกเตอร์</p>
+
+<!-- 18 SCALAR MULT -->
+<section class="slide" id="vmul" data-t="1.8 คูณเวกเตอร์ด้วยสเกลาร์">
+  <p class="hint" aria-hidden="true">👆 เลื่อนแถบ k หรือกด ▶ เล่น</p>
+  <p class="sec">1.8 สมบัติของเวกเตอร์</p>
+  <h2>คูณด้วยสเกลาร์ <span class="m">k</span>: ยืด หด หรือกลับทิศ</h2>
+  <div class="fill cR">
+    <svg id="mulSvg" viewBox="0 0 880 580" aria-label="เวกเตอร์ A และ kA"></svg>
+    <div class="col ix" style="justify-content:center;gap:22px">
+      <p class="big">k = <span id="kVal" class="red"></span></p>
+      <input type="range" id="kR" min="-2" max="3" step="0.1" value="2" aria-label="ค่า k">
+      <div class="row"><button id="kPlay" class="go">▶ เล่น</button></div>
+      <p class="cap" id="kTxt"></p>
+    </div>
+  </div>
+  <aside class="note">k > 1 ยาวขึ้นทิศเดิม, 0 < k < 1 สั้นลง, k < 0 กลับทิศ, k = −1 ได้เวกเตอร์ลบ −A ซึ่ง A + (−A) = 0 เวกเตอร์สองตัวเท่ากันเมื่อขนาดเท่ากันและทิศเดียวกัน ไม่ว่าวางไว้ตรงไหน</aside>
+</section>
+
+<!-- 18b SUBTRACT -->
+<section class="slide" id="vsub" data-t="1.8 การลบเวกเตอร์">
+  <p class="hint" aria-hidden="true">👆 ลากหัวลูกศร A และ B · กด ① แล้ว ②</p>
+  <p class="sec">1.8 สมบัติของเวกเตอร์</p>
+  <h2>ลบเวกเตอร์: <span class="m">A</span> − <span class="m">B</span> = <span class="m">A</span> + (−<span class="m">B</span>)</h2>
+  <div class="fill cR">
+    <svg id="subSvg" class="ix" viewBox="0 0 880 620" aria-label="ลากหัวเวกเตอร์ A และ B แล้วกลับทิศ B"></svg>
+    <div class="col ix">
+      <div class="row"><button id="subFlip" class="go">① กลับทิศ B → −B</button></div>
+      <div class="row"><button id="subMove">② เอา −B ไปต่อหัว A</button><button id="subReset">เริ่มใหม่</button></div>
+      <div class="card read" id="subRead" style="flex:1"></div>
+    </div>
+  </div>
+  <aside class="note">การลบเวกเตอร์ก็คือการบวกด้วยเวกเตอร์ลบ −B ซึ่งก็คือ B ที่ขนาดเท่าเดิมแต่ชี้ไปทางตรงข้าม (k = −1 จากสไลด์ก่อน) ขั้น ① B กลับทิศ ขั้น ② เอา −B ไปต่อหัว A ก็จะได้ A − B เส้นประจางคือทางลัด: A − B ชี้จากหัว B ไปหัว A (เมื่อวางหางร่วมกัน) ตัวอย่างใกล้ตัว: การเปลี่ยนแปลงความเร็ว Δv = v₂ − v₁ ลองลาก B ให้เท่ากับ A จะได้ A − A = 0 (เวกเตอร์ศูนย์) ระวัง: A − B ไม่เท่ากับ B − A (ทิศตรงข้ามกัน)</aside>
+</section>
+
+
+<!-- 19 COMPONENTS -->
+<section class="slide" id="comp" data-t="1.8 องค์ประกอบของเวกเตอร์">
+  <p class="hint" aria-hidden="true">👆 ลากหัวลูกศร A</p>
+  <p class="sec">1.8 สมบัติของเวกเตอร์</p>
   <h2>แตกเวกเตอร์เป็นองค์ประกอบ <span class="m">x</span> และ <span class="m">y</span></h2>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:40px;flex:1">
-    <svg id="compSvg" class="ix" viewBox="0 0 860 640" aria-label="ลากหัวเวกเตอร์ A เพื่อดูองค์ประกอบ Ax และ Ay"></svg>
-    <div class="card read" id="compRead" style="display:flex;flex-direction:column;gap:10px;justify-content:center"></div>
+  <div class="fill" style="grid-template-columns:minmax(0,1fr) 540px">
+    <svg id="compSvg" class="ix" viewBox="0 0 860 620" aria-label="ลากหัวเวกเตอร์ A เพื่อดูองค์ประกอบ"></svg>
+    <div class="card read" id="compRead" style="display:flex;flex-direction:column;gap:8px;justify-content:center"></div>
   </div>
+  <aside class="note">î และ ĵ คือเวกเตอร์หนึ่งหน่วย (unit vector) ตามแกน x และ y การบวกเวกเตอร์ด้วยองค์ประกอบ: บวก x กับ x, y กับ y แล้วหาขนาดด้วยพีทาโกรัส แม่นยำกว่าการวาดรูป</aside>
 </section>
 
-<!-- 27 WORKED EXAMPLE -->
-<section class="slide" id="vex" data-t="ตัวอย่าง: แรงดึงในการดึงถ่วง">
-  <p class="sec">1.8 คุณสมบัติเบื้องต้นของเวกเตอร์</p>
-  <h2>ตัวอย่าง: แรงลัพธ์จากเชือกสองเส้น</h2>
-  <p class="lead">เชือกสองเส้นดึงข้อเท้าผู้ป่วยในการดึงถ่วง (traction) เส้นละ 40 N ทำมุม 30° เหนือและใต้แนวราบ แรงลัพธ์เป็นเท่าใด?</p>
-  <div class="two r" style="align-items:start">
-    <svg viewBox="0 0 640 420" style="max-height:430px" aria-label="แรงสองแรง 40 นิวตัน ทำมุม 30 องศาเหนือและใต้แนวราบ ผลรวมอยู่ในแนวราบ">
-      <line x1="40" y1="210" x2="620" y2="210" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 8"/>
-      <line x1="80" y1="210" x2="357" y2="50" stroke="var(--blue)" stroke-width="8" stroke-linecap="round"/><path d="M383 35 L345 40 L362 70Z" fill="var(--blue)"/>
-      <line x1="80" y1="210" x2="357" y2="370" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/><path d="M383 385 L362 350 L345 380Z" fill="var(--red)"/>
-      <g class="f"><line x1="80" y1="210" x2="560" y2="210" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><path d="M600 210 L556 192 L556 228Z" fill="var(--ink)"/><text x="470" y="190" font-size="30" font-weight="600" fill="var(--ink)">R</text></g>
-      <circle cx="80" cy="210" r="14" fill="var(--ink)"/>
-      <text x="90" y="80" font-size="30" font-weight="600" fill="var(--blue)">F₁ = 40 N</text>
-      <text x="90" y="360" font-size="30" font-weight="600" fill="var(--red)">F₂ = 40 N</text>
-      <text x="150" y="190" font-size="26" fill="var(--soft)">30°</text><text x="150" y="250" font-size="26" fill="var(--soft)">30°</text>
-    </svg>
-    <div style="display:flex;flex-direction:column;gap:18px">
-      <div class="step f"><b class="n">1</b><p class="eq" style="font-size:34px"><span class="m">F</span><sub>1x</sub> = <span class="m">F</span><sub>2x</sub> = 40 cos 30° = 34.6 N</p></div>
-      <div class="step f"><b class="n">2</b><p class="eq" style="font-size:34px"><span class="m">F</span><sub>1y</sub> = +20 N, &nbsp;<span class="m">F</span><sub>2y</sub> = −20 N</p></div>
-      <div class="step f"><b class="n">3</b><p class="eq" style="font-size:34px"><span class="m">R<sub>x</sub></span> = 69.3 N, &nbsp;<span class="m">R<sub>y</sub></span> = 0</p></div>
-      <div class="step f"><b class="n">4</b><p style="font-size:32px"><b class="red">R ≈ 69 N ในแนวราบ</b><br>น้อยกว่า 40 N + 40 N = 80 N</p></div>
+<!-- 19b ADD BY COMPONENTS -->
+<section class="slide" id="vcomp" data-t="1.8 บวกเวกเตอร์ด้วยองค์ประกอบ">
+  <p class="hint" aria-hidden="true">👆 ลากหัวลูกศรได้ · กดขั้นต่อไปทีละขั้น</p>
+  <p class="sec">1.8 สมบัติของเวกเตอร์ · ตัวอย่าง: แรงสองแรง</p>
+  <h2>บวกแรงโดยใช้องค์ประกอบ: <span class="m">F</span>₁ + <span class="m">F</span>₂</h2>
+  <div class="fill" style="grid-template-columns:minmax(0,1fr) 560px">
+    <svg id="vcSvg" class="ix" viewBox="0 0 880 620" aria-label="ลากหัวแรง F1 และ F2 แล้วรวมองค์ประกอบ"></svg>
+    <div class="col ix">
+      <div class="row"><button id="vcNext" class="go">ขั้นต่อไป ▸</button><button id="vcReset">เริ่มใหม่</button></div>
+      <div class="card read" id="vcRead" style="flex:1;font-size:28px"></div>
     </div>
   </div>
+  <aside class="note">ตาราง 1 ช่อง = 10 N กดขั้นต่อไปทีละขั้น ① แตกแต่ละแรงเป็นองค์ประกอบ Fx = F cos θ, Fy = F sin θ ② บวก x กับ x และ y กับ y (สังเกต F₂x เป็นลบเพราะชี้ไปทางซ้าย) ③ ขนาด |F| = √(Fx² + Fy²) และมุม θ = tan⁻¹(Fy/Fx) ค่าเริ่มต้น F₁ = 40 N ที่ 30°, F₂ = 30 N ที่ 120° ได้ ≈ 50 N ที่ ≈ 67° ระวัง: ถ้า Fx เป็นลบ เครื่องคิดเลขจะให้มุมผิด ต้องบวก 180° เข้าไป ลากหัวลูกศรเปลี่ยนแรงได้ทุกขั้น</aside>
 </section>
 
-<!-- 28 MEDICAL MEASUREMENT -->
-<section class="slide" id="med" data-t="การวัดในทางการแพทย์">
-  <p class="sec">1.9 การวัดในทางการแพทย์และพยาบาล</p>
-  <h2>การวัดที่พบในงานพยาบาลทุกวัน</h2>
-  <table>
-    <tr><th>สิ่งที่วัด</th><th>เครื่องมือ</th><th>หน่วย</th></tr>
-    <tr><td>อุณหภูมิร่างกาย</td><td>เทอร์โมมิเตอร์</td><td class="u">°C, °F</td></tr>
-    <tr><td>ปริมาตรยาและสารน้ำ</td><td>กระบอกฉีดยา ถุงน้ำเกลือ ถ้วยตวง</td><td class="u">mL (= cc), L</td></tr>
-    <tr><td>น้ำหนักตัว (ที่จริงคือมวล)</td><td>เครื่องชั่ง</td><td class="u">kg, lb</td></tr>
-    <tr><td>ส่วนสูง</td><td>ไม้วัดส่วนสูง</td><td class="u">cm, m, in, ft</td></tr>
-    <tr><td>ความดันโลหิต</td><td>เครื่องวัดความดัน (sphygmomanometer)</td><td class="u">mmHg</td></tr>
-    <tr><td>อัตราการเต้นของหัวใจ</td><td>หูฟัง (stethoscope), นาฬิกา</td><td>ครั้ง/นาที</td></tr>
-    <tr><td>ความถ่วงจำเพาะของปัสสาวะ</td><td>ยูริโนมิเตอร์ (urinometer)</td><td>ไม่มีหน่วย</td></tr>
-  </table>
-  <p class="small f">ไม่มีหน่วยเพราะเป็น “อัตราส่วน” ความหนาแน่นของปัสสาวะต่อความหนาแน่นของน้ำ หน่วยจึงตัดกันหมด</p>
-</section>
 
-<!-- 29 DOSE -->
-<section class="slide" id="dose" data-t="ตัวอย่าง: คำนวณขนาดยา">
-  <p class="sec">1.9 การวัดในทางการแพทย์และพยาบาล</p>
-  <h2>ตัวอย่าง: ให้หน่วยนำทางการคำนวณขนาดยา</h2>
-  <p class="lead">แพทย์สั่งยา 5 mg/kg ผู้ป่วยหนัก 60 kg ยามีความเข้มข้น 50 mg/mL ต้องดูดยากี่ mL?</p>
-  <div style="display:flex;flex-direction:column;gap:30px;margin-top:16px">
-    <div class="step f"><b class="n">1</b><p class="eq big">60 <span class="x">kg</span> × <span class="frac"><span>5 mg</span><span>1 <span class="x">kg</span></span></span> = 300 mg</p></div>
-    <div class="step f"><b class="n">2</b><p class="eq big">300 <span class="x">mg</span> × <span class="frac"><span>1 mL</span><span>50 <span class="x">mg</span></span></span> = <b class="red">6 mL</b></p></div>
-    <p class="card f">ถ้าหน่วยที่เหลือไม่ใช่ mL แสดงว่าจัดเศษส่วนผิด ตรวจได้ก่อนให้ยาจริง</p>
-  </div>
-  <p class="small" style="margin-top:auto">ตัวเลขในตัวอย่างใช้เพื่อการเรียนการสอนเท่านั้น</p>
-</section>
-
-<!-- 30 DRIP -->
-<section class="slide" id="drip" data-t="ตัวอย่าง: อัตราหยดน้ำเกลือ">
-  <p class="sec">1.9 การวัดในทางการแพทย์และพยาบาล</p>
-  <h2>ตัวอย่าง: อัตราหยดของน้ำเกลือ</h2>
-  <div class="two r" style="align-items:start">
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <p class="lead">ให้น้ำเกลือ 1000 mL ใน 8 ชั่วโมง ชุดให้น้ำเกลือ 20 หยด/mL ต้องปรับกี่หยดต่อนาที?</p>
-      <svg viewBox="0 0 300 380" style="height:330px" aria-label="ถุงน้ำเกลือและหยดน้ำในกระเปาะหยด">
-        <rect x="80" y="10" width="140" height="190" rx="26" fill="var(--pale)" stroke="var(--soft)" stroke-width="4"/>
-        <rect x="92" y="70" width="116" height="118" rx="16" fill="var(--blue)" fill-opacity=".35"/>
-        <text x="150" y="140" text-anchor="middle" font-size="30" fill="var(--ink)">1000 mL</text>
-        <line x1="150" y1="200" x2="150" y2="240" stroke="var(--soft)" stroke-width="6"/>
-        <rect x="125" y="240" width="50" height="90" rx="12" fill="none" stroke="var(--soft)" stroke-width="4"/>
-        <circle cx="150" cy="262" r="7" fill="var(--blue)"><animate attributeName="cy" values="258;312;312" keyTimes="0;0.6;1" dur="1.43s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.6;1" dur="1.43s" repeatCount="indefinite"/></circle>
-        <line x1="150" y1="330" x2="150" y2="380" stroke="var(--soft)" stroke-width="6"/>
-      </svg>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:26px">
-      <div class="step f"><b class="n">1</b><p class="eq">8 <span class="x">h</span> × <span class="frac"><span>60 min</span><span>1 <span class="x">h</span></span></span> = 480 min</p></div>
-      <div class="step f"><b class="n">2</b><p class="eq">1000 <span class="x">mL</span> × <span class="frac"><span>20 หยด</span><span>1 <span class="x">mL</span></span></span> = 20,000 หยด</p></div>
-      <div class="step f"><b class="n">3</b><p class="eq"><span class="frac"><span>20,000 หยด</span><span>480 min</span></span> ≈ <b class="red">42 หยด/นาที</b></p></div>
-      <p class="small f">ภาพเคลื่อนไหวหยดด้วยอัตรานี้: ประมาณ 1 หยดทุก 1.4 วินาที</p>
+<!-- 20 TRACTION -->
+<section class="slide" id="trac" data-t="1.8 แรงลัพธ์ในการดึงถ่วง">
+  <p class="hint" aria-hidden="true">👆 เลื่อนแถบแรงตึงและมุม</p>
+  <p class="sec">1.8 ประยุกต์: การดึงถ่วง (traction)</p>
+  <h2>เชือกสองเส้น แรงลัพธ์เท่าไร?</h2>
+  <div class="fill cR">
+    <svg id="tracSvg" viewBox="0 0 900 560" aria-label="ขาผู้ป่วยถูกดึงด้วยเชือกสองเส้น"></svg>
+    <div class="col ix" style="justify-content:center;gap:16px">
+      <label class="sl">แรงตึงเชือกแต่ละเส้น <b id="tTv"></b><input type="range" id="tT" min="10" max="60" step="5" value="40"></label>
+      <label class="sl">มุมจากแนวราบ <b id="tAv"></b><input type="range" id="tA" min="0" max="80" step="5" value="30"></label>
+      <div class="card read" id="tRead"></div>
     </div>
   </div>
+  <aside class="note">องค์ประกอบแนวตั้งของสองเชือกหักล้างกัน เหลือแนวราบ R = 2T cos θ ถ้าเชือกเส้นละ 40 N ทำมุม 30° จะได้ ≈ 69 N ไม่ถึง 80 N มุมยิ่งกว้าง ขายิ่งถูกดึงน้อยลง พอถึง 60° แรงดึงเหลือเท่ากับเชือกเส้นเดียว</aside>
 </section>
 
-<!-- 31 SUMMARY -->
+<!-- 21 MONITOR -->
+<section class="slide" id="vitals" data-t="1.9 สัญญาณชีพและหน่วย">
+  <p class="hint" aria-hidden="true">👆 แตะค่าบนจอเพื่อเปลี่ยนหน่วย</p>
+  <p class="sec">1.9 การวัดทางการแพทย์และพยาบาล</p>
+  <h2>ทุกค่าบนจอคือ ตัวเลข + หน่วย</h2>
+  <div class="mon ix" id="mon">
+    <div class="t hr"><span class="k">อัตราการเต้นของหัวใจ · หูฟัง/ECG</span><canvas id="ecg2" class="cv" width="1200" height="300" style="height:150px"></canvas><span class="v" id="hrBig">72<small>ครั้ง/นาที</small></span></div>
+  </div>
+  <aside class="note">แต่ละช่อง: เครื่องมือ + หน่วย อุณหภูมิ (เทอร์โมมิเตอร์ °C/°F) ความดันโลหิต (sphygmomanometer, mmHg) น้ำหนัก (ที่จริงคือมวล kg/lb) ปริมาตร (mL = cc) ความถ่วงจำเพาะของปัสสาวะ (urinometer) ไม่มีหน่วยเพราะเป็นอัตราส่วนความหนาแน่นต่อน้ำ SpO₂ เป็นเปอร์เซ็นต์ ไม่มีหน่วยเช่นกัน</aside>
+</section>
+
+<!-- 22 DOSE -->
+<section class="slide" id="dose" data-t="1.9 คำนวณขนาดยา">
+  <p class="hint" aria-hidden="true">👆 เลื่อนแถบเพื่อเปลี่ยนตัวเลข</p>
+  <p class="sec">1.9 การวัดทางการแพทย์และพยาบาล</p>
+  <h2>ต้องดูดยากี่ mL? ให้หน่วยช่วยคิด</h2>
+  <div class="fill" style="grid-template-columns:420px minmax(0,1fr)">
+    <div class="col ix" style="justify-content:center;gap:10px">
+      <label class="sl">น้ำหนักผู้ป่วย <b id="dWv"></b><input type="range" id="dW" min="10" max="100" step="5" value="60"></label>
+      <label class="sl">ขนาดยาที่สั่ง <b id="dDv"></b><input type="range" id="dD" min="1" max="20" step="1" value="5"></label>
+      <label class="sl">ความเข้มข้นของยา <b id="dCv"></b><input type="range" id="dC" min="10" max="100" step="10" value="50"></label>
+    </div>
+    <div class="col" style="justify-content:center;gap:24px">
+      <p class="eq" id="dS1" style="font-size:44px"></p>
+      <p class="eq" id="dS2" style="font-size:44px"></p>
+      <svg id="syr" viewBox="0 0 900 190" style="max-height:200px" aria-label="กระบอกฉีดยาแสดงปริมาตร"></svg>
+    </div>
+  </div>
+  <p class="small">ตัวเลขสมมติ ใช้ประกอบการสอนเท่านั้น</p>
+  <aside class="note">ตัวอย่างเริ่มต้น: 60 kg × 5 mg/kg = 300 mg, 300 mg ÷ 50 mg/mL = 6 mL ถ้าหน่วยที่เหลือไม่ใช่ mL แสดงว่าจัดเศษส่วนผิด ใช้ตรวจตัวเองก่อนให้ยาจริงได้</aside>
+</section>
+
+<!-- 23 DRIP -->
+<section class="slide" id="drip" data-t="1.9 อัตราหยดน้ำเกลือ">
+  <p class="hint" aria-hidden="true">👆 เลื่อนแถบ แล้วเลือกชุดให้สารน้ำ</p>
+  <p class="sec">1.9 การวัดทางการแพทย์และพยาบาล</p>
+  <h2>อัตราหยดน้ำเกลือ: กี่หยดต่อนาที?</h2>
+  <div class="fill" style="grid-template-columns:300px minmax(0,1fr) 430px">
+    <svg id="dripSvg" viewBox="0 0 300 600" aria-label="ถุงน้ำเกลือและกระเปาะหยด"></svg>
+    <div class="col" style="justify-content:center;gap:22px">
+      <p class="eq" id="rS1"></p><p class="eq" id="rS2"></p><p class="eq" id="rS3"></p>
+    </div>
+    <div class="col ix" style="justify-content:center;gap:10px">
+      <label class="sl">ปริมาตร <b id="rVv"></b><input type="range" id="rV" min="250" max="2000" step="250" value="1000"></label>
+      <label class="sl">เวลา <b id="rHv"></b><input type="range" id="rH" min="1" max="24" step="1" value="8"></label>
+      <div><p class="small">ชุดให้สารน้ำ (หยด/mL)</p><div class="row" id="rF"></div></div>
+    </div>
+  </div>
+  <aside class="note">หยดในภาพตกด้วยอัตราที่คำนวณได้จริง ให้นักศึกษานับหยดใน 15 วินาทีแล้วคูณ 4 เทียบกับค่าที่คำนวณ ชุดให้สาร 60 หยด/mL (micro drip) ใช้กับเด็ก</aside>
+</section>
+
+<!-- 24 SUMMARY -->
 <section class="slide dark" id="summary" data-t="สรุป">
   <p class="sec">สรุปบทที่ 1</p>
-  <h2>สิ่งที่ควรทำได้หลังจบบทนี้</h2>
-  <ul class="pts" style="font-size:34px;gap:22px;margin-top:10px">
-    <li>บอกหน่วยฐาน SI ของความยาว มวล เวลา และใช้คำอุปสรรค G ถึง n ได้</li>
-    <li>เขียนหน่วยอนุพันธ์ในรูปหน่วยฐาน เช่น N = kg·m/s²</li>
-    <li>ใช้การวิเคราะห์หน่วยตรวจสมการ และหาเลขชี้กำลังที่ไม่รู้</li>
-    <li>แปลงหน่วยด้วยการคูณ “1” จนหน่วยเดิมตัดกันหมด</li>
-    <li>แยกสเกลาร์กับเวกเตอร์ บวกเวกเตอร์ด้วยการวาดรูปและด้วยองค์ประกอบ</li>
-    <li>ใช้หน่วยตรวจการคำนวณทางการแพทย์ เช่น ขนาดยาและอัตราหยด</li>
-  </ul>
-  <p class="lead" style="margin-top:auto">บทถัดไป: บทที่ 2 การเคลื่อนที่</p>
+  <h2>สิ่งที่จะได้ใช้ตลอดวิชา</h2>
+  <div class="fill c3" style="align-content:center">
+    <div><p class="big" style="color:#8cc8ff">m kg s</p><p class="cap">หน่วยฐาน + คำอุปสรรค G…n</p></div>
+    <div><p class="big" style="color:#8cc8ff">[ซ้าย] = [ขวา]</p><p class="cap">ตรวจสมการด้วยหน่วย</p></div>
+    <div><p class="big" style="color:#8cc8ff">× 1</p><p class="cap">แปลงหน่วยจนหน่วยเดิมตัดกัน</p></div>
+    <div><p class="big" style="color:#ff9d9d">A + B</p><p class="cap">บวกเวกเตอร์: หางต่อหัว</p></div>
+    <div><p class="big" style="color:#ff9d9d">A<sub>x</sub>, A<sub>y</sub></p><p class="cap">แตกองค์ประกอบ แม่นกว่าวาดรูป</p></div>
+    <div><p class="big" style="color:#b8f5cf">mL/h</p><p class="cap">ใช้หน่วยตรวจการคำนวณยา</p></div>
+  </div>
+  <p class="cap">บทถัดไป: บทที่ 2 การเคลื่อนที่</p>
+  <aside class="note">ทบทวน: ถามคำถามเร็ว 1 ข้อต่อช่อง เช่น 2.5 mg = ? g, สมการ v = at² หน่วยถูกไหม, 3 N + 4 N ได้เท่าใด</aside>
 </section>
 
 <canvas id="ink" width="3200" height="2000"></canvas>
+<div id="notePanel" aria-live="polite"></div>
 <nav id="bar" aria-label="ควบคุมสไลด์">
   <button id="bPrev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="bNext" aria-label="ถัดไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <button id="bOv" aria-label="ภาพรวมสไลด์"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
-  <button id="bPen" aria-label="ปากกาเขียนบนสไลด์"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+  <button id="bNote" aria-label="โน้ตผู้สอน"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></button>
+  <button id="bPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
   <button id="bClr" aria-label="ลบรอยปากกา"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
   <button id="bFs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 </div>
 </div>
-<div id="ov" role="dialog" aria-label="ภาพรวมสไลด์"><div class="top"><span>SCPY159 · บทที่ 1</span><span style="display:flex;gap:10px"><a id="ovHome" href="index.html" style="display:none;place-items:center;min-height:48px;padding:8px 18px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font:500 18px Kanit,sans-serif;background:var(--pale)">สารบัญทุกบท</a><button id="ovClose">ปิด</button></span></div><div class="g" id="ovG"></div></div>
+<div id="ov" role="dialog" aria-label="ภาพรวมสไลด์"><div class="top"><span>SCPY159 · บทที่ 1</span><span style="display:flex;gap:10px"><a id="ovHome" href="index.html" style="display:none;place-items:center;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--pale)">สารบัญทุกบท</a><button id="ovClose">ปิด</button></span></div><div class="g" id="ovG"></div></div>
 
 <script>
 {
@@ -754,33 +673,32 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'),view=$('view');
 const S=[...document.querySelectorAll('.slide')];
 const N=S.length;
-let cur=0,step=0;
+let cur=0,step=0,K=1;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const css=n=>getComputedStyle(stage).getPropertyValue(n).trim();
+function col(n){const d=document.createElement('i');d.style.color='var('+n+')';stage.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
 
-/* page numbers and footers */
 S.forEach((s,i)=>{if(i>0){const f=document.createElement('div');f.className='foot';f.textContent='SCPY159 · บทที่ 1 · '+(i+1)+' / '+N;s.appendChild(f)}});
-
-/* Safari: size every drawing from its viewBox */
 document.querySelectorAll('.slide svg[viewBox]').forEach(v=>{const b=v.viewBox.baseVal;if(b&&b.width)v.style.aspectRatio=b.width+' / '+b.height});
-/* scale stage to window */
-function fit(){const w=view.clientWidth,h=view.clientHeight,k=Math.min(w/1600,h/1000);stage.style.transform='scale('+k+') translate(-50%,-50%)';stage.style.transformOrigin='0 0'}
+
+function fit(){const w=view.clientWidth,h=view.clientHeight;K=Math.min(w/1600,h/1000);stage.style.transform='scale('+K+') translate(-50%,-50%)'}
 addEventListener('resize',fit);fit();
 
-/* navigation */
+/* ---------- navigation ---------- */
 const frags=i=>[...S[i].querySelectorAll('.f')];
+const enter={},anim={};
 function show(i,st){
-  cur=Math.max(0,Math.min(N-1,i));
+  cur=clamp(i,0,N-1);
   S.forEach((s,k)=>s.classList.toggle('on',k===cur));
   const fr=frags(cur);step=st==='end'?fr.length:(st||0);
   fr.forEach((f,k)=>f.classList.toggle('v',k<step));
   if(location.protocol!=='data:')try{history.replaceState(null,'','#slide-'+(cur+1))}catch(e){}
-  drawInk();
+  drawInk();setNote();
   const fn=enter[S[cur].id];if(fn)fn();
 }
 function next(){const fr=frags(cur);if(step<fr.length){fr[step].classList.add('v');step++}else if(cur<N-1)show(cur+1,0)}
 function prev(){const fr=frags(cur);if(step>0){step--;fr[step].classList.remove('v')}else if(cur>0)show(cur-1,'end')}
 function go(id){const i=S.findIndex(s=>s.id===id);if(i>=0)show(i,0)}
-const enter={};
-
 $('bNext').onclick=next;$('bPrev').onclick=prev;
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
@@ -788,215 +706,505 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next()}
   else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==='Home')show(0,0);else if(e.key==='End')show(N-1,0);
-  else if(e.key==='o')openOv();else if(e.key==='p')togglePen();else if(e.key==='f')fs();
+  else if(e.key==='o')openOv();else if(e.key==='p')togglePen();else if(e.key==='f')fs();else if(e.key==='n')toggleNote();
 });
-
-/* overview */
 function openOv(){$('ovG').innerHTML=S.map((s,i)=>'<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'"><b>'+(i+1)+'</b>'+(s.dataset.t||'')+'</button>').join('');$('ov').classList.add('open')}
 function closeOv(){$('ov').classList.remove('open')}
-$('bOv').onclick=openOv;
-if(/github\.io$/.test(location.hostname))$('ovHome').style.display='inline-grid';$('ovClose').onclick=closeOv;
+$('bOv').onclick=openOv;$('ovClose').onclick=closeOv;
+if(/github\.io$/.test(location.hostname))$('ovHome').style.display='inline-grid';
 $('ovG').onclick=e=>{const b=e.target.closest('button');if(b){closeOv();show(+b.dataset.i,0)}};
-
-/* fullscreen */
-function fs(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}}
+let noteOn=false;
+function setNote(){const a=S[cur].querySelector('aside.note');$('notePanel').innerHTML='<b>โน้ตผู้สอน</b><br>'+(a?a.innerHTML:'—');$('notePanel').classList.toggle('open',noteOn)}
+function toggleNote(){noteOn=!noteOn;$('bNote').classList.toggle('on',noteOn);setNote()}
+$('bNote').onclick=toggleNote;
+function fs(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}}
 $('bFs').onclick=fs;
 if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('bFs').style.display='none';
 
-/* swipe + pen */
-const ink=$('ink'),ctx=ink.getContext('2d');ctx.scale(2,2);
+/* ---------- pen + swipe ---------- */
+const ink=$('ink'),ictx=ink.getContext('2d');ictx.scale(2,2);
 const strokes={};let penOn=false,drawing=null,sw=null;
 function toStage(e){const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*1000]}
-function drawInk(){ctx.clearRect(0,0,1600,1000);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e0262f';ctx.lineWidth=5;(strokes[cur]||[]).forEach(pts=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()})}
+function drawInk(){ictx.clearRect(0,0,1600,1000);ictx.lineCap='round';ictx.lineJoin='round';ictx.strokeStyle='#e0262f';ictx.lineWidth=5;(strokes[cur]||[]).forEach(pts=>{ictx.beginPath();pts.forEach((p,i)=>i?ictx.lineTo(p[0],p[1]):ictx.moveTo(p[0],p[1]));ictx.stroke()})}
 function togglePen(){penOn=!penOn;stage.classList.toggle('pen',penOn);$('bPen').classList.toggle('on',penOn)}
-$('bPen').onclick=togglePen;
-$('bClr').onclick=()=>{strokes[cur]=[];drawInk()};
+$('bPen').onclick=togglePen;$('bClr').onclick=()=>{strokes[cur]=[];drawInk()};
 stage.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#bar'))return;
+  if(e.target.closest('#bar,#notePanel'))return;
   if(penOn||e.pointerType==='pen'){e.preventDefault();e.stopPropagation();drawing=[toStage(e)];(strokes[cur]=strokes[cur]||[]).push(drawing);try{stage.setPointerCapture(e.pointerId)}catch(_){}return}
   if(e.target.closest('.ix,button,input'))return;
   sw={x:e.clientX,y:e.clientY,t:Date.now()};
 },true);
 stage.addEventListener('pointermove',e=>{if(drawing){drawing.push(toStage(e));drawInk()}});
-stage.addEventListener('pointerup',e=>{
-  if(drawing){drawing=null;return}
-  if(sw){const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-sw.t<800){dx<0?next():prev()}sw=null}
-});
+stage.addEventListener('pointerup',e=>{if(drawing){drawing=null;return}if(sw){const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-sw.t<800){dx<0?next():prev()}sw=null}});
 stage.addEventListener('pointercancel',()=>{drawing=null;sw=null});
 
-/* ---------- agenda ---------- */
-const sections=[['1.1','ฟิสิกส์กับการประยุกต์','why'],['1.2','แบบจำลอง ทฤษฎี กฎ','models'],['1.3','หน่วยพื้นฐาน','si'],['1.4','หน่วยอนุพันธ์','derived'],['1.5','การวิเคราะห์หน่วย','dimrules'],['1.6','การแปลงหน่วย','conv'],['1.7','สเกลาร์และเวกเตอร์','sv'],['1.8','คุณสมบัติของเวกเตอร์','vprops'],['1.9','การวัดทางการแพทย์','med']];
-$('agendaList').innerHTML=sections.map(s=>'<button data-go="'+s[2]+'" style="text-align:left;min-height:150px;padding:22px 26px;font:400 32px/1.3 Sarabun,sans-serif;border-radius:18px"><b style="display:block;font:600 30px Kanit,sans-serif;color:var(--blue);margin-bottom:6px">'+s[0]+'</b>'+s[1]+'</button>').join('');
-$('agendaList').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
-$('agendaList').classList.add('ix');
+/* ---------- animation loop: only the visible slide animates ---------- */
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const f=anim[S[cur].id];if(f)f(now/1000,dt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 
-/* ---------- body map ---------- */
-const spots=[
- {x:210,y:40,c:'บทที่ 10–11',t:'สมองและเส้นประสาท',d:'สัญญาณประสาทคือกระแสไฟฟ้าเล็ก ๆ ที่เกิดจากประจุเคลื่อนที่ผ่านเยื่อหุ้มเซลล์ (EEG, ECG)'},
- {x:190,y:78,c:'บทที่ 14',t:'ตา',d:'กระจกตาและเลนส์ตาหักเหแสงให้เกิดภาพบนจอตา แว่นตาแก้สายตาสั้นหรือยาวด้วยเลนส์'},
- {x:262,y:84,c:'บทที่ 8–9',t:'หู',d:'หูรับคลื่นเสียงความถี่ประมาณ 20–20,000 Hz ความดังวัดเป็นเดซิเบล (dB)'},
- {x:178,y:215,c:'บทที่ 6',t:'ปอดและการหายใจ',d:'อากาศไหลเข้าออกปอดเพราะความต่างของความดัน'},
- {x:236,y:240,c:'บทที่ 6–7',t:'หัวใจและหลอดเลือด',d:'ความดันโลหิต 120/80 mmHg และการไหลของเลือดในหลอดเลือดตีบ (สมการความต่อเนื่อง เบอร์นูลลี)'},
- {x:96,y:300,c:'บทที่ 3',t:'กล้ามเนื้อแขน',d:'กล้ามเนื้อและกระดูกทำงานเหมือนคาน ใช้แรงและทอร์กยกน้ำหนัก'},
- {x:232,y:340,c:'บทที่ 4–5',t:'เมแทบอลิซึมและอุณหภูมิร่างกาย',d:'ร่างกายเปลี่ยนพลังงานเคมีจากอาหารเป็นงานและความร้อน รักษาอุณหภูมิประมาณ 37 °C'},
- {x:170,y:560,c:'บทที่ 2–4',t:'ขาและการเดิน',d:'การเคลื่อนที่ ความเร็ว ความเร่ง และพลังงานขณะเดินหรือวิ่ง'}];
-const tech=[['อัลตราซาวนด์','บทที่ 9','คลื่นเสียงความถี่สูง 2–15 MHz สะท้อนจากอวัยวะภายในสร้างภาพ'],['เอกซเรย์','บทที่ 13','คลื่นแม่เหล็กไฟฟ้าพลังงานสูงทะลุเนื้อเยื่ออ่อนแต่ถูกกระดูกดูดกลืน'],['MRI','บทที่ 12','สนามแม่เหล็กแรงสูงและคลื่นวิทยุสร้างภาพเนื้อเยื่ออ่อน'],['การดึงถ่วง','บทที่ 1, 3','ใช้แรงหลายแรงรวมกันแบบเวกเตอร์ดึงกระดูกให้เข้าที่']];
-$('hots').innerHTML=spots.map((s,i)=>'<g class="hot" data-i="'+i+'" role="button" aria-label="'+s.t+'"><circle class="ring" cx="'+s.x+'" cy="'+s.y+'" r="14" fill="var(--red)"/><circle cx="'+s.x+'" cy="'+s.y+'" r="26" fill="transparent"/><circle class="dot" cx="'+s.x+'" cy="'+s.y+'" r="14" fill="var(--red)" stroke="var(--bg)" stroke-width="4"/></g>').join('');
-function setBody(c,t,d){$('bodyCh').textContent=c;$('bodyT').textContent=t;$('bodyD').textContent=d}
-$('hots').addEventListener('click',e=>{const g=e.target.closest('.hot');if(!g)return;const s=spots[+g.dataset.i];document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('sel',h===g));setBody(s.c,s.t,s.d)});
-$('techRow').innerHTML=tech.map((t,i)=>'<button data-i="'+i+'">'+t[0]+'</button>').join('');
-$('techRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=tech[+b.dataset.i];document.querySelectorAll('.hot').forEach(h=>h.classList.remove('sel'));setBody(t[1],t[0],t[2])};
-
-/* ---------- scale ---------- */
-const objs=[['อะตอมไฮโดรเจน',1e-10],['ความกว้างสาย DNA',2e-9],['ไวรัสไข้หวัดใหญ่',1e-7],['แบคทีเรีย E. coli',2e-6],['เซลล์เม็ดเลือดแดง',8e-6],['ความหนาเส้นผม',7e-5],['เม็ดทราย',5e-4],['เม็ดยา 1 เม็ด',1e-2],['ความสูงของคน',1.7],['เส้นผ่านศูนย์กลางโลก',1.27e7],['หลอดเลือดทั้งหมดในร่างกายต่อกัน',1e8]];
-const pre=[[1e3,'km'],[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm']];
-function nice(v){return (Math.round(v*100)/100).toLocaleString('en-US')}
-function withPrefix(m){if(m>=1e5)return nice(m/1e3)+' km';for(const p of pre){if(m>=p[0]*0.999)return nice(m/p[0])+' '+p[1]}return nice(m/1e-9)+' nm'}
-function sci(m){const e=Math.floor(Math.log10(m)+1e-9),c=m/10**e;return (Math.abs(c-1)<1e-6?'':(Math.round(c*100)/100)+' × ')+'10<sup>'+(e<0?'−'+(-e):e)+'</sup> m'}
-const lx=m=>50+(Math.log10(m)+10)/18*800;
-function drawScale(){
-  const i=+$('scaleR').value,o=objs[i];let s='';
-  s+='<line x1="50" y1="110" x2="850" y2="110" stroke="var(--ink)" stroke-width="3"/>';
-  for(let e=-10;e<=8;e++){const x=lx(10**e);s+='<line x1="'+x+'" y1="'+(e%2?102:96)+'" x2="'+x+'" y2="118" stroke="var(--ink)" stroke-width="2"/>';if(e%2===0)s+='<text x="'+x+'" y="160" font-size="30" text-anchor="middle" fill="var(--soft)">10'+'<tspan dy="-12" font-size="22">'+(e<0?'−'+(-e):e)+'</tspan></text>'}
-  objs.forEach((q,k)=>{s+='<circle cx="'+lx(q[1])+'" cy="110" r="'+(k===i?0:8)+'" fill="var(--blue)"/>'});
-  const x=lx(o[1]);s+='<line x1="'+x+'" y1="40" x2="'+x+'" y2="110" stroke="var(--red)" stroke-width="4"/><circle cx="'+x+'" cy="110" r="16" fill="var(--red)"/><text x="'+x+'" y="28" text-anchor="'+(x<160?'start':x>740?'end':'middle')+'" font-size="32" font-weight="600" fill="var(--red)">'+o[0]+'</text>';
-  s+='<text x="50" y="205" font-size="26" fill="var(--soft)">เมตร (m) แกนลอการิทึม: แต่ละขีดใหญ่ขึ้น 10 เท่า</text>';
-  $('scaleSvg').innerHTML=s;
-  $('scaleI').textContent=(i+1)+' / '+objs.length;$('scaleT').textContent=o[0];
-  $('scaleV').textContent='≈ '+withPrefix(o[1]);$('scaleE').innerHTML='= '+sci(o[1]);
-  $('scaleC').textContent=i>0?'ใหญ่กว่า'+objs[i-1][0]+' ประมาณ '+Math.round(o[1]/objs[i-1][1]).toLocaleString('en-US')+' เท่า':'เล็กที่สุดในรายการนี้';
-}
-$('scaleR').oninput=drawScale;
-$('scaleP').onclick=()=>{$('scaleR').value=Math.max(0,+$('scaleR').value-1);drawScale()};
-$('scaleN').onclick=()=>{$('scaleR').value=Math.min(10,+$('scaleR').value+1);drawScale()};
-drawScale();
-
-/* ---------- dimension quiz ---------- */
-const qs=[['<span class="m">x</span> = <span class="m">vt</span>',1,'(m/s)(s) = m'],['<span class="m">v</span> = <span class="m">at</span><sup>2</sup>',0,'(m/s²)(s²) = m ≠ m/s'],['<span class="m">x</span> = ½<span class="m">at</span><sup>2</sup>',1,'(m/s²)(s²) = m'],['<span class="m">v</span><sup>2</sup> = 2<span class="m">ax</span>',1,'m²/s² ทั้งสองข้าง'],['<span class="m">x</span> = <span class="m">v</span>/<span class="m">t</span>',0,'(m/s)/s = m/s² ≠ m'],['<span class="m">t</span> = √(2<span class="m">x</span>/<span class="m">a</span>)',1,'√(m ÷ m/s²) = √s² = s'],['<span class="m">v</span> = <span class="m">x</span> + <span class="m">at</span>',0,'บวก m กับ m/s ไม่ได้']];
-$('quiz').innerHTML=qs.map((q,i)=>'<button class="qc" data-i="'+i+'"><span class="eq" style="font-size:36px">'+q[0]+'</span><span class="why">'+q[2]+'</span><span class="mark"></span></button>').join('');
-$('quiz').onclick=e=>{const b=e.target.closest('.qc');if(!b)return;const q=qs[+b.dataset.i];b.classList.add('done',q[1]?'yes':'no');b.querySelector('.mark').innerHTML=q[1]?'<span class="ok">✓ ถูก</span>':'<span class="red">✗ ผิด</span>'};
-enter.dimquiz=()=>{};
-
-/* ---------- conversion drill ---------- */
-const r=(a,b,s)=>Math.round((a+Math.random()*(b-a))/s)*s;
-const fmt=v=>{const t=Math.round(v*1000)/1000;return t.toLocaleString('en-US',{maximumFractionDigits:3})};
-const F=(t,b)=>'<span class="frac"><span>'+t+'</span><span>'+b+'</span></span>';
-const cats=[
- ['mg → g',()=>{const v=r(50,2000,50);return['ยา '+v+' mg = ? g',v+' <span class="x">mg</span> × '+F('1 g','1000 <span class="x">mg</span>')+' = <b class="red">'+fmt(v/1000)+' g</b>']}],
- ['µg → mg',()=>{const v=r(25,1000,25);return[v+' µg = ? mg',v+' <span class="x">µg</span> × '+F('1 mg','1000 <span class="x">µg</span>')+' = <b class="red">'+fmt(v/1000)+' mg</b>']}],
- ['mL → L',()=>{const v=r(100,3000,50);return['สารน้ำ '+v+' mL = ? L',v+' <span class="x">mL</span> × '+F('1 L','1000 <span class="x">mL</span>')+' = <b class="red">'+fmt(v/1000)+' L</b>']}],
- ['lb → kg',()=>{const v=r(20,250,5);return['น้ำหนัก '+v+' lb = ? kg',v+' <span class="x">lb</span> × '+F('1 kg','2.2 <span class="x">lb</span>')+' ≈ <b class="red">'+fmt(Math.round(v/2.2*10)/10)+' kg</b>']}],
- ['°F → °C',()=>{const v=r(95,105,0.2);return['ไข้ '+fmt(v)+' °F = ? °C','°C = (°F − 32) × 5/9 = ('+fmt(v)+' − 32) × 5/9 ≈ <b class="red">'+fmt(Math.round((v-32)*5/9*10)/10)+' °C</b>']}],
- ['mmHg → kPa',()=>{const v=r(80,180,10);return['ความดัน '+v+' mmHg = ? kPa',v+' <span class="x">mmHg</span> × '+F('0.133 kPa','1 <span class="x">mmHg</span>')+' ≈ <b class="red">'+fmt(Math.round(v*0.1333*10)/10)+' kPa</b>']}],
- ['km/h → m/s',()=>{const v=r(18,144,18);return[v+' km/h = ? m/s',v+' '+F('<span class="x">km</span>','<span class="x">h</span>')+' × '+F('1000 m','1 <span class="x">km</span>')+' × '+F('1 <span class="x">h</span>','3600 s')+' = <b class="red">'+fmt(v/3.6)+' m/s</b>']}]];
-let cat=0,ans='';
-$('drillCats').innerHTML=cats.map((c,i)=>'<button data-i="'+i+'" class="'+(i?'':'on')+'">'+c[0]+'</button>').join('');
-function newQ(){const q=cats[cat][1]();$('drillQ').innerHTML=q[0];ans=q[1];$('drillS').innerHTML='';$('drillNote').textContent=cats[cat][0]==='lb → kg'?'1 kg ≈ 2.2 lb':cats[cat][0]==='mmHg → kPa'?'1 mmHg ≈ 0.133 kPa':''}
-$('drillCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.i;[...$('drillCats').children].forEach(x=>x.classList.toggle('on',x===b));newQ()};
-$('drillNew').onclick=newQ;$('drillAns').onclick=()=>{$('drillS').innerHTML=ans};
-newQ();
-
-/* ---------- scalar / vector chips ---------- */
-const qty=[['มวล',0],['ความเร็ว',1],['เวลา',0],['แรง',1],['อุณหภูมิ',0],['การกระจัด',1],['ระยะทาง',0],['น้ำหนัก',1],['พลังงาน',0],['ความเร่ง',1],['ปริมาตร',0],['อัตราเร็ว',0],['ความดัน',0],['อัตราการเต้นของหัวใจ',0]];
-function chips(){$('chips').innerHTML=qty.map((q,i)=>'<button class="chip" data-i="'+i+'">'+q[0]+'</button>').join('')}
-function reveal(b){const q=qty[+b.dataset.i];b.classList.add(q[1]?'v':'s');b.textContent=q[0]+(q[1]?' · เวกเตอร์':' · สเกลาร์')}
-$('chips').onclick=e=>{const b=e.target.closest('.chip');if(b&&!b.classList.contains('s')&&!b.classList.contains('v'))reveal(b)};
-$('chipAll').onclick=()=>$('chips').querySelectorAll('.chip:not(.s):not(.v)').forEach(reveal);
-$('chipReset').onclick=chips;chips();
-
-/* ---------- vector helpers ---------- */
-const U=50; // px per unit
-function arrow(x1,y1,x2,y2,col,w,dash,op){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return'';const ux=dx/L,uy=dy/L,h=Math.min(w*3.4,L*.5),bx=x2-ux*h,by=y2-uy*h,px=-uy*h*.5,py=ux*h*.5;return'<g opacity="'+(op||1)+'"><line x1="'+x1+'" y1="'+y1+'" x2="'+bx+'" y2="'+by+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/><path d="M'+x2+' '+y2+'L'+(bx+px)+' '+(by+py)+'L'+(bx-px)+' '+(by-py)+'Z" fill="'+col+'"/></g>'}
-function grid(W,H,ox,oy){let s='<g stroke="var(--line)" stroke-width="1.5">';for(let x=ox%U;x<=W;x+=U)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'"/>';for(let y=oy%U;y<=H;y+=U)s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"/>';s+='</g><g stroke="var(--soft)" stroke-width="2.5"><line x1="0" y1="'+oy+'" x2="'+W+'" y2="'+oy+'"/><line x1="'+ox+'" y1="0" x2="'+ox+'" y2="'+H+'"/></g>';return s}
+/* ---------- shared SVG helpers ---------- */
+const U=50;
+function arrow(x1,y1,x2,y2,c,w,dash,op){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return'';const ux=dx/L,uy=dy/L,h=Math.min(w*3.4,L*.5),bx=x2-ux*h,by=y2-uy*h,px=-uy*h*.5,py=ux*h*.5;return'<g opacity="'+(op||1)+'"><line x1="'+x1+'" y1="'+y1+'" x2="'+bx+'" y2="'+by+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/><path d="M'+x2+' '+y2+'L'+(bx+px)+' '+(by+py)+'L'+(bx-px)+' '+(by-py)+'Z" fill="'+c+'"/></g>'}
+function grid(W,H,ox,oy,u){u=u||U;let s='<g stroke="var(--line)" stroke-width="1.5">';for(let x=ox%u;x<=W;x+=u)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'"/>';for(let y=oy%u;y<=H;y+=u)s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"/>';return s+'</g><g stroke="var(--soft)" stroke-width="2.5"><line x1="0" y1="'+oy+'" x2="'+W+'" y2="'+oy+'"/><line x1="'+ox+'" y1="0" x2="'+ox+'" y2="'+H+'"/></g>'}
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 const snap=v=>Math.round(v*2)/2;
 const mag=(x,y)=>Math.hypot(x,y);
-const ang=(x,y)=>{let a=Math.atan2(y,x)*180/Math.PI;return a};
+const ang=(x,y)=>Math.atan2(y,x)*180/Math.PI;
 const f1=v=>(Math.round(v*10)/10).toFixed(1).replace('-','−');
 const f0=v=>String(Math.round(v)).replace('-','−');
-function lbl(x,y,t,col){return'<text x="'+x+'" y="'+y+'" font-family="STIX Two Text,serif" font-weight="600" font-size="38" fill="'+col+'" stroke="var(--bg)" stroke-width="6" paint-order="stroke">'+t+'</text>'}
-function handle(x,y,col,name){return'<g data-h="'+name+'" style="cursor:grab"><circle cx="'+x+'" cy="'+y+'" r="32" fill="'+col+'" fill-opacity=".14"/><circle cx="'+x+'" cy="'+y+'" r="11" fill="var(--bg)" stroke="'+col+'" stroke-width="5"/></g>'}
-function dragger(svg,onMove){let h=null;svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-h]');if(!g||e.pointerType==='pen'||penOn)return;h=g.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()});svg.addEventListener('pointermove',e=>{if(h)onMove(h,svgPt(svg,e))});const end=()=>{h=null};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
+const fmt=(v,d)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d==null?2:d});
+function lbl(x,y,t,c,sz){return'<text x="'+x+'" y="'+y+'" font-family="STIX Two Text,serif" font-weight="600" font-size="'+(sz||38)+'" fill="'+c+'" stroke="var(--bg)" stroke-width="6" paint-order="stroke">'+t+'</text>'}
+function handle(x,y,c,name){return'<g data-h="'+name+'" style="cursor:grab"><circle cx="'+x+'" cy="'+y+'" r="34" fill="'+c+'" fill-opacity=".14"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--bg)" stroke="'+c+'" stroke-width="5"/></g>'}
+function dragger(svg,onMove,onEnd){let h=null;svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-h]');if(!g||e.pointerType==='pen'||penOn)return;h=g.dataset.h;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});svg.addEventListener('pointermove',e=>{if(h)onMove(h,svgPt(svg,e))});const end=()=>{if(h&&onEnd)onEnd(h);h=null};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
+const sup=n=>String(n).replace('-','−').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||(c==='−'?'⁻':c)).join('');
+function dimStr(d){const o=[];[['kg',d.kg],['m',d.m],['s',d.s]].forEach(([u,e])=>{if(e)o.push(u+(e===1?'':sup(e)))});return o.length?o.join('·'):'1'}
+const same=(a,b)=>['kg','m','s'].every(k=>(a[k]||0)===(b[k]||0));
 
-/* ---------- vector addition ---------- */
-const A={x:6,y:2},B={x:2,y:4};let mode='th',swap=false;
-const AW=880,AH=640,AX=150,AY=520;
-const P=(x,y)=>[AX+x*U,AY-y*U];
-function drawAdd(){
-  const C1='var(--blue)',C2='var(--red)',CR='var(--ink)';
-  let s=grid(AW,AH,AX,AY);const O=P(0,0),R={x:A.x+B.x,y:A.y+B.y},Rp=P(R.x,R.y);
-  if(mode==='th'){
-    const first=swap?B:A,second=swap?A:B,c1=swap?C2:C1,c2=swap?C1:C2,n1=swap?'B':'A',n2=swap?'A':'B';
-    const p1=P(first.x,first.y);
-    s+=arrow(O[0],O[1],Rp[0],Rp[1],CR,9);
-    s+=arrow(O[0],O[1],p1[0],p1[1],c1,8);s+=arrow(p1[0],p1[1],Rp[0],Rp[1],c2,8);
-    if(swap){const a=P(A.x,A.y);s+=arrow(O[0],O[1],a[0],a[1],C1,5,'10 10',.35);s+=arrow(a[0],a[1],Rp[0],Rp[1],C2,5,'10 10',.35)}
-    const m1=[(O[0]+p1[0])/2,(O[1]+p1[1])/2],m2=[(p1[0]+Rp[0])/2,(p1[1]+Rp[1])/2];
-    s+=lbl(m1[0]+12,m1[1]+40,n1,c1)+lbl(m2[0]+16,m2[1],n2,c2);
-    s+=lbl((O[0]+Rp[0])/2-70,(O[1]+Rp[1])/2-14,'R',CR);
-    if(!swap){const a=P(A.x,A.y);s+=handle(a[0],a[1],C1,'A')+handle(Rp[0],Rp[1],C2,'B')}
-    else{const b=P(B.x,B.y);s+=handle(b[0],b[1],C2,'Bs')+handle(Rp[0],Rp[1],C1,'As')}
-  }else{
-    const a=P(A.x,A.y),b=P(B.x,B.y);
-    s+=arrow(a[0],a[1],Rp[0],Rp[1],C2,5,'10 10',.45)+arrow(b[0],b[1],Rp[0],Rp[1],C1,5,'10 10',.45);
-    s+=arrow(O[0],O[1],Rp[0],Rp[1],CR,9)+arrow(O[0],O[1],a[0],a[1],C1,8)+arrow(O[0],O[1],b[0],b[1],C2,8);
-    s+=lbl((O[0]+a[0])/2+10,(O[1]+a[1])/2+42,'A',C1)+lbl((O[0]+b[0])/2-44,(O[1]+b[1])/2,'B',C2)+lbl((O[0]+Rp[0])/2+14,(O[1]+Rp[1])/2-10,'R',CR);
-    s+=handle(a[0],a[1],C1,'A')+handle(b[0],b[1],C2,'Bo');
-  }
-  s+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="8" fill="var(--ink)"/>';
-  $('addSvg').innerHTML=s;
-  const row=(n,c,v)=>'<div><b style="color:'+c+'">'+n+'</b> = ('+f1(v.x)+', '+f1(v.y)+')<br><span class="k">ขนาด</span> '+f1(mag(v.x,v.y))+' <span class="k">มุม</span> '+f0(ang(v.x,v.y))+'°</div>';
-  $('addRead').innerHTML=row('A','var(--blue)',A)+'<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">'+row('B','var(--red)',B)+'<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">'+row('R','var(--ink)',R)+'<p class="k" style="margin-top:12px">|R| ≠ |A| + |B| = '+f1(mag(A.x,A.y)+mag(B.x,B.y))+' (ยกเว้นทิศเดียวกัน)</p>';
+/* ---------- 1 title ECG ---------- */
+function ecgShape(p){// p in [0,1) of one beat
+  const g=(c,w,a)=>a*Math.exp(-((p-c)**2)/(2*w*w));
+  return g(.18,.025,.12)-g(.36,.008,.12)+g(.40,.012,1)-g(.44,.01,.25)+g(.68,.045,.28);
 }
-dragger($('addSvg'),(h,p)=>{const x=snap((p.x-AX)/U),y=snap((AY-p.y)/U);const cx=v=>Math.max(-2.5,Math.min(14,v)),cy=v=>Math.max(-2,Math.min(10,v));
-  if(h==='A'){const nx=cx(x),ny=cy(y);if(mode==='th'&&!swap){A.x=nx;A.y=ny}else{A.x=nx;A.y=ny}}
-  else if(h==='B'){B.x=cx(x)-A.x;B.y=cy(y)-A.y}
-  else if(h==='Bo'){B.x=cx(x);B.y=cy(y)}
-  else if(h==='Bs'){B.x=cx(x);B.y=cy(y)}
-  else if(h==='As'){A.x=cx(x)-B.x;A.y=cy(y)-B.y}
-  drawAdd()});
-$('mTH').onclick=()=>{mode='th';$('mTH').classList.add('on');$('mPG').classList.remove('on');drawAdd()};
-$('mPG').onclick=()=>{mode='pg';swap=false;$('mSW').classList.remove('on');$('mPG').classList.add('on');$('mTH').classList.remove('on');drawAdd()};
-$('mSW').onclick=()=>{if(mode!=='th'){mode='th';$('mTH').classList.add('on');$('mPG').classList.remove('on')}swap=!swap;$('mSW').classList.toggle('on',swap);$('mSW').textContent=swap?'กลับเป็น A + B':'สลับลำดับ: B + A';drawAdd()};
+function makeEcg(cv,color,bpmEl){
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,buf=new Float32Array(W);let x=0,ph=0;
+  return dt=>{const bpm=72+6*Math.sin(performance.now()/4000);const px=W/4.5*dt;ph+=dt*bpm/60;
+    for(let k=0;k<px;k++){x=(x+1)%W;buf[x]=ecgShape((ph-(px-k)/px*dt*bpm/60)%1)}
+    c.clearRect(0,0,W,H);c.lineWidth=W/400;c.strokeStyle=color;c.lineJoin='round';c.beginPath();let pen=false;
+    for(let i=0;i<W;i++){if(i>x&&i<x+W*.04){pen=false;continue}const y=H*.72-buf[i]*H*.6;if(!pen){c.moveTo(i,y);pen=true}else c.lineTo(i,y)}
+    c.stroke();c.fillStyle=color;c.beginPath();c.arc(x,H*.72-buf[x]*H*.6,W/220,0,7);c.fill();
+    if(bpmEl)bpmEl.textContent=Math.round(bpm)}
+}
+const ecg1=makeEcg($('ecg'),'#b8f5cf',$('hrv'));
+anim.title=(t,dt)=>ecg1(dt);
+
+/* ---------- 2 agenda ---------- */
+const sections=[['1.1','ฟิสิกส์กับการประยุกต์','body'],['1.2','แบบจำลอง ทฤษฎี กฎ','mtl'],['1.3','หน่วยพื้นฐาน','si'],['1.4','หน่วยอนุพันธ์','builder'],['1.5','การวิเคราะห์หน่วย','balance'],['1.6','การแปลงหน่วย','chain'],['1.7','สเกลาร์และเวกเตอร์','walk'],['1.8','เวกเตอร์','vadd'],['1.9','การวัดทางการแพทย์','vitals']];
+$('agendaList').innerHTML=sections.map(s=>'<button data-go="'+s[2]+'" style="text-align:left;padding:22px 28px;font:400 34px/1.3 Sarabun,sans-serif;border-radius:20px"><b style="display:block;font:600 44px Kanit,sans-serif;color:var(--blue)">'+s[0]+'</b>'+s[1]+'</button>').join('');
+$('agendaList').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+
+/* ---------- 3 body explorer ---------- */
+const V='<svg viewBox="0 0 300 200" style="max-height:300px">';
+const minis={
+ nerve:V+'<line x1="20" y1="100" x2="280" y2="100" stroke="var(--soft)" stroke-width="10" stroke-linecap="round"/><g fill="var(--pale)" stroke="var(--soft)" stroke-width="3"><rect x="50" y="86" width="40" height="28" rx="12"/><rect x="120" y="86" width="40" height="28" rx="12"/><rect x="190" y="86" width="40" height="28" rx="12"/></g><g style="animation:runx 1.2s linear infinite"><circle cx="25" cy="100" r="22" fill="#ffd34d" opacity=".5"/><circle cx="25" cy="100" r="10" fill="#ffb800"/></g><text x="150" y="160" text-anchor="middle" font-size="22" fill="var(--soft)">สัญญาณไฟฟ้า ~ 100 m/s</text></svg>',
+ eye:V+'<ellipse cx="205" cy="100" rx="80" ry="78" fill="var(--pale)" stroke="var(--soft)" stroke-width="4"/><ellipse cx="135" cy="100" rx="12" ry="40" fill="var(--blue)" opacity=".6"/><g fill="none" stroke="#ffb800" stroke-width="4" class="flowl"><path d="M0 62 L135 70 L280 100"/><path d="M0 100 L280 100"/><path d="M0 138 L135 130 L280 100"/></g><circle cx="280" cy="100" r="7" fill="var(--red)"/></svg>',
+ ear:V+'<g fill="none" stroke="var(--blue)" stroke-width="5"><circle cx="60" cy="100" r="80" class="tb" style="animation:ring 1.8s linear infinite"/><circle cx="60" cy="100" r="80" class="tb" style="animation:ring 1.8s linear infinite .6s"/><circle cx="60" cy="100" r="80" class="tb" style="animation:ring 1.8s linear infinite 1.2s"/></g><path d="M230 50 q50 0 50 50 q0 30 -25 45 q-10 8 -10 25 q0 20 -25 20" fill="none" stroke="var(--soft)" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="100" r="12" fill="var(--blue)"/></svg>',
+ lung:V+'<path d="M150 20 V90 M150 90 L120 110 M150 90 L180 110" stroke="var(--soft)" stroke-width="8" fill="none" stroke-linecap="round"/><g class="tb" style="animation:breathe 4s ease-in-out infinite"><ellipse cx="100" cy="120" rx="55" ry="70" fill="#f2a7a7"/></g><g class="tb" style="animation:breathe 4s ease-in-out infinite"><ellipse cx="200" cy="120" rx="55" ry="70" fill="#f2a7a7"/></g><text x="150" y="196" text-anchor="middle" font-size="20" fill="var(--soft)">ความดันต่างกัน อากาศจึงไหล</text></svg>',
+ heart:V+'<g class="tb" style="animation:beat 0.83s ease-in-out infinite"><path d="M110 50 C80 10 20 40 50 90 L110 150 L170 90 C200 40 140 10 110 50Z" fill="var(--red)"/></g><path d="M170 90 H290" stroke="#f2a7a7" stroke-width="26" stroke-linecap="round"/><path d="M170 90 H290" stroke="var(--red)" stroke-width="8" stroke-dasharray="10 14" style="animation:flow .6s linear infinite"/><text x="230" y="140" text-anchor="middle" font-size="22" fill="var(--soft)">120/80 mmHg</text></svg>',
+ arm:V+'<rect x="40" y="20" width="36" height="130" rx="18" fill="var(--pale)" stroke="var(--soft)" stroke-width="4"/><g style="transform-origin:58px 150px;animation:lift 2.4s ease-in-out infinite"><rect x="40" y="132" width="200" height="34" rx="17" fill="var(--pale)" stroke="var(--soft)" stroke-width="4"/><rect x="232" y="120" width="40" height="58" rx="6" fill="var(--blue)"/></g><circle cx="58" cy="150" r="8" fill="var(--red)"/></svg>',
+ heat:V+'<rect x="90" y="110" width="120" height="70" rx="20" fill="#f2a7a7"/><g fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"><path d="M110 100 q10 -15 0 -30 t0 -30" style="animation:rise 2s linear infinite"/><path d="M150 100 q10 -15 0 -30 t0 -30" style="animation:rise 2s linear infinite .7s"/><path d="M190 100 q10 -15 0 -30 t0 -30" style="animation:rise 2s linear infinite 1.4s"/></g><text x="150" y="196" text-anchor="middle" font-size="22" fill="var(--soft)">37 °C</text></svg>',
+ leg:V+'<line x1="10" y1="170" x2="290" y2="170" stroke="var(--soft)" stroke-width="4"/><g style="animation:runx 2s linear infinite"><circle cx="30" cy="140" r="26" fill="var(--blue)"/><path d="M60 140 h40" stroke="var(--red)" stroke-width="6"/><path d="M100 140 l-12 -8 v16z" fill="var(--red)"/></g><text x="150" y="60" text-anchor="middle" font-size="24" fill="var(--soft)">ความเร็ว ความเร่ง พลังงาน</text></svg>',
+ us:V+'<rect x="125" y="10" width="50" height="40" rx="8" fill="var(--soft)"/><g fill="none" stroke="var(--blue)" stroke-width="5"><path d="M110 60 q40 20 80 0" style="animation:rise 1.5s linear infinite reverse"/><path d="M110 60 q40 20 80 0" style="animation:rise 1.5s linear infinite .75s reverse"/></g><ellipse cx="150" cy="160" rx="70" ry="28" fill="#f2a7a7"/><text x="150" y="196" text-anchor="middle" font-size="20" fill="var(--soft)">เสียงสะท้อน 2–15 MHz</text></svg>',
+ xray:V+'<rect x="10" y="70" width="40" height="60" rx="6" fill="var(--soft)"/><g stroke="#b388ff" stroke-width="4" class="flowl"><path d="M50 80 H270"/><path d="M50 100 H270"/><path d="M50 120 H270"/></g><rect x="120" y="55" width="70" height="90" rx="30" fill="#f2c9a7" opacity=".8"/><rect x="140" y="62" width="12" height="76" rx="6" fill="#fff"/><rect x="160" y="62" width="12" height="76" rx="6" fill="#fff"/><rect x="270" y="50" width="20" height="100" fill="#444"/></svg>',
+ mri:V+'<ellipse cx="150" cy="100" rx="110" ry="85" fill="none" stroke="var(--blue)" stroke-width="22"/><g style="animation:runx 3s ease-in-out infinite alternate;transform:translateX(0)"><rect x="-60" y="88" width="150" height="24" rx="12" fill="var(--soft)"/></g><g class="tb" style="animation:spin 1s linear infinite"><path d="M150 70 v40" stroke="var(--red)" stroke-width="6"/></g></svg>',
+ trac:V+'<rect x="20" y="85" width="150" height="34" rx="17" fill="#f2c9a7"/><g style="animation:glow 1.5s infinite"><path d="M170 102 L270 50" stroke="var(--blue)" stroke-width="6"/><path d="M170 102 L270 154" stroke="var(--red)" stroke-width="6"/><path d="M170 102 H290" stroke="var(--ink)" stroke-width="8"/></g></svg>'
+};
+const spots=[
+ {x:210,y:40,m:'nerve',c:'บทที่ 10–11 ไฟฟ้า',t:'เส้นประสาท',d:'สัญญาณประสาทคือไฟฟ้า (EEG, ECG)'},
+ {x:190,y:78,m:'eye',c:'บทที่ 14 ทัศนศาสตร์',t:'ตา',d:'เลนส์ตาหักเหแสงให้ตกบนจอตาพอดี'},
+ {x:262,y:84,m:'ear',c:'บทที่ 8–9 คลื่นและเสียง',t:'หู',d:'ได้ยิน 20–20,000 Hz วัดความดังเป็น dB'},
+ {x:178,y:215,m:'lung',c:'บทที่ 6 ของไหลสถิต',t:'ปอด',d:'หายใจได้เพราะความดันในปอดเปลี่ยนไป'},
+ {x:236,y:240,m:'heart',c:'บทที่ 6–7 ของไหล',t:'หัวใจและหลอดเลือด',d:'ความดันโลหิตและการไหลของเลือด'},
+ {x:96,y:300,m:'arm',c:'บทที่ 3 แรงและสมดุล',t:'กล้ามเนื้อแขน',d:'แขนทำงานเหมือนคาน กล้ามเนื้อออกแรงทำให้เกิดทอร์ก'},
+ {x:232,y:340,m:'heat',c:'บทที่ 4–5 พลังงานและความร้อน',t:'เมแทบอลิซึม',d:'อาหาร → งาน + ความร้อน'},
+ {x:170,y:560,m:'leg',c:'บทที่ 2–4 การเคลื่อนที่',t:'การเดินและวิ่ง',d:'ความเร็ว ความเร่ง และพลังงาน'}];
+const tech=[{m:'us',t:'อัลตราซาวนด์',c:'บทที่ 9 เสียง',d:'คลื่นเสียงความถี่สูงสะท้อนจากอวัยวะ'},{m:'xray',t:'เอกซเรย์',c:'บทที่ 13 คลื่นแม่เหล็กไฟฟ้า',d:'รังสีทะลุเนื้อเยื่ออ่อนได้ แต่กระดูกดูดกลืนไว้'},{m:'mri',t:'MRI',c:'บทที่ 12 แม่เหล็ก',d:'ใช้สนามแม่เหล็กแรงสูงร่วมกับคลื่นวิทยุ'},{m:'trac',t:'การดึงถ่วง',c:'บทที่ 1 และ 3',d:'แรงหลายแรงรวมกันแบบเวกเตอร์'}];
+$('hots').innerHTML=spots.map((s,i)=>'<g class="hot" data-i="'+i+'"><circle class="ring tb" cx="'+s.x+'" cy="'+s.y+'" r="15" fill="var(--red)"/><circle cx="'+s.x+'" cy="'+s.y+'" r="30" fill="transparent"/><circle class="dot" cx="'+s.x+'" cy="'+s.y+'" r="15" fill="var(--red)" stroke="var(--bg)" stroke-width="4"/></g>').join('');
+function setBody(o){$('bodyCh').textContent=o.c;$('bodyT').textContent=o.t;$('bodyD').textContent=o.d;$('bodyAnim').innerHTML=minis[o.m]}
+$('hots').addEventListener('click',e=>{const g=e.target.closest('.hot');if(!g)return;document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('sel',h===g));setBody(spots[+g.dataset.i])});
+$('techRow').innerHTML=tech.map((t,i)=>'<button data-i="'+i+'">'+t.t+'</button>').join('');
+$('techRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.hot').forEach(h=>h.classList.remove('sel'));setBody(tech[+b.dataset.i])};
+$('bodyAnim').innerHTML=minis.heart;
+
+/* ---------- 4 size-speed map ---------- */
+const MX0=100,MX1=880,MY0=20,MY1=540; // plot box
+const sx=l=>MX0+(l+15)/22*(MX1-MX0); // log10 size -15..7
+const sy=l=>MY1-(l+10)/10*(MY1-MY0); // log10 v/c -10..0
+const isx=x=>(x-MX0)/(MX1-MX0)*22-15, isy=y=>(MY1-y)/(MY1-MY0)*10-10;
+const mapObjs=[['ร่างกายคน',0.23,-8.5],['เม็ดเลือดแดงในเส้นเลือดฝอย',-5.1,-11.5],['อิเล็กตรอนในอะตอม',-10,-2.1],['อิเล็กตรอนในหลอดเอกซเรย์',-15,-0.26],['ยานอวกาศ 0.5c (สมมติ)',1.5,-0.3],['โลกโคจรรอบดวงอาทิตย์',7.1,-4]];
+let mp={x:0.23,y:-8.5};
+function mapRegion(p){const small=p.x<-9,fast=p.y>-1;return small?(fast?['ทฤษฎีสนามควอนตัม','var(--soft)']:['ควอนตัมฟิสิกส์','var(--soft)']):(fast?['สัมพัทธภาพ','var(--soft)']:['ฟิสิกส์ยุคเก่า (classical)','var(--blue)'])}
+function drawMap(){
+  const bx=sx(-9),by=sy(-1);const r=mapRegion(mp);
+  const q=(x,y,w,h,on,t1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(on?'var(--blue)':'var(--pale)')+'" fill-opacity="'+(on?.22:1)+'" stroke="var(--line)" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+h/2+12)+'" text-anchor="middle" font-size="34" font-weight="600" fill="'+(on?'var(--blue)':'var(--soft)')+'">'+t1+'</text>';
+  let s=q(MX0,MY0,bx-MX0,by-MY0,r[0]==='ทฤษฎีสนามควอนตัม','สนามควอนตัม')+q(bx,MY0,MX1-bx,by-MY0,r[0]==='สัมพัทธภาพ','สัมพัทธภาพ')+q(MX0,by,bx-MX0,MY1-by,r[0]==='ควอนตัมฟิสิกส์','ควอนตัม')+q(bx,by,MX1-bx,MY1-by,r[0].startsWith('ฟิสิกส์ยุคเก่า'),'ฟิสิกส์ยุคเก่า');
+  s+='<g stroke="var(--ink)" stroke-width="3" fill="var(--ink)"><line x1="'+MX0+'" y1="'+(MY1+14)+'" x2="'+MX1+'" y2="'+(MY1+14)+'"/><path d="M'+(MX1+12)+' '+(MY1+14)+' l-16 -8 v16z"/><line x1="'+(MX0-14)+'" y1="'+MY1+'" x2="'+(MX0-14)+'" y2="'+MY0+'"/><path d="M'+(MX0-14)+' '+(MY0-10)+' l-8 16 h16z"/></g>';
+  s+='<text x="'+((MX0+MX1)/2)+'" y="'+(MY1+56)+'" text-anchor="middle" font-size="26" fill="var(--soft)">ขนาด: อนุภาค → ดาวเคราะห์</text><text transform="translate('+(MX0-40)+' '+((MY0+MY1)/2)+') rotate(-90)" text-anchor="middle" font-size="26" fill="var(--soft)">ความเร็ว: ช้า → ใกล้แสง</text>';
+  const px=sx(mp.x),py=sy(clamp(mp.y,-10,0));
+  s+='<circle cx="'+px+'" cy="'+py+'" r="40" fill="var(--red)" fill-opacity=".18"/><circle cx="'+px+'" cy="'+py+'" r="16" fill="var(--red)" stroke="var(--bg)" stroke-width="4" data-h="d" style="cursor:grab"/><circle cx="'+px+'" cy="'+py+'" r="44" fill="transparent" data-h="d"/>';
+  $('mapSvg').innerHTML=s;$('mapR').textContent=r[0];$('mapR').style.color=r[1];
+}
+let mapTween=null;
+function mapTo(o){$('mapT').textContent=o[0];const a={...mp},b={x:o[1],y:o[2]},t0=performance.now();mapTween={a,b,t0}}
+anim.map=()=>{if(!mapTween)return;const k=clamp((performance.now()-mapTween.t0)/700,0,1),e=k<.5?2*k*k:1-(-2*k+2)**2/2;mp.x=mapTween.a.x+(mapTween.b.x-mapTween.a.x)*e;mp.y=mapTween.a.y+(mapTween.b.y-mapTween.a.y)*e;drawMap();if(k>=1)mapTween=null};
+dragger($('mapSvg'),(h,p)=>{mapTween=null;mp.x=clamp(isx(p.x),-15,7);mp.y=clamp(isy(p.y),-10,0);$('mapT').textContent='จุดที่ลาก';drawMap()});
+$('mapBtns').innerHTML=mapObjs.map((o,i)=>'<button data-i="'+i+'" style="font-size:22px;min-height:50px">'+o[0]+'</button>').join('');
+$('mapBtns').onclick=e=>{const b=e.target.closest('button');if(b)mapTo(mapObjs[+b.dataset.i])};
+$('mapT').textContent=mapObjs[0][0];drawMap();
+
+/* ---------- 5 model / theory / law ---------- */
+const rc=$('ripple'),rx=rc.getContext('2d');const RW=160,RH=160;const rimg=rx.createImageData(RW,RH);
+const off=document.createElement('canvas');off.width=RW;off.height=RH;const offx=off.getContext('2d');
+anim.mtl=t=>{const d=rimg.data;const s1=[RW*.5-18,RH*.12],s2=[RW*.5+18,RH*.12],k=0.55,w=6*t;
+  for(let y=0;y<RH;y++)for(let x=0;x<RW;x++){const r1=Math.hypot(x-s1[0],y-s1[1]),r2=Math.hypot(x-s2[0],y-s2[1]);const v=(Math.sin(k*r1-w)+Math.sin(k*r2-w))/2;const i=(y*RW+x)*4;
+    if(v>0){d[i]=255-v*80;d[i+1]=255-v*200;d[i+2]=255-v*190}else{d[i]=255+v*230;d[i+1]=255+v*150;d[i+2]=255+v*60}d[i+3]=255}
+  offx.putImageData(rimg,0,0);rx.imageSmoothingEnabled=true;rx.drawImage(off,0,0,rc.width,rc.height);
+  rx.fillStyle='#10131a';[s1,s2].forEach(s=>{rx.beginPath();rx.arc(s[0]*2,s[1]*2,7,0,7);rx.fill()})};
+function drawLaw(){const r=+$('lawR').value,F=1/(r*r);const cx=150,half=r*45;const x1=cx-half,x2=cx+half,L=F*120;
+  let s='<line x1="'+x1+'" y1="100" x2="'+x2+'" y2="100" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>';
+  s+=arrow(x1,100,x1+L,100,'var(--red)',7)+arrow(x2,100,x2-L,100,'var(--red)',7);
+  s+='<circle cx="'+x1+'" cy="100" r="26" fill="var(--blue)"/><circle cx="'+x2+'" cy="100" r="26" fill="var(--blue)"/>';
+  s+='<text x="150" y="175" text-anchor="middle" font-size="30" fill="var(--ink)" font-family="STIX Two Text,serif"><tspan font-style="italic">r</tspan> = '+r.toFixed(1)+' → <tspan font-style="italic">F</tspan> = '+F.toFixed(2)+'</text>';
+  $('lawSvg').innerHTML=s}
+$('lawR').oninput=drawLaw;drawLaw();
+
+/* ---------- 6 pendulum ---------- */
+const g=9.81;let pts=[],fitOn=false;
+const PG={x0:90,y0:410,x1:730,y1:30}; // graph box
+const gx=L=>PG.x0+L/2*(PG.x1-PG.x0), gy=T=>PG.y0-T/3*(PG.y0-PG.y1);
+function drawGraph(){let s='<rect x="'+PG.x0+'" y="'+PG.y1+'" width="'+(PG.x1-PG.x0)+'" height="'+(PG.y0-PG.y1)+'" fill="var(--pale)"/>';
+  for(let L=0;L<=2;L+=0.5)s+='<line x1="'+gx(L)+'" y1="'+PG.y0+'" x2="'+gx(L)+'" y2="'+PG.y1+'" stroke="var(--line)"/><text x="'+gx(L)+'" y="'+(PG.y0+34)+'" text-anchor="middle" font-size="24" fill="var(--soft)">'+L+'</text>';
+  for(let T=0;T<=3;T+=1)s+='<line x1="'+PG.x0+'" y1="'+gy(T)+'" x2="'+PG.x1+'" y2="'+gy(T)+'" stroke="var(--line)"/><text x="'+(PG.x0-14)+'" y="'+(gy(T)+8)+'" text-anchor="end" font-size="24" fill="var(--soft)">'+T+'</text>';
+  s+='<text x="'+((PG.x0+PG.x1)/2)+'" y="'+(PG.y0+68)+'" text-anchor="middle" font-size="26" fill="var(--soft)">ความยาว L (m)</text><text transform="translate(28 '+((PG.y0+PG.y1)/2)+') rotate(-90)" text-anchor="middle" font-size="26" fill="var(--soft)">คาบ T (s)</text>';
+  if(fitOn){let d='';for(let L=0;L<=2.001;L+=0.02)d+=(L?'L':'M')+gx(L)+' '+gy(2*Math.PI*Math.sqrt(L/g));s+='<path d="'+d+'" fill="none" stroke="var(--red)" stroke-width="5" pathLength="1" stroke-dasharray="1" style="animation:kgx 1.2s ease forwards;stroke-dashoffset:1"/>'}
+  s+=pts.map(p=>'<circle cx="'+gx(p[0])+'" cy="'+gy(p[1])+'" r="11" fill="var(--blue)" class="tb" style="animation:popin .4s"/>').join('');
+  $('graphSvg').innerHTML=s}
+let pendT0=performance.now()/1000;
+anim.pend=t=>{const L=+$('pendL').value,T=2*Math.PI*Math.sqrt(L/g),th=0.32*Math.cos(2*Math.PI*(t-pendT0)/T);const len=L*200,px=200+len*Math.sin(th),py=30+len*Math.cos(th);
+  $('pendSvg').innerHTML='<rect x="120" y="14" width="160" height="16" rx="4" fill="var(--soft)"/><line x1="200" y1="30" x2="'+px+'" y2="'+py+'" stroke="var(--ink)" stroke-width="3"/><circle cx="'+px+'" cy="'+py+'" r="24" fill="var(--red)"/><path d="M200 30 v'+(len+30)+'" stroke="var(--line)" stroke-dasharray="6 8" stroke-width="2"/>'};
+$('pendL').oninput=()=>{$('pendLv').textContent=(+$('pendL').value).toFixed(1)+' m';pendT0=performance.now()/1000};$('pendLv').textContent='1.0 m';
+$('pMeas').onclick=()=>{const L=+$('pendL').value,T=2*Math.PI*Math.sqrt(L/g)*(1+(Math.random()-.5)*0.05);pts.push([L,T]);$('pMsg').textContent='T = '+T.toFixed(2)+' s ('+pts.length+' จุด)';drawGraph()};
+$('pFit').onclick=()=>{if(pts.length<3){$('pMsg').textContent='วัดอย่างน้อย 3 ความยาวก่อน';return}fitOn=true;$('pMsg').innerHTML='<b class="red">T ∝ √L</b> &nbsp;(T = 2π√(L/g))';drawGraph()};
+$('pClr').onclick=()=>{pts=[];fitOn=false;$('pMsg').textContent='';drawGraph()};
+drawGraph();
+
+/* ---------- 7 SI ---------- */
+const si=[['m','เมตร','ความยาว',1],['kg','กิโลกรัม','มวล',1],['s','วินาที','เวลา',1],['A','แอมแปร์','กระแสไฟฟ้า'],['K','เคลวิน','อุณหภูมิ'],['mol','โมล','ปริมาณสาร'],['cd','แคนเดลา','ความเข้มแสง']];
+$('siRow').innerHTML=si.map(u=>'<div style="border-radius:16px;padding:10px 12px;text-align:center;background:'+(u[3]?'var(--blue)':'var(--pale)')+';color:'+(u[3]?'#fff':'var(--ink)')+'"><div style="font:600 40px/1.1 STIX Two Text,serif">'+u[0]+'</div><div style="font-size:21px;opacity:.85">'+u[2]+'</div></div>').join('');
+anim.si=t=>{const p=(t%3)/2,f=Math.min(p,1);$('photon').setAttribute('transform','translate('+(f*400)+' 0)');$('lightT').textContent=(f*3.3356).toFixed(2);
+  $('csN').textContent=Math.floor(f*9192631770).toLocaleString('en-US')+(f>=1?' = 1 s':'')};
+
+/* ---------- 8 powers of ten ---------- */
+const Z=[
+ {n:'อะตอมไฮโดรเจน',s:1e-10,d:'<circle r=".5" fill="url(#gcloud)"/><circle r=".04" fill="#ff6b6b"/>'},
+ {n:'สาย DNA (ความกว้าง)',s:2e-9,d:'<g fill="none" stroke-width=".09"><path d="M-.5 -1.5 C.5 -1.1 .5 -.7 -.5 -.3 S.5 .5 -.5 .9 S.5 1.3 -.5 1.5" stroke="#8cc8ff"/><path d="M.5 -1.5 C-.5 -1.1 -.5 -.7 .5 -.3 S-.5 .5 .5 .9 S-.5 1.3 .5 1.5" stroke="#ff8f8f"/></g>'},
+ {n:'ไวรัสไข้หวัดใหญ่',s:1e-7,d:'<g stroke="#c7a2ff" stroke-width=".05">'+Array.from({length:16},(_,i)=>{const a=i/16*6.283;return'<line x1="'+(.36*Math.cos(a)).toFixed(3)+'" y1="'+(.36*Math.sin(a)).toFixed(3)+'" x2="'+(.5*Math.cos(a)).toFixed(3)+'" y2="'+(.5*Math.sin(a)).toFixed(3)+'"/>'}).join('')+'</g><circle r=".38" fill="#9b6ee0"/>'},
+ {n:'แบคทีเรีย E. coli',s:2e-6,d:'<path d="M-.5 0 q-.2 .1 -.35 .3 M.5 0 q.25 -.1 .4 .25" stroke="#7bd88f" stroke-width=".02" fill="none"/><rect x="-.5" y="-.17" width="1" height=".34" rx=".17" fill="#4caf6e"/>'},
+ {n:'เซลล์เม็ดเลือดแดง',s:8e-6,d:'<circle r=".5" fill="#d33"/><circle r=".22" fill="#f07070"/>'},
+ {n:'ความหนาเส้นผม',s:7e-5,d:'<circle r=".5" fill="#6b4a2b"/><circle r=".42" fill="none" stroke="#8a6a46" stroke-width=".03"/><circle r=".12" fill="#4a321c"/>'},
+ {n:'เม็ดทราย',s:5e-4,d:'<path d="M-.45 -.1 L-.2 -.45 L.3 -.4 L.5 0 L.3 .42 L-.2 .45 L-.5 .2Z" fill="#d9b26b"/>'},
+ {n:'เม็ดยาแคปซูล',s:2e-2,d:'<g transform="rotate(-30)"><rect x="-.5" y="-.18" width="1" height=".36" rx=".18" fill="#f3f3f3"/><path d="M0 -.18 H-.32 A.18 .18 0 0 0 -.32 .18 H0Z" fill="#3b82d6"/><rect x="-.5" y="-.18" width="1" height=".36" rx=".18" fill="none" stroke="#999" stroke-width=".01"/></g>'},
+ {n:'ความสูงของคน',s:1.7,d:'<circle cy="-.41" r=".09" fill="#e8c4a0"/><path d="M-.13 -.3 H.13 L.15 .05 L.08 .5 H.02 L0 .1 L-.02 .5 H-.08 L-.15 .05Z" fill="#3b82d6"/>'},
+ {n:'เส้นผ่านศูนย์กลางโลก',s:1.27e7,d:'<circle r=".5" fill="#2f6fbf"/><path d="M-.3 -.2 q.1 -.15 .25 -.05 t.1 .2 q-.2 .1 -.35 -.15Z M.1 .1 q.2 0 .25 .2 q-.15 .15 -.3 .05Z" fill="#4caf6e"/>'}];
+let zz=-4.6,zt=-4.6,zplay=false;
+function prefixLen(m){const P=[[1e3,'km'],[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-12,'pm']];if(m>=1e6)return fmt(m/1e3,0)+' km';for(const p of P)if(m>=p[0]*.999)return fmt(m/p[0],m/p[0]<10?1:0)+' '+p[1];return fmt(m/1e-12,0)+' pm'}
+function sciHTML(m){const e=Math.floor(Math.log10(m)+1e-9),c=m/10**e;return (Math.abs(c-1)<.05?'':c.toFixed(1)+' × ')+'10<sup>'+String(e).replace('-','−')+'</sup> m'}
+function drawZoom(){const W=10**zz;let s='<defs><radialGradient id="gcloud"><stop offset="0" stop-color="#8cc8ff" stop-opacity=".9"/><stop offset="1" stop-color="#8cc8ff" stop-opacity="0"/></radialGradient></defs>';let best=null,bd=99;
+  Z.forEach(o=>{const px=o.s/W*900;if(px<.8||px>9000)return;const op=px>900?clamp((2600-px)/1700,0,1):1;if(op<=0)return;
+    if(px<5){s+='<circle cx="450" cy="300" r="3" fill="#fff" opacity=".7"/>';return}
+    s+='<g transform="translate(450 300) scale('+px+')" opacity="'+op.toFixed(2)+'">'+o.d+'</g>';
+    const dd=Math.abs(Math.log10(px/420));if(dd<bd){bd=dd;best=o}});
+  $('zoomSvg').innerHTML=s;
+  $('zW').textContent=prefixLen(W);$('zE').innerHTML='≈ '+sciHTML(W);
+  if(best){$('zN').textContent=best.n;$('zS').innerHTML='ขนาด ≈ '+prefixLen(best.s)+' = '+sciHTML(best.s)}}
+anim.zoom=(t,dt)=>{if(zplay){zt=Math.min(7.6,zt+dt*1.1);if(zt>=7.6)zplay=false;$('zR').value=zt}if(Math.abs(zt-zz)>.002){zz+=(zt-zz)*Math.min(1,dt*5);drawZoom()}};
+$('zR').oninput=()=>{zplay=false;zt=+$('zR').value};
+function zStep(d){zplay=false;const cur0=zt-0.35;let target=null;const L=Z.map(o=>Math.log10(o.s));if(d>0){target=L.find(l=>l>cur0+.05)}else{target=[...L].reverse().find(l=>l<cur0-.05)}if(target!=null){zt=target+0.35;$('zR').value=zt}}
+$('zIn').onclick=()=>zStep(-1);$('zOut').onclick=()=>zStep(1);
+$('zPlay').onclick=()=>{if(zt>=7.5)zt=zz=-10.6;zplay=!zplay};
+drawZoom();
+
+/* ---------- 9 prefix ladder ---------- */
+const PFX=[['G','giga',9],['M','mega',6],['k','kilo',3],['','—',0],['c','centi',-2],['m','milli',-3],['µ','micro',-6],['n','nano',-9]];
+const pxPresets=[['2.5','m','g'],['500','µ','g'],['165','c','m'],['550','n','m'],['0.02','','m'],['3','M','Hz']];
+let pxVal='2.5',pxFrom='m',pxTo='',pxU='g',pxBusy=false,pxState=null,pxDone=null;
+function pxParse(v){const [a,b='']=v.split('.');return{d:(a+b),p:a.length}}
+function pxText(st){let d=st.d,p=st.p;while(p>1&&d[0]==='0'){d=d.slice(1);p--}let a=d.slice(0,p),b=d.slice(p);b=b.replace(/0+$/,'');return{a,b}}
+function pxRender(){const t=pxText(pxState);$('digits').innerHTML='<span>'+t.a+'</span>'+(t.b?'<span class="pt">.</span><span>'+t.b+'</span>':'')+'<span style="font-size:70px;margin-left:24px" class="'+(pxCur===pxFrom?'blue':'red')+'">'+pxCur+pxU+'</span>'}
+let pxCur='m';
+function pxReset(){pxState=pxParse(pxVal);pxCur=pxFrom;pxRender();$('pxNote').innerHTML='';drawLadder()}
+function drawLadder(){$('ladder').innerHTML=PFX.map(p=>'<button data-p="'+p[0]+'" class="'+(p[0]===pxFrom?'from':p[0]===pxTo?'to':'')+'"><b>'+p[0]+pxU+'</b><span>'+p[1]+'</span><span class="u">'+(p[2]?'10'+sup(p[2]):'1')+'</span></button>').join('')}
+$('ladder').onclick=e=>{const b=e.target.closest('button');if(!b||pxBusy)return;const p=b.dataset.p;if(pxDone!==null){pxFrom=pxTo;pxVal=pxDone;pxDone=null;pxTo=p===pxFrom?'':p;pxReset();return}if(p===pxFrom)return;pxTo=p;drawLadder()};
+$('ladder').addEventListener('contextmenu',e=>e.preventDefault());
+$('pxPre').innerHTML=pxPresets.map((p,i)=>'<button data-i="'+i+'" style="font-family:STIX Two Text,serif">'+p[0]+' '+p[1]+p[2]+'</button>').join('');
+$('pxPre').onclick=e=>{const b=e.target.closest('button');if(!b||pxBusy)return;const p=pxPresets[+b.dataset.i];pxVal=p[0];pxFrom=p[1];pxU=p[2];pxTo='';pxDone=null;pxReset()};
+$('pxGo').onclick=async()=>{if(pxBusy)return;if(pxTo===null||pxTo===pxFrom){return}
+  const ef=PFX.find(p=>p[0]===pxFrom)[2],et=PFX.find(p=>p[0]===pxTo)[2];let shift=ef-et;pxBusy=true;pxReset();
+  $('pxNote').innerHTML='1 '+pxFrom+pxU+' = 10'+sup(shift)+' '+pxTo+pxU+' → เลื่อนจุด'+(shift>0?'ไปขวา ':'ไปซ้าย ')+Math.abs(shift)+' ตำแหน่ง';
+  const dir=Math.sign(shift);for(let i=0;i<Math.abs(shift);i++){await new Promise(r=>setTimeout(r,330));const st=pxState;
+    if(dir>0){if(st.p>=st.d.length)st.d+='0';st.p++}else{if(st.p<=1)st.d='0'+st.d;else st.p--}pxRender()}
+  pxCur=pxTo;pxRender();pxDone=(()=>{const t=pxText(pxState);return t.a+(t.b?'.'+t.b:'')})();drawLadder();pxBusy=false};
+pxTo='';pxReset();
+
+/* ---------- 10 unit builder ---------- */
+const ue={kg:0,m:0,s:0};
+const known=[['ความเร็ว','m/s',{m:1,s:-1}],['ความเร่ง','m/s²',{m:1,s:-2}],['แรง','นิวตัน (N)',{kg:1,m:1,s:-2}],['ความดัน','พาสคัล (Pa)',{kg:1,m:-1,s:-2}],['พลังงาน','จูล (J)',{kg:1,m:2,s:-2}],['กำลัง','วัตต์ (W)',{kg:1,m:2,s:-3}],['ปริมาตร','m³',{m:3}],['ความหนาแน่น','kg/m³',{kg:1,m:-3}],['ความถี่','เฮิรตซ์ (Hz)',{s:-1}]];
+$('ub').innerHTML=['kg','m','s'].map(u=>'<span>'+u+'</span><button data-u="'+u+'" data-d="-1">−</button><span class="e" id="ue_'+u+'">0</span><button data-u="'+u+'" data-d="1">+</button>').join('');
+$('ubKnown').innerHTML=known.map((k,i)=>'<span class="kn" id="kn'+i+'">'+k[0]+'<br><b class="u" style="font-size:28px">'+k[1]+'</b></span>').join('');
+function drawUB(){['kg','m','s'].forEach(u=>$('ue_'+u).textContent=String(ue[u]).replace('-','−'));$('ubOut').textContent=dimStr(ue);let hit=null;known.forEach((k,i)=>{const h=same(ue,k[2]);$('kn'+i).classList.toggle('hit',h);if(h)hit=k});
+  $('ubName').innerHTML=hit?'<span style="display:inline-block;animation:popin .5s">'+hit[0]+' · '+hit[1]+'</span>':''}
+$('ub').onclick=e=>{const b=e.target.closest('button');if(!b)return;ue[b.dataset.u]=clamp(ue[b.dataset.u]+ +b.dataset.d,-3,3);drawUB()};
+$('ubClr').onclick=()=>{ue.kg=ue.m=ue.s=0;drawUB()};drawUB();
+
+/* ---------- 11 & 12 balance ---------- */
+function makeBal(svg){let a=0,target=0,L='',R='',shake=false;
+  function draw(){const cx=450,cy=150,len=320,ca=Math.cos(a),sa=Math.sin(a);const lx=cx-len*ca,ly=cy-len*sa,rx_=cx+len*ca,ry=cy+len*sa;
+    const pan=(x,y,t,c)=>'<line x1="'+x+'" y1="'+y+'" x2="'+(x-90)+'" y2="'+(y+150)+'" stroke="var(--soft)" stroke-width="3"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+90)+'" y2="'+(y+150)+'" stroke="var(--soft)" stroke-width="3"/><path d="M'+(x-120)+' '+(y+150)+' h240 q-20 40 -120 40 q-100 0 -120 -40z" fill="'+c+'" fill-opacity=".2" stroke="'+c+'" stroke-width="4"/><text x="'+x+'" y="'+(y+138)+'" text-anchor="middle" font-size="44" font-family="STIX Two Text,serif" fill="var(--ink)">'+t+'</text>';
+    let s='<path d="M450 160 L380 500 H520Z" fill="var(--pale)" stroke="var(--soft)" stroke-width="3"/><rect x="330" y="490" width="240" height="20" rx="8" fill="var(--soft)"/>';
+    s+='<line x1="'+lx+'" y1="'+ly+'" x2="'+rx_+'" y2="'+ry+'" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/><circle cx="450" cy="150" r="14" fill="var(--ink)"/>';
+    s+=pan(lx,ly,L,'var(--blue)')+pan(rx_,ry,R,'var(--red)');
+    const ok=Math.abs(target)<.001&&L;s+=L?'<text x="450" y="60" text-anchor="middle" font-size="48" font-weight="600" fill="'+(ok?'var(--ok)':'var(--red)')+'">'+(ok?'สมดุล ✓':'ไม่สมดุล ✗')+'</text>':'';
+    svg.innerHTML=s}
+  return{set(l,r,t){L=l;R=r;target=t;draw()},tick(dt){if(Math.abs(a-target)>.0005){a+=(target-a)*Math.min(1,dt*6);draw()}},draw}}
+const bal=makeBal($('balSvg'));
+const eqs=[['<span class="m">x</span> = <span class="m">vt</span>',{m:1},{m:1}],['<span class="m">v</span> = <span class="m">at</span>²',{m:1,s:-1},{m:1}],['<span class="m">x</span> = ½<span class="m">at</span>²',{m:1},{m:1}],['<span class="m">v</span>² = 2<span class="m">ax</span>',{m:2,s:-2},{m:2,s:-2}],['<span class="m">x</span> = <span class="m">v</span>/<span class="m">t</span>',{m:1},{m:1,s:-2}],['<span class="m">t</span> = √(2<span class="m">x</span>/<span class="m">a</span>)',{s:1},{s:1}],['<span class="m">v</span> = <span class="m">x</span> + <span class="m">at</span>',{m:1,s:-1},null],['<span class="m">s</span> = ½(<span class="m">v</span>+<span class="m">u</span>)<span class="m">t</span>',{m:1},{m:1}]];
+$('balList').innerHTML=eqs.map((q,i)=>'<button data-i="'+i+'" class="eq" style="font-size:36px;text-align:left;min-height:62px">'+q[0]+'</button>').join('');
+$('balList').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('balList').children].forEach(x=>x.classList.toggle('on',x===b));const q=eqs[+b.dataset.i];
+  if(!q[2]){bal.set(dimStr(q[1]),'m + m/s ?',0.22)}else bal.set(dimStr(q[1]),dimStr(q[2]),same(q[1],q[2])?0:(Object.values(q[1]).reduce((a,b)=>a+b,0)>Object.values(q[2]).reduce((a,b)=>a+b,0)?-0.22:0.22))};
+bal.set('','',0);anim.balance=(t,dt)=>bal.tick(dt);
+const bal2=makeBal($('pqSvg'));let P=0,Q=0;
+function drawPQ(){$('pV').textContent=String(P).replace('-','−');$('qV').textContent=String(Q).replace('-','−');const R={m:P+Q,s:-Q},Lf={m:1,s:-2};const ok=same(Lf,R);
+  bal2.set('m·s⁻²',dimStr(R),ok?0:clamp(((P+Q)-1+(2-Q))*0.08,-.25,.25)||0.12);
+  $('pqRes').innerHTML=ok?'<p class="big" style="animation:popin .5s"><span class="m">a</span> = <span class="m">k</span> <span class="frac"><span><span class="m">v</span>²</span><span><span class="m">r</span></span></span></p><p class="cap">ความเร่งสู่ศูนย์กลาง (บทที่ 2–3)</p>':'<p class="cap">ขวา: m'+sup(P)+' × (m/s)'+sup(Q)+'</p><p class="eq">= '+dimStr(R)+'</p><p class="cap">ปรับ p และ q ให้ตาชั่งสมดุล</p>'}
+[['pM','p',-1],['pP','p',1],['qM','q',-1],['qP','q',1]].forEach(([id,w,d])=>$(id).onclick=()=>{if(w==='p')P=clamp(P+d,-3,3);else Q=clamp(Q+d,-3,3);drawPQ()});
+drawPQ();anim.findpq=(t,dt)=>bal2.tick(dt);
+
+/* ---------- 13 conversion chain ---------- */
+const u_=(x)=>'<span class="un" data-u="'+x+'">'+x+'</span>';
+const F_=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const chains=[
+ {n:'72 km/h → m/s',start:'72 '+F_(u_('km'),u_('h')),f:[[F_('1000 m','1 '+u_('km')),['km']],[F_('1 '+u_('h'),'3600 s'),['h']]],res:'= <b class="red">20 m/s</b>'},
+ {n:'1 ปี → s',start:'1 '+u_('ปี'),f:[[F_('365 '+u_('วัน'),'1 '+u_('ปี')),['ปี']],[F_('24 '+u_('h'),'1 '+u_('วัน')),['วัน']],[F_('60 '+u_('min'),'1 '+u_('h')),['h']],[F_('60 s','1 '+u_('min')),['min']]],res:'= <b class="red">3.15 × 10⁷ s</b>'},
+ {n:'1 cm → nm',start:'1 '+u_('cm'),f:[[F_('10⁻² '+u_('m'),'1 '+u_('cm')),['cm']],[F_('1 nm','10⁻⁹ '+u_('m')),['m']]],res:'= <b class="red">10⁷ nm</b>'},
+ {n:'120 mmHg → kPa',start:'120 '+u_('mmHg'),f:[[F_('0.133 kPa','1 '+u_('mmHg')),['mmHg']]],res:'≈ <b class="red">16 kPa</b>'}];
+let ch=0,chI=0,chTimer=null;
+$('chBtns').innerHTML=chains.map((c,i)=>'<button data-i="'+i+'" class="'+(i?'':'on')+'" style="font-family:STIX Two Text,serif">'+c.n+'</button>').join('');
+function chReset(){clearTimeout(chTimer);chI=0;$('chainBox').innerHTML='<span class="fc">'+chains[ch].start+'</span>'}
+function chStep(){const c=chains[ch];if(chI<c.f.length){const [h,cut]=c.f[chI];$('chainBox').insertAdjacentHTML('beforeend','<span class="fc">×</span><span class="fc">'+h+'</span>');chI++;setTimeout(()=>cut.forEach(u=>$('chainBox').querySelectorAll('[data-u="'+u+'"]').forEach(x=>x.classList.add('cut'))),450);return true}
+  if(chI===c.f.length){$('chainBox').insertAdjacentHTML('beforeend','<span class="fc">'+c.res+'</span>');chI++;return true}return false}
+function chPlay(){chReset();const tick=()=>{if(chStep())chTimer=setTimeout(tick,1100)};chTimer=setTimeout(tick,500)}
+$('chBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;ch=+b.dataset.i;[...$('chBtns').children].forEach(x=>x.classList.toggle('on',x===b));chReset()};
+$('chPlay').onclick=chPlay;$('chStep').onclick=()=>{clearTimeout(chTimer);if(!chStep())chReset()};
+chReset();
+
+/* ---------- 14 drill ---------- */
+const rnd=(a,b,s)=>Math.round((a+Math.random()*(b-a))/s)*s;
+const X=s=>'<span class="un cut">'+s+'</span>';
+const cats=[
+ ['mg → g',()=>{const v=rnd(50,2000,50);return['ยา '+v+' mg = ? g',v+' '+X('mg')+' × '+F_('1 g','1000 '+X('mg'))+' = <b class="red">'+fmt(v/1000,3)+' g</b>']}],
+ ['µg → mg',()=>{const v=rnd(25,1000,25);return[v+' µg = ? mg',v+' '+X('µg')+' × '+F_('1 mg','1000 '+X('µg'))+' = <b class="red">'+fmt(v/1000,3)+' mg</b>']}],
+ ['mL → L',()=>{const v=rnd(100,3000,50);return['สารน้ำ '+v+' mL = ? L',v+' '+X('mL')+' × '+F_('1 L','1000 '+X('mL'))+' = <b class="red">'+fmt(v/1000,3)+' L</b>']}],
+ ['lb → kg',()=>{const v=rnd(20,250,5);return['น้ำหนัก '+v+' lb = ? kg',v+' '+X('lb')+' × '+F_('1 kg','2.2 '+X('lb'))+' ≈ <b class="red">'+fmt(v/2.2,1)+' kg</b>']}],
+ ['°F → °C',()=>{const v=Math.round(rnd(95,105,0.2)*10)/10;return['ไข้ '+v+' °F = ? °C','('+v+' − 32) × 5/9 ≈ <b class="red">'+fmt((v-32)*5/9,1)+' °C</b>']}],
+ ['mmHg → kPa',()=>{const v=rnd(80,180,10);return['ความดัน '+v+' mmHg = ? kPa',v+' '+X('mmHg')+' × '+F_('0.133 kPa','1 '+X('mmHg'))+' ≈ <b class="red">'+fmt(v*0.1333,1)+' kPa</b>']}],
+ ['km/h → m/s',()=>{const v=rnd(18,144,18);return[v+' km/h = ? m/s',v+' '+F_(X('km'),X('h'))+' × '+F_('1000 m','1 '+X('km'))+' × '+F_('1 '+X('h'),'3600 s')+' = <b class="red">'+fmt(v/3.6,1)+' m/s</b>']}]];
+let cat=0,ans='';
+$('drillCats').innerHTML=cats.map((c,i)=>'<button data-i="'+i+'" class="'+(i?'':'on')+'">'+c[0]+'</button>').join('');
+function newQ(){const q=cats[cat][1]();$('drillQ').innerHTML=q[0];ans=q[1];$('drillS').innerHTML='';$('drillNote').textContent=cat===3?'1 kg ≈ 2.2 lb':cat===5?'1 mmHg ≈ 0.133 kPa':''}
+$('drillCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.i;[...$('drillCats').children].forEach(x=>x.classList.toggle('on',x===b));newQ()};
+$('drillNew').onclick=newQ;$('drillAns').onclick=()=>{$('drillS').innerHTML='<span style="display:inline-block;animation:popin .4s">'+ans+'</span>'};newQ();
+
+/* ---------- 15 walk ---------- */
+const WU=60,WX=150,WY=500;const wp=[{x:3,y:0},{x:3,y:4}];let wprog=-1,wdone=false;
+const WP=(x,y)=>[WX+x*WU,WY-y*WU];
+function wLen(){let l=0,p={x:0,y:0};wp.forEach(q=>{l+=Math.hypot(q.x-p.x,q.y-p.y);p=q});return l}
+function wPos(d){let p={x:0,y:0};for(const q of wp){const L=Math.hypot(q.x-p.x,q.y-p.y);if(d<=L)return{x:p.x+(q.x-p.x)*d/(L||1),y:p.y+(q.y-p.y)*d/(L||1)};d-=L;p=q}return p}
+function drawWalk(){const tot=wLen(),d=wprog<0?tot:clamp(wprog,0,tot),pos=wPos(d);let s=grid(900,600,WX,WY,WU);
+  let path='M'+WP(0,0).join(' ');wp.forEach(q=>path+=' L'+WP(q.x,q.y).join(' '));
+  s+='<path d="'+path+'" fill="none" stroke="var(--blue)" stroke-width="6" stroke-dasharray="14 10" opacity=".55"/>';
+  // travelled
+  let tp='M'+WP(0,0).join(' '),acc=0,p0={x:0,y:0};for(const q of wp){const L=Math.hypot(q.x-p0.x,q.y-p0.y);if(acc+L<=d){tp+=' L'+WP(q.x,q.y).join(' ');acc+=L;p0=q}else{tp+=' L'+WP(pos.x,pos.y).join(' ');break}}
+  s+='<path d="'+tp+'" fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+  const O=WP(0,0),C=WP(pos.x,pos.y);s+=arrow(O[0],O[1],C[0],C[1],'var(--red)',9);
+  s+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="10" fill="var(--ink)"/>'+lbl(O[0]-60,O[1]+44,'เริ่ม','var(--soft)',28);
+  s+='<circle cx="'+C[0]+'" cy="'+C[1]+'" r="20" fill="var(--blue)" stroke="var(--bg)" stroke-width="4"/>';
+  wp.forEach((q,i)=>{const P2=WP(q.x,q.y);s+=handle(P2[0],P2[1],'var(--blue)','w'+i)});
+  $('walkSvg').innerHTML=s;$('wD').textContent=f1(d)+' m';const dm=Math.hypot(pos.x,pos.y);$('wS').textContent=f1(dm)+' m';$('wA').textContent=dm>.05?'ทิศ '+f0(ang(pos.x,pos.y))+'° จากทิศตะวันออก':'กลับมาที่เดิม: การกระจัด = 0'}
+dragger($('walkSvg'),(h,p)=>{const i=+h.slice(1);wp[i]={x:clamp(snap((p.x-WX)/WU),-2,12),y:clamp(snap((WY-p.y)/WU),-1,8)};wprog=-1;drawWalk()});
+$('wPlay').onclick=()=>{wprog=0};
+anim.walk=(t,dt)=>{if(wprog>=0){wprog+=dt*2;drawWalk();if(wprog>=wLen())wprog=-1}};
+drawWalk();
+
+/* ---------- 16 sort bins ---------- */
+const qty=[['มวล',0],['ความเร็ว',1],['เวลา',0],['แรง',1],['อุณหภูมิ',0],['การกระจัด',1],['ระยะทาง',0],['น้ำหนัก',1],['พลังงาน',0],['ความเร่ง',1],['ปริมาตร',0],['อัตราเร็ว',0],['ความดัน',0],['ชีพจร',0]];
+function sortReset(){$('pool').innerHTML=qty.map((q,i)=>'<button class="chip" data-i="'+i+'">'+q[0]+'</button>').join('');document.querySelectorAll('#binS .chip,#binV .chip').forEach(c=>c.remove())}
+$('pool').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const q=qty[+b.dataset.i];const r0=b.getBoundingClientRect();const bin=q[1]?$('binV'):$('binS');bin.appendChild(b);b.classList.add(q[1]?'v':'s');
+  const r1=b.getBoundingClientRect();b.animate([{transform:'translate('+((r0.left-r1.left)/K)+'px,'+((r0.top-r1.top)/K)+'px)'},{transform:'none'}],{duration:550,easing:'cubic-bezier(.2,.8,.2,1)'})};
+$('sortReset').onclick=sortReset;sortReset();
+
+/* ---------- 17 vector addition ---------- */
+const A={x:6,y:2},B={x:2,y:4};let tailT=1,tailTarget=1,swap=false;
+const AX=150,AY=520;const P_=(x,y)=>[AX+x*U,AY-y*U];
+function drawAdd(){const C1='var(--blue)',C2='var(--red)',CR='var(--ink)';let s=grid(880,620,AX,AY);const O=P_(0,0),R={x:A.x+B.x,y:A.y+B.y},Rp=P_(R.x,R.y);
+  const first=swap?B:A,second=swap?A:B,c1=swap?C2:C1,c2=swap?C1:C2,n1=swap?'B':'A',n2=swap?'A':'B';
+  const p1=P_(first.x,first.y),tl=P_(first.x*tailT,first.y*tailT),hd=P_(first.x*tailT+second.x,first.y*tailT+second.y);
+  if(tailT<.02){const sp=P_(second.x,second.y);s+=arrow(p1[0],p1[1],Rp[0],Rp[1],c2,5,'10 10',.45)+arrow(sp[0],sp[1],Rp[0],Rp[1],c1,5,'10 10',.45)}
+  if(tailT>.98)s+=arrow(O[0],O[1],Rp[0],Rp[1],CR,9);else if(tailT<.02)s+=arrow(O[0],O[1],Rp[0],Rp[1],CR,9);
+  s+=arrow(O[0],O[1],p1[0],p1[1],c1,8)+arrow(tl[0],tl[1],hd[0],hd[1],c2,8);
+  s+=lbl((O[0]+p1[0])/2+12,(O[1]+p1[1])/2+42,n1,c1)+lbl((tl[0]+hd[0])/2+16,(tl[1]+hd[1])/2,n2,c2);
+  if(tailT>.98||tailT<.02)s+=lbl((O[0]+Rp[0])/2-70,(O[1]+Rp[1])/2-14,'R','var(--ink)');
+  if(!swap){s+=handle(p1[0],p1[1],C1,'A')+handle(hd[0],hd[1],C2,'B')}
+  s+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="8" fill="var(--ink)"/>';$('addSvg').innerHTML=s;
+  const row=(n,c,v)=>'<div><b style="color:'+c+'">'+n+'</b> = ('+f1(v.x)+', '+f1(v.y)+')<br><span class="k">ขนาด</span> '+f1(mag(v.x,v.y))+' <span class="k">มุม</span> '+f0(ang(v.x,v.y))+'°</div>';
+  $('addRead').innerHTML=row('A','var(--blue)',A)+row('B','var(--red)',B)+'<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">'+row('R','var(--ink)',R)+'<p class="k" style="margin-top:10px">|A| + |B| = '+f1(mag(A.x,A.y)+mag(B.x,B.y))+'</p>'}
+dragger($('addSvg'),(h,p)=>{const x=clamp(snap((p.x-AX)/U),-2.5,14),y=clamp(snap((AY-p.y)/U),-2,10);if(h==='A'){A.x=x;A.y=y}else{B.x=x-A.x*tailT;B.y=y-A.y*tailT}drawAdd()});
+anim.vadd=(t,dt)=>{if(Math.abs(tailT-tailTarget)>.001){tailT+=(tailTarget-tailT)*Math.min(1,dt*5);if(Math.abs(tailT-tailTarget)<.004)tailT=tailTarget;drawAdd()}};
+$('mTH').onclick=()=>{tailTarget=1;$('mTH').classList.add('on');$('mPG').classList.remove('on')};
+$('mPG').onclick=()=>{swap=false;$('mSW').classList.remove('on');$('mSW').textContent='สลับ: B + A';tailTarget=0;$('mPG').classList.add('on');$('mTH').classList.remove('on');drawAdd()};
+$('mSW').onclick=()=>{tailTarget=1;tailT=0;$('mTH').classList.add('on');$('mPG').classList.remove('on');swap=!swap;$('mSW').classList.toggle('on',swap);$('mSW').textContent=swap?'กลับเป็น A + B':'สลับ: B + A';drawAdd()};
 drawAdd();
 
-/* ---------- scalar multiple ---------- */
-const MA={x:3,y:1.5},MX=440,MY=300;
-function drawMul(){const k=+$('kR').value;$('kVal').textContent=String(k).replace('-','−');
-  let s=grid(880,600,MX,MY);
-  s+=arrow(MX,MY,MX+k*MA.x*U,MY-k*MA.y*U,'var(--red)',10);
-  s+=arrow(MX,MY,MX+MA.x*U,MY-MA.y*U,'var(--blue)',6,null,.55);
-  s+=lbl(MX+MA.x*U*.5-10,MY-MA.y*U*.5-26,'A','var(--blue)');
-  const tx=MX+k*MA.x*U,ty=MY-k*MA.y*U;s+=lbl(tx+(k>=0?14:-110),ty+(k>=0?-14:44),(k===1?'':String(k).replace('-','−'))+'A','var(--red)');
-  s+='<circle cx="'+MX+'" cy="'+MY+'" r="8" fill="var(--ink)"/>';
-  $('mulSvg').innerHTML=s}
-$('kR').oninput=drawMul;drawMul();
+/* ---------- 18 scalar multiple ---------- */
+const MA={x:3,y:1.5},MXo=440,MYo=290;let kPlay=false,kT=0;
+function drawMul(){const k=+$('kR').value;$('kVal').textContent=k.toFixed(1).replace('-','−');let s=grid(880,580,MXo,MYo);
+  s+=arrow(MXo,MYo,MXo+k*MA.x*U,MYo-k*MA.y*U,'var(--red)',10)+arrow(MXo,MYo,MXo+MA.x*U,MYo-MA.y*U,'var(--blue)',6,null,.5);
+  s+=lbl(MXo+MA.x*U*.45-10,MYo-MA.y*U*.45-28,'A','var(--blue)');const tx=MXo+k*MA.x*U,ty=MYo-k*MA.y*U;
+  s+=lbl(tx+(k>=0?14:-120),ty+(k>=0?-14:46),(Math.abs(k-1)<.01?'':k.toFixed(1).replace('-','−'))+'A','var(--red)')+'<circle cx="'+MXo+'" cy="'+MYo+'" r="8" fill="var(--ink)"/>';
+  $('mulSvg').innerHTML=s;$('kTxt').textContent=k<0?'k < 0: กลับทิศ':k===0?'k = 0: เวกเตอร์ศูนย์':k<1?'0 < k < 1: สั้นลง ทิศเดิม':k===1?'k = 1: เท่าเดิม':'k > 1: ยาวขึ้น ทิศเดิม'}
+$('kR').oninput=()=>{kPlay=false;drawMul()};
+$('kPlay').onclick=()=>{kPlay=true;kT=0};
+anim.vmul=(t,dt)=>{if(kPlay){kT+=dt;const k=Math.round((-2+kT*1.2)*10)/10;if(k>3){kPlay=false;return}$('kR').value=k;drawMul()}};
+drawMul();
 
-/* ---------- components ---------- */
+/* ---------- 19 components ---------- */
 const CA={x:7,y:4},CX=110,CY=520;
-function drawComp(){
-  let s=grid(860,640,CX,CY);const tx=CX+CA.x*U,ty=CY-CA.y*U;
-  s+=arrow(CX,CY,tx,CY,'var(--blue)',7,'14 10');s+=arrow(tx,CY,tx,ty,'var(--red)',7,'14 10');
-  s+=arrow(CX,CY,tx,ty,'var(--ink)',9);
-  s+=arrow(CX,CY,CX+U,CY,'var(--ok)',6)+arrow(CX,CY,CX,CY-U,'var(--ok)',6);
-  s+=lbl(CX+U-8,CY+44,'î','var(--ok)')+lbl(CX-40,CY-U+10,'ĵ','var(--ok)');
-  s+=lbl((CX+tx)/2,CY+(CA.y>=0?48:-20),'A<tspan font-size="24" dy="8">x</tspan>','var(--blue)');
-  s+=lbl(tx+(CA.x>=0?14:-80),(CY+ty)/2+12,'A<tspan font-size="24" dy="8">y</tspan>','var(--red)');
-  s+=lbl((CX+tx)/2-50,(CY+ty)/2-14,'A','var(--ink)');
-  if(Math.abs(CA.x)>0.4){const a=Math.atan2(CA.y,CA.x),rr=70;s+='<path d="M'+(CX+rr)+' '+CY+' A'+rr+' '+rr+' 0 0 '+(CA.y>=0?0:1)+' '+(CX+rr*Math.cos(a))+' '+(CY-rr*Math.sin(a))+'" fill="none" stroke="var(--soft)" stroke-width="3"/><text x="'+(CX+rr+12)+'" y="'+(CY-(CA.y>=0?12:-34))+'" font-size="30" fill="var(--soft)" font-family="STIX Two Text,serif" font-style="italic">θ</text>'}
-  s+=handle(tx,ty,'var(--ink)','C');
-  $('compSvg').innerHTML=s;
-  const M=mag(CA.x,CA.y),th=ang(CA.x,CA.y);
-  $('compRead').innerHTML='<p class="k">ลากหัวลูกศร A</p>'+
-   '<p><b class="blue">A<sub>x</sub></b> = A cos θ = '+f1(CA.x)+'</p>'+
-   '<p><b class="red">A<sub>y</sub></b> = A sin θ = '+f1(CA.y)+'</p>'+
-   '<p><b>A</b> = '+f1(CA.x)+' <b class="ok">î</b> + '+f1(CA.y)+' <b class="ok">ĵ</b></p>'+
-   '<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">'+
-   '<p>|A| = √(A<sub>x</sub>² + A<sub>y</sub>²) = <b>'+f1(M)+'</b></p>'+
-   '<p>θ = tan<sup>−1</sup>(A<sub>y</sub>/A<sub>x</sub>) = <b>'+f0(th)+'°</b></p>'+
-   '<p class="k">î, ĵ = เวกเตอร์หนึ่งหน่วย (unit vector) ตามแกน x และ y</p>'}
-dragger($('compSvg'),(h,p)=>{CA.x=Math.max(-2,Math.min(14,snap((p.x-CX)/U)));CA.y=Math.max(-2,Math.min(10,snap((CY-p.y)/U)));drawComp()});
-drawComp();
+function drawComp(){let s=grid(860,620,CX,CY);const tx=CX+CA.x*U,ty=CY-CA.y*U;
+  s+=arrow(CX,CY,tx,CY,'var(--blue)',7,'14 10')+arrow(tx,CY,tx,ty,'var(--red)',7,'14 10')+arrow(CX,CY,tx,ty,'var(--ink)',9);
+  s+=arrow(CX,CY,CX+U,CY,'var(--ok)',6)+arrow(CX,CY,CX,CY-U,'var(--ok)',6)+lbl(CX+U-8,CY+44,'î','var(--ok)')+lbl(CX-40,CY-U+10,'ĵ','var(--ok)');
+  s+=lbl((CX+tx)/2,CY+(CA.y>=0?48:-20),'A<tspan font-size="24" dy="8">x</tspan>','var(--blue)')+lbl(tx+(CA.x>=0?14:-80),(CY+ty)/2+12,'A<tspan font-size="24" dy="8">y</tspan>','var(--red)')+lbl((CX+tx)/2-50,(CY+ty)/2-14,'A','var(--ink)');
+  if(Math.abs(CA.x)>.4){const a=Math.atan2(CA.y,CA.x),rr=70;s+='<path d="M'+(CX+rr)+' '+CY+' A'+rr+' '+rr+' 0 0 '+(CA.y>=0?0:1)+' '+(CX+rr*Math.cos(a))+' '+(CY-rr*Math.sin(a))+'" fill="none" stroke="var(--soft)" stroke-width="3"/>'}
+  s+=handle(tx,ty,'var(--ink)','C');$('compSvg').innerHTML=s;const M=mag(CA.x,CA.y),th=ang(CA.x,CA.y);
+  $('compRead').innerHTML='<p><b class="blue">A<sub>x</sub></b> = A cos θ = '+f1(CA.x)+'</p><p><b class="red">A<sub>y</sub></b> = A sin θ = '+f1(CA.y)+'</p><p><b>A</b> = '+f1(CA.x)+' <b class="ok">î</b> + '+f1(CA.y)+' <b class="ok">ĵ</b></p><hr style="border:0;border-top:1px solid var(--line);margin:6px 0;width:100%"><p>|A| = √(A<sub>x</sub>² + A<sub>y</sub>²) = <b>'+f1(M)+'</b></p><p>θ = tan<sup>−1</sup>(A<sub>y</sub>/A<sub>x</sub>) = <b>'+f0(th)+'°</b></p>'}
+dragger($('compSvg'),(h,p)=>{CA.x=clamp(snap((p.x-CX)/U),-2,14);CA.y=clamp(snap((CY-p.y)/U),-2,10);drawComp()});drawComp();
+
+/* ---------- 20 traction ---------- */
+function drawTrac(){const T=+$('tT').value,th=+$('tA').value*Math.PI/180;$('tTv').textContent=T+' N';$('tAv').textContent=$('tA').value+'°';
+  const ax=330,ay=290,k=4.2;let s='<rect x="20" y="255" width="300" height="70" rx="35" fill="#f2c9a7"/><path d="M300 255 q50 5 40 35 q-5 30 -40 35z" fill="#e8b88f"/><rect x="0" y="330" width="360" height="22" rx="6" fill="var(--line)"/>';
+  const e1=[ax+Math.cos(th)*560,ay-Math.sin(th)*560],e2=[ax+Math.cos(th)*560,ay+Math.sin(th)*560];
+  s+='<line x1="'+ax+'" y1="'+ay+'" x2="'+e1[0]+'" y2="'+e1[1]+'" stroke="var(--soft)" stroke-width="3"/><line x1="'+ax+'" y1="'+ay+'" x2="'+e2[0]+'" y2="'+e2[1]+'" stroke="var(--soft)" stroke-width="3"/>';
+  const f1p=[ax+Math.cos(th)*T*k,ay-Math.sin(th)*T*k],f2p=[ax+Math.cos(th)*T*k,ay+Math.sin(th)*T*k],R=2*T*Math.cos(th);
+  s+=arrow(f1p[0],f1p[1],f1p[0],ay,'var(--blue)',4,'8 8',.6)+arrow(f2p[0],f2p[1],f2p[0],ay,'var(--red)',4,'8 8',.6);
+  s+=arrow(ax,ay,f1p[0],f1p[1],'var(--blue)',8)+arrow(ax,ay,f2p[0],f2p[1],'var(--red)',8)+arrow(ax,ay,ax+R*k,ay,'var(--ink)',11);
+  s+=lbl(f1p[0]-30,f1p[1]-16,'F₁','var(--blue)',34)+lbl(f2p[0]-30,f2p[1]+44,'F₂','var(--red)',34)+lbl(ax+R*k-40,ay-22,'R','var(--ink)',36)+'<circle cx="'+ax+'" cy="'+ay+'" r="12" fill="var(--ink)"/>';
+  $('tracSvg').innerHTML=s;$('tRead').innerHTML='<p>R = 2<span class="m">T</span> cos θ</p><p>= 2 × '+T+' × cos '+$('tA').value+'°</p><p class="big red" style="font-size:52px">≈ '+f1(R)+' N</p><p class="k">แรงแนวตั้งหักล้างกัน</p>'}
+$('tT').oninput=drawTrac;$('tA').oninput=drawTrac;drawTrac();
+
+/* ---------- 21 vital signs monitor ---------- */
+const vit=[
+ {c:'bp',k:'ความดันโลหิต · sphygmomanometer',u:[['120/80','mmHg'],['16.0/10.7','kPa']]},
+ {c:'tp',k:'อุณหภูมิ · เทอร์โมมิเตอร์',u:[['37.0','°C'],['98.6','°F']]},
+ {c:'sp',k:'SpO₂ · pulse oximeter',u:[['98','%'],['0.98','ไม่มีหน่วย']]},
+ {c:'',k:'น้ำหนัก (มวล) · เครื่องชั่ง',u:[['60','kg'],['132','lb']]},
+ {c:'',k:'ส่วนสูง',u:[['165','cm'],['5 ft 5','in']]},
+ {c:'',k:'สารน้ำทางหลอดเลือด',u:[['125','mL/h'],['2.1','mL/min']]},
+ {c:'',k:'ความถ่วงจำเพาะปัสสาวะ',u:[['1.020','ไม่มีหน่วย'],['1.020','(อัตราส่วน)']]},
+ {c:'',k:'อัตราการหายใจ',u:[['16','ครั้ง/นาที'],['0.27','ครั้ง/s']]}];
+$('mon').insertAdjacentHTML('beforeend',vit.map((v,i)=>'<div class="t '+v.c+'" data-i="'+i+'" data-s="0"><span class="k">'+v.k+'</span><span class="v">'+v.u[0][0]+'<small>'+v.u[0][1]+'</small></span></div>').join(''));
+$('mon').onclick=e=>{const t=e.target.closest('.t[data-i]');if(!t)return;const v=vit[+t.dataset.i],s=1-+t.dataset.s;t.dataset.s=s;const el=t.querySelector('.v');el.style.opacity=0;setTimeout(()=>{el.innerHTML=v.u[s][0]+'<small>'+v.u[s][1]+'</small>';el.style.opacity=1},220)};
+const ecg2=makeEcg($('ecg2'),'#6be39b',null);anim.vitals=(t,dt)=>ecg2(dt);
+
+/* ---------- 22 dose ---------- */
+function drawDose(){const W=+$('dW').value,D=+$('dD').value,C=+$('dC').value,mg=W*D,mL=mg/C;
+  $('dWv').textContent=W+' kg';$('dDv').textContent=D+' mg/kg';$('dCv').textContent=C+' mg/mL';
+  $('dS1').innerHTML=W+' '+X('kg')+' × '+F_(D+' mg','1 '+X('kg'))+' = <b class="blue">'+fmt(mg,0)+' mg</b>';
+  $('dS2').innerHTML=fmt(mg,0)+' '+X('mg')+' × '+F_('1 mL',C+' '+X('mg'))+' = <b class="red">'+fmt(mL,1)+' mL</b>';
+  const cap=20,x0=120,x1=780,fill=Math.min(mL,cap)/cap*(x1-x0);let s='<rect x="'+x0+'" y="50" width="'+(x1-x0)+'" height="90" rx="10" fill="var(--pale)" stroke="var(--soft)" stroke-width="4"/>';
+  s+='<rect x="'+x0+'" y="54" width="'+fill+'" height="82" fill="#8cc8ff" style="transition:width .3s"/>';
+  for(let v=0;v<=cap;v+=1){const x=x0+v/cap*(x1-x0);s+='<line x1="'+x+'" y1="50" x2="'+x+'" y2="'+(v%5?72:86)+'" stroke="var(--soft)" stroke-width="2"/>';if(v%5===0)s+='<text x="'+x+'" y="176" text-anchor="middle" font-size="24" fill="var(--soft)">'+v+'</text>'}
+  s+='<rect x="'+(x0+fill)+'" y="58" width="14" height="74" fill="var(--ink)"/><rect x="'+(x0+fill+14)+'" y="88" width="'+(x1-x0-fill+60)+'" height="14" fill="var(--soft)"/><rect x="'+(x1+70+(0))+'" y="60" width="16" height="70" fill="var(--soft)" transform="translate('+(-(x1-x0-fill)*0)+' 0)"/>';
+  s+='<path d="M'+x0+' 85 H60 M60 95 H'+x0+'" stroke="var(--soft)" stroke-width="4"/><line x1="60" y1="90" x2="0" y2="90" stroke="var(--soft)" stroke-width="3"/>';
+  if(mL>cap)s+='<text x="450" y="30" text-anchor="middle" font-size="26" fill="var(--red)">เกิน 20 mL: ต้องแบ่งดูด หรือใช้กระบอกฉีดยาที่ใหญ่ขึ้น</text>';
+  $('syr').innerHTML=s}
+['dW','dD','dC'].forEach(i=>$(i).oninput=drawDose);drawDose();
+
+/* ---------- 23 drip ---------- */
+let rf=20,drops=[],dAcc=0;
+$('rF').innerHTML=[10,15,20,60].map(v=>'<button data-v="'+v+'" class="'+(v===20?'on':'')+'">'+v+'</button>').join('');
+$('rF').onclick=e=>{const b=e.target.closest('button');if(!b)return;rf=+b.dataset.v;[...$('rF').children].forEach(x=>x.classList.toggle('on',x===b));drawRate()};
+function rate(){return(+$('rV').value)*rf/((+$('rH').value)*60)}
+function drawRate(){const Vv=+$('rV').value,H=+$('rH').value,r=rate();$('rVv').textContent=Vv+' mL';$('rHv').textContent=H+' h';
+  $('rS1').innerHTML=H+' '+X('h')+' × '+F_('60 min','1 '+X('h'))+' = '+H*60+' min';
+  $('rS2').innerHTML=Vv+' '+X('mL')+' × '+F_(rf+' หยด','1 '+X('mL'))+' = '+fmt(Vv*rf,0)+' หยด';
+  $('rS3').innerHTML=F_(fmt(Vv*rf,0)+' หยด',H*60+' min')+' ≈ <b class="red">'+fmt(r,0)+' หยด/นาที</b>'}
+['rV','rH'].forEach(i=>$(i).oninput=drawRate);drawRate();
+anim.drip=(t,dt)=>{const r=rate()/60;dAcc+=dt*Math.min(r,6);while(dAcc>=1){dAcc-=1;drops.push(0)}drops=drops.map(y=>y+dt*260).filter(y=>y<120);
+  let s='<rect x="70" y="10" width="160" height="230" rx="30" fill="var(--pale)" stroke="var(--soft)" stroke-width="4"/><rect x="84" y="80" width="132" height="146" rx="18" fill="#8cc8ff" opacity=".55"/><text x="150" y="60" text-anchor="middle" font-size="28" fill="var(--soft)">'+$('rV').value+' mL</text>';
+  s+='<line x1="150" y1="240" x2="150" y2="290" stroke="var(--soft)" stroke-width="8"/><rect x="110" y="290" width="80" height="170" rx="20" fill="var(--pale)" stroke="var(--soft)" stroke-width="4"/><rect x="114" y="420" width="72" height="36" rx="12" fill="#8cc8ff" opacity=".6"/>';
+  s+=drops.map(y=>'<ellipse cx="150" cy="'+(302+y*2.4)+'" rx="9" ry="12" fill="var(--blue)"/>').join('');
+  s+='<line x1="150" y1="460" x2="150" y2="600" stroke="var(--soft)" stroke-width="8"/>'+(r>6?'<text x="150" y="530" text-anchor="middle" font-size="24" fill="var(--red)">เร็วมาก</text>':'');
+  $('dripSvg').innerHTML=s};
+
+
+/* ---------- 17b three vectors, any order ---------- */
+const OV={A:{x:4,y:1,c:'var(--blue)'},B:{x:1,y:3.5,c:'var(--red)'},C:{x:3,y:-1.5,c:'var(--ok)'}};
+const OX=110,OY=470,OU=70,OP=(x,y)=>[OX+x*OU,OY-y*OU];
+const ORDS=['ABC','BCA','CAB','CBA','BAC'];let ord='ABC',ordTw=null,ordSeen=new Set(['ABC']);
+const tails=o=>{let x=0,y=0;const t={};[...o].forEach(k=>{t[k]={x,y};x+=OV[k].x;y+=OV[k].y});return t};
+let ordT=tails('ABC');
+function drawOrd(){let s=grid(880,620,OX,OY,OU);
+  ordSeen.forEach(o=>{const t=tails(o);let d='M'+OP(0,0);[...o].forEach(k=>{d+=' L'+OP(t[k].x+OV[k].x,t[k].y+OV[k].y)});s+='<path d="'+d+'" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="6 8" opacity=".55"/>'});
+  const R={x:8,y:3},Rp=OP(R.x,R.y),O=OP(0,0);s+=arrow(O[0],O[1],Rp[0],Rp[1],'var(--ink)',10);
+  'ABC'.split('').forEach(k=>{const t=ordT[k],v=OV[k],a=OP(t.x,t.y),b=OP(t.x+v.x,t.y+v.y);s+=arrow(a[0],a[1],b[0],b[1],v.c,8);const L=Math.hypot(b[0]-a[0],b[1]-a[1]);s+=lbl((a[0]+b[0])/2+(b[1]-a[1])/L*34-12,(a[1]+b[1])/2-(b[0]-a[0])/L*34+12,k,v.c)});
+  s+=lbl(Rp[0]+16,Rp[1]+48,'R','var(--ink)')+'<circle cx="'+O[0]+'" cy="'+O[1]+'" r="8" fill="var(--ink)"/>';$('ordSvg').innerHTML=s;
+  const o=[...ord],xs=o.map(k=>f1(OV[k].x)).join(' + '),ys=o.map(k=>f1(OV[k].y)).join(' + ').replace('+ −','− ');
+  $('ordRead').innerHTML='<p class="big" style="font-size:48px">'+o.map(k=>'<b style="color:'+OV[k].c+'">'+k+'</b>').join(' + ')+'</p><p class="k" style="margin-top:12px">x: '+xs+' = <b>8.0</b></p><p class="k">y: '+ys+' = <b>3.0</b></p><hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><p><b>R</b> = (8.0, 3.0)</p><p>|R| = '+f1(mag(8,3))+' <span class="k">มุม</span> '+f0(ang(8,3))+'°</p><p class="k" style="margin-top:10px">ลองแล้ว '+ordSeen.size+' ลำดับ · R เท่าเดิมทุกครั้ง</p>'}
+function setOrd(o){const from=JSON.parse(JSON.stringify(ordT));ord=o;ordSeen.add(o);ordTw={from,to:tails(o),t0:performance.now()};[...$('ordBtns').children].forEach(b=>b.classList.toggle('on',b.dataset.o===o));drawOrd()}
+$('ordBtns').innerHTML=ORDS.map(o=>'<button data-o="'+o+'" class="'+(o==='ABC'?'on':'')+'" style="font-family:STIX Two Text,serif;font-size:30px">'+o.split('').join(' + ')+'</button>').join('');
+$('ordBtns').onclick=e=>{const b=e.target.closest('button');if(b)setOrd(b.dataset.o)};
+anim.vorder=()=>{if(!ordTw)return;const k=clamp((performance.now()-ordTw.t0)/800,0,1),e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+  'ABC'.split('').forEach(n=>{ordT[n]={x:ordTw.from[n].x+(ordTw.to[n].x-ordTw.from[n].x)*e,y:ordTw.from[n].y+(ordTw.to[n].y-ordTw.from[n].y)*e}});
+  if(k>=1)ordTw=null;drawOrd()};
+drawOrd();
+
+/* ---------- 18b subtraction ---------- */
+const SA={x:6,y:2},SB={x:2,y:4},SX=300,SY=360,SP=(x,y)=>[SX+x*U,SY-y*U];let sk=1,skT=1,st=0,stT=0;
+function drawSub(){let s=grid(880,620,SX,SY);const O=SP(0,0),pa=SP(SA.x,SA.y),pb=SP(SB.x,SB.y),D={x:SA.x-SB.x,y:SA.y-SB.y},pd=SP(D.x,D.y);
+  const tl=SP(SA.x*st,SA.y*st),hd=SP(SA.x*st+sk*SB.x,SA.y*st+sk*SB.y),done=sk<-.98&&st>.98;
+  if(done)s+=arrow(pb[0],pb[1],pa[0],pa[1],'var(--ink)',4,'8 10',.35);
+  if(sk<.98)s+=arrow(O[0],O[1],pb[0],pb[1],'var(--red)',5,'10 10',.45);
+  if(done)s+=arrow(O[0],O[1],pd[0],pd[1],'var(--ink)',10);
+  s+=arrow(O[0],O[1],pa[0],pa[1],'var(--blue)',8);
+  const sc=sk>0?'var(--red)':'#e76f51';s+=arrow(tl[0],tl[1],hd[0],hd[1],sc,8);
+  s+=lbl((O[0]+pa[0])/2+8,(O[1]+pa[1])/2+44,'A','var(--blue)');
+  const L=Math.max(1,Math.hypot(hd[0]-tl[0],hd[1]-tl[1]));s+=lbl((tl[0]+hd[0])/2-(hd[1]-tl[1])/L*40-14,(tl[1]+hd[1])/2+(hd[0]-tl[0])/L*40+12,sk>0?'B':'−B',sc);
+  if(sk<.98)s+=lbl(pb[0]+10,pb[1]-16,'B','var(--red)',30);
+  if(done)s+=lbl((O[0]+pd[0])/2-120,(O[1]+pd[1])/2+46,'A − B','var(--ink)');
+  s+=handle(pa[0],pa[1],'var(--blue)','A')+handle(pb[0],pb[1],'var(--red)','B')+'<circle cx="'+O[0]+'" cy="'+O[1]+'" r="8" fill="var(--ink)"/>';$('subSvg').innerHTML=s;
+  const v=(x,y)=>'('+f1(x)+', '+f1(y)+')';
+  $('subRead').innerHTML='<p><b class="blue">A</b> = '+v(SA.x,SA.y)+'</p><p><b class="red">B</b> = '+v(SB.x,SB.y)+'</p><p style="opacity:'+(skT<0?1:.25)+'"><b style="color:#e76f51">−B</b> = '+v(-SB.x,-SB.y)+'</p><hr style="border:0;border-top:1px solid var(--line);margin:8px 0"><div style="opacity:'+(done?1:.25)+'"><p><b>A − B</b> = A + (−B)</p><p>= '+v(D.x,D.y)+'</p><p><span class="k">ขนาด</span> '+f1(mag(D.x,D.y))+'</p></div>'}
+dragger($('subSvg'),(h,p)=>{const x=snap((p.x-SX)/U),y=snap((SY-p.y)/U);if(h==='A'){SA.x=clamp(x,0,9);SA.y=clamp(y,-1,4)}else{SB.x=clamp(x,-2,5);SB.y=clamp(y,-1,4)}drawSub()});
+$('subFlip').onclick=()=>{skT=skT>0?-1:1;if(skT>0)stT=0;$('subFlip').classList.toggle('on',skT<0)};
+$('subMove').onclick=()=>{if(skT>0)skT=-1;$('subFlip').classList.add('on');stT=1;$('subMove').classList.add('on')};
+$('subReset').onclick=()=>{skT=1;stT=0;SA.x=6;SA.y=2;SB.x=2;SB.y=4;$('subFlip').classList.remove('on');$('subMove').classList.remove('on');drawSub()};
+anim.vsub=(t,dt)=>{let ch=false;const ap=(v,T)=>{if(Math.abs(v-T)>.003){ch=true;v+=(T-v)*Math.min(1,dt*4.5);if(Math.abs(v-T)<.006)v=T}return v};
+  sk=ap(sk,skT);if(Math.abs(sk-skT)<.01||skT>0)st=ap(st,stT);if(ch)drawSub()};
+enter.vsub=()=>{sk=skT;st=stT;drawSub()};
+drawSub();
+
+/* ---------- 19b add forces by components ---------- */
+const VF1={x:40*Math.cos(Math.PI/6),y:20},VF2={x:-15,y:30*Math.sin(Math.PI*2/3)},VX=330,VY=530,VS=8,VP=(x,y)=>[VX+x*VS,VY-y*VS];let vcStep=0;
+function drawVc(){let s=grid(880,620,VX,VY,80);const O=VP(0,0),R={x:VF1.x+VF2.x,y:VF1.y+VF2.y},p1=VP(VF1.x,VF1.y),p2=VP(VF2.x,VF2.y),pr=VP(R.x,R.y);
+  const C1='var(--blue)',C2='var(--red)';
+  if(vcStep===1){[[VF1,C1],[VF2,C2]].forEach(([F,c])=>{const a=VP(F.x,0),b=VP(F.x,F.y);s+=arrow(O[0],O[1],a[0],a[1],c,6,'12 9')+arrow(a[0],a[1],b[0],b[1],c,6,'12 9')})}
+  if(vcStep>=2){const y1=VY+26,y2=VY+52,x1=VX-26,x2=VX-52,a=VP(VF1.x,0)[0],b=VP(R.x,0)[0],c=VP(0,VF1.y)[1],d=VP(0,R.y)[1];
+    s+=arrow(VX,y1,a,y1,C1,6)+arrow(a,y1,b,y1,C2,6)+arrow(VX,y2,b,y2,'var(--ink)',7);
+    s+=arrow(x1,VY,x1,c,C1,6)+arrow(x1,c,x1,d,C2,6)+arrow(x2,VY,x2,d,'var(--ink)',7);
+    s+=lbl(b+(R.x>=0?10:-62),y2+14,'F<tspan font-size="22" dy="8">x</tspan>','var(--ink)',32)+lbl(x2-60,d+10,'F<tspan font-size="22" dy="8">y</tspan>','var(--ink)',32)}
+  if(vcStep>=3){s+='<path d="M'+pr[0]+' '+VY+' L'+pr[0]+' '+pr[1]+' L'+VX+' '+pr[1]+'" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="8 8"/>'+arrow(O[0],O[1],pr[0],pr[1],'var(--ink)',11);
+    const a=Math.atan2(R.y,R.x),rr=64;s+='<path d="M'+(VX+rr)+' '+VY+' A'+rr+' '+rr+' 0 '+(a<0?'0 1':(a>Math.PI?'1 0':'0 0'))+' '+(VX+rr*Math.cos(a))+' '+(VY-rr*Math.sin(a))+'" fill="none" stroke="var(--ink)" stroke-width="3"/>'+lbl(VX+rr*Math.cos(a/2)+8,VY-rr*Math.sin(a/2)+4,'θ','var(--ink)',30)+lbl(pr[0]+14,pr[1]-10,'F','var(--ink)')}
+  s+=arrow(O[0],O[1],p1[0],p1[1],C1,8,null,vcStep>=3?.45:1)+arrow(O[0],O[1],p2[0],p2[1],C2,8,null,vcStep>=3?.45:1);
+  s+=lbl(p1[0]+30,p1[1]+48,'F₁',C1,34)+lbl(p2[0]-84,p2[1]+30,'F₂',C2,34)+handle(p1[0],p1[1],C1,'1')+handle(p2[0],p2[1],C2,'2')+'<circle cx="'+O[0]+'" cy="'+O[1]+'" r="8" fill="var(--ink)"/>';
+  $('vcSvg').innerHTML=s;
+  const M=F=>mag(F.x,F.y),A_=F=>ang(F.x,F.y),op=n=>'style="opacity:'+(vcStep>=n?1:.18)+'"',td='style="text-align:right;padding:2px 10px"';
+  const tdo='style="text-align:right;padding:2px 10px;opacity:'+(vcStep>=1?1:.18)+'"',row=(n,c,F)=>'<tr><td><b style="color:'+c+'">'+n+'</b></td><td '+td+'>'+f0(M(F))+' N</td><td '+td+'>'+f0(A_(F))+'°</td><td '+tdo+'>'+f1(F.x)+'</td><td '+tdo+'>'+f1(F.y)+'</td></tr>';
+  const th=A_(R),tq=Math.atan(R.y/R.x)*180/Math.PI;
+  $('vcRead').innerHTML='<table style="border-collapse:collapse;width:100%"><tr class="k"><td></td><td '+td+'>ขนาด</td><td '+td+'>มุม</td><td '+td+'>F cos θ</td><td '+td+'>F sin θ</td></tr>'+row('F₁',C1,VF1)+row('F₂',C2,VF2)+'<tr '+op(2)+' style="border-top:2px solid var(--ink)"><td><b>F</b></td><td></td><td></td><td '+td+'><b>'+f1(R.x)+'</b></td><td '+td+'><b>'+f1(R.y)+'</b></td></tr></table>'+
+   '<div '+op(3)+' style="margin-top:14px"><p>|F| = √('+f1(R.x)+'² + '+f1(R.y)+'²) = <b class="red">'+f1(M(R))+' N</b></p><p>θ = tan<sup>−1</sup>('+f1(R.y)+' / '+f1(R.x)+') = <b class="red">'+f0(th)+'°</b></p>'+(R.x<0?'<p class="k">Fx เป็นลบ: tan⁻¹ ให้ '+f0(tq)+'° ต้องบวก 180°</p>':'')+'</div>'+
+   '<p class="k" style="margin-top:10px">'+['1 ช่อง = 10 N','① แตกแต่ละแรงเป็น x และ y','② รวม x กับ x, y กับ y','③ หาขนาดและมุมของแรงลัพธ์'][vcStep]+'</p>'}
+dragger($('vcSvg'),(h,p)=>{const x=clamp(Math.round((p.x-VX)/VS),-40,65),y=clamp(Math.round((VY-p.y)/VS),-5,60);const F=h==='1'?VF1:VF2;F.x=x;F.y=y;drawVc()});
+$('vcNext').onclick=()=>{vcStep=Math.min(3,vcStep+1);drawVc()};
+$('vcReset').onclick=()=>{vcStep=0;VF1.x=40*Math.cos(Math.PI/6);VF1.y=20;VF2.x=-15;VF2.y=30*Math.sin(Math.PI*2/3);drawVc()};
+drawVc();
 
 /* ---------- start ---------- */
 window.deck={show,next,prev};
