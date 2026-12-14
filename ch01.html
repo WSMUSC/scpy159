@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -25,7 +25,7 @@
 --deep:#0b4f8a;--deepink:#f3f7fb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
+html,body{touch-action:manipulation;height:100%;margin:0}
 body{background:var(--frame);color:var(--ink);font:400 30px/1.45 Sarabun,"Thonburi","Leelawadee UI",Tahoma,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 #view{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1600px;height:1000px;background:var(--bg);transform-origin:0 0;touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden}
@@ -326,31 +326,6 @@ aside.note{display:none}
     </div>
   </div>
   <aside class="note">หน่วยที่ใช้มากที่สุดในวิชานี้คือ m, kg, s (ระบบ MKS) นิยามสมัยใหม่ใช้ค่าคงตัวธรรมชาติ จึงสร้างซ้ำได้ทุกห้องปฏิบัติการในโลก เดิมเมตรคือ 1/10,000,000 ของระยะเส้นศูนย์สูตรถึงขั้วโลก วินาทีคือ 1/86,400 ของวัน และกิโลกรัมคือก้อนแพลทินัม–อิริเดียมใกล้ปารีส ปัญหาคือก้อนต้นแบบมวลเปลี่ยนไปเล็กน้อยตามเวลา (ราว 50 µg ใน 100 ปี) และถ้าเสียหายก็ไม่มีอะไรแทน ปี 2019 จึงเปลี่ยนมากำหนดค่า h = 6.62607015 × 10⁻³⁴ J·s ให้ตายตัว อธิบายนักศึกษาที่ไม่รู้จัก h: ค่าคงตัวของพลังค์ (h) เป็นตัวเลขคงที่ของธรรมชาติ เหมือนอัตราเร็วแสง ไม่ต้องรู้ว่ามาจากไหน รู้แค่ว่าหน่วยของมันคือ kg·m²/s ปี 2019 นักวิทยาศาสตร์ตกลงให้ h มีค่าตายตัว เมื่อ m (จากแสง) กับ s (จากซีเซียม) รู้ค่าแล้ว kg ซึ่งเป็นตัวที่เหลือก็ถูกกำหนดตามไปด้วย ในทางปฏิบัติใช้ตาชั่งคิบเบิล ซึ่งถ่วงน้ำหนักของมวลด้วยแรงแม่เหล็กไฟฟ้าจากขดลวดในสนามแม่เหล็ก แล้ววัดกระแสและแรงดันไฟฟ้า ซึ่งโยงกับ h ได้โดยตรง</aside>
-</section>
-
-<!-- 8 POWERS OF TEN -->
-<section class="slide" id="zoom" data-t="1.3 ซูมจากอะตอมถึงโลก">
-  <p class="hint" aria-hidden="true">👆 ลากแถบ หรือกด ▶︎ เล่น</p>
-  <p class="sec">1.3 ความยาว</p>
-  <h2>ซูม: จากอะตอมถึงโลก</h2>
-  <div class="fill cR">
-    <div style="position:relative;min-height:0">
-      <svg id="zoomSvg" viewBox="0 0 900 600" style="background:#0e1520;border-radius:20px" aria-label="ภาพซูมขนาดของสิ่งต่าง ๆ"></svg>
-    </div>
-    <div class="col ix" style="justify-content:center">
-      <div class="card col" style="gap:8px">
-        <p class="small">ความกว้างของภาพ</p>
-        <p class="big blue" id="zW"></p>
-        <p class="eq" id="zE" style="font-size:34px"></p>
-        <hr style="border:0;border-top:1px solid var(--line);width:100%">
-        <h3 id="zN" style="font-size:36px"></h3>
-        <p class="cap" id="zS"></p>
-      </div>
-      <input type="range" id="zR" min="-10.6" max="7.6" step="0.01" value="-4.6" aria-label="ซูม">
-      <div class="row"><button id="zIn">◀︎ เล็กลง</button><button id="zOut">ใหญ่ขึ้น ▶︎</button><button id="zPlay" class="go">▶︎ เล่น</button></div>
-    </div>
-  </div>
-  <aside class="note">ภาพแต่ละช่วงกว้างขึ้นทีละ 10 เท่า (แกนลอการิทึม) ค่าขนาดเป็นค่าโดยประมาณ ถามนักศึกษา: เซลล์เม็ดเลือดแดงใหญ่กว่าไวรัสกี่เท่า (≈ 80 เท่า) คนสูงกว่าเม็ดเลือดแดงกี่เท่า (≈ 200,000 เท่า)</aside>
 </section>
 
 <!-- 9 PREFIX -->
@@ -888,35 +863,6 @@ $('siRow').innerHTML=si.map(u=>'<div style="border-radius:16px;padding:10px 12px
 anim.si=t=>{const p=(t%3)/2,f=Math.min(p,1);$('photon').setAttribute('transform','translate('+(f*400)+' 0)');$('lightT').textContent=(f*3.3356).toFixed(2);
   $('csN').textContent=Math.floor(f*9192631770).toLocaleString('en-US')+(f>=1?' = 1 s':'')};
 
-/* ---------- 8 powers of ten ---------- */
-const Z=[
- {n:'อะตอมไฮโดรเจน',s:1e-10,d:'<circle r=".5" fill="url(#gcloud)"/><circle r=".04" fill="#ff6b6b"/>'},
- {n:'สาย DNA (ความกว้าง)',s:2e-9,d:'<g fill="none" stroke-width=".09"><path d="M-.5 -1.5 C.5 -1.1 .5 -.7 -.5 -.3 S.5 .5 -.5 .9 S.5 1.3 -.5 1.5" stroke="#8cc8ff"/><path d="M.5 -1.5 C-.5 -1.1 -.5 -.7 .5 -.3 S-.5 .5 .5 .9 S-.5 1.3 .5 1.5" stroke="#ff8f8f"/></g>'},
- {n:'ไวรัสไข้หวัดใหญ่',s:1e-7,d:'<g stroke="#c7a2ff" stroke-width=".05">'+Array.from({length:16},(_,i)=>{const a=i/16*6.283;return'<line x1="'+(.36*Math.cos(a)).toFixed(3)+'" y1="'+(.36*Math.sin(a)).toFixed(3)+'" x2="'+(.5*Math.cos(a)).toFixed(3)+'" y2="'+(.5*Math.sin(a)).toFixed(3)+'"/>'}).join('')+'</g><circle r=".38" fill="#9b6ee0"/>'},
- {n:'แบคทีเรีย E. coli',s:2e-6,d:'<path d="M-.5 0 q-.2 .1 -.35 .3 M.5 0 q.25 -.1 .4 .25" stroke="#7bd88f" stroke-width=".02" fill="none"/><rect x="-.5" y="-.17" width="1" height=".34" rx=".17" fill="#4caf6e"/>'},
- {n:'เซลล์เม็ดเลือดแดง',s:8e-6,d:'<circle r=".5" fill="#d33"/><circle r=".22" fill="#f07070"/>'},
- {n:'ความหนาเส้นผม',s:7e-5,d:'<circle r=".5" fill="#6b4a2b"/><circle r=".42" fill="none" stroke="#8a6a46" stroke-width=".03"/><circle r=".12" fill="#4a321c"/>'},
- {n:'เม็ดทราย',s:5e-4,d:'<path d="M-.45 -.1 L-.2 -.45 L.3 -.4 L.5 0 L.3 .42 L-.2 .45 L-.5 .2Z" fill="#d9b26b"/>'},
- {n:'เม็ดยาแคปซูล',s:2e-2,d:'<g transform="rotate(-30)"><rect x="-.5" y="-.18" width="1" height=".36" rx=".18" fill="#f3f3f3"/><path d="M0 -.18 H-.32 A.18 .18 0 0 0 -.32 .18 H0Z" fill="#3b82d6"/><rect x="-.5" y="-.18" width="1" height=".36" rx=".18" fill="none" stroke="#999" stroke-width=".01"/></g>'},
- {n:'ความสูงของคน',s:1.7,d:'<circle cy="-.41" r=".09" fill="#e8c4a0"/><path d="M-.13 -.3 H.13 L.15 .05 L.08 .5 H.02 L0 .1 L-.02 .5 H-.08 L-.15 .05Z" fill="#3b82d6"/>'},
- {n:'เส้นผ่านศูนย์กลางโลก',s:1.27e7,d:'<circle r=".5" fill="#2f6fbf"/><path d="M-.3 -.2 q.1 -.15 .25 -.05 t.1 .2 q-.2 .1 -.35 -.15Z M.1 .1 q.2 0 .25 .2 q-.15 .15 -.3 .05Z" fill="#4caf6e"/>'}];
-let zz=-4.6,zt=-4.6,zplay=false;
-function prefixLen(m){const P=[[1e3,'km'],[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-12,'pm']];if(m>=1e6)return fmt(m/1e3,0)+' km';for(const p of P)if(m>=p[0]*.999)return fmt(m/p[0],m/p[0]<10?1:0)+' '+p[1];return fmt(m/1e-12,0)+' pm'}
-function sciHTML(m){const e=Math.floor(Math.log10(m)+1e-9),c=m/10**e;return (Math.abs(c-1)<.05?'':c.toFixed(1)+' × ')+'10<sup>'+String(e).replace('-','−')+'</sup> m'}
-function drawZoom(){const W=10**zz;let s='<defs><radialGradient id="gcloud"><stop offset="0" stop-color="#8cc8ff" stop-opacity=".9"/><stop offset="1" stop-color="#8cc8ff" stop-opacity="0"/></radialGradient></defs>';let best=null,bd=99;
-  Z.forEach(o=>{const px=o.s/W*900;if(px<.8||px>9000)return;const op=px>900?clamp((2600-px)/1700,0,1):1;if(op<=0)return;
-    if(px<5){s+='<circle cx="450" cy="300" r="3" fill="#fff" opacity=".7"/>';return}
-    s+='<g transform="translate(450 300) scale('+px+')" opacity="'+op.toFixed(2)+'">'+o.d+'</g>';
-    const dd=Math.abs(Math.log10(px/420));if(dd<bd){bd=dd;best=o}});
-  $('zoomSvg').innerHTML=s;
-  $('zW').textContent=prefixLen(W);$('zE').innerHTML='≈ '+sciHTML(W);
-  if(best){$('zN').textContent=best.n;$('zS').innerHTML='ขนาด ≈ '+prefixLen(best.s)+' = '+sciHTML(best.s)}}
-anim.zoom=(t,dt)=>{if(zplay){zt=Math.min(7.6,zt+dt*1.1);if(zt>=7.6)zplay=false;$('zR').value=zt}if(Math.abs(zt-zz)>.002){zz+=(zt-zz)*Math.min(1,dt*5);drawZoom()}};
-$('zR').oninput=()=>{zplay=false;zt=+$('zR').value};
-function zStep(d){zplay=false;const cur0=zt-0.35;let target=null;const L=Z.map(o=>Math.log10(o.s));if(d>0){target=L.find(l=>l>cur0+.05)}else{target=[...L].reverse().find(l=>l<cur0-.05)}if(target!=null){zt=target+0.35;$('zR').value=zt}}
-$('zIn').onclick=()=>zStep(-1);$('zOut').onclick=()=>zStep(1);
-$('zPlay').onclick=()=>{if(zt>=7.5)zt=zz=-10.6;zplay=!zplay};
-drawZoom();
 
 /* ---------- 9 prefix ladder ---------- */
 const PFX=[['G','giga',9],['M','mega',6],['k','kilo',3],['','—',0],['c','centi',-2],['m','milli',-3],['µ','micro',-6],['n','nano',-9]];
@@ -1209,6 +1155,10 @@ dragger($('vcSvg'),(h,p)=>{const x=clamp(Math.round((p.x-VX)/VS),-40,65),y=clamp
 $('vcNext').onclick=()=>{vcStep=Math.min(3,vcStep+1);drawVc()};
 $('vcReset').onclick=()=>{vcStep=0;VF1.x=40*Math.cos(Math.PI/6);VF1.y=20;VF2.x=-15;VF2.y=30*Math.sin(Math.PI*2/3);drawVc()};
 drawVc();
+
+/* ---------- block page zoom (iPad pinch / double-tap) ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 
 /* ---------- start ---------- */
 window.deck={show,next,prev};
