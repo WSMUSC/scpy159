@@ -1271,17 +1271,38 @@
   function applyRandomHeroQuote() {
     const quotes = window.INSPIRING_QUOTES;
     if (!el.heroQuote || !Array.isArray(quotes) || quotes.length === 0) return;
+
+    // ใช้ระบบ Shuffle Deck ใน localStorage เพื่อให้เห็นครบทุก 60 คำคมก่อนจะวนซ้ำ
+    const DECK_KEY = 'scpy159_quote_deck_v1';
+    const LAST_KEY = 'scpy159_quote_last_v1';
+    let deck = [];
     let lastIdx = -1;
     try {
-      lastIdx = Number(sessionStorage.getItem('scpy159_last_quote_idx'));
+      const savedDeck = JSON.parse(localStorage.getItem(DECK_KEY) || '[]');
+      if (Array.isArray(savedDeck)) {
+        deck = savedDeck.filter((i) => Number.isInteger(i) && i >= 0 && i < quotes.length);
+      }
+      lastIdx = Number(localStorage.getItem(LAST_KEY));
     } catch {}
-    let idx = Math.floor(Math.random() * quotes.length);
-    if (quotes.length > 1 && idx === lastIdx) {
-      idx = (idx + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length;
+
+    if (deck.length === 0) {
+      deck = Array.from({ length: quotes.length }, (_, i) => i);
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      // ป้องกันไม่ให้คำคมแรกของรอบใหม่ซ้ำกับคำคมสุดท้ายของรอบเก่า
+      if (deck.length > 1 && deck[deck.length - 1] === lastIdx) {
+        [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+      }
     }
+
+    const idx = deck.pop();
     try {
-      sessionStorage.setItem('scpy159_last_quote_idx', String(idx));
+      localStorage.setItem(DECK_KEY, JSON.stringify(deck));
+      localStorage.setItem(LAST_KEY, String(idx));
     } catch {}
+
     const item = quotes[idx];
     el.heroQuote.textContent = typeof item === 'string' ? item : item.text;
     if (el.heroQuoteAuthor) {
