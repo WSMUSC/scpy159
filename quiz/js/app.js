@@ -722,7 +722,7 @@
               <p class="q-prompt">${escapeHtml(item.prompt)}</p>
               <div class="review-answers">
                 <div class="ans-box">
-                  <strong>คำตอบของคุณ</strong>
+                  <strong>คำตอบของนักศึกษา</strong>
                   <span>${escapeHtml(item.userAnswerDisplay)}</span>
                 </div>
                 <div class="ans-box">
@@ -1103,8 +1103,8 @@
       const unanswered = total - answered;
       el.confirmModalBody.textContent =
         unanswered > 0
-          ? `คุณยังไม่ได้ตอบอีก ${unanswered} ข้อ จากทั้งหมด ${total} ข้อ — เมื่อกดส่งแล้วจะไม่สามารถกลับมาแก้ไขหรือทำสัปดาห์นี้ซ้ำได้`
-          : `คุณตอบครบทั้ง ${total} ข้อแล้ว เมื่อกดส่งแล้วจะไม่สามารถกลับมาแก้ไขหรือทำสัปดาห์นี้ซ้ำได้`;
+          ? `นักศึกษายังไม่ได้ตอบอีก ${unanswered} ข้อ จากทั้งหมด ${total} ข้อ — เมื่อกดส่งแล้วจะไม่สามารถกลับมาแก้ไขหรือทำสัปดาห์นี้ซ้ำได้`
+          : `นักศึกษาตอบครบทั้ง ${total} ข้อแล้ว เมื่อกดส่งแล้วจะไม่สามารถกลับมาแก้ไขหรือทำสัปดาห์นี้ซ้ำได้`;
 
       el.confirmModal.classList.remove('hidden');
     });

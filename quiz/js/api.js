@@ -206,7 +206,7 @@ window.QuizAPI = (function () {
 
           if (data && data.status === 'duplicate') {
             syncStatus = 'duplicate';
-            syncMessage = 'ระบบพบว่าคุณเคยส่งแบบทดสอบสัปดาห์นี้ไปแล้ว (เก็บคะแนนครั้งแรก)';
+            syncMessage = 'ระบบพบว่านักศึกษาเคยส่งแบบทดสอบสัปดาห์นี้ไปแล้ว (เก็บคะแนนครั้งแรก)';
             break;
           } else if (res.ok && (!data || data.status === 'ok')) {
             syncStatus = 'synced';
