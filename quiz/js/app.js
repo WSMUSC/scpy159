@@ -35,6 +35,7 @@
     screenResult: document.getElementById('screenResult'),
 
     studentForm: document.getElementById('studentForm'),
+    btnSaveStudent: document.getElementById('btnSaveStudent'),
     verifiedStudentCard: document.getElementById('verifiedStudentCard'),
     verifiedStudentId: document.getElementById('verifiedStudentId'),
     verifiedStudentName: document.getElementById('verifiedStudentName'),
@@ -178,6 +179,7 @@
   function showRosterPreview(student) {
     if (!student) {
       el.rosterPreview.classList.add('hidden');
+      if (isRosterModeActive()) el.btnSaveStudent.classList.add('hidden');
       return;
     }
     el.rosterPreviewName.textContent = student.studentName;
@@ -185,12 +187,14 @@
     el.rosterPreviewMeta.textContent = `คณะ ${student.faculty || '-'} • ${student.programShort || student.program || '-'}${yearTxt}`;
     el.rosterPreview.classList.remove('hidden');
     el.studentFormError.classList.add('hidden');
+    el.btnSaveStudent.classList.remove('hidden');
   }
 
   function updateRosterLookupPreview(rawId) {
     if (!isRosterModeActive()) {
       el.rosterPreview.classList.add('hidden');
       el.manualStudentFields.classList.remove('hidden');
+      el.btnSaveStudent.classList.remove('hidden');
       return null;
     }
 
@@ -208,6 +212,8 @@
         return cached.student;
       }
       el.rosterPreview.classList.add('hidden');
+      el.btnSaveStudent.classList.add('hidden');
+      el.studentFormError.classList.add('hidden');
 
       // เมื่อพิมพ์ครบ 7 หลักในโหมด Google Sheets ให้ดึงชื่อขึ้นมาแสดงอัตโนมัติ
       clearTimeout(state.lookupDebounceTimer);
@@ -217,6 +223,7 @@
           el.rosterPreviewName.textContent = 'กำลังค้นหารายชื่อ...';
           el.rosterPreviewMeta.textContent = `ตรวจสอบรหัส ${cleanId} จากฐานข้อมูล`;
           el.rosterPreview.classList.remove('hidden');
+          el.btnSaveStudent.classList.add('hidden');
           const res = await window.QuizAPI.lookupStudentCloud(cleanId);
           if (el.inputStudentId.value.trim() !== cleanId) return;
           if (res) {
@@ -225,14 +232,17 @@
               showRosterPreview(res.student);
             } else if (res.hasRoster) {
               el.rosterPreview.classList.add('hidden');
+              el.btnSaveStudent.classList.add('hidden');
               el.studentFormError.textContent = `ไม่พบรหัสนักศึกษา ${cleanId} ในรายชื่อลงทะเบียน SCPY159`;
               el.studentFormError.classList.remove('hidden');
             } else {
               el.rosterPreview.classList.add('hidden');
               el.manualStudentFields.classList.remove('hidden');
+              el.btnSaveStudent.classList.remove('hidden');
             }
           } else {
             el.rosterPreview.classList.add('hidden');
+            el.btnSaveStudent.classList.add('hidden');
           }
         }, 280);
       }
