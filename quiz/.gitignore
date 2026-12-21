@@ -1,0 +1,4 @@
+.DS_Store
+google-apps-script/*.tsv
+google-apps-script/*.csv
+js/roster.local.js

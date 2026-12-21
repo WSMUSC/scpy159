@@ -1,0 +1,402 @@
+/**
+ * Google Apps Script Backend สำหรับ SCPY159 Weekly Quiz
+ * รองรับนักศึกษา 200–300+ คนส่งพร้อมกันด้วย LockService
+ *
+ * โครงสร้างชีต (ระบบจะสร้างให้อัตโนมัติเมื่อเรียกใช้งานครั้งแรก):
+ * 1. Roster   — รายชื่อนักศึกษาลงทะเบียน (วางตารางจาก Excel ได้โดยตรง: ลำดับ | รหัสนักศึกษา | ชื่อ-นามสกุล | ชั้นปี | คณะ | หลักสูตร)
+ * 2. Settings — เปิด/ปิดสัปดาห์ และการแสดงเฉลยแบบเรียลไทม์ (แก้ในชีตหรือผ่านโหมดอาจารย์ได้เลย ไม่ต้อง deploy เว็บใหม่)
+ * 3. Scores   — คะแนนที่นักศึกษาส่งเข้ามา (บล็อกการส่งซ้ำ 1 คน 1 ครั้งต่อสัปดาห์)
+ *
+ * วิธี Deploy:
+ * 1. เปิด Google Sheets -> Extensions -> Apps Script -> วางโค้ดนี้ทั้งหมดแล้วกด Save
+ * 2. ตั้งรหัสผ่านอาจารย์ที่ INSTRUCTOR_PIN ด้านล่างให้ตรงกับ js/config.js (ค่าเริ่มต้น '1590')
+ * 3. กด Deploy -> New deployment -> Web app (Execute as: Me, Who has access: Anyone)
+ * 4. นำ Web app URL ไปวางใน appsScriptUrl ของไฟล์ js/config.js
+ */
+
+const SHEET_SCORES = 'Scores';
+const SHEET_ROSTER = 'Roster';
+const SHEET_SETTINGS = 'Settings';
+const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
+
+const DEFAULT_WEEKS = [
+  ['w01', 1, 'บทนำ หน่วย และการแปลงหน่วย', true, true],
+  ['w02', 2, 'การเคลื่อนที่ (Kinematics)', true, true],
+  ['w03', 3, 'แรงและกฎการเคลื่อนที่ของนิวตัน', true, true],
+  ['w04', 4, 'งาน พลังงาน กำลัง และประสิทธิภาพของมนุษย์', false, true],
+  ['w05', 5, 'ความร้อนและอุณหพลศาสตร์', false, true],
+  ['w06', 6, 'สถิตศาสตร์ของไหล (Static Fluids)', false, true],
+  ['w07', 7, 'พลศาสตร์ของไหล (Dynamic Fluids)', false, true],
+  ['w08', 8, 'คลื่น (Waves)', false, true],
+  ['w09', 9, 'เสียงและอัลตราซาวด์ทางการแพทย์', false, true],
+  ['w10', 10, 'ไฟฟ้าสถิต (Electrostatics)', false, true],
+  ['w11', 11, 'กระแสไฟฟ้าและวงจรไฟฟ้า', false, true],
+  ['w12', 12, 'แม่เหล็กไฟฟ้า (Magnetism)', false, true],
+  ['w13', 13, 'คลื่นแม่เหล็กไฟฟ้า (EM Waves)', false, true],
+  ['w14', 14, 'ทัศนศาสตร์และการมองเห็น (Optics)', false, true],
+];
+
+function jsonOutput_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
+}
+
+function getOrCreateScoresSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_SCORES);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_SCORES);
+    sheet.appendRow([
+      'Timestamp',
+      'WeekID',
+      'WeekNumber',
+      'WeekTitle',
+      'StudentID',
+      'StudentName',
+      'Faculty',
+      'Program',
+      'Score',
+      'MaxScore',
+      'Percent',
+      'DurationSec',
+      'AutoSubmitted',
+      'ReceiptCode',
+      'AnswersJSON',
+    ]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getOrCreateRosterSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_ROSTER);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_ROSTER);
+    sheet.appendRow(['ลำดับ', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'ชั้นปี', 'คณะ', 'หลักสูตร']);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getOrCreateSettingsSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_SETTINGS);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_SETTINGS);
+    sheet.appendRow(['WeekID', 'WeekNumber', 'Title', 'IsOpen', 'ShowSolutions']);
+    DEFAULT_WEEKS.forEach((row) => sheet.appendRow(row));
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+/**
+ * เรียกฟังก์ชันนี้ 1 ครั้งจากหน้า Apps Script Editor (กด Run -> setupSheets)
+ * เพื่อสร้างทั้ง 3 แท็บ (Roster, Settings, Scores) ล่วงหน้าได้เลย
+ */
+function setupSheets() {
+  getOrCreateRosterSheet_();
+  getOrCreateSettingsSheet_();
+  getOrCreateScoresSheet_();
+}
+
+function shortenProgram_(fullProgram) {
+  return String(fullProgram || '')
+    .replace(/^วิทยาศาสตรบัณฑิต\s*สาขาวิชา/, '')
+    .trim();
+}
+
+function toBool_(v) {
+  if (typeof v === 'boolean') return v;
+  const s = String(v || '').trim().toLowerCase();
+  return s === 'true' || s === '1' || s === 'yes' || s === 'เปิด';
+}
+
+function readSettingsMap_() {
+  const sheet = getOrCreateSettingsSheet_();
+  const lastRow = sheet.getLastRow();
+  const result = {};
+  if (lastRow < 2) return result;
+  const values = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
+  for (let i = 0; i < values.length; i++) {
+    const weekId = String(values[i][0] || '').trim();
+    if (!weekId) continue;
+    result[weekId] = {
+      isOpen: toBool_(values[i][3]),
+      showSolutionsAfterSubmit: toBool_(values[i][4]),
+    };
+  }
+  return result;
+}
+
+function lookupRosterStudent_(studentId) {
+  const sheet = getOrCreateRosterSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return { hasRoster: false, student: null };
+
+  const values = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+  const target = String(studentId || '').trim();
+  let validCount = 0;
+
+  for (let i = 0; i < values.length; i++) {
+    const id = String(values[i][1] || '').trim();
+    if (!id) continue;
+    validCount++;
+    if (id === target) {
+      const program = String(values[i][5] || '').trim();
+      return {
+        hasRoster: true,
+        student: {
+          order: Number(values[i][0]) || i + 1,
+          studentId: id,
+          studentName: String(values[i][2] || '').trim(),
+          year: String(values[i][3] || '').trim(),
+          faculty: String(values[i][4] || '').trim(),
+          program: program,
+          programShort: shortenProgram_(program),
+        },
+      };
+    }
+  }
+  return { hasRoster: validCount > 0, student: null };
+}
+
+function getSubmittedWeeksForStudent_(studentId) {
+  const sheet = getOrCreateScoresSheet_();
+  const lastRow = sheet.getLastRow();
+  const submitted = {};
+  if (lastRow < 2) return submitted;
+
+  // B=WeekID, E=StudentID, I=Score, J=MaxScore, K=Percent, M=AutoSubmitted, N=ReceiptCode
+  const values = sheet.getRange(2, 1, lastRow - 1, 14).getValues();
+  const target = String(studentId || '').trim();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][4] || '').trim() === target) {
+      const weekId = String(values[i][1] || '').trim();
+      submitted[weekId] = {
+        weekId: weekId,
+        weekNumber: Number(values[i][2]) || 0,
+        weekTitle: String(values[i][3] || ''),
+        score: Number(values[i][8]) || 0,
+        maxScore: Number(values[i][9]) || 0,
+        percent: Number(values[i][10]) || 0,
+        durationSec: Number(values[i][11]) || 0,
+        receiptCode: String(values[i][13] || ''),
+        submittedAt: values[i][0] ? new Date(values[i][0]).toISOString() : '',
+      };
+    }
+  }
+  return submitted;
+}
+
+function hasSubmitted_(sheet, studentId, weekId) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return false;
+  const values = sheet.getRange(2, 2, lastRow - 1, 4).getValues();
+  const targetWeek = String(weekId).trim();
+  const targetStudent = String(studentId).trim();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][0]).trim() === targetWeek && String(values[i][3]).trim() === targetStudent) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * GET Endpoints:
+ * - ?action=settings                        -> ดึงสถานะเปิด/ปิดสัปดาห์ทั้งหมด
+ * - ?action=lookup&studentId=6808045        -> ตรวจสอบรายชื่อนักศึกษา (คืนเฉพาะข้อมูลของรหัสนี้เท่านั้น + สัปดาห์ที่ส่งแล้ว)
+ * - ?action=check&studentId=...&weekId=...  -> เช็คการส่งซ้ำ
+ * - ?action=summary&pin=1590                -> (เฉพาะอาจารย์) ดึงรายชื่อคลาส + คะแนนทั้งหมดจาก Google Sheets
+ */
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) || {};
+    const action = String(params.action || '').trim();
+
+    if (action === 'settings') {
+      return jsonOutput_({
+        status: 'ok',
+        settings: readSettingsMap_(),
+      });
+    }
+
+    if (action === 'lookup' && params.studentId) {
+      const res = lookupRosterStudent_(params.studentId);
+      const submittedMap = getSubmittedWeeksForStudent_(params.studentId);
+      return jsonOutput_({
+        status: 'ok',
+        hasRoster: res.hasRoster,
+        found: Boolean(res.student),
+        student: res.student,
+        submitted: submittedMap,
+      });
+    }
+
+    if (action === 'check' && params.studentId && params.weekId) {
+      const sheet = getOrCreateScoresSheet_();
+      const exists = hasSubmitted_(sheet, params.studentId, params.weekId);
+      return jsonOutput_({ status: 'ok', exists: exists });
+    }
+
+    if (action === 'summary') {
+      if (String(params.pin || '').trim() !== INSTRUCTOR_PIN) {
+        return jsonOutput_({ status: 'error', message: 'Invalid PIN' });
+      }
+      const rosterSheet = getOrCreateRosterSheet_();
+      const scoresSheet = getOrCreateScoresSheet_();
+      const roster = [];
+      if (rosterSheet.getLastRow() >= 2) {
+        const rv = rosterSheet.getRange(2, 1, rosterSheet.getLastRow() - 1, 6).getValues();
+        rv.forEach((r, idx) => {
+          const sid = String(r[1] || '').trim();
+          if (!sid) return;
+          const prog = String(r[5] || '').trim();
+          roster.push({
+            order: Number(r[0]) || idx + 1,
+            studentId: sid,
+            studentName: String(r[2] || '').trim(),
+            year: String(r[3] || '').trim(),
+            faculty: String(r[4] || '').trim(),
+            program: prog,
+            programShort: shortenProgram_(prog),
+          });
+        });
+      }
+
+      const submissions = [];
+      if (scoresSheet.getLastRow() >= 2) {
+        const sv = scoresSheet.getRange(2, 1, scoresSheet.getLastRow() - 1, 14).getValues();
+        sv.forEach((r) => {
+          const sid = String(r[4] || '').trim();
+          if (!sid) return;
+          submissions.push({
+            submittedAt: r[0] ? new Date(r[0]).toISOString() : '',
+            weekId: String(r[1] || '').trim(),
+            weekNumber: Number(r[2]) || 0,
+            weekTitle: String(r[3] || ''),
+            studentId: sid,
+            studentName: String(r[5] || ''),
+            faculty: String(r[6] || ''),
+            program: String(r[7] || ''),
+            score: Number(r[8]) || 0,
+            maxScore: Number(r[9]) || 0,
+            percent: Number(r[10]) || 0,
+            durationSec: Number(r[11]) || 0,
+            receiptCode: String(r[13] || ''),
+            syncStatus: 'synced',
+          });
+        });
+      }
+
+      return jsonOutput_({
+        status: 'ok',
+        settings: readSettingsMap_(),
+        roster: roster,
+        submissions: submissions.reverse(),
+      });
+    }
+
+    return jsonOutput_({
+      status: 'ok',
+      service: 'SCPY159 Weekly Quiz API',
+      settings: readSettingsMap_(),
+    });
+  } catch (err) {
+    return jsonOutput_({ status: 'error', message: String(err) });
+  }
+}
+
+/**
+ * POST Endpoints:
+ * 1. action === 'updateSettings' (ต้องมี pin) -> อัปเดตสถานะเปิด/ปิดสัปดาห์ลงแท็บ Settings
+ * 2. ค่าเริ่มต้น (ส่งคำตอบควิซ)              -> ตรวจรายชื่อ + กันส่งซ้ำ + บันทึกคะแนนลงแท็บ Scores
+ */
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(25000);
+
+    const raw = (e && e.postData && e.postData.contents) || '{}';
+    const data = JSON.parse(raw);
+
+    // 1) อาจารย์อัปเดตสถานะสัปดาห์
+    if (data.action === 'updateSettings') {
+      if (String(data.pin || '').trim() !== INSTRUCTOR_PIN) {
+        return jsonOutput_({ status: 'error', message: 'Invalid PIN' });
+      }
+      const weekId = String(data.weekId || '').trim();
+      const sheet = getOrCreateSettingsSheet_();
+      const lastRow = sheet.getLastRow();
+      if (lastRow >= 2) {
+        const ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+        for (let i = 0; i < ids.length; i++) {
+          if (String(ids[i][0]).trim() === weekId) {
+            if (typeof data.isOpen === 'boolean') {
+              sheet.getRange(i + 2, 4).setValue(data.isOpen);
+            }
+            if (typeof data.showSolutionsAfterSubmit === 'boolean') {
+              sheet.getRange(i + 2, 5).setValue(data.showSolutionsAfterSubmit);
+            }
+            return jsonOutput_({ status: 'ok', weekId: weekId });
+          }
+        }
+      }
+      return jsonOutput_({ status: 'error', message: 'Week not found' });
+    }
+
+    // 2) นักศึกษาส่งคะแนนควิซ
+    const studentId = String(data.studentId || '').trim();
+    const weekId = String(data.weekId || '').trim();
+    if (!studentId || !weekId) {
+      return jsonOutput_({ status: 'error', message: 'Missing studentId or weekId' });
+    }
+
+    // ตรวจกับ Roster ฝั่งเซิร์ฟเวอร์ (ถ้ามีข้อมูลในแท็บ Roster)
+    const rosterCheck = lookupRosterStudent_(studentId);
+    if (rosterCheck.hasRoster && !rosterCheck.student) {
+      return jsonOutput_({
+        status: 'error',
+        message: 'Student ID not found in Roster',
+      });
+    }
+
+    const sheet = getOrCreateScoresSheet_();
+    if (hasSubmitted_(sheet, studentId, weekId)) {
+      return jsonOutput_({
+        status: 'duplicate',
+        message: 'Student already submitted this week',
+      });
+    }
+
+    const verified = rosterCheck.student;
+    sheet.appendRow([
+      new Date(),
+      weekId,
+      data.weekNumber || '',
+      data.weekTitle || '',
+      studentId,
+      verified ? verified.studentName : (data.studentName || ''),
+      verified ? verified.faculty : (data.faculty || ''),
+      verified ? verified.program : (data.program || data.section || ''),
+      Number(data.score || 0),
+      Number(data.maxScore || 0),
+      Number(data.percent || 0),
+      Number(data.durationSec || 0),
+      Boolean(data.autoSubmitted),
+      data.receiptCode || '',
+      JSON.stringify(data.gradedItems || []),
+    ]);
+
+    return jsonOutput_({ status: 'ok' });
+  } catch (err) {
+    return jsonOutput_({ status: 'error', message: String(err) });
+  } finally {
+    try {
+      lock.releaseLock();
+    } catch (_) {}
+  }
+}

@@ -1,0 +1,390 @@
+/**
+ * ชั้นจัดการข้อมูลและการส่งคะแนน (Google Apps Script + Local Demo Fallback)
+ */
+window.QuizAPI = (function () {
+  const STORAGE_KEYS = {
+    STUDENT: 'scpy159_student_v1',
+    SUBMISSIONS: 'scpy159_submissions_v1',
+    WEEK_OVERRIDES: 'scpy159_week_overrides_v1',
+    SCRIPT_URL_OVERRIDE: 'scpy159_script_url_v1',
+  };
+
+  function getAppsScriptUrl() {
+    const override = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL_OVERRIDE) || '').trim();
+    if (override) return override;
+    return (window.QUIZ_CONFIG && window.QUIZ_CONFIG.appsScriptUrl || '').trim();
+  }
+
+  function setScriptUrlOverride(url) {
+    const clean = (url || '').trim();
+    if (clean) {
+      localStorage.setItem(STORAGE_KEYS.SCRIPT_URL_OVERRIDE, clean);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.SCRIPT_URL_OVERRIDE);
+    }
+  }
+
+  function isCloudEnabled() {
+    return Boolean(getAppsScriptUrl());
+  }
+
+  function loadStudent() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENT) || 'null');
+    } catch {
+      return null;
+    }
+  }
+
+  function saveStudent(student) {
+    localStorage.setItem(STORAGE_KEYS.STUDENT, JSON.stringify(student));
+  }
+
+  function loadAllSubmissions() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.SUBMISSIONS) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAllSubmissions(list) {
+    localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(list));
+  }
+
+  function findLocalSubmission(studentId, weekId) {
+    const all = loadAllSubmissions();
+    return all.find((item) => item.studentId === studentId && item.weekId === weekId) || null;
+  }
+
+  function clearLocalSubmissions() {
+    localStorage.removeItem(STORAGE_KEYS.SUBMISSIONS);
+  }
+
+  function loadWeekOverrides() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.WEEK_OVERRIDES) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function saveWeekOverride(weekId, patch) {
+    const current = loadWeekOverrides();
+    current[weekId] = { ...(current[weekId] || {}), ...patch };
+    localStorage.setItem(STORAGE_KEYS.WEEK_OVERRIDES, JSON.stringify(current));
+  }
+
+  /**
+   * ดึงสถานะเปิด/ปิดสัปดาห์และการแสดงเฉลยแบบเรียลไทม์จากแท็บ Settings ใน Google Sheets
+   */
+  async function fetchCloudSettings() {
+    const url = getAppsScriptUrl();
+    if (!url) return null;
+    try {
+      const res = await fetch(`${url}?action=settings`, { method: 'GET' });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.status === 'ok' ? data.settings || {} : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * ตรวจสอบรหัสนักศึกษาจากแท็บ Roster ใน Google Sheets (คืนเฉพาะข้อมูลของรหัสนี้เท่านั้น — ปลอดภัย PDPA)
+   * พร้อมคืนรายการสัปดาห์ที่นักศึกษาคนนี้ส่งไปแล้ว (ป้องกันการเปลี่ยนเครื่องทำซ้ำ)
+   */
+  async function lookupStudentCloud(studentId) {
+    const url = getAppsScriptUrl();
+    if (!url) return null;
+    try {
+      const res = await fetch(
+        `${url}?action=lookup&studentId=${encodeURIComponent(studentId)}`,
+        { method: 'GET' }
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.status === 'ok' ? data : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * (เฉพาะอาจารย์) อัปเดตสถานะเปิด/ปิดสัปดาห์หรือการแสดงเฉลยลงแท็บ Settings ใน Google Sheets
+   */
+  async function updateCloudWeekSetting(pin, weekId, patch) {
+    const url = getAppsScriptUrl();
+    if (!url) return { ok: false, localOnly: true };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'updateSettings',
+          pin,
+          weekId,
+          ...patch,
+        }),
+      });
+      const data = await res.json();
+      return { ok: Boolean(data && data.status === 'ok'), message: data && data.message };
+    } catch {
+      return { ok: false, message: 'Network error' };
+    }
+  }
+
+  /**
+   * (เฉพาะอาจารย์) ดึงรายชื่อคลาส + คะแนนที่ส่งทั้งหมดจาก Google Sheets
+   */
+  async function fetchCloudSummary(pin) {
+    const url = getAppsScriptUrl();
+    if (!url) return null;
+    try {
+      const res = await fetch(
+        `${url}?action=summary&pin=${encodeURIComponent(pin)}`,
+        { method: 'GET' }
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.status === 'ok' ? data : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * ตรวจสอบกับ Google Sheets ว่านักศึกษาเคยส่งสัปดาห์นี้ไปแล้วหรือไม่ (เฉพาะเมื่อต่อ Apps Script)
+   */
+  async function checkAlreadySubmittedCloud(studentId, weekId) {
+    const url = getAppsScriptUrl();
+    if (!url) return { exists: false };
+
+    try {
+      const checkUrl = `${url}?action=check&studentId=${encodeURIComponent(studentId)}&weekId=${encodeURIComponent(weekId)}`;
+      const res = await fetch(checkUrl, { method: 'GET' });
+      if (!res.ok) return { exists: false };
+      const data = await res.json();
+      return { exists: Boolean(data && data.exists), record: data.record || null };
+    } catch {
+      // หากเครือข่ายมีปัญหา ให้ fallback ไปใช้การเช็คในเครื่องและตอน POST
+      return { exists: false };
+    }
+  }
+
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  /**
+   * ส่งคะแนนไปยัง Google Sheets (ถ้าตั้งค่า URL ไว้) พร้อมระบบลองส่งซ้ำอัตโนมัติสูงสุด 3 ครั้ง
+   * เพื่อรองรับกรณีนักศึกษา 200+ คนกดส่งพร้อมกันในช่วงใกล้หมดเวลา
+   */
+  async function submitAttempt(payload) {
+    const url = getAppsScriptUrl();
+    let syncStatus = 'local';
+    let syncMessage = 'บันทึกในโหมดทดสอบ (เครื่องนี้เท่านั้น)';
+
+    if (url) {
+      const maxAttempts = 3;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          // ใช้ text/plain เพื่อหลีกเลี่ยง CORS preflight ของ Google Apps Script Web App
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+          const text = await res.text();
+          let data = null;
+          try {
+            data = JSON.parse(text);
+          } catch {
+            data = null;
+          }
+
+          if (data && data.status === 'duplicate') {
+            syncStatus = 'duplicate';
+            syncMessage = 'ระบบพบว่าคุณเคยส่งแบบทดสอบสัปดาห์นี้ไปแล้ว (เก็บคะแนนครั้งแรก)';
+            break;
+          } else if (res.ok && (!data || data.status === 'ok')) {
+            syncStatus = 'synced';
+            syncMessage = 'ส่งคะแนนเข้า Google Sheets เรียบร้อยแล้ว';
+            break;
+          } else {
+            syncStatus = 'error';
+            syncMessage = 'ส่งเข้า Google Sheets ไม่สำเร็จ แต่สำรองผลไว้ในเครื่องนี้แล้ว';
+          }
+        } catch {
+          syncStatus = 'error';
+          syncMessage = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ แต่สำรองผลไว้ในเครื่องนี้แล้ว';
+        }
+
+        if (attempt < maxAttempts) {
+          // รอแบบ jittered backoff (1.2–2.8 วินาที) ก่อนลองใหม่
+          await sleep(1000 * attempt + Math.floor(Math.random() * 800));
+        }
+      }
+    }
+
+    const record = {
+      ...payload,
+      syncStatus,
+      syncMessage,
+    };
+
+    const all = loadAllSubmissions();
+    const existingIdx = all.findIndex(
+      (item) => item.studentId === payload.studentId && item.weekId === payload.weekId
+    );
+    if (existingIdx >= 0) {
+      all[existingIdx] = record;
+    } else {
+      all.unshift(record);
+    }
+    saveAllSubmissions(all);
+
+    return record;
+  }
+
+  function downloadCsvFile(filename, header, rowArrays) {
+    const escapeCell = (v) => {
+      const s = String(v == null ? '' : v);
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+
+    const lines = [
+      header.join(','),
+      ...rowArrays.map((row) => row.map(escapeCell).join(',')),
+    ];
+
+    const bom = '\uFEFF';
+    const blob = new Blob([bom + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  /**
+   * Export คะแนนที่ส่งในเครื่องเป็นไฟล์ CSV (ใส่ UTF-8 BOM เพื่อให้เปิดภาษาไทยใน Excel ได้ทันที)
+   */
+  function exportCsv() {
+    const rows = loadAllSubmissions();
+    const header = [
+      'Timestamp',
+      'WeekID',
+      'WeekNumber',
+      'WeekTitle',
+      'StudentID',
+      'StudentName',
+      'Faculty',
+      'Program',
+      'Score',
+      'MaxScore',
+      'Percent',
+      'DurationSec',
+      'ReceiptCode',
+      'SyncStatus',
+    ];
+
+    const data = rows.map((r) => [
+      r.submittedAt,
+      r.weekId,
+      r.weekNumber,
+      r.weekTitle,
+      r.studentId,
+      r.studentName,
+      r.faculty || '',
+      r.program || r.section || '',
+      r.score,
+      r.maxScore,
+      r.percent,
+      r.durationSec,
+      r.receiptCode,
+      r.syncStatus,
+    ]);
+
+    downloadCsvFile(
+      `SCPY159_Submitted_${new Date().toISOString().slice(0, 10)}.csv`,
+      header,
+      data
+    );
+  }
+
+  /**
+   * Export ใบคะแนนทั้งคลาสตามลำดับรายชื่อลงทะเบียน (1–262) สำหรับสัปดาห์ที่เลือก
+   * สามารถส่ง rosterList และ submissionsList จาก Google Sheets เข้ามาได้
+   */
+  function exportClassGradebookCsv(week, rosterOverride = null, submissionsOverride = null) {
+    const roster = rosterOverride || (window.STUDENT_ROSTER ? window.STUDENT_ROSTER.list : []);
+    const allSubs = submissionsOverride || loadAllSubmissions();
+    const subByStudent = new Map();
+    allSubs
+      .filter((s) => s.weekId === week.id)
+      .forEach((s) => subByStudent.set(s.studentId, s));
+
+    const header = [
+      'ลำดับ',
+      'รหัสนักศึกษา',
+      'ชื่อ - นามสกุล',
+      'ชั้นปี',
+      'คณะ',
+      'หลักสูตร',
+      `คะแนน_W${week.weekNumber}`,
+      'คะแนนเต็ม',
+      'เปอร์เซ็นต์',
+      'สถานะ',
+      'เวลาที่ส่ง',
+    ];
+
+    const data = roster.map((st) => {
+      const sub = subByStudent.get(st.studentId);
+      return [
+        st.order,
+        st.studentId,
+        st.studentName,
+        st.year,
+        st.faculty,
+        st.program,
+        sub ? sub.score : '',
+        week.questions.length,
+        sub ? sub.percent : '',
+        sub ? 'ส่งแล้ว' : 'ยังไม่ส่ง',
+        sub ? sub.submittedAt : '',
+      ];
+    });
+
+    downloadCsvFile(
+      `SCPY159_Gradebook_Week${String(week.weekNumber).padStart(2, '0')}_${new Date().toISOString().slice(0, 10)}.csv`,
+      header,
+      data
+    );
+  }
+
+  return {
+    getAppsScriptUrl,
+    setScriptUrlOverride,
+    isCloudEnabled,
+    loadStudent,
+    saveStudent,
+    loadAllSubmissions,
+    findLocalSubmission,
+    clearLocalSubmissions,
+    loadWeekOverrides,
+    saveWeekOverride,
+    fetchCloudSettings,
+    lookupStudentCloud,
+    updateCloudWeekSetting,
+    fetchCloudSummary,
+    checkAlreadySubmittedCloud,
+    submitAttempt,
+    exportCsv,
+    exportClassGradebookCsv,
+  };
+})();

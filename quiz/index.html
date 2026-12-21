@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SCPY159 — แบบทดสอบประจำสัปดาห์</title>
+  <meta name="description" content="ระบบแบบทดสอบประจำสัปดาห์ วิชา SCPY159 ฟิสิกส์สำหรับวิทยาศาสตร์สุขภาพ" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0" title="กลับหน้าหลัก">
+          <div class="brand-mark" aria-hidden="true">159</div>
+          <div class="brand-text">
+            <span class="brand-code" id="headerCourseCode">SCPY159</span>
+            <span class="brand-name" id="headerCourseName">ฟิสิกส์สำหรับวิทยาศาสตร์สุขภาพ</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="mode-pill" id="connectionBadge">โหมดทดสอบ</span>
+          <div class="student-chip hidden" id="studentChip">
+            <span id="studentChipText"></span>
+            <button type="button" class="chip-edit-btn" id="btnSwitchStudent" title="เปลี่ยนข้อมูลนักศึกษา">เปลี่ยน</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      <!-- SCREEN 1: HOME / LOGIN + WEEK LIST -->
+      <section id="screenHome" class="screen">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-tag">แบบทดสอบประจำสัปดาห์</span>
+            <h1>ทบทวนความเข้าใจฟิสิกส์การแพทย์ทุกสัปดาห์</h1>
+            <p>
+              ทำได้สัปดาห์ละ <strong>1 ครั้ง</strong> มีจับเวลา และโจทย์คำนวณจะสุ่มตัวเลขเฉพาะรหัสนักศึกษาของแต่ละคน
+            </p>
+          </div>
+          <form id="studentForm" class="student-form" novalidate>
+            <div class="field">
+              <label for="inputStudentId">รหัสนักศึกษา 7 หลัก <span class="req">*</span></label>
+              <input
+                type="text"
+                id="inputStudentId"
+                inputmode="numeric"
+                autocomplete="username"
+                placeholder="เช่น 6808045"
+                maxlength="10"
+                required
+              />
+            </div>
+
+            <!-- Auto-filled preview when roster is active -->
+            <div id="rosterPreview" class="roster-preview hidden">
+              <div class="roster-preview-badge">พบรายชื่อในระบบลงทะเบียน SCPY159</div>
+              <div class="roster-preview-name" id="rosterPreviewName">-</div>
+              <div class="roster-preview-meta" id="rosterPreviewMeta">-</div>
+            </div>
+
+            <!-- Manual fields (shown only when roster is disabled/empty) -->
+            <div id="manualStudentFields" class="manual-student-fields hidden">
+              <div class="field">
+                <label for="inputStudentName">ชื่อ - นามสกุล <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="inputStudentName"
+                  autocomplete="name"
+                  placeholder="เช่น น.ส.สมใจ ใจดี"
+                  maxlength="80"
+                />
+              </div>
+              <div class="field">
+                <label for="inputSection">คณะ / สาขา</label>
+                <input
+                  type="text"
+                  id="inputSection"
+                  placeholder="เช่น PH - สาธารณสุขศาสตร์"
+                  maxlength="60"
+                />
+              </div>
+            </div>
+
+            <div class="form-error hidden" id="studentFormError"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="btnSaveStudent">
+              ยืนยันตัวตนเพื่อเลือกสัปดาห์
+            </button>
+          </form>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h2>รายการแบบทดสอบประจำสัปดาห์</h2>
+            <p class="section-sub" id="weekSummaryText">กรุณากรอกรหัสนักศึกษาด้านบนก่อนเริ่มทำแบบทดสอบ</p>
+          </div>
+        </div>
+
+        <div class="weeks-grid" id="weeksGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SCREEN 2: ACTIVE QUIZ -->
+      <section id="screenQuiz" class="screen hidden">
+        <div class="quiz-sticky-bar">
+          <div class="quiz-meta-left">
+            <span class="quiz-week-badge" id="quizWeekBadge">สัปดาห์ที่ 1</span>
+            <h2 class="quiz-title-inline" id="quizTitleInline">หัวข้อแบบทดสอบ</h2>
+          </div>
+          <div class="timer-box" id="timerBox" aria-live="polite">
+            <span class="timer-label">เวลาที่เหลือ</span>
+            <span class="timer-value" id="timerDisplay">15:00</span>
+          </div>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-info">
+            <span id="progressCountText">ตอบแล้ว 0 / 5 ข้อ</span>
+            <span id="seedInfoText" class="mono-subtle">ชุดโจทย์เฉพาะรหัส</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <div class="question-nav" id="questionNav">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <form id="quizForm" novalidate>
+          <div id="questionsContainer" class="questions-list">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="quiz-submit-bar">
+            <button type="button" class="btn btn-ghost" id="btnExitQuiz">ยกเลิก / กลับหน้าหลัก</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitQuiz">
+              ส่งคำตอบทั้งหมด
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 3: RESULT & REVIEW -->
+      <section id="screenResult" class="screen hidden">
+        <div class="result-card">
+          <div class="result-top">
+            <span class="result-week-label" id="resultWeekLabel">สัปดาห์ที่ 1</span>
+            <span class="sync-badge" id="resultSyncBadge">บันทึกแล้ว</span>
+          </div>
+          <div class="score-hero">
+            <div class="score-ring" id="scoreRing">
+              <span class="score-big" id="resultScoreBig">0/5</span>
+              <span class="score-pct" id="resultScorePct">0%</span>
+            </div>
+            <div class="score-details">
+              <h2 id="resultHeadline">ส่งแบบทดสอบเรียบร้อยแล้ว</h2>
+              <p id="resultSubtext" class="result-subtext"></p>
+              <dl class="receipt-grid">
+                <div>
+                  <dt>รหัสนักศึกษา</dt>
+                  <dd id="receiptStudentId" class="mono">-</dd>
+                </div>
+                <div>
+                  <dt>ชื่อ - นามสกุล</dt>
+                  <dd id="receiptStudentName">-</dd>
+                </div>
+                <div>
+                  <dt>เวลาที่ใช้</dt>
+                  <dd id="receiptDuration" class="mono">-</dd>
+                </div>
+                <div>
+                  <dt>รหัสอ้างอิง</dt>
+                  <dd id="receiptCode" class="mono">-</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btnBackToWeeks">กลับหน้าเลือกสัปดาห์</button>
+          </div>
+        </div>
+
+        <div id="reviewSection" class="review-section">
+          <div class="section-header">
+            <div>
+              <h2>เฉลยและคำอธิบายรายข้อ</h2>
+              <p class="section-sub" id="reviewSubtext">แสดงวิธีคำนวณตามตัวเลขเฉพาะรหัสนักศึกษาของคุณ</p>
+            </div>
+          </div>
+          <div id="reviewLockedBanner" class="info-banner hidden">
+            <strong>ปิดการแสดงเฉลยชั่วคราว</strong> — อาจารย์ตั้งค่าปิดการแสดงเฉลยหลังส่งไว้สำหรับสัปดาห์นี้ คะแนนของคุณถูกบันทึกเรียบร้อยแล้ว
+          </div>
+          <div id="reviewList" class="review-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>SCPY159 Weekly Quiz • ฟิสิกส์สำหรับวิทยาศาสตร์สุขภาพ</span>
+        <button type="button" class="footer-link" id="btnOpenInstructor">โหมดอาจารย์</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <h3 id="confirmModalTitle">ยืนยันการส่งคำตอบ?</h3>
+      <p id="confirmModalBody">เมื่อกดส่งแล้วจะไม่สามารถกลับมาแก้ไขหรือทำสัปดาห์นี้ซ้ำได้</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCancelConfirm">กลับไปตรวจสอบ</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmSubmit">ยืนยันส่งคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructor Modal -->
+  <div class="modal-backdrop hidden" id="instructorModal" role="dialog" aria-modal="true" aria-labelledby="instructorModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="instructorModalTitle">โหมดอาจารย์ (Instructor Panel)</h3>
+        <button type="button" class="icon-close" id="btnCloseInstructor" aria-label="ปิด">&times;</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="instructorPinGate">
+        <p class="muted-text">กรอกรหัสผ่านอาจารย์เพื่อจัดการเปิด/ปิดสัปดาห์ ตั้งค่าเฉลย หรือ Export คะแนน (ค่าเริ่มต้น: <code class="inline-code">1590</code>)</p>
+        <form id="instructorPinForm" class="pin-form">
+          <input type="password" id="inputInstructorPin" inputmode="numeric" placeholder="รหัสผ่านอาจารย์" required />
+          <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+        </form>
+        <div class="form-error hidden" id="pinError">รหัสผ่านไม่ถูกต้อง</div>
+      </div>
+
+      <!-- Instructor Dashboard -->
+      <div id="instructorPanelBody" class="hidden">
+        <div class="instructor-tabs">
+          <button type="button" class="tab-btn active" data-tab="weeks">จัดการสัปดาห์</button>
+          <button type="button" class="tab-btn" data-tab="roster">รายชื่อคลาส (<span id="rosterTotalCount">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="records">คะแนนที่ส่ง (<span id="localRecordCount">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="sheets">เชื่อม Google Sheets</button>
+        </div>
+
+        <!-- Tab 1: Weeks Control -->
+        <div class="tab-pane" id="tabWeeks">
+          <p class="muted-text">
+            สลับสถานะเปิด/ปิดสัปดาห์และการแสดงเฉลยเพื่อทดสอบในเบราว์เซอร์นี้ (หากต้องการให้มีผลกับนักศึกษาทุกคน ให้แก้ค่า <code>isOpen</code> และ <code>showSolutionsAfterSubmit</code> ในไฟล์ <code>js/quizzes.js</code> แล้ว deploy)
+          </p>
+          <div id="instructorWeeksList" class="instructor-weeks-list"></div>
+        </div>
+
+        <!-- Tab 2: Class Roster & Submission Tracker -->
+        <div class="tab-pane hidden" id="tabRoster">
+          <div class="roster-summary-bar" id="rosterSummaryBar"></div>
+          <div class="roster-controls">
+            <select id="selectRosterWeek" class="select-input"></select>
+            <select id="selectRosterProgram" class="select-input"></select>
+            <select id="selectRosterStatus" class="select-input">
+              <option value="all">สถานะทั้งหมด</option>
+              <option value="submitted">ส่งแล้ว</option>
+              <option value="pending">ยังไม่ส่ง</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportGradebookCsv">
+              Export ใบคะแนนทั้งคลาส (CSV)
+            </button>
+          </div>
+          <div class="table-wrap" style="max-height: 320px; overflow-y: auto;">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>รหัส</th>
+                  <th>ชื่อ - นามสกุล</th>
+                  <th>คณะ / สาขา</th>
+                  <th>สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="rosterTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Local Records & Export -->
+        <div class="tab-pane hidden" id="tabRecords">
+          <div class="records-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportCsv">ดาวน์โหลด CSV (เปิดใน Excel ได้)</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearLocalAttempts">ล้างประวัติทดสอบในเครื่องนี้</button>
+          </div>
+          <div class="table-wrap">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>เวลาส่ง</th>
+                  <th>สัปดาห์</th>
+                  <th>รหัสนักศึกษา</th>
+                  <th>ชื่อ</th>
+                  <th>คะแนน</th>
+                  <th>สถานะส่ง</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Google Sheets Setup -->
+        <div class="tab-pane hidden" id="tabSheets">
+          <div class="setup-box">
+            <p><strong>สถานะปัจจุบัน:</strong> <span id="sheetsStatusText"></span></p>
+            <ol class="setup-steps">
+              <li>สร้าง Google Sheet ใหม่สำหรับวิชา SCPY159</li>
+              <li>ไปที่เมนู <strong>Extensions &rarr; Apps Script</strong></li>
+              <li>วางโค้ดจากไฟล์ <code>google-apps-script/Code.gs</code> แล้วกดบันทึก</li>
+              <li>กด <strong>Deploy &rarr; New deployment &rarr; Web app</strong> ตั้งค่า <em>Execute as: Me</em> และ <em>Who has access: Anyone</em></li>
+              <li>คัดลอก Web App URL มาวางใน <code>appsScriptUrl</code> ของไฟล์ <code>js/config.js</code> (หรือทดสอบวางชั่วคราวด้านล่าง)</li>
+            </ol>
+            <div class="field" style="margin-top: 12px;">
+              <label for="inputOverrideScriptUrl">ทดสอบใส่ Apps Script URL ในเครื่องนี้</label>
+              <div class="pin-form">
+                <input type="url" id="inputOverrideScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveScriptUrl">บันทึก</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/roster.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
