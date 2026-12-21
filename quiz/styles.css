@@ -486,6 +486,22 @@ html, body {
   gap: 16px;
 }
 
+.empty-weeks-card {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-weeks-card p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--text-light);
+}
+
 .week-card {
   background: var(--surface);
   border: 1px solid var(--border);

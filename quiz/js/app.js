@@ -333,11 +333,30 @@
   }
 
   /**
-   * แสดงรายการแบบทดสอบทั้ง 14 สัปดาห์
+   * แสดงรายการแบบทดสอบเฉพาะสัปดาห์ที่เปิดให้ทำแล้ว หรือสัปดาห์ที่นักศึกษาส่งไปแล้ว
+   * (ซ่อนสัปดาห์ในอนาคตที่ยังไม่เปิด เพื่อไม่ให้นักศึกษาเห็นหัวข้อล่วงหน้า)
    */
   function renderWeeksGrid() {
     const weeks = getEffectiveWeeks();
-    el.weeksGrid.innerHTML = weeks
+    const visibleWeeks = weeks.filter((week) => {
+      const localExisting = state.student
+        ? window.QuizAPI.findLocalSubmission(state.student.studentId, week.id)
+        : null;
+      const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
+      return week.isOpen || Boolean(localExisting || cloudExisting);
+    });
+
+    if (visibleWeeks.length === 0) {
+      el.weeksGrid.innerHTML = `
+        <div class="empty-weeks-card">
+          <strong>ยังไม่มีแบบทดสอบที่เปิดให้ทำในขณะนี้</strong>
+          <p>เมื่ออาจารย์เปิดแบบทดสอบประจำสัปดาห์ รายการจะปรากฏที่นี่โดยอัตโนมัติ</p>
+        </div>
+      `;
+      return;
+    }
+
+    el.weeksGrid.innerHTML = visibleWeeks
       .map((week) => {
         const localExisting = state.student
           ? window.QuizAPI.findLocalSubmission(state.student.studentId, week.id)
@@ -345,9 +364,9 @@
         const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
         const existing = localExisting || cloudExisting;
 
-        let badgeClass = 'status-locked';
-        let badgeText = 'ยังไม่เปิด';
-        let btnHtml = `<button type="button" class="btn btn-ghost btn-full" disabled>ยังไม่เปิดให้ทำ</button>`;
+        let badgeClass = 'status-open';
+        let badgeText = 'เปิดให้ทำ';
+        let btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ</button>`;
 
         if (existing) {
           badgeClass = 'status-done';
@@ -355,17 +374,13 @@
           btnHtml = localExisting
             ? `<button type="button" class="btn btn-ghost btn-full" data-action="view-result" data-week="${week.id}">ดูผลคะแนนและเฉลย</button>`
             : `<button type="button" class="btn btn-ghost btn-full" disabled>ส่งคะแนนแล้ว (#${escapeHtml(existing.receiptCode || 'CLOUD')})</button>`;
-        } else if (week.isOpen) {
-          badgeClass = 'status-open';
-          badgeText = 'เปิดให้ทำ';
-          btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ</button>`;
         }
 
         const numCalc = week.questions.filter((q) => q.type === 'numeric').length;
         const numMcq = week.questions.length - numCalc;
 
         return `
-          <article class="week-card ${!week.isOpen && !existing ? 'locked' : ''}">
+          <article class="week-card">
             <div class="week-card-top">
               <span class="week-num">สัปดาห์ที่ ${week.weekNumber} • ${escapeHtml(week.chapter)}</span>
               <span class="status-badge ${badgeClass}">${badgeText}</span>

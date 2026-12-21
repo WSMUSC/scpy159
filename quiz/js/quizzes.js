@@ -1,10 +1,7 @@
 /**
  * คลังแบบทดสอบประจำสัปดาห์ วิชา SCPY159 (ฟิสิกส์สำหรับวิทยาศาสตร์สุขภาพ)
  * อ้างอิงตามโครงสร้างสไลด์ทั้ง 14 บท (scpy159-ch01 ถึง scpy159-ch14)
- *
- * โครงสร้างข้อสอบแต่ละข้อ:
- * 1) type: 'mcq'     — ปรนัยเชิงแนวคิด (ระบบจะสลับลำดับตัวเลือกอัตโนมัติตามรหัสนักศึกษา)
- * 2) type: 'numeric' — คำนวณแบบสุ่มตัวเลขตามรหัสนักศึกษาผ่านฟังก์ชัน generate(rng)
+ * ทุกสัปดาห์มี 5 ข้อ (ปรนัยเชิงแนวคิด 3 ข้อ + คำนวณสุ่มตัวเลขเฉพาะบุคคล 2 ข้อ)
  */
 window.QUIZ_BANK = [
   // ===================== สัปดาห์ที่ 1 (บทที่ 1) =====================
@@ -14,7 +11,7 @@ window.QUIZ_BANK = [
     chapter: 'บทที่ 1',
     title: 'บทนำ หน่วย และการแปลงหน่วย',
     subtitle: 'หน่วยพื้นฐาน SI หน่วยอนุพันธ์ การวิเคราะห์หน่วย และการแปลงหน่วยทางการแพทย์',
-    timeLimitMinutes: 12,
+    timeLimitMinutes: 15,
     isOpen: true,
     showSolutionsAfterSubmit: true,
     questions: [
@@ -46,10 +43,23 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w01_q3',
+        type: 'mcq',
+        prompt: 'คำอุปสรรค (Prefix) ในข้อใดเรียงลำดับจาก "ค่าน้อยไปมาก" ได้ถูกต้อง?',
+        choices: [
+          'นาโน (n) < ไมโคร (μ) < มิลลิ (m) < เซนติ (c)',
+          'ไมโคร (μ) < นาโน (n) < มิลลิ (m) < เซนติ (c)',
+          'มิลลิ (m) < ไมโคร (μ) < นาโน (n) < เซนติ (c)',
+          'เซนติ (c) < มิลลิ (m) < ไมโคร (μ) < นาโน (n)',
+        ],
+        answerIndex: 0,
+        explanation: 'นาโน = 10⁻⁹, ไมโคร = 10⁻⁶, มิลลิ = 10⁻³, เซนติ = 10⁻² ดังนั้นเรียงจากน้อยไปมากคือ n < μ < m < c',
+      },
+      {
+        id: 'w01_q4',
         type: 'numeric',
         generate(rng) {
-          const doseMg = rng.step(120, 480, 30); // mg
-          const weightKg = rng.step(45, 75, 5);   // kg
+          const doseMg = rng.step(120, 480, 30);
+          const weightKg = rng.step(45, 75, 5);
           const ans = window.QuizRNG.round(doseMg / weightKg, 2);
           return {
             prompt: `แพทย์สั่งยาขนาด ${doseMg} mg ให้ผู้ป่วยที่มีน้ำหนักตัว ${weightKg} kg จงหาขนาดยาที่ผู้ป่วยได้รับต่อน้ำหนักตัว 1 กิโลกรัม (ตอบเป็นทศนิยม 2 ตำแหน่ง)`,
@@ -62,11 +72,11 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w01_q4',
+        id: 'w01_q5',
         type: 'numeric',
         generate(rng) {
-          const mlPerMin = rng.step(18, 60, 6); // mL/min
-          const ans = window.QuizRNG.round(mlPerMin * 60 / 1000, 2); // L/h
+          const mlPerMin = rng.step(18, 60, 6);
+          const ans = window.QuizRNG.round((mlPerMin * 60) / 1000, 2);
           return {
             prompt: `เครื่องให้สารน้ำทางหลอดเลือดดำตั้งอัตราการไหลไว้ที่ ${mlPerMin} mL/min คิดเป็นกี่ลิตรต่อชั่วโมง (L/h)?`,
             formulaHint: '1 L = 1,000 mL และ 1 ชั่วโมง = 60 นาที',
@@ -87,7 +97,7 @@ window.QUIZ_BANK = [
     chapter: 'บทที่ 2',
     title: 'การเคลื่อนที่ (Kinematics)',
     subtitle: 'ระยะทาง การกระจัด อัตราเร็ว ความเร็ว และความเร่ง',
-    timeLimitMinutes: 12,
+    timeLimitMinutes: 15,
     isOpen: true,
     showSolutionsAfterSubmit: true,
     questions: [
@@ -119,6 +129,19 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w02_q3',
+        type: 'mcq',
+        prompt: 'เมื่อวัตถุเคลื่อนที่ในแนวตรงด้วย "ความเร็วคงที่" ข้อใดถูกต้องเกี่ยวกับความเร่งของวัตถุ?',
+        choices: [
+          'ความเร่งมีค่าเท่ากับศูนย์ (a = 0)',
+          'ความเร่งมีค่าคงที่แต่ไม่เท่ากับศูนย์',
+          'ความเร่งเพิ่มขึ้นอย่างสม่ำเสมอ',
+          'ความเร่งมีทิศตรงข้ามกับการเคลื่อนที่เสมอ',
+        ],
+        answerIndex: 0,
+        explanation: 'ความเร่งคืออัตราการเปลี่ยนแปลงความเร็ว เมื่อความเร็วคงที่ (Δv = 0) ความเร่งจึงเท่ากับศูนย์',
+      },
+      {
+        id: 'w02_q4',
         type: 'numeric',
         generate(rng) {
           const distM = rng.step(120, 360, 20);
@@ -135,12 +158,12 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w02_q4',
+        id: 'w02_q5',
         type: 'numeric',
         generate(rng) {
           const v0 = rng.step(0.1, 0.3, 0.05);
           const vf = rng.step(0.6, 1.2, 0.1);
-          const dt = rng.step(0.05, 0.20, 0.05);
+          const dt = rng.step(0.05, 0.2, 0.05);
           const ans = window.QuizRNG.round((vf - v0) / dt, 2);
           return {
             prompt: `ขณะหัวใจบีบตัว เลือดในหลอดเลือดแดงเอออร์ตาเร่งความเร็วจาก ${v0} m/s เป็น ${vf} m/s ภายในเวลา ${dt} s จงหาความเร่งเฉลี่ยของเลือด`,
@@ -194,6 +217,19 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w03_q3',
+        type: 'mcq',
+        prompt: 'เมื่อผู้ป่วยนั่งรถเข็นแล้วรถเข็นหยุดกะทันหัน ตัวผู้ป่วยจะพุ่งไปข้างหน้า ปรากฏการณ์นี้อธิบายได้ด้วยกฎข้อใดของนิวตัน?',
+        choices: [
+          'กฎข้อที่ 1 ของนิวตัน (กฎความเฉื่อย)',
+          'กฎข้อที่ 2 ของนิวตัน (ΣF = ma)',
+          'กฎข้อที่ 3 ของนิวตัน (แรงกิริยา-ปฏิกิริยา)',
+          'กฎความโน้มถ่วงสากลของนิวตัน',
+        ],
+        answerIndex: 0,
+        explanation: 'ตามกฎข้อที่ 1 (ความเฉื่อย) ร่างกายพยายามรักษาสภาพการเคลื่อนที่ไปข้างหน้าเดิมไว้เมื่อรถเข็นหยุดกะทันหัน',
+      },
+      {
+        id: 'w03_q4',
         type: 'numeric',
         generate(rng) {
           const mass = rng.step(48, 84, 4);
@@ -210,7 +246,7 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w03_q4',
+        id: 'w03_q5',
         type: 'numeric',
         generate(rng) {
           const m = rng.step(55, 85, 5);
@@ -268,6 +304,19 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w04_q3',
+        type: 'mcq',
+        prompt: 'พลังงานอาหาร 1 กิโลแคลอรี (1 kcal หรือ 1 Cal บนฉลากโภชนาการ) มีค่าเทียบเท่าประมาณกี่จูล (J)?',
+        choices: [
+          'ประมาณ 4,184 J (4.18 kJ)',
+          'ประมาณ 4.18 J',
+          'ประมาณ 1,000 J',
+          'ประมาณ 100 J',
+        ],
+        answerIndex: 0,
+        explanation: '1 cal ≈ 4.184 J ดังนั้น 1 kcal (1,000 cal) ≈ 4,184 J หรือ 4.184 kJ',
+      },
+      {
+        id: 'w04_q4',
         type: 'numeric',
         generate(rng) {
           const m = rng.step(50, 75, 5);
@@ -285,7 +334,7 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w04_q4',
+        id: 'w04_q5',
         type: 'numeric',
         generate(rng) {
           const workOut = rng.step(120, 300, 30);
@@ -343,6 +392,19 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w05_q3',
+        type: 'mcq',
+        prompt: 'การถ่ายเทความร้อนรูปแบบใดที่สามารถเกิดขึ้นได้ในสุญญากาศโดยไม่ต้องอาศัยตัวกลาง?',
+        choices: [
+          'การแผ่รังสีความร้อน (Radiation)',
+          'การนำความร้อน (Conduction)',
+          'การพาความร้อน (Convection)',
+          'การระเหย (Evaporation)',
+        ],
+        answerIndex: 0,
+        explanation: 'การแผ่รังสีความร้อน (เช่น รังสีอินฟราเรดจากร่างกายมนุษย์หรือแสงอาทิตย์) เป็นคลื่นแม่เหล็กไฟฟ้า จึงไม่ต้องอาศัยตัวกลาง',
+      },
+      {
+        id: 'w05_q4',
         type: 'numeric',
         generate(rng) {
           const tempC = rng.step(36.5, 40.5, 0.5);
@@ -358,12 +420,12 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w05_q4',
+        id: 'w05_q5',
         type: 'numeric',
         generate(rng) {
           const mass = rng.step(50, 75, 5);
           const dT = rng.step(1.0, 2.5, 0.5);
-          const c = 3500; // J/(kg·°C) ความจุความร้อนจำเพาะเฉลี่ยของร่างกายมนุษย์
+          const c = 3500;
           const ansKj = window.QuizRNG.round((mass * c * dT) / 1000, 1);
           return {
             prompt: `ผู้ป่วยมวล ${mass} kg มีอุณหภูมิร่างกายสูงขึ้น ${dT} °C จงหาปริมาณความร้อนที่สะสมเพิ่มขึ้นในร่างกายในหน่วย kJ (กำหนดความจุความร้อนจำเพาะเฉลี่ยของร่างกาย c = 3,500 J/(kg·°C))`,
@@ -417,6 +479,19 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w06_q3',
+        type: 'mcq',
+        prompt: 'เก้าอี้ทำฟันไฮดรอลิกที่สามารถยกผู้ป่วยหนักได้ด้วยแรงเหยียบเพียงเล็กน้อย อาศัยหลักการทางฟิสิกส์ข้อใด?',
+        choices: [
+          'กฎของปาสคาล (Pascal’s Principle) ที่ถ่ายทอดความดันเท่ากันทุกทิศทางในของไหลปิด',
+          'หลักของอาร์คิมิดิสเรื่องแรงลอยตัว',
+          'สมการเบอร์นูลลีเรื่องความเร็วของไหล',
+          'แรงตึงผิวของน้ำมันไฮดรอลิก',
+        ],
+        answerIndex: 0,
+        explanation: 'ตามกฎของปาสคาล P₁ = P₂ หรือ F₁/A₁ = F₂/A₂ เมื่อพื้นที่ลูกสูบใหญ่ A₂ มากกว่า A₁ แรงยก F₂ จึงทวีคูณขึ้น',
+      },
+      {
+        id: 'w06_q4',
         type: 'numeric',
         generate(rng) {
           const mmHg = rng.step(90, 150, 10);
@@ -432,7 +507,7 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w06_q4',
+        id: 'w06_q5',
         type: 'numeric',
         generate(rng) {
           const hCm = rng.step(60, 120, 10);
@@ -442,7 +517,7 @@ window.QUIZ_BANK = [
           const ansKpa = window.QuizRNG.round((rho * g * hM) / 1000, 2);
           return {
             prompt: `แขวนถุงน้ำเกลือ (ความหนาแน่น ρ = 1,000 kg/m³) สูงกว่าระดับเข็มที่เจาะเข้าหลอดเลือดดำ ${hCm} cm จงหาความดันเกจของน้ำเกลือที่ปลายเข็มในหน่วย kPa (กำหนด g = 9.8 m/s²)`,
-            formulaHint: 'P = ρ·g·h (แปลง h เป็นเมตร และแบ่ง 1,000 เป็น kPa)',
+            formulaHint: 'P = ρ·g·h (แปลง h เป็นเมตร และหาร 1,000 เป็น kPa)',
             unit: 'kPa',
             answer: ansKpa,
             tolerancePct: 2,
@@ -492,6 +567,19 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w07_q3',
+        type: 'mcq',
+        prompt: 'เสียงฟู่ของหัวใจ (Heart murmur) หรือเสียง Korotkoff ขณะวัดความดันโลหิต เกิดจากการไหลของเลือดลักษณะใด?',
+        choices: [
+          'การไหลแบบปั่นป่วน (Turbulent flow)',
+          'การไหลแบบราบเรียบเป็นชั้น (Laminar flow)',
+          'การหยุดไหลของเลือดอย่างสมบูรณ์',
+          'การไหลแบบสถิต (Static equilibrium)',
+        ],
+        answerIndex: 0,
+        explanation: 'การไหลแบบลามินาร์จะเงียบ ส่วนเมื่อเลือดไหลผ่านช่องตีบด้วยความเร็วสูงจะเกิดการไหลแบบปั่นป่วน (Turbulent flow) ซึ่งสร้างเสียงสั่นสะเทือนที่ได้ยินผ่านหูฟังแพทย์',
+      },
+      {
+        id: 'w07_q4',
         type: 'numeric',
         generate(rng) {
           const a1 = rng.step(2.0, 4.0, 0.5);
@@ -508,6 +596,23 @@ window.QUIZ_BANK = [
           };
         },
       },
+      {
+        id: 'w07_q5',
+        type: 'numeric',
+        generate(rng) {
+          const aCm2 = rng.step(2.0, 5.0, 0.5);
+          const vCms = rng.step(20, 40, 5);
+          const ans = window.QuizRNG.round(aCm2 * vCms, 1);
+          return {
+            prompt: `หลอดเลือดแดงใหญ่มีพื้นที่หน้าตัด ${aCm2} cm² เลือดไหลผ่านด้วยอัตราเร็วเฉลี่ย ${vCms} cm/s จงหาอัตราการไหลเชิงปริมาตร (Q) ในหน่วย cm³/s (หรือ mL/s)`,
+            formulaHint: 'Q = A × v (1 cm³ = 1 mL)',
+            unit: 'mL/s',
+            answer: ans,
+            tolerancePct: 2,
+            explanation: `Q = ${aCm2} cm² × ${vCms} cm/s = ${ans} cm³/s = ${ans} mL/s`,
+          };
+        },
+      },
     ],
   },
 
@@ -518,7 +623,7 @@ window.QUIZ_BANK = [
     chapter: 'บทที่ 8',
     title: 'คลื่น (Waves)',
     subtitle: 'ประเภทของคลื่น ความถี่ ความยาวคลื่น อัตราเร็ว และสมบัติของคลื่น',
-    timeLimitMinutes: 12,
+    timeLimitMinutes: 15,
     isOpen: false,
     showSolutionsAfterSubmit: true,
     questions: [
@@ -537,6 +642,32 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w08_q2',
+        type: 'mcq',
+        prompt: 'เมื่อคลื่นเคลื่อนที่เปลี่ยนตัวกลางจากตัวกลางหนึ่งไปยังอีกตัวกลางหนึ่ง ปริมาณใดของคลื่นที่มีค่า "คงเดิมเสมอ"?',
+        choices: [
+          'ความถี่ (Frequency, f)',
+          'ความยาวคลื่น (Wavelength, λ)',
+          'อัตราเร็วคลื่น (Speed, v)',
+          'ทิศทางการเคลื่อนที่ของคลื่น',
+        ],
+        answerIndex: 0,
+        explanation: 'ความถี่ของคลื่นขึ้นอยู่กับแหล่งกำเนิดเท่านั้น เมื่อเปลี่ยนตัวกลาง อัตราเร็ว v และความยาวคลื่น λ จะเปลี่ยนตามกัน แต่ความถี่ f คงเดิม',
+      },
+      {
+        id: 'w08_q3',
+        type: 'mcq',
+        prompt: 'เมื่อคลื่นสองขบวนที่มีเฟสตรงกันมาซ้อนทับกันจนได้แอมพลิจูดรวมสูงขึ้น ปรากฏการณ์นี้เรียกว่าอะไร?',
+        choices: [
+          'การแทรกสอดแบบเสริม (Constructive interference)',
+          'การแทรกสอดแบบหักล้าง (Destructive interference)',
+          'การเลี้ยวเบน (Diffraction)',
+          'การหักเห (Refraction)',
+        ],
+        answerIndex: 0,
+        explanation: 'เมื่อสันคลื่นพบสันคลื่น (เฟสตรงกัน) การกระจัดจะรวมกันทำให้แอมพลิจูดเพิ่มขึ้น เรียกว่าการแทรกสอดแบบเสริม',
+      },
+      {
+        id: 'w08_q4',
         type: 'numeric',
         generate(rng) {
           const f = rng.step(200, 600, 50);
@@ -553,7 +684,7 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w08_q3',
+        id: 'w08_q5',
         type: 'numeric',
         generate(rng) {
           const bpm = rng.step(60, 120, 12);
@@ -610,10 +741,23 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w09_q3',
+        type: 'mcq',
+        prompt: 'เหตุใดการตรวจอัลตราซาวด์จึงต้องทาเจล (Coupling gel) บนผิวหนังของผู้ป่วยก่อนวางหัวตรวจ?',
+        choices: [
+          'เพื่อไล่อากาศระหว่างหัวตรวจกับผิวหนัง ลดการสะท้อนของคลื่นเสียงที่รอยต่ออากาศ-ผิวหนัง',
+          'เพื่อให้ผิวหนังนำไฟฟ้าได้ดีขึ้น',
+          'เพื่อลดอุณหภูมิของหัวตรวจไม่ให้ร้อนเกินไป',
+          'เพื่อเพิ่มความถี่ของคลื่นเสียงก่อนเข้าสู่ร่างกาย',
+        ],
+        answerIndex: 0,
+        explanation: 'อากาศมีค่าอิมพีแดนซ์ทางเสียงต่างจากเนื้อเยื่อมาก ทำให้คลื่นเสียงสะท้อนกลับเกือบทั้งหมด เจลช่วยจับคู่อิมพีแดนซ์ให้คลื่นเสียงผ่านเข้าสู่ร่างกายได้ดี',
+      },
+      {
+        id: 'w09_q4',
         type: 'numeric',
         generate(rng) {
           const fMhz = rng.step(2.0, 5.0, 0.5);
-          const v = 1540; // m/s ในเนื้อเยื่ออ่อน
+          const v = 1540;
           const lambdaMm = window.QuizRNG.round((v / (fMhz * 1e6)) * 1000, 3);
           return {
             prompt: `หัวตรวจอัลตราซาวด์ส่งคลื่นความถี่ ${fMhz} MHz ผ่านเนื้อเยื่ออ่อนที่มีอัตราเร็วเสียง 1,540 m/s จงหาความยาวคลื่นในหน่วยมิลลิเมตร (mm) (ตอบทศนิยม 2–3 ตำแหน่ง)`,
@@ -622,6 +766,23 @@ window.QUIZ_BANK = [
             answer: lambdaMm,
             tolerancePct: 3,
             explanation: `λ = 1540 / (${fMhz} × 10⁶) = ${window.QuizRNG.round(v / (fMhz * 1e6), 6)} m = ${lambdaMm} mm`,
+          };
+        },
+      },
+      {
+        id: 'w09_q5',
+        type: 'numeric',
+        generate(rng) {
+          const f1 = rng.step(436, 444, 2);
+          const diff = rng.int(2, 6);
+          const f2 = f1 + diff;
+          return {
+            prompt: `ส้อมเสียงสองอันมีความถี่ ${f1} Hz และ ${f2} Hz เมื่อเคาะพร้อมกันจะได้ยินเสียงดัง-ค่อยสลับกันด้วยความถี่บีตส์ (Beat frequency) กี่เฮิรตซ์ (Hz)?`,
+            formulaHint: 'f_beat = |f₁ - f₂|',
+            unit: 'Hz',
+            answer: diff,
+            tolerancePct: 1,
+            explanation: `ความถี่บีตส์ f_beat = |${f1} - ${f2}| = ${diff} Hz`,
           };
         },
       },
@@ -654,6 +815,32 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w10_q2',
+        type: 'mcq',
+        prompt: 'ตามกฎของคูลอมบ์ หากระยะห่างระหว่างประจุไฟฟ้าสองตัวเพิ่มขึ้นเป็น 2 เท่า ขนาดของแรงไฟฟ้าที่กระทำต่อกันจะเปลี่ยนไปอย่างไร?',
+        choices: [
+          'ลดลงเหลือ 1/4 เท่า (แปรผกผันกับ r²)',
+          'ลดลงเหลือ 1/2 เท่า',
+          'เพิ่มขึ้น 2 เท่า',
+          'เพิ่มขึ้น 4 เท่า',
+        ],
+        answerIndex: 0,
+        explanation: 'จากกฎของคูลอมบ์ F = k|q₁q₂|/r² เมื่อระยะห่าง r เพิ่มเป็น 2 เท่า แรง F จะลดลงเป็น 1/2² = 1/4 เท่า',
+      },
+      {
+        id: 'w10_q3',
+        type: 'mcq',
+        prompt: 'เยื่อหุ้มเซลล์ประสาท (Cell membrane) ที่มีชั้นไขมันเป็นฉนวนคั่นระหว่างของเหลวที่มีไอออนภายในและภายนอกเซลล์ ทำหน้าที่ทางไฟฟ้าคล้ายอุปกรณ์ใดมากที่สุด?',
+        choices: [
+          'ตัวเก็บประจุไฟฟ้า (Capacitor)',
+          'ขดลวดเหนี่ยวนำ (Inductor)',
+          'หม้อแปลงไฟฟ้า (Transformer)',
+          'ไดโอดเปล่งแสง (LED)',
+        ],
+        answerIndex: 0,
+        explanation: 'ชั้นฟอสโฟลิพิดทำหน้าที่เป็นฉนวน (Dielectric) คั่นระหว่างสารละลายไอออนที่นำไฟฟ้าทั้งสองด้าน จึงมีสมบัติเหมือนตัวเก็บประจุไฟฟ้า',
+      },
+      {
+        id: 'w10_q4',
         type: 'numeric',
         generate(rng) {
           const cMicroF = rng.step(40, 100, 10);
@@ -666,6 +853,23 @@ window.QUIZ_BANK = [
             answer: energyJ,
             tolerancePct: 2,
             explanation: `E = 0.5 × (${cMicroF} × 10⁻⁶) × (${vVolt})² = ${energyJ} J`,
+          };
+        },
+      },
+      {
+        id: 'w10_q5',
+        type: 'numeric',
+        generate(rng) {
+          const cMicroF = rng.step(20, 80, 10);
+          const vVolt = rng.step(1000, 3000, 500);
+          const qMc = window.QuizRNG.round((cMicroF * 1e-6 * vVolt) * 1000, 1);
+          return {
+            prompt: `ตัวเก็บประจุขนาด ${cMicroF} μF มีความต่างศักย์คร่อมขั้ว ${vVolt} V จงหาปริมาณประจุไฟฟ้าที่สะสมในหน่วยมิลลิคูลอมบ์ (mC)`,
+            formulaHint: 'Q = C × V (แปลงจาก C เป็น mC โดยคูณ 1,000)',
+            unit: 'mC',
+            answer: qMc,
+            tolerancePct: 2,
+            explanation: `Q = (${cMicroF} × 10⁻⁶ F) × ${vVolt} V = ${window.QuizRNG.round(cMicroF * 1e-6 * vVolt, 4)} C = ${qMc} mC`,
           };
         },
       },
@@ -698,6 +902,32 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w11_q2',
+        type: 'mcq',
+        prompt: 'เมื่อนำตัวต้านทานหลายตัวมาต่อกันแบบ "ขนาน (Parallel)" ความต้านทานรวมของวงจรจะเป็นอย่างไร?',
+        choices: [
+          'น้อยกว่าความต้านทานของตัวที่มีค่าน้อยที่สุดในวงจร',
+          'เท่ากับผลบวกของความต้านทานทุกตัว',
+          'มากกว่าความต้านทานของตัวที่มีค่ามากที่สุด',
+          'เท่ากับค่าเฉลี่ยของความต้านทานทุกตัวเสมอ',
+        ],
+        answerIndex: 0,
+        explanation: 'การต่อแบบขนาน 1/R_รวม = 1/R₁ + 1/R₂ + ... เพิ่มเส้นทางการไหลของกระแส ทำให้ความต้านทานรวมลดลงน้อยกว่าตัวที่เล็กที่สุด',
+      },
+      {
+        id: 'w11_q3',
+        type: 'mcq',
+        prompt: 'สายดิน (Ground wire) ในเครื่องมือแพทย์มีหน้าที่สำคัญที่สุดคือข้อใด?',
+        choices: [
+          'เป็นทางระบายกระแสไฟฟ้ารั่วลงดินเพื่อป้องกันไม่ให้กระแสไหลผ่านผู้ป่วยหรือผู้ใช้งาน',
+          'เพิ่มแรงดันไฟฟ้าให้เครื่องมือทำงานเร็วขึ้น',
+          'เก็บสะสมพลังงานไฟฟ้าสำรองเมื่อไฟดับ',
+          'ลดค่าไฟฟ้าของโรงพยาบาล',
+        ],
+        answerIndex: 0,
+        explanation: 'สายดินมีความต้านทานต่ำมาก หากเกิดไฟรั่วที่ตัวถังโลหะ กระแสจะไหลลงดินและตัดเบรกเกอร์แทนที่จะไหลผ่านร่างกายคน',
+      },
+      {
+        id: 'w11_q4',
         type: 'numeric',
         generate(rng) {
           const v = 220;
@@ -714,7 +944,7 @@ window.QUIZ_BANK = [
         },
       },
       {
-        id: 'w11_q3',
+        id: 'w11_q5',
         type: 'numeric',
         generate(rng) {
           const v = 220;
@@ -740,7 +970,7 @@ window.QUIZ_BANK = [
     chapter: 'บทที่ 12',
     title: 'แม่เหล็กไฟฟ้า (Magnetism)',
     subtitle: 'สนามแม่เหล็ก แรงแม่เหล็กต่อประจุ และความปลอดภัยในห้อง MRI',
-    timeLimitMinutes: 12,
+    timeLimitMinutes: 15,
     isOpen: false,
     showSolutionsAfterSubmit: true,
     questions: [
@@ -770,6 +1000,53 @@ window.QUIZ_BANK = [
         answerIndex: 0,
         explanation: 'จากแรงลอเรนซ์ F = q(v × B) แรงแม่เหล็กจะมีทิศตั้งฉากกับทั้งเวกเตอร์ความเร็ว v และสนามแม่เหล็ก B (หาทิศด้วยกฎมือขวา)',
       },
+      {
+        id: 'w12_q3',
+        type: 'mcq',
+        prompt: 'หากอนุภาคที่มีประจุไฟฟ้า "หยุดนิ่ง" อยู่ในสนามแม่เหล็กสม่ำเสมอ แรงแม่เหล็กที่กระทำต่อประจุนี้จะมีค่าเท่าใด?',
+        choices: [
+          'เท่ากับศูนย์ (F = 0) เพราะแรงแม่เหล็กเกิดขึ้นเฉพาะเมื่อประจุเคลื่อนที่',
+          'มีค่าสูงสุดเท่ากับ qB',
+          'ชี้ไปทางขั้วเหนือของแม่เหล็กเสมอ',
+          'มีค่าเท่ากับน้ำหนักของประจุ',
+        ],
+        answerIndex: 0,
+        explanation: 'จากสูตร F = qvB sinθ เมื่อประจุหยุดนิ่ง (v = 0) แรงแม่เหล็กจึงเป็น 0',
+      },
+      {
+        id: 'w12_q4',
+        type: 'numeric',
+        generate(rng) {
+          const bTesla = rng.pick([1.5, 3.0]);
+          const ansGauss = window.QuizRNG.round(bTesla * 10000, 0);
+          return {
+            prompt: `เครื่อง MRI ในโรงพยาบาลมีสนามแม่เหล็กหลักความเข้ม ${bTesla} เทสลา (T) คิดเป็นกี่เกาส์ (Gauss) (กำหนด 1 T = 10,000 Gauss)`,
+            formulaHint: 'B(Gauss) = B(T) × 10,000',
+            unit: 'Gauss',
+            answer: ansGauss,
+            tolerancePct: 1,
+            explanation: `B = ${bTesla} T × 10,000 = ${ansGauss} Gauss`,
+          };
+        },
+      },
+      {
+        id: 'w12_q5',
+        type: 'numeric',
+        generate(rng) {
+          const qMc = rng.step(2, 8, 2); // μC
+          const v = rng.step(100, 400, 100); // m/s
+          const b = rng.pick([0.5, 1.5, 2.0]); // T
+          const ansMn = window.QuizRNG.round(qMc * 1e-6 * v * b * 1000, 3); // mN
+          return {
+            prompt: `อนุภาคที่มีประจุ ${qMc} μC เคลื่อนที่ด้วยอัตราเร็ว ${v} m/s ตั้งฉากกับสนามแม่เหล็กความเข้ม ${b} T จงหาขนาดแรงแม่เหล็กในหน่วยมิลลินิวตัน (mN)`,
+            formulaHint: 'F = q·v·B (1 μC = 10⁻⁶ C, แปลง N เป็น mN โดยคูณ 1,000)',
+            unit: 'mN',
+            answer: ansMn,
+            tolerancePct: 2,
+            explanation: `F = (${qMc} × 10⁻⁶) × ${v} × ${b} = ${window.QuizRNG.round(qMc * 1e-6 * v * b, 6)} N = ${ansMn} mN`,
+          };
+        },
+      },
     ],
   },
 
@@ -780,7 +1057,7 @@ window.QUIZ_BANK = [
     chapter: 'บทที่ 13',
     title: 'คลื่นแม่เหล็กไฟฟ้า (EM Waves)',
     subtitle: 'สเปกตรัมคลื่นแม่เหล็กไฟฟ้า และรังสีในงานการแพทย์',
-    timeLimitMinutes: 12,
+    timeLimitMinutes: 15,
     isOpen: false,
     showSolutionsAfterSubmit: true,
     questions: [
@@ -799,9 +1076,35 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w13_q2',
+        type: 'mcq',
+        prompt: 'คลื่นแม่เหล็กไฟฟ้าช่วงใดที่จัดเป็น "รังสีก่อไอออน (Ionizing radiation)" ซึ่งต้องมีการป้องกันรังสีอย่างเข้มงวดในงานการแพทย์?',
+        choices: [
+          'รังสีเอกซ์ (X-rays) และรังสีแกมมา (Gamma rays)',
+          'คลื่นวิทยุและไมโครเวฟ',
+          'รังสีอินฟราเรดและแสงที่ตามองเห็น',
+          'คลื่นอัลตราซาวด์',
+        ],
+        answerIndex: 0,
+        explanation: 'รังสีเอกซ์และรังสีแกมมามีความถี่และพลังงานโฟตอนสูงพอที่จะทำให้อิเล็กตรอนหลุดจากอะตอมและก่อความเสียหายต่อ DNA ได้',
+      },
+      {
+        id: 'w13_q3',
+        type: 'mcq',
+        prompt: 'เครื่องวัดอุณหภูมิหน้าผากแบบไม่สัมผัส (Non-contact thermometer) ตรวจวัดคลื่นแม่เหล็กไฟฟ้าในช่วงใดที่แผ่ออกจากผิวหนังมนุษย์?',
+        choices: [
+          'รังสีอินฟราเรด (Infrared)',
+          'รังสีอัลตราไวโอเลต (UV)',
+          'คลื่นวิทยุ (Radio waves)',
+          'รังสีเอกซ์ (X-rays)',
+        ],
+        answerIndex: 0,
+        explanation: 'ร่างกายมนุษย์ที่อุณหภูมิประมาณ 37 °C แผ่รังสีความร้อนหลักอยู่ในย่านอินฟราเรด (Infrared)',
+      },
+      {
+        id: 'w13_q4',
         type: 'numeric',
         generate(rng) {
-          const fMhz = rng.step(50, 150, 25); // ย่าน RF ของเครื่อง MRI (เช่น 64 MHz สำหรับ 1.5T)
+          const fMhz = rng.step(50, 150, 25);
           const c = 3e8;
           const ans = window.QuizRNG.round(c / (fMhz * 1e6), 2);
           return {
@@ -811,6 +1114,23 @@ window.QUIZ_BANK = [
             answer: ans,
             tolerancePct: 2,
             explanation: `λ = (3.0 × 10⁸) / (${fMhz} × 10⁶) = ${ans} m`,
+          };
+        },
+      },
+      {
+        id: 'w13_q5',
+        type: 'numeric',
+        generate(rng) {
+          const lambdaNm = rng.pick([400, 500, 600, 750]);
+          const c = 3e8;
+          const fThz = window.QuizRNG.round((c / (lambdaNm * 1e-9)) / 1e12, 1);
+          return {
+            prompt: `แสงเลเซอร์ที่ใช้ในการรักษาทางการแพทย์มีความยาวคลื่น ${lambdaNm} nm จงหาความถี่ของแสงนี้ในหน่วยเทระเฮิรตซ์ (THz) (กำหนด c = 3.0 × 10⁸ m/s, 1 nm = 10⁻⁹ m, 1 THz = 10¹² Hz)`,
+            formulaHint: 'f = c / λ แล้วหารด้วย 10¹² เพื่อแปลงเป็น THz',
+            unit: 'THz',
+            answer: fThz,
+            tolerancePct: 2,
+            explanation: `f = (3.0 × 10⁸) / (${lambdaNm} × 10⁻⁹) = ${fThz} × 10¹² Hz = ${fThz} THz`,
           };
         },
       },
@@ -856,6 +1176,19 @@ window.QUIZ_BANK = [
       },
       {
         id: 'w14_q3',
+        type: 'mcq',
+        prompt: 'ส่วนประกอบใดของดวงตามนุษย์ที่ทำหน้าที่หักเหแสงได้มากที่สุด (มีกำลังการหักเหสูงสุด)?',
+        choices: [
+          'กระจกตา (Cornea) เนื่องจากรอยต่ออากาศกับกระจกตามีความต่างดัชนีหักเหมากที่สุด',
+          'ม่านตา (Iris)',
+          'จอประสาทตา (Retina)',
+          'วุ้นตา (Vitreous humor)',
+        ],
+        answerIndex: 0,
+        explanation: 'รอยต่อระหว่างอากาศ (n ≈ 1.00) กับกระจกตา (n ≈ 1.38) มีความต่างดัชนีหักเหมากที่สุด จึงรับผิดชอบการหักเหแสงราว 2/3 ของทั้งดวงตา ส่วนเลนส์ตาช่วยปรับโฟกัสละเอียด',
+      },
+      {
+        id: 'w14_q4',
         type: 'numeric',
         generate(rng) {
           const farPointCm = rng.pick([40, 50, 80, 100, 200]);
@@ -868,6 +1201,22 @@ window.QUIZ_BANK = [
             answer: ans,
             tolerancePct: 2,
             explanation: `ระยะไกลสุด = ${farPointCm / 100} m ⇒ f = -${farPointCm / 100} m ⇒ P = 1 / (${fMeter}) = ${ans} D`,
+          };
+        },
+      },
+      {
+        id: 'w14_q5',
+        type: 'numeric',
+        generate(rng) {
+          const pDiopter = rng.pick([2.0, 2.5, 4.0, 5.0]);
+          const fCm = window.QuizRNG.round((1 / pDiopter) * 100, 1);
+          return {
+            prompt: `แว่นอ่านหนังสือสำหรับผู้มีสายตายาวตามวัยมีกำลังเลนส์ +${pDiopter} ไดออปเตอร์ (D) เลนส์นี้มีความยาวโฟกัสกี่เซนติเมตร (cm)?`,
+            formulaHint: 'f(m) = 1 / P แล้วคูณ 100 เพื่อแปลงจากเมตรเป็นเซนติเมตร',
+            unit: 'cm',
+            answer: fCm,
+            tolerancePct: 2,
+            explanation: `f = 1 / ${pDiopter} = ${window.QuizRNG.round(1 / pDiopter, 3)} m = ${fCm} cm`,
           };
         },
       },
