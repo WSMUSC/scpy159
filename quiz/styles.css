@@ -317,6 +317,45 @@ html, body {
   gap: 10px;
 }
 
+.verified-card {
+  background: var(--primary-tint);
+  border: 1.5px solid #99f6e4;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.verified-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.verified-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #ccfbf1;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.verified-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.verified-meta {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
 .roster-summary-bar {
   display: flex;
   flex-wrap: wrap;

@@ -94,6 +94,19 @@
               ยืนยันตัวตนเพื่อเลือกสัปดาห์
             </button>
           </form>
+
+          <!-- Shown after identity is confirmed -->
+          <div id="verifiedStudentCard" class="verified-card hidden">
+            <div class="verified-card-top">
+              <span class="verified-badge">ยืนยันตัวตนแล้ว</span>
+              <span class="mono-subtle" id="verifiedStudentId">-</span>
+            </div>
+            <div class="verified-name" id="verifiedStudentName">-</div>
+            <div class="verified-meta" id="verifiedStudentMeta">-</div>
+            <button type="button" class="btn btn-ghost btn-full btn-sm" id="btnChangeUser">
+              เปลี่ยนผู้ใช้งาน
+            </button>
+          </div>
         </div>
 
         <div class="section-header">

@@ -35,6 +35,11 @@
     screenResult: document.getElementById('screenResult'),
 
     studentForm: document.getElementById('studentForm'),
+    verifiedStudentCard: document.getElementById('verifiedStudentCard'),
+    verifiedStudentId: document.getElementById('verifiedStudentId'),
+    verifiedStudentName: document.getElementById('verifiedStudentName'),
+    verifiedStudentMeta: document.getElementById('verifiedStudentMeta'),
+    btnChangeUser: document.getElementById('btnChangeUser'),
     inputStudentId: document.getElementById('inputStudentId'),
     rosterPreview: document.getElementById('rosterPreview'),
     rosterPreviewName: document.getElementById('rosterPreviewName'),
@@ -244,7 +249,18 @@
       el.inputStudentId.value = state.student.studentId;
       if (el.inputStudentName) el.inputStudentName.value = state.student.studentName;
       if (el.inputSection) el.inputSection.value = state.student.section || '';
-      updateRosterLookupPreview(state.student.studentId);
+
+      // ซ่อนฟอร์มยืนยันตัวตน และแสดงการ์ดข้อมูลผู้ใช้พร้อมปุ่มเปลี่ยนผู้ใช้งาน
+      el.studentForm.classList.add('hidden');
+      el.verifiedStudentCard.classList.remove('hidden');
+      el.verifiedStudentId.textContent = `รหัส ${state.student.studentId}`;
+      el.verifiedStudentName.textContent = state.student.studentName;
+      const yearTxt = state.student.year ? ` (ชั้นปี ${state.student.year})` : '';
+      const facProg =
+        state.student.faculty || state.student.programShort
+          ? `คณะ ${state.student.faculty || '-'} • ${state.student.programShort || state.student.program || '-'}${yearTxt}`
+          : state.student.section || 'นักศึกษา SCPY159';
+      el.verifiedStudentMeta.textContent = facProg;
 
       const tagPart = state.student.faculty
         ? ` (${state.student.faculty})`
@@ -256,6 +272,8 @@
       const progPart = state.student.programShort ? ` — ${state.student.programShort}` : '';
       el.weekSummaryText.textContent = `พร้อมทำแบบทดสอบในนาม ${state.student.studentName} (${state.student.studentId}${progPart})`;
     } else {
+      el.studentForm.classList.remove('hidden');
+      el.verifiedStudentCard.classList.add('hidden');
       el.studentChip.classList.add('hidden');
       updateRosterLookupPreview(el.inputStudentId.value);
       if (window.QuizAPI.isCloudEnabled()) {
@@ -941,15 +959,27 @@
       showToast(`ยืนยันตัวตน ${state.student.studentName} เรียบร้อยแล้ว`);
     });
 
-    el.btnSwitchStudent.addEventListener('click', () => {
+    function handleSwitchUser() {
       if (!el.screenQuiz.classList.contains('hidden')) {
-        showToast('ไม่สามารถเปลี่ยนรหัสระหว่างทำแบบทดสอบได้');
+        showToast('ไม่สามารถเปลี่ยนผู้ใช้งานระหว่างทำแบบทดสอบได้');
         return;
       }
+      state.student = null;
+      state.cloudSubmittedByWeek = {};
+      localStorage.removeItem('scpy159_student_v1');
+      el.inputStudentId.value = '';
+      if (el.inputStudentName) el.inputStudentName.value = '';
+      if (el.inputSection) el.inputSection.value = '';
+      el.rosterPreview.classList.add('hidden');
+      el.studentFormError.classList.add('hidden');
+      updateStudentUI();
+      renderWeeksGrid();
       showScreen('home');
-      el.inputStudentId.focus();
-      el.inputStudentId.select();
-    });
+      setTimeout(() => el.inputStudentId.focus(), 50);
+    }
+
+    el.btnSwitchStudent.addEventListener('click', handleSwitchUser);
+    el.btnChangeUser.addEventListener('click', handleSwitchUser);
 
     el.weeksGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
