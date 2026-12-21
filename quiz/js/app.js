@@ -882,7 +882,7 @@
           btn.textContent = 'กำลังตรวจสอบรายชื่อกับ Google Sheets...';
           res = await window.QuizAPI.lookupStudentCloud(studentId);
           btn.disabled = false;
-          btn.textContent = 'ยืนยันตัวตนเพื่อเลือกสัปดาห์';
+          btn.textContent = 'ยืนยันตัวตน';
           if (res) state.cloudLookupCache[studentId] = res;
         }
 
