@@ -145,7 +145,20 @@
   }
 
   /**
-   * รวมการตั้งค่าสัปดาห์จาก QUIZ_BANK -> Google Sheets Settings -> Local override (โหมดทดสอบ)
+   * แปลงสถานะสัปดาห์ให้เป็น 1 ใน 3 ค่า: 'open' | 'closed' | 'hidden'
+   */
+  function normalizeWeekStatus(ov, fallbackIsOpen) {
+    if (ov && (ov.status === 'open' || ov.status === 'closed' || ov.status === 'hidden')) {
+      return ov.status;
+    }
+    if (ov && typeof ov.isOpen === 'boolean') {
+      return ov.isOpen ? 'open' : 'hidden';
+    }
+    return fallbackIsOpen ? 'open' : 'hidden';
+  }
+
+  /**
+   * รวมการตั้งค่าสัปดาห์จาก QUIZ_BANK -> ฐานข้อมูล Settings -> Local override (โหมดทดสอบ)
    */
   function getEffectiveWeeks() {
     const overrides = window.QuizAPI.isCloudEnabled()
@@ -153,9 +166,12 @@
       : window.QuizAPI.loadWeekOverrides();
     return window.QUIZ_BANK.map((w) => {
       const ov = overrides[w.id] || {};
+      const status = normalizeWeekStatus(ov, w.isOpen);
       return {
         ...w,
-        isOpen: typeof ov.isOpen === 'boolean' ? ov.isOpen : w.isOpen,
+        status,
+        isOpen: status === 'open',
+        isClosed: status === 'closed',
         showSolutionsAfterSubmit:
           typeof ov.showSolutionsAfterSubmit === 'boolean'
             ? ov.showSolutionsAfterSubmit
@@ -343,8 +359,11 @@
   }
 
   /**
-   * แสดงรายการแบบทดสอบเฉพาะสัปดาห์ที่เปิดให้ทำแล้ว หรือสัปดาห์ที่นักศึกษาส่งไปแล้ว
-   * (ซ่อนสัปดาห์ในอนาคตที่ยังไม่เปิด เพื่อไม่ให้นักศึกษาเห็นหัวข้อล่วงหน้า)
+   * แสดงรายการแบบทดสอบเฉพาะสัปดาห์ที่:
+   * - เปิดให้ทำ ('open') -> วงกลมสีเขียว (หรือแดงถ้าทำเสร็จแล้ว)
+   * - ปิดแล้ว ('closed') -> วงกลมสีแดง (ดูย้อนหลังได้แต่ทำซ้ำไม่ได้)
+   * - นักศึกษาส่งไปแล้ว -> วงกลมสีแดง
+   * สัปดาห์ในอนาคต ('hidden') จะถูกซ่อนไม่ให้นักศึกษาเห็นล่วงหน้า
    */
   function renderWeeksGrid() {
     const weeks = getEffectiveWeeks();
@@ -353,7 +372,7 @@
         ? window.QuizAPI.findLocalSubmission(state.student.studentId, week.id)
         : null;
       const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
-      return week.isOpen || Boolean(localExisting || cloudExisting);
+      return week.status === 'open' || week.status === 'closed' || Boolean(localExisting || cloudExisting);
     });
 
     if (visibleWeeks.length === 0) {
@@ -378,17 +397,25 @@
         let btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ</button>`;
 
         if (existing) {
-          statusHtml = `<span class="status-badge status-done">ส่งแล้ว (${existing.score}/${existing.maxScore})</span>`;
+          statusHtml = `
+            <span class="week-status-group">
+              <span class="status-badge status-done">ส่งแล้ว (${existing.score}/${existing.maxScore})</span>
+              <span class="status-dot-closed" title="ทำเสร็จแล้ว" aria-label="ทำเสร็จแล้ว"></span>
+            </span>
+          `;
           btnHtml = localExisting
             ? `<button type="button" class="btn btn-ghost btn-full" data-action="view-result" data-week="${week.id}">ดูผลคะแนนและเฉลย</button>`
             : `<button type="button" class="btn btn-ghost btn-full" disabled>ส่งคะแนนแล้ว (#${escapeHtml(existing.receiptCode || 'CLOUD')})</button>`;
+        } else if (week.status === 'closed') {
+          statusHtml = `<span class="status-dot-closed" title="ปิดรับคำตอบแล้ว" aria-label="ปิดรับคำตอบแล้ว"></span>`;
+          btnHtml = `<button type="button" class="btn btn-ghost btn-full" disabled>ปิดรับคำตอบแล้ว</button>`;
         }
 
         const numCalc = week.questions.filter((q) => q.type === 'numeric').length;
         const numMcq = week.questions.length - numCalc;
 
         return `
-          <article class="week-card">
+          <article class="week-card ${week.status === 'closed' && !existing ? 'locked' : ''}">
             <div class="week-card-top">
               <span class="week-num">สัปดาห์ที่ ${week.weekNumber} • ${escapeHtml(week.chapter)}</span>
               ${statusHtml}
@@ -417,8 +444,12 @@
     }
 
     const week = getEffectiveWeeks().find((w) => w.id === weekId);
-    if (!week || !week.isOpen) {
-      showToast('แบบทดสอบสัปดาห์นี้ยังไม่เปิดให้ทำ');
+    if (!week || week.status !== 'open') {
+      showToast(
+        week && week.status === 'closed'
+          ? 'แบบทดสอบสัปดาห์นี้ปิดรับคำตอบแล้ว'
+          : 'แบบทดสอบสัปดาห์นี้ยังไม่เปิดให้ทำ'
+      );
       return;
     }
 
@@ -721,10 +752,11 @@
               <div class="mono-subtle">${w.chapter} • ${w.questions.length} ข้อ • ${w.timeLimitMinutes} นาที</div>
             </div>
             <div class="inst-week-toggles">
-              <label class="toggle-label">
-                <input type="checkbox" data-inst-open="${w.id}" ${w.isOpen ? 'checked' : ''} />
-                เปิดให้ทำ
-              </label>
+              <select class="inst-status-select" data-inst-status="${w.id}" aria-label="สถานะสัปดาห์ที่ ${w.weekNumber}">
+                <option value="hidden" ${w.status === 'hidden' ? 'selected' : ''}>ยังไม่เปิด (ซ่อน)</option>
+                <option value="open" ${w.status === 'open' ? 'selected' : ''}>เปิดให้ทำ</option>
+                <option value="closed" ${w.status === 'closed' ? 'selected' : ''}>ปิด</option>
+              </select>
               <label class="toggle-label">
                 <input type="checkbox" data-inst-sol="${w.id}" ${w.showSolutionsAfterSubmit ? 'checked' : ''} />
                 แสดงเฉลย
@@ -1170,10 +1202,11 @@
     });
 
     el.instructorWeeksList.addEventListener('change', async (e) => {
-      const openCb = e.target.closest('input[data-inst-open]');
-      if (openCb) {
-        const weekId = openCb.dataset.instOpen;
-        const patch = { isOpen: openCb.checked };
+      const statusSel = e.target.closest('select[data-inst-status]');
+      if (statusSel) {
+        const weekId = statusSel.dataset.instStatus;
+        const status = statusSel.value;
+        const patch = { status, isOpen: status === 'open' };
         if (window.QuizAPI.isCloudEnabled()) {
           state.cloudSettings = state.cloudSettings || {};
           state.cloudSettings[weekId] = { ...(state.cloudSettings[weekId] || {}), ...patch };
@@ -1187,7 +1220,7 @@
         } else {
           window.QuizAPI.saveWeekOverride(weekId, patch);
           renderWeeksGrid();
-          showToast('อัปเดตสถานะการเปิดสัปดาห์แล้ว (โหมดทดสอบ)');
+          showToast('อัปเดตสถานะสัปดาห์แล้ว (โหมดทดสอบ)');
         }
         return;
       }

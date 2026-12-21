@@ -114,6 +114,16 @@ function toBool_(v) {
   return s === 'true' || s === '1' || s === 'yes' || s === 'เปิด';
 }
 
+function toStatus_(v) {
+  if (typeof v === 'boolean') return v ? 'open' : 'hidden';
+  const s = String(v || '').trim().toLowerCase();
+  if (s === 'closed' || s === 'ปิด') return 'closed';
+  if (s === 'open' || s === 'true' || s === '1' || s === 'yes' || s === 'เปิด' || s === 'เปิดให้ทำ') {
+    return 'open';
+  }
+  return 'hidden';
+}
+
 function readSettingsMap_() {
   const sheet = getOrCreateSettingsSheet_();
   const lastRow = sheet.getLastRow();
@@ -123,8 +133,10 @@ function readSettingsMap_() {
   for (let i = 0; i < values.length; i++) {
     const weekId = String(values[i][0] || '').trim();
     if (!weekId) continue;
+    const status = toStatus_(values[i][3]);
     result[weekId] = {
-      isOpen: toBool_(values[i][3]),
+      status: status,
+      isOpen: status === 'open',
       showSolutionsAfterSubmit: toBool_(values[i][4]),
     };
   }
@@ -335,8 +347,10 @@ function doPost(e) {
         const ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
         for (let i = 0; i < ids.length; i++) {
           if (String(ids[i][0]).trim() === weekId) {
-            if (typeof data.isOpen === 'boolean') {
-              sheet.getRange(i + 2, 4).setValue(data.isOpen);
+            if (typeof data.status === 'string' && (data.status === 'open' || data.status === 'closed' || data.status === 'hidden')) {
+              sheet.getRange(i + 2, 4).setValue(data.status);
+            } else if (typeof data.isOpen === 'boolean') {
+              sheet.getRange(i + 2, 4).setValue(data.isOpen ? 'open' : 'hidden');
             }
             if (typeof data.showSolutionsAfterSubmit === 'boolean') {
               sheet.getRange(i + 2, 5).setValue(data.showSolutionsAfterSubmit);
