@@ -16,6 +16,8 @@
     cloudSettings: null,
     cloudSubmittedByWeek: {},
     cloudSummary: null,
+    cloudLookupCache: {},
+    lookupDebounceTimer: null,
   };
 
   // DOM References
@@ -195,7 +197,40 @@
         showRosterPreview(state.student);
         return state.student;
       }
+      const cached = state.cloudLookupCache[cleanId];
+      if (cached && cached.found && cached.student) {
+        showRosterPreview(cached.student);
+        return cached.student;
+      }
       el.rosterPreview.classList.add('hidden');
+
+      // เมื่อพิมพ์ครบ 7 หลักในโหมด Google Sheets ให้ดึงชื่อขึ้นมาแสดงอัตโนมัติ
+      clearTimeout(state.lookupDebounceTimer);
+      if (window.QUIZ_CONFIG.studentIdRegex.test(cleanId)) {
+        state.lookupDebounceTimer = setTimeout(async () => {
+          if (el.inputStudentId.value.trim() !== cleanId) return;
+          el.rosterPreviewName.textContent = 'กำลังค้นหารายชื่อ...';
+          el.rosterPreviewMeta.textContent = `ตรวจสอบรหัส ${cleanId} จาก Google Sheets`;
+          el.rosterPreview.classList.remove('hidden');
+          const res = await window.QuizAPI.lookupStudentCloud(cleanId);
+          if (el.inputStudentId.value.trim() !== cleanId) return;
+          if (res) {
+            state.cloudLookupCache[cleanId] = res;
+            if (res.found && res.student) {
+              showRosterPreview(res.student);
+            } else if (res.hasRoster) {
+              el.rosterPreview.classList.add('hidden');
+              el.studentFormError.textContent = `ไม่พบรหัสนักศึกษา ${cleanId} ในรายชื่อลงทะเบียน SCPY159`;
+              el.studentFormError.classList.remove('hidden');
+            } else {
+              el.rosterPreview.classList.add('hidden');
+              el.manualStudentFields.classList.remove('hidden');
+            }
+          } else {
+            el.rosterPreview.classList.add('hidden');
+          }
+        }, 280);
+      }
       return null;
     }
 
@@ -821,12 +856,17 @@
       }
 
       if (window.QuizAPI.isCloudEnabled()) {
-        const btn = document.getElementById('btnSaveStudent');
-        btn.disabled = true;
-        btn.textContent = 'กำลังตรวจสอบรายชื่อกับ Google Sheets...';
-        const res = await window.QuizAPI.lookupStudentCloud(studentId);
-        btn.disabled = false;
-        btn.textContent = 'ยืนยันตัวตนเพื่อเลือกสัปดาห์';
+        const cached = state.cloudLookupCache[studentId];
+        let res = cached || null;
+        if (!res) {
+          const btn = document.getElementById('btnSaveStudent');
+          btn.disabled = true;
+          btn.textContent = 'กำลังตรวจสอบรายชื่อกับ Google Sheets...';
+          res = await window.QuizAPI.lookupStudentCloud(studentId);
+          btn.disabled = false;
+          btn.textContent = 'ยืนยันตัวตนเพื่อเลือกสัปดาห์';
+          if (res) state.cloudLookupCache[studentId] = res;
+        }
 
         if (!res) {
           el.studentFormError.textContent = 'ไม่สามารถเชื่อมต่อ Google Sheets ได้ กรุณาลองใหม่อีกครั้ง';

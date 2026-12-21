@@ -11,7 +11,7 @@ window.QUIZ_CONFIG = {
    * หากเว้นว่าง ('') ระบบจะทำงานใน "โหมดทดสอบ (Local Demo)" โดยเก็บคะแนนในเบราว์เซอร์และ Export CSV ได้
    * ตัวอย่าง: 'https://script.google.com/macros/s/AKfycb.../exec'
    */
-  appsScriptUrl: '',
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbwYpHO188hG1ADv8vilCIfc029uX2fE2BrnUESTsLk0zXROHUk2eJZCEaxv1-lyLoVzYg/exec',
 
   /**
    * รหัสผ่านสำหรับเปิด "โหมดอาจารย์" ที่มุมขวาล่างของหน้าเว็บ
