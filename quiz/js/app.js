@@ -24,6 +24,7 @@
   const el = {
     brandHome: document.getElementById('brandHome'),
     heroQuote: document.getElementById('heroQuote'),
+    heroQuoteAuthor: document.getElementById('heroQuoteAuthor'),
     headerCourseCode: document.getElementById('headerCourseCode'),
     headerCourseName: document.getElementById('headerCourseName'),
     connectionBadge: document.getElementById('connectionBadge'),
@@ -1281,7 +1282,11 @@
     try {
       sessionStorage.setItem('scpy159_last_quote_idx', String(idx));
     } catch {}
-    el.heroQuote.textContent = quotes[idx];
+    const item = quotes[idx];
+    el.heroQuote.textContent = typeof item === 'string' ? item : item.text;
+    if (el.heroQuoteAuthor) {
+      el.heroQuoteAuthor.textContent = item && item.author ? `— ${item.author}` : '';
+    }
   }
 
   // ===================== INIT =====================
