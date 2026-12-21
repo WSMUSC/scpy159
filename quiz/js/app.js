@@ -165,7 +165,7 @@
 
   function updateConnectionBadge() {
     const connected = window.QuizAPI.isCloudEnabled();
-    el.connectionBadge.textContent = connected ? 'เชื่อม Google Sheets แล้ว' : 'โหมดทดสอบ (Local)';
+    el.connectionBadge.textContent = connected ? 'เชื่อมฐานข้อมูลแล้ว' : 'โหมดทดสอบ (Local)';
     el.connectionBadge.classList.toggle('connected', connected);
   }
 
@@ -215,7 +215,7 @@
         state.lookupDebounceTimer = setTimeout(async () => {
           if (el.inputStudentId.value.trim() !== cleanId) return;
           el.rosterPreviewName.textContent = 'กำลังค้นหารายชื่อ...';
-          el.rosterPreviewMeta.textContent = `ตรวจสอบรหัส ${cleanId} จาก Google Sheets`;
+          el.rosterPreviewMeta.textContent = `ตรวจสอบรหัส ${cleanId} จากฐานข้อมูล`;
           el.rosterPreview.classList.remove('hidden');
           const res = await window.QuizAPI.lookupStudentCloud(cleanId);
           if (el.inputStudentId.value.trim() !== cleanId) return;
@@ -278,7 +278,7 @@
       updateRosterLookupPreview(el.inputStudentId.value);
       if (window.QuizAPI.isCloudEnabled()) {
         el.weekSummaryText.textContent =
-          'กรุณากรอกรหัสนักศึกษา 7 หลัก แล้วกดยืนยัน (ระบบจะตรวจสอบรายชื่อกับ Google Sheets)';
+          'กรุณากรอกรหัสนักศึกษา 7 หลัก แล้วกดยืนยัน (ระบบจะตรวจสอบรายชื่อกับฐานข้อมูล)';
       } else if (isRosterModeActive()) {
         el.weekSummaryText.textContent = `กรุณากรอกรหัสนักศึกษา 7 หลัก (ระบบตรวจสอบกับรายชื่อลงทะเบียน ${window.STUDENT_ROSTER.total} คน)`;
       } else {
@@ -364,13 +364,11 @@
         const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
         const existing = localExisting || cloudExisting;
 
-        let badgeClass = 'status-open';
-        let badgeText = 'เปิดให้ทำ';
+        let statusHtml = `<span class="status-dot-open" title="เปิดให้ทำ" aria-label="เปิดให้ทำ"></span>`;
         let btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ</button>`;
 
         if (existing) {
-          badgeClass = 'status-done';
-          badgeText = `ส่งแล้ว (${existing.score}/${existing.maxScore})`;
+          statusHtml = `<span class="status-badge status-done">ส่งแล้ว (${existing.score}/${existing.maxScore})</span>`;
           btnHtml = localExisting
             ? `<button type="button" class="btn btn-ghost btn-full" data-action="view-result" data-week="${week.id}">ดูผลคะแนนและเฉลย</button>`
             : `<button type="button" class="btn btn-ghost btn-full" disabled>ส่งคะแนนแล้ว (#${escapeHtml(existing.receiptCode || 'CLOUD')})</button>`;
@@ -383,7 +381,7 @@
           <article class="week-card">
             <div class="week-card-top">
               <span class="week-num">สัปดาห์ที่ ${week.weekNumber} • ${escapeHtml(week.chapter)}</span>
-              <span class="status-badge ${badgeClass}">${badgeText}</span>
+              ${statusHtml}
             </div>
             <h3>${escapeHtml(week.title)}</h3>
             <p class="week-card-desc">${escapeHtml(week.subtitle)}</p>
@@ -654,7 +652,7 @@
     el.resultSubtext.textContent = record.syncMessage || 'บันทึกผลเรียบร้อยแล้ว';
     el.resultSyncBadge.textContent =
       record.syncStatus === 'synced'
-        ? 'ส่งเข้า Google Sheets แล้ว'
+        ? 'ส่งเข้าฐานข้อมูลแล้ว'
         : record.syncStatus === 'duplicate'
           ? 'ส่งซ้ำ (ยึดคะแนนครั้งแรก)'
           : 'บันทึกในโหมดทดสอบ';
@@ -826,7 +824,7 @@
     ).length;
 
     const sourceLabel = state.cloudSummary
-      ? 'Google Sheets (สด)'
+      ? 'ฐานข้อมูล (สด)'
       : window.STUDENT_ROSTER
         ? window.STUDENT_ROSTER.semesterLabel
         : '-';
@@ -894,7 +892,7 @@
         if (!res) {
           const btn = document.getElementById('btnSaveStudent');
           btn.disabled = true;
-          btn.textContent = 'กำลังตรวจสอบรายชื่อกับ Google Sheets...';
+          btn.textContent = 'กำลังตรวจสอบรายชื่อกับฐานข้อมูล...';
           res = await window.QuizAPI.lookupStudentCloud(studentId);
           btn.disabled = false;
           btn.textContent = 'ยืนยันตัวตน';
@@ -902,7 +900,7 @@
         }
 
         if (!res) {
-          el.studentFormError.textContent = 'ไม่สามารถเชื่อมต่อ Google Sheets ได้ กรุณาลองใหม่อีกครั้ง';
+          el.studentFormError.textContent = 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองใหม่อีกครั้ง';
           el.studentFormError.classList.remove('hidden');
           return;
         }
@@ -1113,14 +1111,14 @@
         el.instructorPanelBody.classList.remove('hidden');
         renderInstructorPanel();
         if (window.QuizAPI.isCloudEnabled()) {
-          showToast('กำลังซิงก์รายชื่อและคะแนนล่าสุดจาก Google Sheets...');
+          showToast('กำลังซิงก์รายชื่อและคะแนนล่าสุดจากฐานข้อมูล...');
           const summary = await window.QuizAPI.fetchCloudSummary(enteredPin);
           if (summary) {
             state.cloudSummary = summary;
             if (summary.settings) state.cloudSettings = summary.settings;
             renderInstructorPanel();
             renderWeeksGrid();
-            showToast('ซิงก์ข้อมูลจาก Google Sheets เรียบร้อยแล้ว');
+            showToast('ซิงก์ข้อมูลจากฐานข้อมูลเรียบร้อยแล้ว');
           }
         }
       } else {
@@ -1175,7 +1173,7 @@
             weekId,
             patch
           );
-          showToast(res.ok ? 'อัปเดตสถานะลง Google Sheets แล้ว (มีผลกับทั้งคลาส)' : 'อัปเดตลง Google Sheets ไม่สำเร็จ');
+          showToast(res.ok ? 'อัปเดตสถานะลงฐานข้อมูลแล้ว (มีผลกับทั้งคลาส)' : 'อัปเดตลงฐานข้อมูลไม่สำเร็จ');
         } else {
           window.QuizAPI.saveWeekOverride(weekId, patch);
           renderWeeksGrid();
@@ -1195,7 +1193,7 @@
             weekId,
             patch
           );
-          showToast(res.ok ? 'อัปเดตการแสดงเฉลยลง Google Sheets แล้ว' : 'อัปเดตลง Google Sheets ไม่สำเร็จ');
+          showToast(res.ok ? 'อัปเดตการแสดงเฉลยลงฐานข้อมูลแล้ว' : 'อัปเดตลงฐานข้อมูลไม่สำเร็จ');
         } else {
           window.QuizAPI.saveWeekOverride(weekId, patch);
           showToast('อัปเดตการแสดงเฉลยแล้ว (โหมดทดสอบ)');
@@ -1209,7 +1207,7 @@
     });
 
     el.btnClearLocalAttempts.addEventListener('click', () => {
-      if (confirm('ต้องการล้างประวัติการส่งทดสอบทั้งหมดในเบราว์เซอร์นี้หรือไม่? (ไม่กระทบข้อมูลใน Google Sheets)')) {
+      if (confirm('ต้องการล้างประวัติการส่งทดสอบทั้งหมดในเบราว์เซอร์นี้หรือไม่? (ไม่กระทบข้อมูลในฐานข้อมูล)')) {
         window.QuizAPI.clearLocalSubmissions();
         renderInstructorPanel();
         renderWeeksGrid();

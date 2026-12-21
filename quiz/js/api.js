@@ -210,11 +210,11 @@ window.QuizAPI = (function () {
             break;
           } else if (res.ok && (!data || data.status === 'ok')) {
             syncStatus = 'synced';
-            syncMessage = 'ส่งคะแนนเข้า Google Sheets เรียบร้อยแล้ว';
+            syncMessage = 'ส่งคะแนนเข้าฐานข้อมูลเรียบร้อยแล้ว';
             break;
           } else {
             syncStatus = 'error';
-            syncMessage = 'ส่งเข้า Google Sheets ไม่สำเร็จ แต่สำรองผลไว้ในเครื่องนี้แล้ว';
+            syncMessage = 'ส่งเข้าฐานข้อมูลไม่สำเร็จ แต่สำรองผลไว้ในเครื่องนี้แล้ว';
           }
         } catch {
           syncStatus = 'error';
