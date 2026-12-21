@@ -23,6 +23,7 @@
   // DOM References
   const el = {
     brandHome: document.getElementById('brandHome'),
+    heroQuote: document.getElementById('heroQuote'),
     headerCourseCode: document.getElementById('headerCourseCode'),
     headerCourseName: document.getElementById('headerCourseName'),
     connectionBadge: document.getElementById('connectionBadge'),
@@ -1266,8 +1267,26 @@
     });
   }
 
+  function applyRandomHeroQuote() {
+    const quotes = window.INSPIRING_QUOTES;
+    if (!el.heroQuote || !Array.isArray(quotes) || quotes.length === 0) return;
+    let lastIdx = -1;
+    try {
+      lastIdx = Number(sessionStorage.getItem('scpy159_last_quote_idx'));
+    } catch {}
+    let idx = Math.floor(Math.random() * quotes.length);
+    if (quotes.length > 1 && idx === lastIdx) {
+      idx = (idx + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length;
+    }
+    try {
+      sessionStorage.setItem('scpy159_last_quote_idx', String(idx));
+    } catch {}
+    el.heroQuote.textContent = quotes[idx];
+  }
+
   // ===================== INIT =====================
   async function init() {
+    applyRandomHeroQuote();
     el.headerCourseCode.textContent = window.QUIZ_CONFIG.courseCode;
     el.headerCourseName.textContent = window.QUIZ_CONFIG.courseName;
     state.student = window.QuizAPI.loadStudent();
