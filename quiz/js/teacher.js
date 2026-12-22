@@ -8,6 +8,7 @@
     cloudSettings: null,
     cloudQuestionOverrides: {},
     cloudMakeups: [],
+    cloudDeletedSubmissions: [],
     makeupTickerId: null,
     cloudSummary: null,
     previewSeed: '6808045',
@@ -302,6 +303,13 @@
           makeupByStudent.set(m.studentId, m);
         });
 
+      const deletedByStudent = new Map();
+      (state.cloudDeletedSubmissions || [])
+        .filter((d) => d.weekId === selectedWeekId)
+        .forEach((d) => {
+          if (!deletedByStudent.has(d.studentId)) deletedByStudent.set(d.studentId, d);
+        });
+
       const effectiveWeek =
         getEffectiveWeeks().find((w) => w.id === selectedWeekId) || selectedWeek;
 
@@ -309,6 +317,7 @@
         .map((st) => {
           const sub = subByStudent.get(st.studentId);
           const makeupRec = makeupByStudent.get(st.studentId);
+          const deletedRec = deletedByStudent.get(st.studentId);
           const statusHtml = sub
             ? `<span class="status-badge status-done">${sub.score}/${sub.maxScore} (${sub.percent}%)</span>`
             : `<span class="status-badge status-locked">ยังไม่ส่ง</span>`;
@@ -329,6 +338,9 @@
               </button>
             `;
           } else {
+            const undoBtnHtml = deletedRec
+              ? `<button type="button" class="btn btn-primary btn-sm" data-restore-sub="1" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}" title="กู้คืนคะแนนเดิม ${deletedRec.score}/${deletedRec.maxScore}">กู้คืนผลเดิม (${deletedRec.score}/${deletedRec.maxScore})</button>`
+              : '';
             if (makeupRec) {
               const remSec = makeupRec.expiresAt
                 ? Math.max(0, Math.floor((new Date(makeupRec.expiresAt).getTime() - nowMs) / 1000))
@@ -336,18 +348,22 @@
               const timerLabel =
                 remSec !== null ? `อนุญาต (${formatMMSS(remSec)})` : 'อนุญาตแล้ว';
               makeupHtml = `
-                <span class="week-status-group">
+                <span class="week-status-group" style="flex-wrap:wrap;">
                   <span class="status-badge status-open" data-teacher-makeup-exp="${escapeHtml(makeupRec.expiresAt || '')}">${timerLabel}</span>
                   <button type="button" class="btn btn-danger-ghost btn-sm" data-makeup-toggle="0" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}">
                     ยกเลิก
                   </button>
+                  ${undoBtnHtml}
                 </span>
               `;
             } else {
               makeupHtml = `
-                <button type="button" class="btn btn-ghost btn-sm" data-makeup-toggle="1" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}" title="เปิดให้ทำย้อนหลัง ${effectiveWeek.timeLimitMinutes} นาที">
-                  เปิดให้ทำย้อนหลัง (${effectiveWeek.timeLimitMinutes} นาที)
-                </button>
+                <span class="week-status-group" style="flex-wrap:wrap;">
+                  <button type="button" class="btn btn-ghost btn-sm" data-makeup-toggle="1" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}" title="เปิดให้ทำย้อนหลัง ${effectiveWeek.timeLimitMinutes} นาที">
+                    เปิดให้ทำย้อนหลัง (${effectiveWeek.timeLimitMinutes} นาที)
+                  </button>
+                  ${undoBtnHtml}
+                </span>
               `;
             }
           }
@@ -613,6 +629,9 @@
       if (summary.settings) state.cloudSettings = summary.settings;
       if (summary.questionOverrides) state.cloudQuestionOverrides = summary.questionOverrides;
       if (Array.isArray(summary.makeups)) state.cloudMakeups = summary.makeups;
+      if (Array.isArray(summary.deletedSubmissions)) {
+        state.cloudDeletedSubmissions = summary.deletedSubmissions;
+      }
       el.lastSyncText.textContent = `ซิงก์จากฐานข้อมูลล่าสุดเมื่อ ${formatThaiDateTime(new Date().toISOString())}`;
       renderAll();
       showToast('ซิงก์ข้อมูลจากฐานข้อมูลเรียบร้อยแล้ว');
@@ -844,10 +863,20 @@
           durationMins
         );
         if (res.ok) {
+          let removedSub = null;
           if (state.cloudSummary && Array.isArray(state.cloudSummary.submissions)) {
+            removedSub = state.cloudSummary.submissions.find(
+              (s) => s.studentId === sid && s.weekId === wid
+            );
             state.cloudSummary.submissions = state.cloudSummary.submissions.filter(
               (s) => !(s.studentId === sid && s.weekId === wid)
             );
+          }
+          if (removedSub) {
+            state.cloudDeletedSubmissions.unshift({
+              ...removedSub,
+              deletedAt: new Date().toISOString(),
+            });
           }
           state.cloudMakeups = state.cloudMakeups.filter(
             (m) => !(m.studentId === sid && m.weekId === wid)
@@ -860,11 +889,39 @@
           });
           renderKpisAndRoster();
           renderRecordsTab();
-          showToast(`ลบผลส่งเดิมและเปิดสิทธิ์ทำใหม่ให้ ${sname} (${durationMins} นาที) แล้ว`);
+          showToast(`ลบผลส่งเดิมและเปิดสิทธิ์ทำใหม่ให้ ${sname} (${durationMins} นาที) แล้ว — กด "กู้คืนผลเดิม" ได้ตลอดหากเปลี่ยนใจ`);
         } else {
           resetBtn.disabled = false;
           resetBtn.textContent = `ลบผล / ให้ทำใหม่ (${durationMins} นาที)`;
           showToast('ลบผลส่งไม่สำเร็จ กรุณาลองใหม่');
+        }
+        return;
+      }
+
+      const restoreBtn = e.target.closest('button[data-restore-sub]');
+      if (restoreBtn) {
+        const sid = restoreBtn.dataset.sid;
+        const sname = restoreBtn.dataset.sname;
+        const wid = restoreBtn.dataset.wid;
+        restoreBtn.disabled = true;
+        restoreBtn.textContent = 'กำลังกู้คืน...';
+
+        const res = await window.QuizAPI.restoreCloudSubmission(state.pin, sid, wid);
+        if (res.ok && res.restored) {
+          state.cloudSummary = state.cloudSummary || { roster: getActiveRoster(), submissions: [] };
+          state.cloudSummary.submissions.unshift(res.restored);
+          state.cloudDeletedSubmissions = state.cloudDeletedSubmissions.filter(
+            (d) => !(d.studentId === sid && d.weekId === wid)
+          );
+          state.cloudMakeups = state.cloudMakeups.filter(
+            (m) => !(m.studentId === sid && m.weekId === wid)
+          );
+          renderKpisAndRoster();
+          renderRecordsTab();
+          showToast(`กู้คืนผลคะแนนเดิมของ ${sname} (${res.restored.score}/${res.restored.maxScore}) เรียบร้อยแล้ว`);
+        } else {
+          restoreBtn.disabled = false;
+          showToast('กู้คืนผลคะแนนไม่สำเร็จ');
         }
         return;
       }

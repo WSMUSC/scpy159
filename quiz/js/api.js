@@ -278,6 +278,34 @@ window.QuizAPI = (function () {
   }
 
   /**
+   * (เฉพาะอาจารย์) กู้คืนผลส่งเดิมที่เพิ่งลบ (Undo ลบผล)
+   */
+  async function restoreCloudSubmission(pin, studentId, weekId) {
+    const url = getAppsScriptUrl();
+    if (!url) return { ok: false, message: 'Local demo mode' };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'restoreSubmission',
+          pin,
+          studentId,
+          weekId,
+        }),
+      });
+      const data = await res.json();
+      return {
+        ok: Boolean(data && data.status === 'ok'),
+        restored: data && data.restored ? data.restored : null,
+        message: data && data.message,
+      };
+    } catch {
+      return { ok: false, message: 'Network error' };
+    }
+  }
+
+  /**
    * (เฉพาะอาจารย์) ดึงรายชื่อคลาส + คะแนนที่ส่งทั้งหมดจาก Google Sheets
    */
   async function fetchCloudSummary(pin) {
@@ -527,6 +555,7 @@ window.QuizAPI = (function () {
     saveCloudQuestionOverride,
     toggleCloudMakeup,
     resetCloudSubmission,
+    restoreCloudSubmission,
     lookupStudentCloud,
     updateCloudWeekSetting,
     fetchCloudSummary,

@@ -19,6 +19,7 @@ const SHEET_ROSTER = 'Roster';
 const SHEET_SETTINGS = 'Settings';
 const SHEET_QUESTIONS = 'Questions';
 const SHEET_MAKEUPS = 'Makeups';
+const SHEET_DELETED_SCORES = 'DeletedScores';
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
 const DEFAULT_WEEKS = [
@@ -203,9 +204,69 @@ function removeMakeupEntry_(studentId, weekId) {
   }
 }
 
+function getOrCreateDeletedScoresSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_DELETED_SCORES);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_DELETED_SCORES);
+    sheet.appendRow([
+      'Timestamp',
+      'WeekID',
+      'WeekNumber',
+      'WeekTitle',
+      'StudentID',
+      'StudentName',
+      'Faculty',
+      'Program',
+      'Score',
+      'MaxScore',
+      'Percent',
+      'DurationSec',
+      'AutoSubmitted',
+      'ReceiptCode',
+      'AnswersJSON',
+      'DeletedAt',
+    ]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getAllDeletedScores_() {
+  const sheet = getOrCreateDeletedScoresSheet_();
+  const lastRow = sheet.getLastRow();
+  const list = [];
+  if (lastRow < 2) return list;
+  const numCols = Math.max(16, sheet.getLastColumn());
+  const values = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
+  for (let i = values.length - 1; i >= 0; i--) {
+    const r = values[i];
+    const sid = String(r[4] || '').trim();
+    const wid = String(r[1] || '').trim();
+    if (!sid || !wid) continue;
+    list.push({
+      submittedAt: r[0] ? new Date(r[0]).toISOString() : '',
+      weekId: wid,
+      weekNumber: Number(r[2]) || 0,
+      weekTitle: String(r[3] || ''),
+      studentId: sid,
+      studentName: String(r[5] || ''),
+      faculty: String(r[6] || ''),
+      program: String(r[7] || ''),
+      score: Number(r[8]) || 0,
+      maxScore: Number(r[9]) || 0,
+      percent: Number(r[10]) || 0,
+      durationSec: Number(r[11]) || 0,
+      receiptCode: String(r[13] || ''),
+      deletedAt: r[15] ? new Date(r[15]).toISOString() : '',
+    });
+  }
+  return list;
+}
+
 /**
  * เรียกฟังก์ชันนี้ 1 ครั้งจากหน้า Apps Script Editor (กด Run -> setupSheets)
- * เพื่อสร้างทั้ง 5 แท็บ (Roster, Settings, Scores, Questions, Makeups) ล่วงหน้าได้เลย
+ * เพื่อสร้างทั้ง 6 แท็บ (Roster, Settings, Scores, Questions, Makeups, DeletedScores) ล่วงหน้าได้เลย
  */
 function setupSheets() {
   getOrCreateRosterSheet_();
@@ -213,6 +274,7 @@ function setupSheets() {
   getOrCreateScoresSheet_();
   getOrCreateQuestionsSheet_();
   getOrCreateMakeupsSheet_();
+  getOrCreateDeletedScoresSheet_();
 }
 
 function shortenProgram_(fullProgram) {
@@ -428,6 +490,7 @@ function doGet(e) {
         settings: readSettingsMap_(),
         questionOverrides: readQuestionOverridesMap_(),
         makeups: getAllMakeups_(),
+        deletedSubmissions: getAllDeletedScores_(),
         roster: roster,
         submissions: submissions.reverse(),
       });
@@ -582,18 +645,23 @@ function doPost(e) {
         return jsonOutput_({ status: 'error', message: 'Missing studentId or weekId' });
       }
 
-      // ลบแถวคะแนนเดิมในแท็บ Scores
+      // สำรองแถวคะแนนเดิมลงแท็บ DeletedScores ก่อนลบออกจาก Scores (เพื่อให้ Undo ได้)
       const scoresSheet = getOrCreateScoresSheet_();
+      const deletedSheet = getOrCreateDeletedScoresSheet_();
       const lastRow = scoresSheet.getLastRow();
       let deletedCount = 0;
+      const deletedAt = new Date();
       if (lastRow >= 2) {
-        // B=WeekID (index 0), E=StudentID (index 3)
-        const vals = scoresSheet.getRange(2, 2, lastRow - 1, 4).getValues();
+        const numCols = Math.max(15, scoresSheet.getLastColumn());
+        const vals = scoresSheet.getRange(2, 1, lastRow - 1, numCols).getValues();
         for (let i = vals.length - 1; i >= 0; i--) {
           if (
-            String(vals[i][0] || '').trim() === weekId &&
-            String(vals[i][3] || '').trim() === studentId
+            String(vals[i][1] || '').trim() === weekId &&
+            String(vals[i][4] || '').trim() === studentId
           ) {
+            const row15 = vals[i].slice(0, 15);
+            while (row15.length < 15) row15.push('');
+            deletedSheet.appendRow(row15.concat([deletedAt]));
             scoresSheet.deleteRow(i + 2);
             deletedCount++;
           }
@@ -625,6 +693,68 @@ function doPost(e) {
         weekId: weekId,
         deletedCount: deletedCount,
         expiresAt: expiresAt.toISOString(),
+      });
+    }
+
+    // 1.8) อาจารย์กู้คืนผลส่งเดิมที่เพิ่งลบ (Undo ลบผล)
+    if (data.action === 'restoreSubmission') {
+      if (String(data.pin || '').trim() !== INSTRUCTOR_PIN) {
+        return jsonOutput_({ status: 'error', message: 'Invalid PIN' });
+      }
+      const studentId = String(data.studentId || '').trim();
+      const weekId = String(data.weekId || '').trim();
+      if (!studentId || !weekId) {
+        return jsonOutput_({ status: 'error', message: 'Missing studentId or weekId' });
+      }
+
+      const deletedSheet = getOrCreateDeletedScoresSheet_();
+      const scoresSheet = getOrCreateScoresSheet_();
+      const lastRow = deletedSheet.getLastRow();
+      let restoredRow = null;
+      if (lastRow >= 2) {
+        const numCols = Math.max(16, deletedSheet.getLastColumn());
+        const vals = deletedSheet.getRange(2, 1, lastRow - 1, numCols).getValues();
+        // หาแถวที่ถูกลบล่าสุดของนักศึกษาและสัปดาห์นี้
+        for (let i = vals.length - 1; i >= 0; i--) {
+          if (
+            String(vals[i][1] || '').trim() === weekId &&
+            String(vals[i][4] || '').trim() === studentId
+          ) {
+            restoredRow = vals[i].slice(0, 15);
+            deletedSheet.deleteRow(i + 2);
+            break;
+          }
+        }
+      }
+
+      if (!restoredRow) {
+        return jsonOutput_({ status: 'error', message: 'No deleted submission found to restore' });
+      }
+
+      // หากยังไม่มีแถวใหม่ใน Scores ให้กู้คืนกลับเข้าไป และยกเลิกสิทธิ์ทำย้อนหลังชั่วคราว
+      if (!hasSubmitted_(scoresSheet, studentId, weekId)) {
+        scoresSheet.appendRow(restoredRow);
+      }
+      removeMakeupEntry_(studentId, weekId);
+
+      return jsonOutput_({
+        status: 'ok',
+        restored: {
+          submittedAt: restoredRow[0] ? new Date(restoredRow[0]).toISOString() : '',
+          weekId: String(restoredRow[1] || '').trim(),
+          weekNumber: Number(restoredRow[2]) || 0,
+          weekTitle: String(restoredRow[3] || ''),
+          studentId: String(restoredRow[4] || '').trim(),
+          studentName: String(restoredRow[5] || ''),
+          faculty: String(restoredRow[6] || ''),
+          program: String(restoredRow[7] || ''),
+          score: Number(restoredRow[8]) || 0,
+          maxScore: Number(restoredRow[9]) || 0,
+          percent: Number(restoredRow[10]) || 0,
+          durationSec: Number(restoredRow[11]) || 0,
+          receiptCode: String(restoredRow[13] || ''),
+          syncStatus: 'synced',
+        },
       });
     }
 
