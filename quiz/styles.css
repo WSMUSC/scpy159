@@ -1155,6 +1155,20 @@ html, body {
   color: var(--primary);
 }
 
+.teacher-stealth-link {
+  font-size: 11px;
+  color: var(--text-light);
+  text-decoration: none;
+  opacity: 0.18;
+  transition: opacity 0.2s ease;
+  padding: 4px 6px;
+}
+
+.teacher-stealth-link:hover,
+.teacher-stealth-link:focus-visible {
+  opacity: 0.7;
+}
+
 /* Modals */
 .modal-backdrop {
   position: fixed;
