@@ -101,7 +101,10 @@ window.QuizAPI = (function () {
     const url = getAppsScriptUrl();
     if (!url) return null;
     try {
-      const res = await fetch(`${url}?action=settings`, { method: 'GET' });
+      const res = await fetch(`${url}?action=settings&_t=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store',
+      });
       if (!res.ok) return null;
       const data = await res.json();
       if (data && data.status === 'ok') {
@@ -154,8 +157,8 @@ window.QuizAPI = (function () {
     if (!url) return null;
     try {
       const res = await fetch(
-        `${url}?action=lookup&studentId=${encodeURIComponent(studentId)}`,
-        { method: 'GET' }
+        `${url}?action=lookup&studentId=${encodeURIComponent(studentId)}&_t=${Date.now()}`,
+        { method: 'GET', cache: 'no-store' }
       );
       if (!res.ok) return null;
       const data = await res.json();
