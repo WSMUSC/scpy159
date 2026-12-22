@@ -139,31 +139,6 @@ html, body {
   justify-content: flex-end;
 }
 
-.btn-icon-reload {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--primary);
-  font-size: 16px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.15s, transform 0.2s;
-}
-
-.btn-icon-reload:hover:not(:disabled) {
-  background: var(--primary-tint);
-}
-
-.btn-icon-reload:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
 #btnReloadHome {
   white-space: nowrap;
   flex-shrink: 0;
