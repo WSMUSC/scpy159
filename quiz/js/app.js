@@ -55,6 +55,7 @@
     inputStudentName: document.getElementById('inputStudentName'),
     studentFormError: document.getElementById('studentFormError'),
     weekSummaryText: document.getElementById('weekSummaryText'),
+    btnReloadHome: document.getElementById('btnReloadHome'),
     weeksGrid: document.getElementById('weeksGrid'),
 
     quizWeekBadge: document.getElementById('quizWeekBadge'),
@@ -1124,6 +1125,32 @@
 
     el.btnSwitchStudent.addEventListener('click', handleSwitchUser);
     el.btnChangeUser.addEventListener('click', handleSwitchUser);
+
+    el.btnReloadHome.addEventListener('click', async () => {
+      el.btnReloadHome.disabled = true;
+      el.btnReloadHome.textContent = 'กำลังโหลด...';
+      try {
+        if (window.QuizAPI.isCloudEnabled()) {
+          const cloudData = await window.QuizAPI.fetchCloudSettings();
+          if (cloudData) {
+            state.cloudSettings = cloudData.settings || cloudData;
+            state.cloudQuestionOverrides = cloudData.questionOverrides || {};
+          }
+          if (state.student) {
+            const lookup = await window.QuizAPI.lookupStudentCloud(state.student.studentId);
+            if (lookup) {
+              if (lookup.submitted) state.cloudSubmittedByWeek = lookup.submitted;
+              if (Array.isArray(lookup.makeups)) state.cloudMakeups = normalizeMakeupsMap(lookup.makeups);
+            }
+          }
+        }
+        renderWeeksGrid();
+        showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
+      } finally {
+        el.btnReloadHome.disabled = false;
+        el.btnReloadHome.textContent = '↻ รีเฟรช';
+      }
+    });
 
     el.weeksGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
