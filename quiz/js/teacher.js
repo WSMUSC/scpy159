@@ -313,8 +313,22 @@
             ? `<span class="status-badge status-done">${sub.score}/${sub.maxScore} (${sub.percent}%)</span>`
             : `<span class="status-badge status-locked">ยังไม่ส่ง</span>`;
 
-          let makeupHtml = '<span class="mono-subtle">-</span>';
-          if (!sub) {
+          let makeupHtml = '';
+          if (sub) {
+            makeupHtml = `
+              <button
+                type="button"
+                class="btn btn-danger-ghost btn-sm"
+                data-reset-sub="1"
+                data-sid="${escapeHtml(st.studentId)}"
+                data-sname="${escapeHtml(st.studentName)}"
+                data-wid="${selectedWeekId}"
+                title="ลบคะแนนเดิมและเปิดสิทธิ์ให้ทำใหม่ ${effectiveWeek.timeLimitMinutes} นาที"
+              >
+                ลบผล / ให้ทำใหม่ (${effectiveWeek.timeLimitMinutes} นาที)
+              </button>
+            `;
+          } else {
             if (makeupRec) {
               const remSec = makeupRec.expiresAt
                 ? Math.max(0, Math.floor((new Date(makeupRec.expiresAt).getTime() - nowMs) / 1000))
@@ -803,6 +817,58 @@
     el.inputRosterSearch.addEventListener('input', renderKpisAndRoster);
 
     el.rosterTableBody.addEventListener('click', async (e) => {
+      const resetBtn = e.target.closest('button[data-reset-sub]');
+      if (resetBtn) {
+        const sid = resetBtn.dataset.sid;
+        const sname = resetBtn.dataset.sname;
+        const wid = resetBtn.dataset.wid;
+        const effectiveWeek =
+          getEffectiveWeeks().find((w) => w.id === wid) || { weekNumber: '', timeLimitMinutes: 15 };
+        const durationMins = effectiveWeek.timeLimitMinutes || 15;
+
+        if (
+          !confirm(
+            `ต้องการลบผลคะแนนสัปดาห์ที่ ${effectiveWeek.weekNumber} ของ ${sname} (${sid}) และเปิดสิทธิ์ให้ทำใหม่ภายใน ${durationMins} นาที ใช่หรือไม่?`
+          )
+        ) {
+          return;
+        }
+
+        resetBtn.disabled = true;
+        resetBtn.textContent = 'กำลังลบ...';
+        const res = await window.QuizAPI.resetCloudSubmission(
+          state.pin,
+          sid,
+          wid,
+          sname,
+          durationMins
+        );
+        if (res.ok) {
+          if (state.cloudSummary && Array.isArray(state.cloudSummary.submissions)) {
+            state.cloudSummary.submissions = state.cloudSummary.submissions.filter(
+              (s) => !(s.studentId === sid && s.weekId === wid)
+            );
+          }
+          state.cloudMakeups = state.cloudMakeups.filter(
+            (m) => !(m.studentId === sid && m.weekId === wid)
+          );
+          state.cloudMakeups.push({
+            studentId: sid,
+            weekId: wid,
+            studentName: sname,
+            expiresAt: res.expiresAt || new Date(Date.now() + durationMins * 60000).toISOString(),
+          });
+          renderKpisAndRoster();
+          renderRecordsTab();
+          showToast(`ลบผลส่งเดิมและเปิดสิทธิ์ทำใหม่ให้ ${sname} (${durationMins} นาที) แล้ว`);
+        } else {
+          resetBtn.disabled = false;
+          resetBtn.textContent = `ลบผล / ให้ทำใหม่ (${durationMins} นาที)`;
+          showToast('ลบผลส่งไม่สำเร็จ กรุณาลองใหม่');
+        }
+        return;
+      }
+
       const btn = e.target.closest('button[data-makeup-toggle]');
       if (!btn) return;
       const allow = btn.dataset.makeupToggle === '1';

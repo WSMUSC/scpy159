@@ -58,6 +58,16 @@ window.QuizAPI = (function () {
     return all.find((item) => item.studentId === studentId && item.weekId === weekId) || null;
   }
 
+  function removeLocalSubmission(studentId, weekId) {
+    const all = loadAllSubmissions();
+    const next = all.filter(
+      (item) => !(item.studentId === studentId && item.weekId === weekId)
+    );
+    if (next.length !== all.length) {
+      saveAllSubmissions(next);
+    }
+  }
+
   function clearLocalSubmissions() {
     localStorage.removeItem(STORAGE_KEYS.SUBMISSIONS);
   }
@@ -216,6 +226,43 @@ window.QuizAPI = (function () {
           weekId,
           studentName,
           allow: Boolean(allow),
+          durationMinutes: Number(durationMinutes) || 15,
+        }),
+      });
+      const data = await res.json();
+      return {
+        ok: Boolean(data && data.status === 'ok'),
+        expiresAt: data && data.expiresAt ? data.expiresAt : null,
+        message: data && data.message,
+      };
+    } catch {
+      return { ok: false, message: 'Network error' };
+    }
+  }
+
+  /**
+   * (เฉพาะอาจารย์) ลบผลส่งเดิมของนักศึกษา และเปิดสิทธิ์ให้ทำใหม่ตามเวลาของสัปดาห์นั้น
+   */
+  async function resetCloudSubmission(pin, studentId, weekId, studentName, durationMinutes = 15) {
+    const url = getAppsScriptUrl();
+    if (!url) {
+      removeLocalSubmission(studentId, weekId);
+      return {
+        ok: true,
+        localOnly: true,
+        expiresAt: new Date(Date.now() + durationMinutes * 60000).toISOString(),
+      };
+    }
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'resetSubmission',
+          pin,
+          studentId,
+          weekId,
+          studentName,
           durationMinutes: Number(durationMinutes) || 15,
         }),
       });
@@ -470,6 +517,7 @@ window.QuizAPI = (function () {
     saveStudent,
     loadAllSubmissions,
     findLocalSubmission,
+    removeLocalSubmission,
     clearLocalSubmissions,
     loadWeekOverrides,
     saveWeekOverride,
@@ -478,6 +526,7 @@ window.QuizAPI = (function () {
     fetchCloudSettings,
     saveCloudQuestionOverride,
     toggleCloudMakeup,
+    resetCloudSubmission,
     lookupStudentCloud,
     updateCloudWeekSetting,
     fetchCloudSummary,

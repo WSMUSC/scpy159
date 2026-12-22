@@ -570,6 +570,64 @@ function doPost(e) {
       });
     }
 
+    // 1.7) อาจารย์ลบผลส่งเดิมของนักศึกษา และเปิดสิทธิ์ให้ทำใหม่ตามเวลาที่กำหนด
+    if (data.action === 'resetSubmission') {
+      if (String(data.pin || '').trim() !== INSTRUCTOR_PIN) {
+        return jsonOutput_({ status: 'error', message: 'Invalid PIN' });
+      }
+      const studentId = String(data.studentId || '').trim();
+      const weekId = String(data.weekId || '').trim();
+      const studentName = String(data.studentName || '').trim();
+      if (!studentId || !weekId) {
+        return jsonOutput_({ status: 'error', message: 'Missing studentId or weekId' });
+      }
+
+      // ลบแถวคะแนนเดิมในแท็บ Scores
+      const scoresSheet = getOrCreateScoresSheet_();
+      const lastRow = scoresSheet.getLastRow();
+      let deletedCount = 0;
+      if (lastRow >= 2) {
+        // B=WeekID (index 0), E=StudentID (index 3)
+        const vals = scoresSheet.getRange(2, 2, lastRow - 1, 4).getValues();
+        for (let i = vals.length - 1; i >= 0; i--) {
+          if (
+            String(vals[i][0] || '').trim() === weekId &&
+            String(vals[i][3] || '').trim() === studentId
+          ) {
+            scoresSheet.deleteRow(i + 2);
+            deletedCount++;
+          }
+        }
+      }
+
+      // เปิดสิทธิ์ทำใหม่แบบมีเวลาจำกัดเท่ากับเวลาของสัปดาห์นั้น
+      removeMakeupEntry_(studentId, weekId);
+      const settingsMap = readSettingsMap_();
+      const weekSetting = settingsMap[weekId];
+      const reqMins = Number(data.durationMinutes);
+      const mins =
+        reqMins > 0
+          ? reqMins
+          : weekSetting && weekSetting.timeLimitMinutes > 0
+            ? weekSetting.timeLimitMinutes
+            : 15;
+      const now = new Date();
+      const expiresAt = new Date(now.getTime() + mins * 60000);
+      const mSheet = getOrCreateMakeupsSheet_();
+      if (!mSheet.getRange(1, 5).getValue()) {
+        mSheet.getRange(1, 5).setValue('ExpiresAt');
+      }
+      mSheet.appendRow([studentId, weekId, studentName, now, expiresAt]);
+
+      return jsonOutput_({
+        status: 'ok',
+        studentId: studentId,
+        weekId: weekId,
+        deletedCount: deletedCount,
+        expiresAt: expiresAt.toISOString(),
+      });
+    }
+
     // 2) นักศึกษาส่งคะแนนควิซ
     const studentId = String(data.studentId || '').trim();
     const weekId = String(data.weekId || '').trim();

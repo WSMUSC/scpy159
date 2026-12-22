@@ -139,6 +139,21 @@
     return fallbackIsOpen ? 'open' : 'hidden';
   }
 
+  /**
+   * หากอาจารย์ลบผลส่งของนักศึกษาในฐานข้อมูลแล้ว ให้ล้างสำเนาในเครื่องออกด้วยเพื่อให้นักศึกษาทำใหม่ได้ทันที
+   */
+  function reconcileLocalSubmissionsWithCloud(studentId, cloudSubmittedMap) {
+    if (!window.QuizAPI.isCloudEnabled() || !studentId || !cloudSubmittedMap) return;
+    const allLocal = window.QuizAPI.loadAllSubmissions();
+    allLocal
+      .filter((item) => item.studentId === studentId && item.syncStatus === 'synced')
+      .forEach((item) => {
+        if (!cloudSubmittedMap[item.weekId]) {
+          window.QuizAPI.removeLocalSubmission(studentId, item.weekId);
+        }
+      });
+  }
+
   function normalizeMakeupsMap(rawMakeups) {
     const map = {};
     if (Array.isArray(rawMakeups)) {
@@ -1042,6 +1057,7 @@
         }
         el.studentFormError.classList.add('hidden');
         state.cloudSubmittedByWeek = res.submitted || {};
+        reconcileLocalSubmissionsWithCloud(studentId, state.cloudSubmittedByWeek);
         state.cloudMakeups = normalizeMakeupsMap(res.makeups);
         if (res.student) {
           state.student = {
@@ -1141,7 +1157,10 @@
           if (state.student) {
             const lookup = await window.QuizAPI.lookupStudentCloud(state.student.studentId);
             if (lookup) {
-              if (lookup.submitted) state.cloudSubmittedByWeek = lookup.submitted;
+              if (lookup.submitted) {
+                state.cloudSubmittedByWeek = lookup.submitted;
+                reconcileLocalSubmissionsWithCloud(state.student.studentId, lookup.submitted);
+              }
               if (Array.isArray(lookup.makeups)) state.cloudMakeups = normalizeMakeupsMap(lookup.makeups);
             }
           }
@@ -1319,7 +1338,10 @@
       if (state.student) {
         const lookup = await window.QuizAPI.lookupStudentCloud(state.student.studentId);
         if (lookup) {
-          if (lookup.submitted) state.cloudSubmittedByWeek = lookup.submitted;
+          if (lookup.submitted) {
+            state.cloudSubmittedByWeek = lookup.submitted;
+            reconcileLocalSubmissionsWithCloud(state.student.studentId, lookup.submitted);
+          }
           if (Array.isArray(lookup.makeups)) state.cloudMakeups = normalizeMakeupsMap(lookup.makeups);
           renderWeeksGrid();
         }
