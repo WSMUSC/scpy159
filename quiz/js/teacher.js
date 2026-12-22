@@ -8,6 +8,7 @@
     cloudSettings: null,
     cloudQuestionOverrides: {},
     cloudMakeups: [],
+    makeupTickerId: null,
     cloudSummary: null,
     previewSeed: '6808045',
     editingTarget: null, // { week, question }
@@ -127,10 +128,15 @@
     return window.QUIZ_BANK.map((w) => {
       const ov = overrides[w.id] || {};
       const status = normalizeWeekStatus(ov, w.isOpen);
+      const timeLimit =
+        typeof ov.timeLimitMinutes === 'number' && ov.timeLimitMinutes > 0
+          ? ov.timeLimitMinutes
+          : w.timeLimitMinutes;
       return {
         ...w,
         status,
         isOpen: status === 'open',
+        timeLimitMinutes: timeLimit,
         showSolutionsAfterSubmit:
           typeof ov.showSolutionsAfterSubmit === 'boolean'
             ? ov.showSolutionsAfterSubmit
@@ -175,6 +181,18 @@
                 <option value="open" ${w.status === 'open' ? 'selected' : ''}>เปิดให้ทำ</option>
                 <option value="closed" ${w.status === 'closed' ? 'selected' : ''}>ปิด</option>
               </select>
+              <label class="toggle-label" title="เวลาทำแบบทดสอบ (นาที)">
+                <input
+                  type="number"
+                  class="inst-time-input"
+                  data-inst-time="${w.id}"
+                  min="1"
+                  max="180"
+                  value="${w.timeLimitMinutes}"
+                  aria-label="เวลาสัปดาห์ที่ ${w.weekNumber} (นาที)"
+                />
+                <span>นาที</span>
+              </label>
               <label class="toggle-label">
                 <input type="checkbox" data-inst-sol="${w.id}" ${w.showSolutionsAfterSubmit ? 'checked' : ''} />
                 แสดงเฉลย
@@ -275,26 +293,37 @@
     if (filtered.length === 0) {
       el.rosterTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">ไม่พบรายชื่อตามเงื่อนไขที่เลือก</td></tr>`;
     } else {
-      const makeupSet = new Set(
-        (state.cloudMakeups || [])
-          .filter((m) => m.weekId === selectedWeekId)
-          .map((m) => m.studentId)
-      );
+      const nowMs = Date.now();
+      const makeupByStudent = new Map();
+      (state.cloudMakeups || [])
+        .filter((m) => m.weekId === selectedWeekId)
+        .forEach((m) => {
+          if (m.expiresAt && new Date(m.expiresAt).getTime() <= nowMs) return;
+          makeupByStudent.set(m.studentId, m);
+        });
+
+      const effectiveWeek =
+        getEffectiveWeeks().find((w) => w.id === selectedWeekId) || selectedWeek;
 
       el.rosterTableBody.innerHTML = filtered
         .map((st) => {
           const sub = subByStudent.get(st.studentId);
-          const hasMakeup = makeupSet.has(st.studentId);
+          const makeupRec = makeupByStudent.get(st.studentId);
           const statusHtml = sub
             ? `<span class="status-badge status-done">${sub.score}/${sub.maxScore} (${sub.percent}%)</span>`
             : `<span class="status-badge status-locked">ยังไม่ส่ง</span>`;
 
           let makeupHtml = '<span class="mono-subtle">-</span>';
           if (!sub) {
-            if (hasMakeup) {
+            if (makeupRec) {
+              const remSec = makeupRec.expiresAt
+                ? Math.max(0, Math.floor((new Date(makeupRec.expiresAt).getTime() - nowMs) / 1000))
+                : null;
+              const timerLabel =
+                remSec !== null ? `อนุญาต (${formatMMSS(remSec)})` : 'อนุญาตแล้ว';
               makeupHtml = `
                 <span class="week-status-group">
-                  <span class="status-badge status-open">อนุญาตแล้ว</span>
+                  <span class="status-badge status-open" data-teacher-makeup-exp="${escapeHtml(makeupRec.expiresAt || '')}">${timerLabel}</span>
                   <button type="button" class="btn btn-danger-ghost btn-sm" data-makeup-toggle="0" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}">
                     ยกเลิก
                   </button>
@@ -302,8 +331,8 @@
               `;
             } else {
               makeupHtml = `
-                <button type="button" class="btn btn-ghost btn-sm" data-makeup-toggle="1" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}">
-                  เปิดให้ทำย้อนหลัง
+                <button type="button" class="btn btn-ghost btn-sm" data-makeup-toggle="1" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}" title="เปิดให้ทำย้อนหลัง ${effectiveWeek.timeLimitMinutes} นาที">
+                  เปิดให้ทำย้อนหลัง (${effectiveWeek.timeLimitMinutes} นาที)
                 </button>
               `;
             }
@@ -323,6 +352,34 @@
         })
         .join('');
     }
+    syncTeacherMakeupTicker();
+  }
+
+  function syncTeacherMakeupTicker() {
+    if (state.makeupTickerId) {
+      clearInterval(state.makeupTickerId);
+      state.makeupTickerId = null;
+    }
+    const nodes = el.rosterTableBody.querySelectorAll('[data-teacher-makeup-exp]');
+    if (nodes.length === 0) return;
+
+    state.makeupTickerId = setInterval(() => {
+      let anyExpired = false;
+      const now = Date.now();
+      el.rosterTableBody.querySelectorAll('[data-teacher-makeup-exp]').forEach((node) => {
+        const expIso = node.dataset.teacherMakeupExp;
+        if (!expIso) return;
+        const remSec = Math.floor((new Date(expIso).getTime() - now) / 1000);
+        if (remSec <= 0) {
+          anyExpired = true;
+        } else {
+          node.textContent = `อนุญาต (${formatMMSS(remSec)})`;
+        }
+      });
+      if (anyExpired) {
+        renderKpisAndRoster();
+      }
+    }, 1000);
   }
 
   function renderRecordsTab() {
@@ -697,6 +754,32 @@
         return;
       }
 
+      const timeInp = e.target.closest('input[data-inst-time]');
+      if (timeInp) {
+        const weekId = timeInp.dataset.instTime;
+        const mins = Math.max(1, Math.min(180, Math.round(Number(timeInp.value) || 15)));
+        timeInp.value = String(mins);
+        const patch = { timeLimitMinutes: mins };
+        if (window.QuizAPI.isCloudEnabled()) {
+          state.cloudSettings = state.cloudSettings || {};
+          state.cloudSettings[weekId] = { ...(state.cloudSettings[weekId] || {}), ...patch };
+          const res = await window.QuizAPI.updateCloudWeekSetting(state.pin, weekId, patch);
+          renderWeeksTab();
+          renderKpisAndRoster();
+          showToast(
+            res.ok
+              ? `ตั้งเวลาสัปดาห์นี้เป็น ${mins} นาทีแล้ว (มีผลกับทั้งคลาสและสิทธิ์ย้อนหลัง)`
+              : 'อัปเดตเวลาลงฐานข้อมูลไม่สำเร็จ'
+          );
+        } else {
+          window.QuizAPI.saveWeekOverride(weekId, patch);
+          renderWeeksTab();
+          renderKpisAndRoster();
+          showToast(`ตั้งเวลาเป็น ${mins} นาทีแล้ว (โหมดทดสอบ)`);
+        }
+        return;
+      }
+
       const solCb = e.target.closest('input[data-inst-sol]');
       if (solCb) {
         const weekId = solCb.dataset.instSol;
@@ -727,19 +810,35 @@
       const sname = btn.dataset.sname;
       const wid = btn.dataset.wid;
 
+      const effectiveWeek =
+        getEffectiveWeeks().find((w) => w.id === wid) || { timeLimitMinutes: 15 };
+      const durationMins = effectiveWeek.timeLimitMinutes || 15;
+
       btn.disabled = true;
-      const res = await window.QuizAPI.toggleCloudMakeup(state.pin, sid, wid, sname, allow);
+      const res = await window.QuizAPI.toggleCloudMakeup(
+        state.pin,
+        sid,
+        wid,
+        sname,
+        allow,
+        durationMins
+      );
       if (res.ok) {
         state.cloudMakeups = state.cloudMakeups.filter(
           (m) => !(m.studentId === sid && m.weekId === wid)
         );
         if (allow) {
-          state.cloudMakeups.push({ studentId: sid, weekId: wid, studentName: sname });
+          state.cloudMakeups.push({
+            studentId: sid,
+            weekId: wid,
+            studentName: sname,
+            expiresAt: res.expiresAt || new Date(Date.now() + durationMins * 60000).toISOString(),
+          });
         }
         renderKpisAndRoster();
         showToast(
           allow
-            ? `เปิดสิทธิ์ทำย้อนหลังให้ ${sname} เรียบร้อยแล้ว`
+            ? `เปิดสิทธิ์ทำย้อนหลังให้ ${sname} (${durationMins} นาที) เรียบร้อยแล้ว`
             : `ยกเลิกสิทธิ์ทำย้อนหลังของ ${sname} แล้ว`
         );
       } else {

@@ -16,7 +16,8 @@
     cloudSettings: null,
     cloudQuestionOverrides: {},
     cloudSubmittedByWeek: {},
-    cloudMakeups: [],
+    cloudMakeups: {}, // { [weekId]: expiresAtIso | null }
+    makeupTickerId: null,
     cloudSummary: null,
     cloudLookupCache: {},
     lookupDebounceTimer: null,
@@ -137,6 +138,56 @@
     return fallbackIsOpen ? 'open' : 'hidden';
   }
 
+  function normalizeMakeupsMap(rawMakeups) {
+    const map = {};
+    if (Array.isArray(rawMakeups)) {
+      rawMakeups.forEach((m) => {
+        if (typeof m === 'string') {
+          map[m] = null;
+        } else if (m && m.weekId) {
+          map[m.weekId] = m.expiresAt || null;
+        }
+      });
+    }
+    return map;
+  }
+
+  function getActiveMakeupInfo(weekId) {
+    if (!state.student || !state.cloudMakeups || !(weekId in state.cloudMakeups)) {
+      return { active: false, remainingSec: 0 };
+    }
+    const expIso = state.cloudMakeups[weekId];
+    if (!expIso) return { active: true, remainingSec: null };
+    const remSec = Math.floor((new Date(expIso).getTime() - Date.now()) / 1000);
+    if (remSec <= 0) return { active: false, remainingSec: 0 };
+    return { active: true, remainingSec: remSec };
+  }
+
+  function syncMakeupTicker() {
+    if (state.makeupTickerId) {
+      clearInterval(state.makeupTickerId);
+      state.makeupTickerId = null;
+    }
+    const hasTimed = Object.values(state.cloudMakeups || {}).some(Boolean);
+    if (!hasTimed) return;
+
+    state.makeupTickerId = setInterval(() => {
+      let anyExpired = false;
+      document.querySelectorAll('[data-makeup-countdown]').forEach((elNode) => {
+        const wid = elNode.dataset.makeupCountdown;
+        const info = getActiveMakeupInfo(wid);
+        if (!info.active) {
+          anyExpired = true;
+        } else if (info.remainingSec !== null) {
+          elNode.textContent = `สิทธิ์ทำย้อนหลัง (${formatMMSS(info.remainingSec)})`;
+        }
+      });
+      if (anyExpired) {
+        renderWeeksGrid();
+      }
+    }, 1000);
+  }
+
   /**
    * รวมการตั้งค่าสัปดาห์จาก QUIZ_BANK -> ฐานข้อมูล Settings -> Local override (โหมดทดสอบ)
    */
@@ -147,11 +198,16 @@
     return window.QUIZ_BANK.map((w) => {
       const ov = overrides[w.id] || {};
       const status = normalizeWeekStatus(ov, w.isOpen);
+      const timeLimit =
+        typeof ov.timeLimitMinutes === 'number' && ov.timeLimitMinutes > 0
+          ? ov.timeLimitMinutes
+          : w.timeLimitMinutes;
       return {
         ...w,
         status,
         isOpen: status === 'open',
         isClosed: status === 'closed',
+        timeLimitMinutes: timeLimit,
         showSolutionsAfterSubmit:
           typeof ov.showSolutionsAfterSubmit === 'boolean'
             ? ov.showSolutionsAfterSubmit
@@ -379,11 +435,11 @@
         ? window.QuizAPI.findLocalSubmission(state.student.studentId, week.id)
         : null;
       const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
-      const hasMakeup = state.student && state.cloudMakeups.includes(week.id);
+      const makeupInfo = getActiveMakeupInfo(week.id);
       return (
         week.status === 'open' ||
         week.status === 'closed' ||
-        hasMakeup ||
+        makeupInfo.active ||
         Boolean(localExisting || cloudExisting)
       );
     });
@@ -405,7 +461,8 @@
           : null;
         const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
         const existing = localExisting || cloudExisting;
-        const hasMakeup = Boolean(state.student && state.cloudMakeups.includes(week.id));
+        const makeupInfo = getActiveMakeupInfo(week.id);
+        const hasMakeup = makeupInfo.active;
 
         let statusHtml = `<span class="status-dot-open" title="เปิดให้ทำ" aria-label="เปิดให้ทำ"></span>`;
         let btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ</button>`;
@@ -421,9 +478,13 @@
             ? `<button type="button" class="btn btn-ghost btn-full" data-action="view-result" data-week="${week.id}">ดูผลคะแนนและเฉลย</button>`
             : `<button type="button" class="btn btn-ghost btn-full" disabled>ส่งคะแนนแล้ว (#${escapeHtml(existing.receiptCode || 'CLOUD')})</button>`;
         } else if (week.status === 'closed' && hasMakeup) {
+          const badgeLabel =
+            makeupInfo.remainingSec !== null
+              ? `สิทธิ์ทำย้อนหลัง (${formatMMSS(makeupInfo.remainingSec)})`
+              : 'สิทธิ์ทำย้อนหลัง';
           statusHtml = `
             <span class="week-status-group">
-              <span class="status-badge status-open">สิทธิ์ทำย้อนหลัง</span>
+              <span class="status-badge status-open" data-makeup-countdown="${week.id}">${badgeLabel}</span>
               <span class="status-dot-open" title="เปิดให้ทำย้อนหลัง" aria-label="เปิดให้ทำย้อนหลัง"></span>
             </span>
           `;
@@ -453,6 +514,7 @@
         `;
       })
       .join('');
+    syncMakeupTicker();
   }
 
   /**
@@ -466,13 +528,14 @@
     }
 
     const week = getEffectiveWeeks().find((w) => w.id === weekId);
-    const hasMakeup = state.cloudMakeups.includes(weekId);
-    if (!week || (week.status !== 'open' && !hasMakeup)) {
+    const makeupInfo = getActiveMakeupInfo(weekId);
+    if (!week || (week.status !== 'open' && !makeupInfo.active)) {
       showToast(
         week && week.status === 'closed'
-          ? 'แบบทดสอบสัปดาห์นี้ปิดรับคำตอบแล้ว'
+          ? 'แบบทดสอบสัปดาห์นี้ปิดรับคำตอบแล้ว (หรือหมดเวลาสิทธิ์ย้อนหลัง)'
           : 'แบบทดสอบสัปดาห์นี้ยังไม่เปิดให้ทำ'
       );
+      renderWeeksGrid();
       return;
     }
 
@@ -689,7 +752,7 @@
     };
 
     const savedRecord = await window.QuizAPI.submitAttempt(payload);
-    state.cloudMakeups = state.cloudMakeups.filter((id) => id !== week.id);
+    delete state.cloudMakeups[week.id];
 
     el.btnSubmitQuiz.disabled = false;
     el.btnSubmitQuiz.textContent = 'ส่งคำตอบทั้งหมด';
@@ -978,7 +1041,7 @@
         }
         el.studentFormError.classList.add('hidden');
         state.cloudSubmittedByWeek = res.submitted || {};
-        state.cloudMakeups = Array.isArray(res.makeups) ? res.makeups : [];
+        state.cloudMakeups = normalizeMakeupsMap(res.makeups);
         if (res.student) {
           state.student = {
             ...res.student,
@@ -1046,7 +1109,7 @@
       }
       state.student = null;
       state.cloudSubmittedByWeek = {};
-      state.cloudMakeups = [];
+      state.cloudMakeups = {};
       localStorage.removeItem('scpy159_student_v1');
       el.inputStudentId.value = '';
       if (el.inputStudentName) el.inputStudentName.value = '';
@@ -1224,7 +1287,7 @@
         const lookup = await window.QuizAPI.lookupStudentCloud(state.student.studentId);
         if (lookup) {
           if (lookup.submitted) state.cloudSubmittedByWeek = lookup.submitted;
-          if (Array.isArray(lookup.makeups)) state.cloudMakeups = lookup.makeups;
+          if (Array.isArray(lookup.makeups)) state.cloudMakeups = normalizeMakeupsMap(lookup.makeups);
           renderWeeksGrid();
         }
       }

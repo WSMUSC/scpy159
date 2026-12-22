@@ -87,8 +87,8 @@ function getOrCreateSettingsSheet_() {
   let sheet = ss.getSheetByName(SHEET_SETTINGS);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_SETTINGS);
-    sheet.appendRow(['WeekID', 'WeekNumber', 'Title', 'IsOpen', 'ShowSolutions']);
-    DEFAULT_WEEKS.forEach((row) => sheet.appendRow(row));
+    sheet.appendRow(['WeekID', 'WeekNumber', 'Title', 'IsOpen', 'ShowSolutions', 'TimeLimitMinutes']);
+    DEFAULT_WEEKS.forEach((row) => sheet.appendRow(row.concat([15])));
     sheet.setFrozenRows(1);
   }
   return sheet;
@@ -127,7 +127,7 @@ function getOrCreateMakeupsSheet_() {
   let sheet = ss.getSheetByName(SHEET_MAKEUPS);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_MAKEUPS);
-    sheet.appendRow(['StudentID', 'WeekID', 'StudentName', 'GrantedAt']);
+    sheet.appendRow(['StudentID', 'WeekID', 'StudentName', 'GrantedAt', 'ExpiresAt']);
     sheet.setFrozenRows(1);
   }
   return sheet;
@@ -138,12 +138,22 @@ function getMakeupsForStudent_(studentId) {
   const lastRow = sheet.getLastRow();
   const list = [];
   if (lastRow < 2) return list;
+  const nowMs = Date.now();
   const target = String(studentId || '').trim();
-  const values = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+  const numCols = Math.max(5, sheet.getLastColumn());
+  const values = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
   for (let i = 0; i < values.length; i++) {
     if (String(values[i][0] || '').trim() === target) {
       const wid = String(values[i][1] || '').trim();
-      if (wid && list.indexOf(wid) === -1) list.push(wid);
+      if (!wid) continue;
+      const expRaw = values[i][4];
+      const expDate = expRaw ? new Date(expRaw) : null;
+      const expMs = expDate && !isNaN(expDate.getTime()) ? expDate.getTime() : null;
+      if (expMs !== null && expMs <= nowMs) continue; // หมดเวลาสิทธิ์ย้อนหลังแล้ว
+      list.push({
+        weekId: wid,
+        expiresAt: expMs ? new Date(expMs).toISOString() : null,
+      });
     }
   }
   return list;
@@ -154,16 +164,23 @@ function getAllMakeups_() {
   const lastRow = sheet.getLastRow();
   const list = [];
   if (lastRow < 2) return list;
-  const values = sheet.getRange(2, 1, lastRow - 1, 4).getValues();
+  const nowMs = Date.now();
+  const numCols = Math.max(5, sheet.getLastColumn());
+  const values = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
   for (let i = 0; i < values.length; i++) {
     const sid = String(values[i][0] || '').trim();
     const wid = String(values[i][1] || '').trim();
     if (!sid || !wid) continue;
+    const expRaw = values[i][4];
+    const expDate = expRaw ? new Date(expRaw) : null;
+    const expMs = expDate && !isNaN(expDate.getTime()) ? expDate.getTime() : null;
+    if (expMs !== null && expMs <= nowMs) continue; // ซ่อนรายการที่หมดเวลาแล้ว
     list.push({
       studentId: sid,
       weekId: wid,
       studentName: String(values[i][2] || '').trim(),
       grantedAt: values[i][3] ? new Date(values[i][3]).toISOString() : '',
+      expiresAt: expMs ? new Date(expMs).toISOString() : null,
     });
   }
   return list;
@@ -225,15 +242,18 @@ function readSettingsMap_() {
   const lastRow = sheet.getLastRow();
   const result = {};
   if (lastRow < 2) return result;
-  const values = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
+  const numCols = Math.max(6, sheet.getLastColumn());
+  const values = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
   for (let i = 0; i < values.length; i++) {
     const weekId = String(values[i][0] || '').trim();
     if (!weekId) continue;
     const status = toStatus_(values[i][3]);
+    const tl = Number(values[i][5]);
     result[weekId] = {
       status: status,
       isOpen: status === 'open',
       showSolutionsAfterSubmit: toBool_(values[i][4]),
+      timeLimitMinutes: tl > 0 ? tl : 15,
     };
   }
   return result;
@@ -456,6 +476,12 @@ function doPost(e) {
             if (typeof data.showSolutionsAfterSubmit === 'boolean') {
               sheet.getRange(i + 2, 5).setValue(data.showSolutionsAfterSubmit);
             }
+            if (typeof data.timeLimitMinutes === 'number' && data.timeLimitMinutes > 0) {
+              if (!sheet.getRange(1, 6).getValue()) {
+                sheet.getRange(1, 6).setValue('TimeLimitMinutes');
+              }
+              sheet.getRange(i + 2, 6).setValue(data.timeLimitMinutes);
+            }
             return jsonOutput_({ status: 'ok', weekId: weekId });
           }
         }
@@ -515,11 +541,33 @@ function doPost(e) {
       }
 
       removeMakeupEntry_(studentId, weekId);
+      let expiresAtIso = null;
       if (allow) {
+        const settingsMap = readSettingsMap_();
+        const weekSetting = settingsMap[weekId];
+        const reqMins = Number(data.durationMinutes);
+        const mins =
+          reqMins > 0
+            ? reqMins
+            : weekSetting && weekSetting.timeLimitMinutes > 0
+              ? weekSetting.timeLimitMinutes
+              : 15;
+        const now = new Date();
+        const expiresAt = new Date(now.getTime() + mins * 60000);
+        expiresAtIso = expiresAt.toISOString();
         const mSheet = getOrCreateMakeupsSheet_();
-        mSheet.appendRow([studentId, weekId, studentName, new Date()]);
+        if (!mSheet.getRange(1, 5).getValue()) {
+          mSheet.getRange(1, 5).setValue('ExpiresAt');
+        }
+        mSheet.appendRow([studentId, weekId, studentName, now, expiresAt]);
       }
-      return jsonOutput_({ status: 'ok', studentId: studentId, weekId: weekId, allow: allow });
+      return jsonOutput_({
+        status: 'ok',
+        studentId: studentId,
+        weekId: weekId,
+        allow: allow,
+        expiresAt: expiresAtIso,
+      });
     }
 
     // 2) นักศึกษาส่งคะแนนควิซ

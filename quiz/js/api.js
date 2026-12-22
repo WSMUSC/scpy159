@@ -191,10 +191,17 @@ window.QuizAPI = (function () {
 
   /**
    * (เฉพาะอาจารย์) อนุญาตหรือยกเลิกสิทธิ์ทำควิซย้อนหลัง (Make-up) รายบุคคล
+   * ตั้งเวลาหมดอายุอัตโนมัติเท่ากับเวลาทำควิซของสัปดาห์นั้น (durationMinutes)
    */
-  async function toggleCloudMakeup(pin, studentId, weekId, studentName, allow) {
+  async function toggleCloudMakeup(pin, studentId, weekId, studentName, allow, durationMinutes = 15) {
     const url = getAppsScriptUrl();
-    if (!url) return { ok: true, localOnly: true };
+    if (!url) {
+      return {
+        ok: true,
+        localOnly: true,
+        expiresAt: allow ? new Date(Date.now() + durationMinutes * 60000).toISOString() : null,
+      };
+    }
     try {
       const res = await fetch(url, {
         method: 'POST',
@@ -206,10 +213,15 @@ window.QuizAPI = (function () {
           weekId,
           studentName,
           allow: Boolean(allow),
+          durationMinutes: Number(durationMinutes) || 15,
         }),
       });
       const data = await res.json();
-      return { ok: Boolean(data && data.status === 'ok'), message: data && data.message };
+      return {
+        ok: Boolean(data && data.status === 'ok'),
+        expiresAt: data && data.expiresAt ? data.expiresAt : null,
+        message: data && data.message,
+      };
     } catch {
       return { ok: false, message: 'Network error' };
     }
