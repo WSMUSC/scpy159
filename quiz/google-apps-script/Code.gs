@@ -18,6 +18,7 @@ const SHEET_SCORES = 'Scores';
 const SHEET_ROSTER = 'Roster';
 const SHEET_SETTINGS = 'Settings';
 const SHEET_QUESTIONS = 'Questions';
+const SHEET_MAKEUPS = 'Makeups';
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
 const DEFAULT_WEEKS = [
@@ -121,15 +122,80 @@ function readQuestionOverridesMap_() {
   return result;
 }
 
+function getOrCreateMakeupsSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_MAKEUPS);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_MAKEUPS);
+    sheet.appendRow(['StudentID', 'WeekID', 'StudentName', 'GrantedAt']);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getMakeupsForStudent_(studentId) {
+  const sheet = getOrCreateMakeupsSheet_();
+  const lastRow = sheet.getLastRow();
+  const list = [];
+  if (lastRow < 2) return list;
+  const target = String(studentId || '').trim();
+  const values = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][0] || '').trim() === target) {
+      const wid = String(values[i][1] || '').trim();
+      if (wid && list.indexOf(wid) === -1) list.push(wid);
+    }
+  }
+  return list;
+}
+
+function getAllMakeups_() {
+  const sheet = getOrCreateMakeupsSheet_();
+  const lastRow = sheet.getLastRow();
+  const list = [];
+  if (lastRow < 2) return list;
+  const values = sheet.getRange(2, 1, lastRow - 1, 4).getValues();
+  for (let i = 0; i < values.length; i++) {
+    const sid = String(values[i][0] || '').trim();
+    const wid = String(values[i][1] || '').trim();
+    if (!sid || !wid) continue;
+    list.push({
+      studentId: sid,
+      weekId: wid,
+      studentName: String(values[i][2] || '').trim(),
+      grantedAt: values[i][3] ? new Date(values[i][3]).toISOString() : '',
+    });
+  }
+  return list;
+}
+
+function removeMakeupEntry_(studentId, weekId) {
+  const sheet = getOrCreateMakeupsSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return;
+  const targetSid = String(studentId || '').trim();
+  const targetWid = String(weekId || '').trim();
+  const values = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+  for (let i = values.length - 1; i >= 0; i--) {
+    if (
+      String(values[i][0] || '').trim() === targetSid &&
+      String(values[i][1] || '').trim() === targetWid
+    ) {
+      sheet.deleteRow(i + 2);
+    }
+  }
+}
+
 /**
  * เรียกฟังก์ชันนี้ 1 ครั้งจากหน้า Apps Script Editor (กด Run -> setupSheets)
- * เพื่อสร้างทั้ง 4 แท็บ (Roster, Settings, Scores, Questions) ล่วงหน้าได้เลย
+ * เพื่อสร้างทั้ง 5 แท็บ (Roster, Settings, Scores, Questions, Makeups) ล่วงหน้าได้เลย
  */
 function setupSheets() {
   getOrCreateRosterSheet_();
   getOrCreateSettingsSheet_();
   getOrCreateScoresSheet_();
   getOrCreateQuestionsSheet_();
+  getOrCreateMakeupsSheet_();
 }
 
 function shortenProgram_(fullProgram) {
@@ -270,12 +336,14 @@ function doGet(e) {
     if (action === 'lookup' && params.studentId) {
       const res = lookupRosterStudent_(params.studentId);
       const submittedMap = getSubmittedWeeksForStudent_(params.studentId);
+      const makeups = getMakeupsForStudent_(params.studentId);
       return jsonOutput_({
         status: 'ok',
         hasRoster: res.hasRoster,
         found: Boolean(res.student),
         student: res.student,
         submitted: submittedMap,
+        makeups: makeups,
       });
     }
 
@@ -339,6 +407,7 @@ function doGet(e) {
         status: 'ok',
         settings: readSettingsMap_(),
         questionOverrides: readQuestionOverridesMap_(),
+        makeups: getAllMakeups_(),
         roster: roster,
         submissions: submissions.reverse(),
       });
@@ -432,6 +501,27 @@ function doPost(e) {
       return jsonOutput_({ status: 'ok', questionId: questionId });
     }
 
+    // 1.6) อาจารย์อนุญาตหรือยกเลิกสิทธิ์ทำควิซย้อนหลัง (Make-up) รายบุคคล
+    if (data.action === 'toggleMakeup') {
+      if (String(data.pin || '').trim() !== INSTRUCTOR_PIN) {
+        return jsonOutput_({ status: 'error', message: 'Invalid PIN' });
+      }
+      const studentId = String(data.studentId || '').trim();
+      const weekId = String(data.weekId || '').trim();
+      const studentName = String(data.studentName || '').trim();
+      const allow = Boolean(data.allow);
+      if (!studentId || !weekId) {
+        return jsonOutput_({ status: 'error', message: 'Missing studentId or weekId' });
+      }
+
+      removeMakeupEntry_(studentId, weekId);
+      if (allow) {
+        const mSheet = getOrCreateMakeupsSheet_();
+        mSheet.appendRow([studentId, weekId, studentName, new Date()]);
+      }
+      return jsonOutput_({ status: 'ok', studentId: studentId, weekId: weekId, allow: allow });
+    }
+
     // 2) นักศึกษาส่งคะแนนควิซ
     const studentId = String(data.studentId || '').trim();
     const weekId = String(data.weekId || '').trim();
@@ -474,6 +564,9 @@ function doPost(e) {
       data.receiptCode || '',
       JSON.stringify(data.gradedItems || []),
     ]);
+
+    // หากเป็นการทำย้อนหลัง ให้ลบสิทธิ์ออกจากแท็บ Makeups เมื่อส่งเรียบร้อยแล้ว
+    removeMakeupEntry_(studentId, weekId);
 
     return jsonOutput_({ status: 'ok' });
   } catch (err) {

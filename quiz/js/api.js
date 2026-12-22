@@ -190,6 +190,32 @@ window.QuizAPI = (function () {
   }
 
   /**
+   * (เฉพาะอาจารย์) อนุญาตหรือยกเลิกสิทธิ์ทำควิซย้อนหลัง (Make-up) รายบุคคล
+   */
+  async function toggleCloudMakeup(pin, studentId, weekId, studentName, allow) {
+    const url = getAppsScriptUrl();
+    if (!url) return { ok: true, localOnly: true };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'toggleMakeup',
+          pin,
+          studentId,
+          weekId,
+          studentName,
+          allow: Boolean(allow),
+        }),
+      });
+      const data = await res.json();
+      return { ok: Boolean(data && data.status === 'ok'), message: data && data.message };
+    } catch {
+      return { ok: false, message: 'Network error' };
+    }
+  }
+
+  /**
    * (เฉพาะอาจารย์) ดึงรายชื่อคลาส + คะแนนที่ส่งทั้งหมดจาก Google Sheets
    */
   async function fetchCloudSummary(pin) {
@@ -436,6 +462,7 @@ window.QuizAPI = (function () {
     saveLocalQuestionOverride,
     fetchCloudSettings,
     saveCloudQuestionOverride,
+    toggleCloudMakeup,
     lookupStudentCloud,
     updateCloudWeekSetting,
     fetchCloudSummary,

@@ -7,6 +7,7 @@
     pin: '',
     cloudSettings: null,
     cloudQuestionOverrides: {},
+    cloudMakeups: [],
     cloudSummary: null,
     previewSeed: '6808045',
     editingTarget: null, // { week, question }
@@ -272,14 +273,42 @@
     });
 
     if (filtered.length === 0) {
-      el.rosterTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">ไม่พบรายชื่อตามเงื่อนไขที่เลือก</td></tr>`;
+      el.rosterTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">ไม่พบรายชื่อตามเงื่อนไขที่เลือก</td></tr>`;
     } else {
+      const makeupSet = new Set(
+        (state.cloudMakeups || [])
+          .filter((m) => m.weekId === selectedWeekId)
+          .map((m) => m.studentId)
+      );
+
       el.rosterTableBody.innerHTML = filtered
         .map((st) => {
           const sub = subByStudent.get(st.studentId);
+          const hasMakeup = makeupSet.has(st.studentId);
           const statusHtml = sub
             ? `<span class="status-badge status-done">${sub.score}/${sub.maxScore} (${sub.percent}%)</span>`
             : `<span class="status-badge status-locked">ยังไม่ส่ง</span>`;
+
+          let makeupHtml = '<span class="mono-subtle">-</span>';
+          if (!sub) {
+            if (hasMakeup) {
+              makeupHtml = `
+                <span class="week-status-group">
+                  <span class="status-badge status-open">อนุญาตแล้ว</span>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-makeup-toggle="0" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}">
+                    ยกเลิก
+                  </button>
+                </span>
+              `;
+            } else {
+              makeupHtml = `
+                <button type="button" class="btn btn-ghost btn-sm" data-makeup-toggle="1" data-sid="${escapeHtml(st.studentId)}" data-sname="${escapeHtml(st.studentName)}" data-wid="${selectedWeekId}">
+                  เปิดให้ทำย้อนหลัง
+                </button>
+              `;
+            }
+          }
+
           return `
             <tr>
               <td class="mono">${st.order}</td>
@@ -288,6 +317,7 @@
               <td>${escapeHtml(st.faculty)} • ${escapeHtml(st.programShort)}</td>
               <td>${statusHtml}</td>
               <td class="mono-subtle">${sub ? escapeHtml(formatThaiDateTime(sub.submittedAt)) : '-'}</td>
+              <td>${makeupHtml}</td>
             </tr>
           `;
         })
@@ -511,6 +541,7 @@
       state.cloudSummary = summary;
       if (summary.settings) state.cloudSettings = summary.settings;
       if (summary.questionOverrides) state.cloudQuestionOverrides = summary.questionOverrides;
+      if (Array.isArray(summary.makeups)) state.cloudMakeups = summary.makeups;
       el.lastSyncText.textContent = `ซิงก์จากฐานข้อมูลล่าสุดเมื่อ ${formatThaiDateTime(new Date().toISOString())}`;
       renderAll();
       showToast('ซิงก์ข้อมูลจากฐานข้อมูลเรียบร้อยแล้ว');
@@ -682,11 +713,40 @@
       }
     });
 
-    // Roster filters
+    // Roster filters & make-up permission toggle
     el.selectRosterWeek.addEventListener('change', renderKpisAndRoster);
     el.selectRosterProgram.addEventListener('change', renderKpisAndRoster);
     el.selectRosterStatus.addEventListener('change', renderKpisAndRoster);
     el.inputRosterSearch.addEventListener('input', renderKpisAndRoster);
+
+    el.rosterTableBody.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-makeup-toggle]');
+      if (!btn) return;
+      const allow = btn.dataset.makeupToggle === '1';
+      const sid = btn.dataset.sid;
+      const sname = btn.dataset.sname;
+      const wid = btn.dataset.wid;
+
+      btn.disabled = true;
+      const res = await window.QuizAPI.toggleCloudMakeup(state.pin, sid, wid, sname, allow);
+      if (res.ok) {
+        state.cloudMakeups = state.cloudMakeups.filter(
+          (m) => !(m.studentId === sid && m.weekId === wid)
+        );
+        if (allow) {
+          state.cloudMakeups.push({ studentId: sid, weekId: wid, studentName: sname });
+        }
+        renderKpisAndRoster();
+        showToast(
+          allow
+            ? `เปิดสิทธิ์ทำย้อนหลังให้ ${sname} เรียบร้อยแล้ว`
+            : `ยกเลิกสิทธิ์ทำย้อนหลังของ ${sname} แล้ว`
+        );
+      } else {
+        btn.disabled = false;
+        showToast('บันทึกสิทธิ์ย้อนหลังไม่สำเร็จ กรุณาลองใหม่');
+      }
+    });
 
     el.btnExportGradebookCsv.addEventListener('click', () => {
       const weekId = el.selectRosterWeek.value || 'w01';

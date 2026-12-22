@@ -16,6 +16,7 @@
     cloudSettings: null,
     cloudQuestionOverrides: {},
     cloudSubmittedByWeek: {},
+    cloudMakeups: [],
     cloudSummary: null,
     cloudLookupCache: {},
     lookupDebounceTimer: null,
@@ -378,7 +379,13 @@
         ? window.QuizAPI.findLocalSubmission(state.student.studentId, week.id)
         : null;
       const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
-      return week.status === 'open' || week.status === 'closed' || Boolean(localExisting || cloudExisting);
+      const hasMakeup = state.student && state.cloudMakeups.includes(week.id);
+      return (
+        week.status === 'open' ||
+        week.status === 'closed' ||
+        hasMakeup ||
+        Boolean(localExisting || cloudExisting)
+      );
     });
 
     if (visibleWeeks.length === 0) {
@@ -398,6 +405,7 @@
           : null;
         const cloudExisting = state.student ? state.cloudSubmittedByWeek[week.id] : null;
         const existing = localExisting || cloudExisting;
+        const hasMakeup = Boolean(state.student && state.cloudMakeups.includes(week.id));
 
         let statusHtml = `<span class="status-dot-open" title="เปิดให้ทำ" aria-label="เปิดให้ทำ"></span>`;
         let btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ</button>`;
@@ -412,6 +420,14 @@
           btnHtml = localExisting
             ? `<button type="button" class="btn btn-ghost btn-full" data-action="view-result" data-week="${week.id}">ดูผลคะแนนและเฉลย</button>`
             : `<button type="button" class="btn btn-ghost btn-full" disabled>ส่งคะแนนแล้ว (#${escapeHtml(existing.receiptCode || 'CLOUD')})</button>`;
+        } else if (week.status === 'closed' && hasMakeup) {
+          statusHtml = `
+            <span class="week-status-group">
+              <span class="status-badge status-open">สิทธิ์ทำย้อนหลัง</span>
+              <span class="status-dot-open" title="เปิดให้ทำย้อนหลัง" aria-label="เปิดให้ทำย้อนหลัง"></span>
+            </span>
+          `;
+          btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ (ย้อนหลัง)</button>`;
         } else if (week.status === 'closed') {
           statusHtml = `<span class="status-dot-closed" title="ปิดรับคำตอบแล้ว" aria-label="ปิดรับคำตอบแล้ว"></span>`;
           btnHtml = `<button type="button" class="btn btn-ghost btn-full" disabled>ปิดรับคำตอบแล้ว</button>`;
@@ -421,7 +437,7 @@
         const numMcq = week.questions.length - numCalc;
 
         return `
-          <article class="week-card ${week.status === 'closed' && !existing ? 'locked' : ''}">
+          <article class="week-card ${week.status === 'closed' && !existing && !hasMakeup ? 'locked' : ''}">
             <div class="week-card-top">
               <span class="week-num">สัปดาห์ที่ ${week.weekNumber} • ${escapeHtml(week.chapter)}</span>
               ${statusHtml}
@@ -450,7 +466,8 @@
     }
 
     const week = getEffectiveWeeks().find((w) => w.id === weekId);
-    if (!week || week.status !== 'open') {
+    const hasMakeup = state.cloudMakeups.includes(weekId);
+    if (!week || (week.status !== 'open' && !hasMakeup)) {
       showToast(
         week && week.status === 'closed'
           ? 'แบบทดสอบสัปดาห์นี้ปิดรับคำตอบแล้ว'
@@ -672,6 +689,7 @@
     };
 
     const savedRecord = await window.QuizAPI.submitAttempt(payload);
+    state.cloudMakeups = state.cloudMakeups.filter((id) => id !== week.id);
 
     el.btnSubmitQuiz.disabled = false;
     el.btnSubmitQuiz.textContent = 'ส่งคำตอบทั้งหมด';
@@ -960,6 +978,7 @@
         }
         el.studentFormError.classList.add('hidden');
         state.cloudSubmittedByWeek = res.submitted || {};
+        state.cloudMakeups = Array.isArray(res.makeups) ? res.makeups : [];
         if (res.student) {
           state.student = {
             ...res.student,
@@ -1027,6 +1046,7 @@
       }
       state.student = null;
       state.cloudSubmittedByWeek = {};
+      state.cloudMakeups = [];
       localStorage.removeItem('scpy159_student_v1');
       el.inputStudentId.value = '';
       if (el.inputStudentName) el.inputStudentName.value = '';
@@ -1202,8 +1222,9 @@
       }
       if (state.student) {
         const lookup = await window.QuizAPI.lookupStudentCloud(state.student.studentId);
-        if (lookup && lookup.submitted) {
-          state.cloudSubmittedByWeek = lookup.submitted;
+        if (lookup) {
+          if (lookup.submitted) state.cloudSubmittedByWeek = lookup.submitted;
+          if (Array.isArray(lookup.makeups)) state.cloudMakeups = lookup.makeups;
           renderWeeksGrid();
         }
       }
