@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SCPY159 — ระบบจัดการอาจารย์</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner teacher-container">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">159</div>
+          <div class="brand-text">
+            <span class="brand-code">SCPY159 • ระบบจัดการอาจารย์</span>
+            <span class="brand-name">ฟิสิกส์สำหรับวิทยาศาสตร์สุขภาพ</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="mode-pill" id="connectionBadge">กำลังตรวจสอบ...</span>
+          <a href="./" class="btn btn-ghost btn-sm" style="text-decoration:none;">หน้าแบบทดสอบนักศึกษา</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content teacher-container">
+      <!-- PASSCODE GATE -->
+      <section id="teacherGate" class="teacher-gate-wrap">
+        <div class="teacher-gate-card">
+          <span class="hero-tag">สำหรับอาจารย์ผู้สอน</span>
+          <h1>เข้าสู่ระบบจัดการแบบทดสอบ</h1>
+          <p class="muted-text">กรอกรหัสผ่านอาจารย์เพื่อจัดการสถานะสัปดาห์ ตรวจสอบรายชื่อการส่ง และดาวน์โหลดใบคะแนน</p>
+          <form id="teacherPinForm" class="pin-form" style="margin-top: 14px;">
+            <input
+              type="password"
+              id="inputTeacherPin"
+              inputmode="numeric"
+              autocomplete="current-password"
+              placeholder="กรอกรหัสผ่าน"
+              required
+            />
+            <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+          </form>
+          <div class="form-error hidden" id="teacherPinError" style="margin-top: 10px;">รหัสผ่านไม่ถูกต้อง</div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="teacherDashboard" class="hidden">
+        <!-- Action Header -->
+        <div class="teacher-header-bar">
+          <div>
+            <h1 class="teacher-title">ภาพรวมแบบทดสอบประจำสัปดาห์</h1>
+            <p class="section-sub" id="lastSyncText">กำลังเชื่อมต่อฐานข้อมูล...</p>
+          </div>
+          <div class="teacher-header-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshCloud">ซิงก์ข้อมูลล่าสุด</button>
+            <a
+              href="https://docs.google.com/spreadsheets/d/1DdSdmSq_bujW0UOYqUrPsbAd5CqP2zG1RX9XTEfO9Gs/edit"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+              style="text-decoration:none;"
+            >
+              เปิดฐานข้อมูล (Sheet)
+            </a>
+          </div>
+        </div>
+
+        <!-- KPI Stats Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">นักศึกษาในรายชื่อ</span>
+            <strong class="kpi-value mono" id="kpiTotalStudents">-</strong>
+            <span class="kpi-sub" id="kpiProgramsCount">5 สาขาวิชา</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" id="kpiWeekSubmittedLabel">ส่งแล้ว (สัปดาห์ที่ 1)</span>
+            <strong class="kpi-value mono" id="kpiSubmittedCount">-</strong>
+            <span class="kpi-sub" id="kpiSubmittedPct">0%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">ยังไม่ส่ง</span>
+            <strong class="kpi-value mono" id="kpiPendingCount">-</strong>
+            <span class="kpi-sub">ในสัปดาห์ที่เลือก</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">คะแนนเฉลี่ย</span>
+            <strong class="kpi-value mono" id="kpiAvgScore">-</strong>
+            <span class="kpi-sub" id="kpiAvgPct">-</span>
+          </div>
+        </div>
+
+        <!-- Main Tabs -->
+        <div class="teacher-panel-card">
+          <div class="instructor-tabs">
+            <button type="button" class="tab-btn active" data-tab="weeks">จัดการสัปดาห์ (14)</button>
+            <button type="button" class="tab-btn" data-tab="roster">รายชื่อคลาส (<span id="rosterTotalCount">0</span>)</button>
+            <button type="button" class="tab-btn" data-tab="records">ประวัติการส่ง (<span id="recordTotalCount">0</span>)</button>
+          </div>
+
+          <!-- Tab 1: Weeks Control -->
+          <div class="tab-pane" id="tabWeeks">
+            <p class="muted-text">
+              เปลี่ยนสถานะแต่ละสัปดาห์ได้ทันที (บันทึกลงฐานข้อมูลอัตโนมัติ):
+              <strong>ยังไม่เปิด (ซ่อน)</strong> = นักศึกษาไม่เห็น,
+              <strong>เปิดให้ทำ</strong> = วงกลมสีเขียว ทำได้ 1 ครั้ง,
+              <strong>ปิด</strong> = วงกลมสีแดง เห็นย้อนหลังได้แต่ทำไม่ได้
+            </p>
+            <div id="teacherWeeksList" class="instructor-weeks-list"></div>
+          </div>
+
+          <!-- Tab 2: Roster & Gradebook -->
+          <div class="tab-pane hidden" id="tabRoster">
+            <div class="roster-controls">
+              <select id="selectRosterWeek" class="select-input"></select>
+              <select id="selectRosterProgram" class="select-input"></select>
+              <select id="selectRosterStatus" class="select-input">
+                <option value="all">สถานะทั้งหมด</option>
+                <option value="submitted">ส่งแล้ว</option>
+                <option value="pending">ยังไม่ส่ง</option>
+              </select>
+              <input
+                type="search"
+                id="inputRosterSearch"
+                class="select-input"
+                placeholder="ค้นหารหัส หรือ ชื่อ..."
+                style="min-width: 190px; flex: 1;"
+              />
+              <button type="button" class="btn btn-primary btn-sm" id="btnExportGradebookCsv">
+                Export ใบคะแนนทั้งคลาส (CSV)
+              </button>
+            </div>
+            <div class="table-wrap" style="max-height: 520px; overflow-y: auto;">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>รหัสนักศึกษา</th>
+                    <th>ชื่อ - นามสกุล</th>
+                    <th>คณะ / สาขา</th>
+                    <th>สถานะ / คะแนน</th>
+                    <th>เวลาที่ส่ง</th>
+                  </tr>
+                </thead>
+                <tbody id="rosterTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Recent Submissions -->
+          <div class="tab-pane hidden" id="tabRecords">
+            <div class="records-toolbar">
+              <span class="muted-text" style="margin:0;">แสดงรายการส่งคำตอบทั้งหมดเรียงจากล่าสุด</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btnExportSubmittedCsv">
+                Export เฉพาะที่ส่งแล้ว (CSV)
+              </button>
+            </div>
+            <div class="table-wrap" style="max-height: 520px; overflow-y: auto;">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th>เวลาที่ส่ง</th>
+                    <th>สัปดาห์</th>
+                    <th>รหัสนักศึกษา</th>
+                    <th>ชื่อ - นามสกุล</th>
+                    <th>สาขา</th>
+                    <th>คะแนน</th>
+                    <th>เวลาที่ใช้</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner teacher-container">
+        <span>SCPY159 Weekly Quiz • ระบบจัดการอาจารย์</span>
+        <a href="./" class="footer-link" style="text-decoration:underline;">กลับหน้าแบบทดสอบนักศึกษา</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/roster.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>

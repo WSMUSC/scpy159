@@ -226,7 +226,6 @@
     <footer class="footer">
       <div class="footer-inner">
         <span>SCPY159 Weekly Quiz • ฟิสิกส์สำหรับวิทยาศาสตร์สุขภาพ</span>
-        <button type="button" class="footer-link" id="btnOpenInstructor">โหมดอาจารย์</button>
       </div>
     </footer>
   </div>
@@ -239,119 +238,6 @@
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="btnCancelConfirm">กลับไปตรวจสอบ</button>
         <button type="button" class="btn btn-primary" id="btnConfirmSubmit">ยืนยันส่งคำตอบ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Instructor Modal -->
-  <div class="modal-backdrop hidden" id="instructorModal" role="dialog" aria-modal="true" aria-labelledby="instructorModalTitle">
-    <div class="modal-card modal-wide">
-      <div class="modal-header">
-        <h3 id="instructorModalTitle">โหมดอาจารย์ (Instructor Panel)</h3>
-        <button type="button" class="icon-close" id="btnCloseInstructor" aria-label="ปิด">&times;</button>
-      </div>
-
-      <!-- PIN Gate -->
-      <div id="instructorPinGate">
-        <p class="muted-text">กรอกรหัสผ่านอาจารย์เพื่อจัดการเปิด/ปิดสัปดาห์ ตั้งค่าเฉลย หรือ Export คะแนน</p>
-        <form id="instructorPinForm" class="pin-form">
-          <input type="password" id="inputInstructorPin" inputmode="numeric" placeholder="รหัสผ่านอาจารย์" required />
-          <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
-        </form>
-        <div class="form-error hidden" id="pinError">รหัสผ่านไม่ถูกต้อง</div>
-      </div>
-
-      <!-- Instructor Dashboard -->
-      <div id="instructorPanelBody" class="hidden">
-        <div class="instructor-tabs">
-          <button type="button" class="tab-btn active" data-tab="weeks">จัดการสัปดาห์</button>
-          <button type="button" class="tab-btn" data-tab="roster">รายชื่อคลาส (<span id="rosterTotalCount">0</span>)</button>
-          <button type="button" class="tab-btn" data-tab="records">คะแนนที่ส่ง (<span id="localRecordCount">0</span>)</button>
-          <button type="button" class="tab-btn" data-tab="sheets">เชื่อมฐานข้อมูล</button>
-        </div>
-
-        <!-- Tab 1: Weeks Control -->
-        <div class="tab-pane" id="tabWeeks">
-          <p class="muted-text">
-            สลับสถานะเปิด/ปิดสัปดาห์และการแสดงเฉลยเพื่อทดสอบในเบราว์เซอร์นี้ (หากต้องการให้มีผลกับนักศึกษาทุกคน ให้แก้ค่า <code>isOpen</code> และ <code>showSolutionsAfterSubmit</code> ในไฟล์ <code>js/quizzes.js</code> แล้ว deploy)
-          </p>
-          <div id="instructorWeeksList" class="instructor-weeks-list"></div>
-        </div>
-
-        <!-- Tab 2: Class Roster & Submission Tracker -->
-        <div class="tab-pane hidden" id="tabRoster">
-          <div class="roster-summary-bar" id="rosterSummaryBar"></div>
-          <div class="roster-controls">
-            <select id="selectRosterWeek" class="select-input"></select>
-            <select id="selectRosterProgram" class="select-input"></select>
-            <select id="selectRosterStatus" class="select-input">
-              <option value="all">สถานะทั้งหมด</option>
-              <option value="submitted">ส่งแล้ว</option>
-              <option value="pending">ยังไม่ส่ง</option>
-            </select>
-            <button type="button" class="btn btn-primary btn-sm" id="btnExportGradebookCsv">
-              Export ใบคะแนนทั้งคลาส (CSV)
-            </button>
-          </div>
-          <div class="table-wrap" style="max-height: 320px; overflow-y: auto;">
-            <table class="records-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>รหัส</th>
-                  <th>ชื่อ - นามสกุล</th>
-                  <th>คณะ / สาขา</th>
-                  <th>สถานะ</th>
-                </tr>
-              </thead>
-              <tbody id="rosterTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Tab 2: Local Records & Export -->
-        <div class="tab-pane hidden" id="tabRecords">
-          <div class="records-toolbar">
-            <button type="button" class="btn btn-primary btn-sm" id="btnExportCsv">ดาวน์โหลด CSV (เปิดใน Excel ได้)</button>
-            <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearLocalAttempts">ล้างประวัติทดสอบในเครื่องนี้</button>
-          </div>
-          <div class="table-wrap">
-            <table class="records-table">
-              <thead>
-                <tr>
-                  <th>เวลาส่ง</th>
-                  <th>สัปดาห์</th>
-                  <th>รหัสนักศึกษา</th>
-                  <th>ชื่อ</th>
-                  <th>คะแนน</th>
-                  <th>สถานะส่ง</th>
-                </tr>
-              </thead>
-              <tbody id="recordsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Tab 3: Google Sheets Setup -->
-        <div class="tab-pane hidden" id="tabSheets">
-          <div class="setup-box">
-            <p><strong>สถานะปัจจุบัน:</strong> <span id="sheetsStatusText"></span></p>
-            <ol class="setup-steps">
-              <li>สร้าง Google Sheet ใหม่สำหรับวิชา SCPY159</li>
-              <li>ไปที่เมนู <strong>Extensions &rarr; Apps Script</strong></li>
-              <li>วางโค้ดจากไฟล์ <code>google-apps-script/Code.gs</code> แล้วกดบันทึก</li>
-              <li>กด <strong>Deploy &rarr; New deployment &rarr; Web app</strong> ตั้งค่า <em>Execute as: Me</em> และ <em>Who has access: Anyone</em></li>
-              <li>คัดลอก Web App URL มาวางใน <code>appsScriptUrl</code> ของไฟล์ <code>js/config.js</code> (หรือทดสอบวางชั่วคราวด้านล่าง)</li>
-            </ol>
-            <div class="field" style="margin-top: 12px;">
-              <label for="inputOverrideScriptUrl">ทดสอบใส่ Apps Script URL ในเครื่องนี้</label>
-              <div class="pin-form">
-                <input type="url" id="inputOverrideScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-                <button type="button" class="btn btn-primary btn-sm" id="btnSaveScriptUrl">บันทึก</button>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
