@@ -1452,6 +1452,132 @@ html, body {
   box-shadow: var(--shadow-sm);
 }
 
+.teacher-questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tq-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.tq-card.edited {
+  border-color: #0ea5e9;
+  background: #f0f9ff;
+}
+
+.tq-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tq-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tq-edited-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.tq-choices {
+  list-style: none;
+  margin: 8px 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tq-choices li {
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 13.5px;
+}
+
+.tq-choices li.is-correct {
+  border-color: #86efac;
+  background: var(--success-soft);
+  color: #14532d;
+  font-weight: 600;
+}
+
+.tq-numeric-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--success-soft);
+  color: #14532d;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.q-editor-form,
+.q-editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.textarea-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.5;
+  resize: vertical;
+  color: var(--text);
+}
+
+.textarea-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.edit-choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-choice-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-choice-row input[type="radio"] {
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.edit-choice-row input[type="text"] {
+  flex: 1;
+}
+
 @media (max-width: 760px) {
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);

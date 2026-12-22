@@ -14,6 +14,7 @@
     instructorUnlocked: false,
     instructorPinEntered: '',
     cloudSettings: null,
+    cloudQuestionOverrides: {},
     cloudSubmittedByWeek: {},
     cloudSummary: null,
     cloudLookupCache: {},
@@ -301,35 +302,62 @@
 
   /**
    * สร้างชุดข้อสอบเฉพาะรหัสนักศึกษาและสัปดาห์นั้น (deterministic)
+   * พร้อมนำการแก้ไขข้อสอบจากอาจารย์ (ถ้ามี) มาใช้งานอัตโนมัติ
    */
   function materializeQuestions(week, studentId) {
     const seedBase = `${window.QUIZ_CONFIG.courseCode}:${week.id}:${studentId}`;
+    const overrides = window.QuizAPI.isCloudEnabled()
+      ? state.cloudQuestionOverrides || {}
+      : window.QuizAPI.loadQuestionOverrides();
+
     return week.questions.map((q, index) => {
+      const ov = overrides[q.id] || null;
       const rng = window.QuizRNG.create(`${seedBase}:${q.id}`);
+
       if (q.type === 'mcq') {
-        const indexed = q.choices.map((text, origIdx) => ({ text, origIdx }));
+        const prompt = (ov && ov.prompt) || q.prompt;
+        const choices = (ov && Array.isArray(ov.choices) && ov.choices.length >= 2) ? ov.choices : q.choices;
+        const answerIndex = (ov && typeof ov.answerIndex === 'number') ? ov.answerIndex : q.answerIndex;
+        const explanation = (ov && typeof ov.explanation === 'string') ? ov.explanation : q.explanation;
+
+        const indexed = choices.map((text, origIdx) => ({ text, origIdx }));
         const shuffled = rng.shuffle(indexed);
-        const correctShuffledIndex = shuffled.findIndex((c) => c.origIdx === q.answerIndex);
+        const correctShuffledIndex = shuffled.findIndex((c) => c.origIdx === answerIndex);
         return {
           id: q.id,
           index,
           type: 'mcq',
-          prompt: q.prompt,
+          prompt,
           choices: shuffled.map((c) => c.text),
           correctIndex: correctShuffledIndex,
-          explanation: q.explanation,
+          explanation,
         };
       } else {
+        if (ov && ov.mode === 'custom') {
+          return {
+            id: q.id,
+            index,
+            type: 'numeric',
+            prompt: ov.prompt || '',
+            formulaHint: ov.formulaHint || '',
+            unit: ov.unit || '',
+            answer: Number(ov.answer),
+            tolerancePct: Number(ov.tolerancePct ?? window.QUIZ_CONFIG.defaultNumericTolerancePct),
+            explanation: ov.explanation || '',
+          };
+        }
         const gen = q.generate(rng);
         return {
           id: q.id,
           index,
           type: 'numeric',
           prompt: gen.prompt,
-          formulaHint: gen.formulaHint || '',
+          formulaHint: (ov && typeof ov.formulaHint === 'string') ? ov.formulaHint : (gen.formulaHint || ''),
           unit: gen.unit || '',
           answer: gen.answer,
-          tolerancePct: gen.tolerancePct ?? window.QUIZ_CONFIG.defaultNumericTolerancePct,
+          tolerancePct: (ov && typeof ov.tolerancePct === 'number')
+            ? ov.tolerancePct
+            : (gen.tolerancePct ?? window.QUIZ_CONFIG.defaultNumericTolerancePct),
           explanation: gen.explanation || '',
         };
       }
@@ -1166,9 +1194,10 @@
     bindEvents();
 
     if (window.QuizAPI.isCloudEnabled()) {
-      const cloudSettings = await window.QuizAPI.fetchCloudSettings();
-      if (cloudSettings) {
-        state.cloudSettings = cloudSettings;
+      const cloudData = await window.QuizAPI.fetchCloudSettings();
+      if (cloudData) {
+        state.cloudSettings = cloudData.settings || cloudData;
+        state.cloudQuestionOverrides = cloudData.questionOverrides || {};
         renderWeeksGrid();
       }
       if (state.student) {

@@ -17,6 +17,7 @@
 const SHEET_SCORES = 'Scores';
 const SHEET_ROSTER = 'Roster';
 const SHEET_SETTINGS = 'Settings';
+const SHEET_QUESTIONS = 'Questions';
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
 const DEFAULT_WEEKS = [
@@ -92,14 +93,43 @@ function getOrCreateSettingsSheet_() {
   return sheet;
 }
 
+function getOrCreateQuestionsSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_QUESTIONS);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_QUESTIONS);
+    sheet.appendRow(['QuestionID', 'WeekID', 'PayloadJSON', 'UpdatedAt']);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function readQuestionOverridesMap_() {
+  const sheet = getOrCreateQuestionsSheet_();
+  const lastRow = sheet.getLastRow();
+  const result = {};
+  if (lastRow < 2) return result;
+  const values = sheet.getRange(2, 1, lastRow - 1, 3).getValues();
+  for (let i = 0; i < values.length; i++) {
+    const qid = String(values[i][0] || '').trim();
+    const raw = String(values[i][2] || '').trim();
+    if (!qid || !raw) continue;
+    try {
+      result[qid] = JSON.parse(raw);
+    } catch (_) {}
+  }
+  return result;
+}
+
 /**
  * เรียกฟังก์ชันนี้ 1 ครั้งจากหน้า Apps Script Editor (กด Run -> setupSheets)
- * เพื่อสร้างทั้ง 3 แท็บ (Roster, Settings, Scores) ล่วงหน้าได้เลย
+ * เพื่อสร้างทั้ง 4 แท็บ (Roster, Settings, Scores, Questions) ล่วงหน้าได้เลย
  */
 function setupSheets() {
   getOrCreateRosterSheet_();
   getOrCreateSettingsSheet_();
   getOrCreateScoresSheet_();
+  getOrCreateQuestionsSheet_();
 }
 
 function shortenProgram_(fullProgram) {
@@ -233,6 +263,7 @@ function doGet(e) {
       return jsonOutput_({
         status: 'ok',
         settings: readSettingsMap_(),
+        questionOverrides: readQuestionOverridesMap_(),
       });
     }
 
@@ -307,6 +338,7 @@ function doGet(e) {
       return jsonOutput_({
         status: 'ok',
         settings: readSettingsMap_(),
+        questionOverrides: readQuestionOverridesMap_(),
         roster: roster,
         submissions: submissions.reverse(),
       });
@@ -360,6 +392,44 @@ function doPost(e) {
         }
       }
       return jsonOutput_({ status: 'error', message: 'Week not found' });
+    }
+
+    // 1.5) อาจารย์บันทึกหรือรีเซ็ตการแก้ไขข้อสอบลงแท็บ Questions
+    if (data.action === 'saveQuestion' || data.action === 'resetQuestion') {
+      if (String(data.pin || '').trim() !== INSTRUCTOR_PIN) {
+        return jsonOutput_({ status: 'error', message: 'Invalid PIN' });
+      }
+      const questionId = String(data.questionId || '').trim();
+      const weekId = String(data.weekId || '').trim();
+      if (!questionId) {
+        return jsonOutput_({ status: 'error', message: 'Missing questionId' });
+      }
+      const qSheet = getOrCreateQuestionsSheet_();
+      const lastRow = qSheet.getLastRow();
+      let foundRow = -1;
+      if (lastRow >= 2) {
+        const ids = qSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+        for (let i = 0; i < ids.length; i++) {
+          if (String(ids[i][0] || '').trim() === questionId) {
+            foundRow = i + 2;
+            break;
+          }
+        }
+      }
+
+      if (data.action === 'resetQuestion') {
+        if (foundRow > 0) qSheet.deleteRow(foundRow);
+        return jsonOutput_({ status: 'ok', questionId: questionId, reset: true });
+      }
+
+      const payloadJson = JSON.stringify(data.payload || {});
+      const now = new Date();
+      if (foundRow > 0) {
+        qSheet.getRange(foundRow, 2, 1, 3).setValues([[weekId, payloadJson, now]]);
+      } else {
+        qSheet.appendRow([questionId, weekId, payloadJson, now]);
+      }
+      return jsonOutput_({ status: 'ok', questionId: questionId });
     }
 
     // 2) นักศึกษาส่งคะแนนควิซ

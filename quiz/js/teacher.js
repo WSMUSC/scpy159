@@ -6,7 +6,10 @@
     unlocked: false,
     pin: '',
     cloudSettings: null,
+    cloudQuestionOverrides: {},
     cloudSummary: null,
+    previewSeed: '6808045',
+    editingTarget: null, // { week, question }
   };
 
   const el = {
@@ -30,8 +33,34 @@
     kpiAvgPct: document.getElementById('kpiAvgPct'),
 
     teacherWeeksList: document.getElementById('teacherWeeksList'),
+    questionTotalCount: document.getElementById('questionTotalCount'),
+    selectQuestionWeek: document.getElementById('selectQuestionWeek'),
+    btnReseedPreview: document.getElementById('btnReseedPreview'),
+    questionSeedLabel: document.getElementById('questionSeedLabel'),
+    teacherQuestionsList: document.getElementById('teacherQuestionsList'),
     rosterTotalCount: document.getElementById('rosterTotalCount'),
     recordTotalCount: document.getElementById('recordTotalCount'),
+
+    questionEditorModal: document.getElementById('questionEditorModal'),
+    qEditorTitle: document.getElementById('qEditorTitle'),
+    btnCloseQEditor: document.getElementById('btnCloseQEditor'),
+    questionEditorForm: document.getElementById('questionEditorForm'),
+    qEditorMcqFields: document.getElementById('qEditorMcqFields'),
+    editMcqPrompt: document.getElementById('editMcqPrompt'),
+    editChoicesList: document.getElementById('editChoicesList'),
+    editMcqExplanation: document.getElementById('editMcqExplanation'),
+    qEditorNumericFields: document.getElementById('qEditorNumericFields'),
+    editNumMode: document.getElementById('editNumMode'),
+    editNumCustomFields: document.getElementById('editNumCustomFields'),
+    editNumPrompt: document.getElementById('editNumPrompt'),
+    editNumAnswer: document.getElementById('editNumAnswer'),
+    editNumUnit: document.getElementById('editNumUnit'),
+    editNumExplanation: document.getElementById('editNumExplanation'),
+    editNumHint: document.getElementById('editNumHint'),
+    editNumTolerance: document.getElementById('editNumTolerance'),
+    btnResetQuestion: document.getElementById('btnResetQuestion'),
+    btnCancelQEditor: document.getElementById('btnCancelQEditor'),
+    btnSaveQEditor: document.getElementById('btnSaveQEditor'),
 
     selectRosterWeek: document.getElementById('selectRosterWeek'),
     selectRosterProgram: document.getElementById('selectRosterProgram'),
@@ -291,8 +320,176 @@
     }
   }
 
+  function getQuestionOverrides() {
+    if (window.QuizAPI.isCloudEnabled()) {
+      return state.cloudQuestionOverrides || {};
+    }
+    return window.QuizAPI.loadQuestionOverrides();
+  }
+
+  function renderQuestionsTab() {
+    const totalQ = window.QUIZ_BANK.reduce((acc, w) => acc + w.questions.length, 0);
+    el.questionTotalCount.textContent = String(totalQ);
+
+    if (el.selectQuestionWeek.options.length === 0) {
+      window.QUIZ_BANK.forEach((w) => {
+        const opt = document.createElement('option');
+        opt.value = w.id;
+        opt.textContent = `สัปดาห์ที่ ${w.weekNumber}: ${w.title} (${w.questions.length} ข้อ)`;
+        el.selectQuestionWeek.appendChild(opt);
+      });
+    }
+
+    const weekId = el.selectQuestionWeek.value || 'w01';
+    const week = window.QUIZ_BANK.find((w) => w.id === weekId) || window.QUIZ_BANK[0];
+    const overrides = getQuestionOverrides();
+    el.questionSeedLabel.textContent = `ตัวอย่างสุ่มจากรหัส ${state.previewSeed}`;
+
+    el.teacherQuestionsList.innerHTML = week.questions
+      .map((q, idx) => {
+        const ov = overrides[q.id] || null;
+        const isEdited = Boolean(ov);
+
+        if (q.type === 'mcq') {
+          const prompt = (ov && ov.prompt) || q.prompt;
+          const choices = (ov && Array.isArray(ov.choices) && ov.choices.length >= 2) ? ov.choices : q.choices;
+          const answerIndex = (ov && typeof ov.answerIndex === 'number') ? ov.answerIndex : q.answerIndex;
+          const explanation = (ov && typeof ov.explanation === 'string') ? ov.explanation : q.explanation;
+
+          const choicesHtml = choices
+            .map(
+              (c, cIdx) => `
+                <li class="${cIdx === answerIndex ? 'is-correct' : ''}">
+                  ${cIdx === answerIndex ? '✓ ' : ''}${escapeHtml(c)}
+                </li>
+              `
+            )
+            .join('');
+
+          return `
+            <article class="tq-card ${isEdited ? 'edited' : ''}">
+              <div class="tq-top">
+                <div class="tq-badges">
+                  <span class="q-number">ข้อที่ ${idx + 1}</span>
+                  <span class="q-type-tag">ปรนัยเชิงแนวคิด</span>
+                  ${isEdited ? '<span class="tq-edited-badge">แก้ไขแล้ว</span>' : ''}
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-edit-week="${week.id}" data-edit-qid="${q.id}">
+                  แก้ไขข้อนี้
+                </button>
+              </div>
+              <p class="q-prompt" style="margin-bottom:8px;">${escapeHtml(prompt)}</p>
+              <ul class="tq-choices">${choicesHtml}</ul>
+              <div class="review-explanation"><strong>คำอธิบายเฉลย:</strong> ${escapeHtml(explanation || '-')}</div>
+            </article>
+          `;
+        } else {
+          const rng = window.QuizRNG.create(`${window.QUIZ_CONFIG.courseCode}:${week.id}:${state.previewSeed}:${q.id}`);
+          const gen = q.generate(rng);
+          const isCustom = Boolean(ov && ov.mode === 'custom');
+          const prompt = isCustom ? ov.prompt : gen.prompt;
+          const hint = (ov && typeof ov.formulaHint === 'string') ? ov.formulaHint : (gen.formulaHint || '');
+          const unit = isCustom ? (ov.unit || '') : (gen.unit || '');
+          const answer = isCustom ? ov.answer : gen.answer;
+          const tol = (ov && typeof ov.tolerancePct === 'number')
+            ? ov.tolerancePct
+            : (gen.tolerancePct ?? window.QUIZ_CONFIG.defaultNumericTolerancePct);
+          const explanation = isCustom ? (ov.explanation || '') : (gen.explanation || '');
+
+          return `
+            <article class="tq-card ${isEdited ? 'edited' : ''}">
+              <div class="tq-top">
+                <div class="tq-badges">
+                  <span class="q-number">ข้อที่ ${idx + 1}</span>
+                  <span class="q-type-tag numeric">${isCustom ? 'คำนวณ (กำหนดเอง)' : 'คำนวณสุ่มตัวเลข'}</span>
+                  ${isEdited ? '<span class="tq-edited-badge">แก้ไขแล้ว</span>' : ''}
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-edit-week="${week.id}" data-edit-qid="${q.id}">
+                  แก้ไขข้อนี้
+                </button>
+              </div>
+              <p class="q-prompt" style="margin-bottom:8px;">${escapeHtml(prompt)}</p>
+              ${hint ? `<div class="q-hint">คำใบ้สูตร/หน่วย: ${escapeHtml(hint)}</div>` : ''}
+              <div class="tq-numeric-answer mono">
+                <span>คำตอบที่ถูก: ${escapeHtml(answer)} ${escapeHtml(unit)}</span>
+                <span style="font-weight:400;">(±${tol}%)</span>
+              </div>
+              <div class="review-explanation"><strong>วิธีทำ:</strong> ${escapeHtml(explanation || '-')}</div>
+            </article>
+          `;
+        }
+      })
+      .join('');
+  }
+
+  function openQuestionEditor(weekId, qid) {
+    const week = window.QUIZ_BANK.find((w) => w.id === weekId);
+    if (!week) return;
+    const qIdx = week.questions.findIndex((item) => item.id === qid);
+    if (qIdx < 0) return;
+    const q = week.questions[qIdx];
+    const ov = getQuestionOverrides()[q.id] || null;
+
+    state.editingTarget = { week, question: q };
+    el.qEditorTitle.textContent = `แก้ไข สัปดาห์ที่ ${week.weekNumber} ข้อที่ ${qIdx + 1}`;
+    el.btnResetQuestion.classList.toggle('hidden', !ov);
+
+    if (q.type === 'mcq') {
+      el.qEditorMcqFields.classList.remove('hidden');
+      el.qEditorNumericFields.classList.add('hidden');
+      el.editMcqPrompt.required = true;
+
+      const prompt = (ov && ov.prompt) || q.prompt;
+      const choices = (ov && Array.isArray(ov.choices) && ov.choices.length >= 2) ? ov.choices : q.choices;
+      const answerIndex = (ov && typeof ov.answerIndex === 'number') ? ov.answerIndex : q.answerIndex;
+      const explanation = (ov && typeof ov.explanation === 'string') ? ov.explanation : q.explanation;
+
+      el.editMcqPrompt.value = prompt;
+      el.editMcqExplanation.value = explanation || '';
+      el.editChoicesList.innerHTML = choices
+        .map(
+          (c, i) => `
+            <div class="edit-choice-row">
+              <input type="radio" name="editMcqCorrect" value="${i}" ${i === answerIndex ? 'checked' : ''} aria-label="ตัวเลือกที่ ${i + 1} ถูกต้อง" />
+              <input type="text" data-edit-choice="${i}" value="${escapeHtml(c)}" required />
+            </div>
+          `
+        )
+        .join('');
+    } else {
+      el.qEditorMcqFields.classList.add('hidden');
+      el.qEditorNumericFields.classList.remove('hidden');
+      el.editMcqPrompt.required = false;
+
+      const rng = window.QuizRNG.create(`${window.QUIZ_CONFIG.courseCode}:${week.id}:${state.previewSeed}:${q.id}`);
+      const gen = q.generate(rng);
+      const isCustom = Boolean(ov && ov.mode === 'custom');
+
+      el.editNumMode.value = isCustom ? 'custom' : 'randomized';
+      el.editNumCustomFields.classList.toggle('hidden', !isCustom);
+      el.editNumPrompt.value = isCustom ? (ov.prompt || '') : gen.prompt;
+      el.editNumAnswer.value = isCustom ? String(ov.answer ?? '') : String(gen.answer ?? '');
+      el.editNumUnit.value = isCustom ? (ov.unit || '') : (gen.unit || '');
+      el.editNumExplanation.value = isCustom ? (ov.explanation || '') : (gen.explanation || '');
+      el.editNumHint.value = (ov && typeof ov.formulaHint === 'string') ? ov.formulaHint : (gen.formulaHint || '');
+      el.editNumTolerance.value = String(
+        (ov && typeof ov.tolerancePct === 'number')
+          ? ov.tolerancePct
+          : (gen.tolerancePct ?? window.QUIZ_CONFIG.defaultNumericTolerancePct)
+      );
+    }
+
+    el.questionEditorModal.classList.remove('hidden');
+  }
+
+  function closeQuestionEditor() {
+    el.questionEditorModal.classList.add('hidden');
+    state.editingTarget = null;
+  }
+
   function renderAll() {
     renderWeeksTab();
+    renderQuestionsTab();
     renderKpisAndRoster();
     renderRecordsTab();
   }
@@ -313,6 +510,7 @@
     if (summary) {
       state.cloudSummary = summary;
       if (summary.settings) state.cloudSettings = summary.settings;
+      if (summary.questionOverrides) state.cloudQuestionOverrides = summary.questionOverrides;
       el.lastSyncText.textContent = `ซิงก์จากฐานข้อมูลล่าสุดเมื่อ ${formatThaiDateTime(new Date().toISOString())}`;
       renderAll();
       showToast('ซิงก์ข้อมูลจากฐานข้อมูลเรียบร้อยแล้ว');
@@ -348,9 +546,105 @@
         const tab = btn.dataset.tab;
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
         document.getElementById('tabWeeks').classList.toggle('hidden', tab !== 'weeks');
+        document.getElementById('tabQuestions').classList.toggle('hidden', tab !== 'questions');
         document.getElementById('tabRoster').classList.toggle('hidden', tab !== 'roster');
         document.getElementById('tabRecords').classList.toggle('hidden', tab !== 'records');
       });
+    });
+
+    // Questions tab events
+    el.selectQuestionWeek.addEventListener('change', renderQuestionsTab);
+    el.btnReseedPreview.addEventListener('click', () => {
+      state.previewSeed = String(6808000 + Math.floor(Math.random() * 300));
+      renderQuestionsTab();
+    });
+    el.teacherQuestionsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-edit-qid]');
+      if (!btn) return;
+      openQuestionEditor(btn.dataset.editWeek, btn.dataset.editQid);
+    });
+    el.btnCloseQEditor.addEventListener('click', closeQuestionEditor);
+    el.btnCancelQEditor.addEventListener('click', closeQuestionEditor);
+    el.editNumMode.addEventListener('change', () => {
+      el.editNumCustomFields.classList.toggle('hidden', el.editNumMode.value !== 'custom');
+    });
+
+    el.questionEditorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.editingTarget) return;
+      const { week, question } = state.editingTarget;
+      let payload = null;
+
+      if (question.type === 'mcq') {
+        const choiceInputs = Array.from(el.editChoicesList.querySelectorAll('input[data-edit-choice]'));
+        const choices = choiceInputs.map((inp) => inp.value.trim());
+        const checkedRadio = el.editChoicesList.querySelector('input[name="editMcqCorrect"]:checked');
+        const answerIndex = checkedRadio ? Number(checkedRadio.value) : 0;
+        payload = {
+          type: 'mcq',
+          prompt: el.editMcqPrompt.value.trim(),
+          choices,
+          answerIndex,
+          explanation: el.editMcqExplanation.value.trim(),
+        };
+      } else {
+        const mode = el.editNumMode.value;
+        const tolerancePct = Number(el.editNumTolerance.value);
+        if (mode === 'custom') {
+          const parsedAns = Number(el.editNumAnswer.value.replace(/,/g, '').trim());
+          if (!el.editNumPrompt.value.trim() || !Number.isFinite(parsedAns)) {
+            showToast('กรุณากรอกโจทย์และคำตอบเป็นตัวเลขให้ครบถ้วน');
+            return;
+          }
+          payload = {
+            type: 'numeric',
+            mode: 'custom',
+            prompt: el.editNumPrompt.value.trim(),
+            answer: parsedAns,
+            unit: el.editNumUnit.value.trim(),
+            formulaHint: el.editNumHint.value.trim(),
+            tolerancePct: Number.isFinite(tolerancePct) ? tolerancePct : 2,
+            explanation: el.editNumExplanation.value.trim(),
+          };
+        } else {
+          payload = {
+            type: 'numeric',
+            mode: 'randomized',
+            formulaHint: el.editNumHint.value.trim(),
+            tolerancePct: Number.isFinite(tolerancePct) ? tolerancePct : 2,
+          };
+        }
+      }
+
+      el.btnSaveQEditor.disabled = true;
+      el.btnSaveQEditor.textContent = 'กำลังบันทึก...';
+      const res = await window.QuizAPI.saveCloudQuestionOverride(state.pin, week.id, question.id, payload);
+      el.btnSaveQEditor.disabled = false;
+      el.btnSaveQEditor.textContent = 'บันทึกลงฐานข้อมูล';
+
+      if (res.ok) {
+        state.cloudQuestionOverrides[question.id] = payload;
+        closeQuestionEditor();
+        renderQuestionsTab();
+        showToast('บันทึกการแก้ไขข้อสอบลงฐานข้อมูลแล้ว (มีผลกับนักศึกษาทันที)');
+      } else {
+        showToast('บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+      }
+    });
+
+    el.btnResetQuestion.addEventListener('click', async () => {
+      if (!state.editingTarget) return;
+      if (!confirm('ต้องการคืนค่าข้อสอบข้อนี้กลับเป็นค่าเริ่มต้นใช่หรือไม่?')) return;
+      const { week, question } = state.editingTarget;
+      const res = await window.QuizAPI.saveCloudQuestionOverride(state.pin, week.id, question.id, null);
+      if (res.ok) {
+        delete state.cloudQuestionOverrides[question.id];
+        closeQuestionEditor();
+        renderQuestionsTab();
+        showToast('คืนค่าข้อสอบเป็นค่าเริ่มต้นแล้ว');
+      } else {
+        showToast('คืนค่าไม่สำเร็จ');
+      }
     });
 
     // Weeks status & solution toggles

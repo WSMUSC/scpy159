@@ -6,6 +6,7 @@ window.QuizAPI = (function () {
     STUDENT: 'scpy159_student_v1',
     SUBMISSIONS: 'scpy159_submissions_v1',
     WEEK_OVERRIDES: 'scpy159_week_overrides_v1',
+    QUESTION_OVERRIDES: 'scpy159_question_overrides_v1',
     SCRIPT_URL_OVERRIDE: 'scpy159_script_url_v1',
   };
 
@@ -75,8 +76,26 @@ window.QuizAPI = (function () {
     localStorage.setItem(STORAGE_KEYS.WEEK_OVERRIDES, JSON.stringify(current));
   }
 
+  function loadQuestionOverrides() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.QUESTION_OVERRIDES) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function saveLocalQuestionOverride(questionId, payload) {
+    const current = loadQuestionOverrides();
+    if (payload === null) {
+      delete current[questionId];
+    } else {
+      current[questionId] = payload;
+    }
+    localStorage.setItem(STORAGE_KEYS.QUESTION_OVERRIDES, JSON.stringify(current));
+  }
+
   /**
-   * ดึงสถานะเปิด/ปิดสัปดาห์และการแสดงเฉลยแบบเรียลไทม์จากแท็บ Settings ใน Google Sheets
+   * ดึงสถานะเปิด/ปิดสัปดาห์และการแก้ไขข้อสอบแบบเรียลไทม์จากฐานข้อมูล
    */
   async function fetchCloudSettings() {
     const url = getAppsScriptUrl();
@@ -85,9 +104,44 @@ window.QuizAPI = (function () {
       const res = await fetch(`${url}?action=settings`, { method: 'GET' });
       if (!res.ok) return null;
       const data = await res.json();
-      return data && data.status === 'ok' ? data.settings || {} : null;
+      if (data && data.status === 'ok') {
+        return {
+          settings: data.settings || {},
+          questionOverrides: data.questionOverrides || {},
+        };
+      }
+      return null;
     } catch {
       return null;
+    }
+  }
+
+  /**
+   * (เฉพาะอาจารย์) บันทึกหรือคืนค่าเริ่มต้นการแก้ไขข้อสอบลงแท็บ Questions ในฐานข้อมูล
+   */
+  async function saveCloudQuestionOverride(pin, weekId, questionId, payload) {
+    const url = getAppsScriptUrl();
+    if (!url) {
+      saveLocalQuestionOverride(questionId, payload);
+      return { ok: true, localOnly: true };
+    }
+    try {
+      const action = payload === null ? 'resetQuestion' : 'saveQuestion';
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action,
+          pin,
+          weekId,
+          questionId,
+          payload,
+        }),
+      });
+      const data = await res.json();
+      return { ok: Boolean(data && data.status === 'ok'), message: data && data.message };
+    } catch {
+      return { ok: false, message: 'Network error' };
     }
   }
 
@@ -378,7 +432,10 @@ window.QuizAPI = (function () {
     clearLocalSubmissions,
     loadWeekOverrides,
     saveWeekOverride,
+    loadQuestionOverrides,
+    saveLocalQuestionOverride,
     fetchCloudSettings,
+    saveCloudQuestionOverride,
     lookupStudentCloud,
     updateCloudWeekSetting,
     fetchCloudSummary,

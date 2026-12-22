@@ -104,6 +104,7 @@
         <div class="teacher-panel-card">
           <div class="instructor-tabs">
             <button type="button" class="tab-btn active" data-tab="weeks">จัดการสัปดาห์ (14)</button>
+            <button type="button" class="tab-btn" data-tab="questions">คลังข้อสอบ (<span id="questionTotalCount">70</span>)</button>
             <button type="button" class="tab-btn" data-tab="roster">รายชื่อคลาส (<span id="rosterTotalCount">0</span>)</button>
             <button type="button" class="tab-btn" data-tab="records">ประวัติการส่ง (<span id="recordTotalCount">0</span>)</button>
           </div>
@@ -117,6 +118,18 @@
               <strong>ปิด</strong> = วงกลมสีแดง เห็นย้อนหลังได้แต่ทำไม่ได้
             </p>
             <div id="teacherWeeksList" class="instructor-weeks-list"></div>
+          </div>
+
+          <!-- Tab 1.5: Question Bank Viewer & Editor -->
+          <div class="tab-pane hidden" id="tabQuestions">
+            <div class="roster-controls">
+              <select id="selectQuestionWeek" class="select-input"></select>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnReseedPreview">
+                สุ่มตัวอย่างตัวเลขใหม่
+              </button>
+              <span class="mono-subtle" id="questionSeedLabel">ตัวอย่างสุ่ม</span>
+            </div>
+            <div id="teacherQuestionsList" class="teacher-questions-list"></div>
           </div>
 
           <!-- Tab 2: Roster & Gradebook -->
@@ -194,10 +207,89 @@
     </footer>
   </div>
 
+  <!-- Question Editor Modal -->
+  <div class="modal-backdrop hidden" id="questionEditorModal" role="dialog" aria-modal="true" aria-labelledby="qEditorTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="qEditorTitle">แก้ไขข้อสอบ</h3>
+        <button type="button" class="icon-close" id="btnCloseQEditor" aria-label="ปิด">&times;</button>
+      </div>
+      <form id="questionEditorForm" class="q-editor-form">
+        <!-- MCQ Editor Fields -->
+        <div id="qEditorMcqFields" class="q-editor-section hidden">
+          <div class="field">
+            <label for="editMcqPrompt">โจทย์คำถาม</label>
+            <textarea id="editMcqPrompt" rows="3" class="textarea-input" required></textarea>
+          </div>
+          <div class="field">
+            <label>ตัวเลือก (เลือกวงกลมหน้าข้อที่ถูกต้อง)</label>
+            <div class="edit-choices-list" id="editChoicesList"></div>
+          </div>
+          <div class="field">
+            <label for="editMcqExplanation">คำอธิบายเฉลย</label>
+            <textarea id="editMcqExplanation" rows="3" class="textarea-input"></textarea>
+          </div>
+        </div>
+
+        <!-- Numeric Editor Fields -->
+        <div id="qEditorNumericFields" class="q-editor-section hidden">
+          <div class="field">
+            <label for="editNumMode">รูปแบบข้อสอบคำนวณ</label>
+            <select id="editNumMode" class="select-input">
+              <option value="randomized">คงการสุ่มตัวเลขตามรหัสนักศึกษา (แก้เฉพาะคำใบ้/ความคลาดเคลื่อน)</option>
+              <option value="custom">กำหนดโจทย์และคำตอบเอง (Custom Numeric)</option>
+            </select>
+          </div>
+          <div id="editNumCustomFields" class="q-editor-section hidden">
+            <div class="field">
+              <label for="editNumPrompt">โจทย์คำนวณ</label>
+              <textarea id="editNumPrompt" rows="3" class="textarea-input"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="editNumAnswer">คำตอบที่ถูกต้อง (ตัวเลข)</label>
+                <input type="text" id="editNumAnswer" inputmode="decimal" placeholder="เช่น 9.00" />
+              </div>
+              <div class="field">
+                <label for="editNumUnit">หน่วย</label>
+                <input type="text" id="editNumUnit" placeholder="เช่น m/s, kPa, D" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="editNumExplanation">คำอธิบายวิธีทำ</label>
+              <textarea id="editNumExplanation" rows="3" class="textarea-input"></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="editNumHint">คำใบ้สูตร / หน่วย</label>
+              <input type="text" id="editNumHint" placeholder="เช่น v = f × λ" />
+            </div>
+            <div class="field">
+              <label for="editNumTolerance">ความคลาดเคลื่อนที่ยอมรับ (%)</label>
+              <input type="number" id="editNumTolerance" step="0.5" min="0" max="20" value="2" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions" style="justify-content: space-between;">
+          <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="btnResetQuestion">
+            คืนค่าเริ่มต้น
+          </button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-ghost" id="btnCancelQEditor">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary" id="btnSaveQEditor">บันทึกลงฐานข้อมูล</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
   <script src="js/roster.js"></script>
+  <script src="js/rng.js"></script>
   <script src="js/quizzes.js"></script>
   <script src="js/api.js"></script>
   <script src="js/teacher.js"></script>
