@@ -1155,18 +1155,21 @@ html, body {
   color: var(--primary);
 }
 
-.teacher-stealth-link {
+.teacher-stealth-link,
+.teacher-stealth-link:link,
+.teacher-stealth-link:visited {
   font-size: 11px;
-  color: var(--text-light);
+  color: #e2e8f0;
   text-decoration: none;
-  opacity: 0.18;
-  transition: opacity 0.2s ease;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, color 0.2s ease;
   padding: 4px 6px;
 }
 
 .teacher-stealth-link:hover,
 .teacher-stealth-link:focus-visible {
-  opacity: 0.7;
+  color: #94a3b8;
+  opacity: 0.9;
 }
 
 /* Modals */
