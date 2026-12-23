@@ -63,6 +63,7 @@
             <p class="section-sub" id="lastSyncText">กำลังเชื่อมต่อฐานข้อมูล...</p>
           </div>
           <div class="teacher-header-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnShowQr">แสดง QR Code</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshCloud">ซิงก์ข้อมูลล่าสุด</button>
             <a
               href="https://docs.google.com/spreadsheets/d/1DdSdmSq_bujW0UOYqUrPsbAd5CqP2zG1RX9XTEfO9Gs/edit"
@@ -106,6 +107,7 @@
             <button type="button" class="tab-btn active" data-tab="weeks">จัดการสัปดาห์ (14)</button>
             <button type="button" class="tab-btn" data-tab="questions">คลังข้อสอบ (<span id="questionTotalCount">70</span>)</button>
             <button type="button" class="tab-btn" data-tab="roster">รายชื่อคลาส (<span id="rosterTotalCount">0</span>)</button>
+            <button type="button" class="tab-btn" data-tab="analytics">วิเคราะห์ผล</button>
             <button type="button" class="tab-btn" data-tab="records">ประวัติการส่ง (<span id="recordTotalCount">0</span>)</button>
           </div>
 
@@ -150,7 +152,10 @@
                 style="min-width: 190px; flex: 1;"
               />
               <button type="button" class="btn btn-primary btn-sm" id="btnExportGradebookCsv">
-                Export ใบคะแนนทั้งคลาส (CSV)
+                Export สัปดาห์นี้ (CSV)
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnExportFullSemesterCsv">
+                Export รวมทั้งเทอม (W1–W14)
               </button>
             </div>
             <div class="table-wrap" style="max-height: 520px; overflow-y: auto;">
@@ -167,6 +172,32 @@
                   </tr>
                 </thead>
                 <tbody id="rosterTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2.5: Per-Question & Program Analytics -->
+          <div class="tab-pane hidden" id="tabAnalytics">
+            <div class="roster-controls">
+              <select id="selectAnalyticsWeek" class="select-input"></select>
+              <span class="mono-subtle" id="analyticsSampleText">0 คนส่งแล้ว</span>
+            </div>
+            <div id="analyticsHardestBanner" class="info-banner hidden" style="margin-bottom: 14px;"></div>
+            <h3 class="analytics-subheading">อัตราการตอบถูกแยกตามข้อ (Q1–Q5)</h3>
+            <div id="analyticsQuestionBars" class="analytics-bars"></div>
+            <h3 class="analytics-subheading" style="margin-top: 22px;">สรุปการส่งและคะแนนเฉลี่ยแยกตามสาขาวิชา</h3>
+            <div class="table-wrap">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th>สาขาวิชา</th>
+                    <th>จำนวนนักศึกษา</th>
+                    <th>ส่งแล้ว</th>
+                    <th>ร้อยละการส่ง</th>
+                    <th>คะแนนเฉลี่ย</th>
+                  </tr>
+                </thead>
+                <tbody id="analyticsProgramBody"></tbody>
               </table>
             </div>
           </div>
@@ -283,6 +314,24 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Projector QR Code Modal -->
+  <div class="modal-backdrop hidden" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card qr-modal-card">
+      <div class="modal-header">
+        <h3 id="qrModalTitle">สแกน QR Code เพื่อทำแบบทดสอบ SCPY159</h3>
+        <button type="button" class="icon-close" id="btnCloseQr" aria-label="ปิด">&times;</button>
+      </div>
+      <div class="qr-stage">
+        <img id="qrImage" src="" alt="QR Code สำหรับ SCPY159 Weekly Quiz" width="320" height="320" />
+        <div class="qr-url-box mono" id="qrUrlText"></div>
+        <div class="qr-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopyQuizUrl">คัดลอกลิงก์</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCloseQrBottom">ปิด</button>
+        </div>
+      </div>
     </div>
   </div>
 

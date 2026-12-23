@@ -24,6 +24,7 @@
     teacherDashboard: document.getElementById('teacherDashboard'),
 
     lastSyncText: document.getElementById('lastSyncText'),
+    btnShowQr: document.getElementById('btnShowQr'),
     btnRefreshCloud: document.getElementById('btnRefreshCloud'),
 
     kpiTotalStudents: document.getElementById('kpiTotalStudents'),
@@ -70,7 +71,21 @@
     selectRosterStatus: document.getElementById('selectRosterStatus'),
     inputRosterSearch: document.getElementById('inputRosterSearch'),
     btnExportGradebookCsv: document.getElementById('btnExportGradebookCsv'),
+    btnExportFullSemesterCsv: document.getElementById('btnExportFullSemesterCsv'),
     rosterTableBody: document.getElementById('rosterTableBody'),
+
+    selectAnalyticsWeek: document.getElementById('selectAnalyticsWeek'),
+    analyticsSampleText: document.getElementById('analyticsSampleText'),
+    analyticsHardestBanner: document.getElementById('analyticsHardestBanner'),
+    analyticsQuestionBars: document.getElementById('analyticsQuestionBars'),
+    analyticsProgramBody: document.getElementById('analyticsProgramBody'),
+
+    qrModal: document.getElementById('qrModal'),
+    btnCloseQr: document.getElementById('btnCloseQr'),
+    btnCloseQrBottom: document.getElementById('btnCloseQrBottom'),
+    qrImage: document.getElementById('qrImage'),
+    qrUrlText: document.getElementById('qrUrlText'),
+    btnCopyQuizUrl: document.getElementById('btnCopyQuizUrl'),
 
     btnExportSubmittedCsv: document.getElementById('btnExportSubmittedCsv'),
     recordsTableBody: document.getElementById('recordsTableBody'),
@@ -604,10 +619,133 @@
     state.editingTarget = null;
   }
 
+  function renderAnalyticsTab() {
+    if (el.selectAnalyticsWeek.options.length === 0) {
+      window.QUIZ_BANK.forEach((w) => {
+        const opt = document.createElement('option');
+        opt.value = w.id;
+        opt.textContent = `สัปดาห์ที่ ${w.weekNumber}: ${w.title}`;
+        el.selectAnalyticsWeek.appendChild(opt);
+      });
+    }
+
+    const weekId = el.selectAnalyticsWeek.value || 'w01';
+    const week = window.QUIZ_BANK.find((w) => w.id === weekId) || window.QUIZ_BANK[0];
+    const allSubs = getActiveSubmissions();
+    const weekSubs = allSubs.filter((s) => s.weekId === weekId);
+    const roster = getActiveRoster();
+
+    el.analyticsSampleText.textContent = `วิเคราะห์จากผู้ส่ง ${weekSubs.length} คน (สัปดาห์ที่ ${week.weekNumber})`;
+
+    // 1) Per-question % correct bars
+    const qCount = week.questions.length;
+    const subsWithItems = weekSubs.filter((s) => {
+      if (Array.isArray(s.itemResults) && s.itemResults.length > 0) return true;
+      if (Array.isArray(s.gradedItems) && s.gradedItems.length > 0) return true;
+      return false;
+    });
+
+    if (subsWithItems.length === 0) {
+      el.analyticsHardestBanner.classList.add('hidden');
+      el.analyticsQuestionBars.innerHTML = `<div class="empty-weeks-card" style="padding:18px;">ยังไม่มีข้อมูลการตอบรายข้อในสัปดาห์นี้</div>`;
+    } else {
+      const overrides = getQuestionOverrides();
+      let lowestPct = 101;
+      let lowestIdx = -1;
+
+      const barsHtml = week.questions
+        .map((q, idx) => {
+          let correctCount = 0;
+          subsWithItems.forEach((s) => {
+            const arr = Array.isArray(s.itemResults)
+              ? s.itemResults
+              : (s.gradedItems || []).map((it) => Boolean(it && it.isCorrect));
+            if (arr[idx]) correctCount++;
+          });
+          const pct = Math.round((correctCount / subsWithItems.length) * 100);
+          if (pct < lowestPct) {
+            lowestPct = pct;
+            lowestIdx = idx;
+          }
+
+          const colorClass = pct >= 75 ? 'bar-good' : pct >= 50 ? 'bar-mid' : 'bar-low';
+          const ov = overrides[q.id];
+          let shortPrompt =
+            q.type === 'mcq'
+              ? (ov && ov.prompt) || q.prompt
+              : (ov && ov.mode === 'custom' && ov.prompt) || `โจทย์คำนวณสุ่มตัวเลข (${q.id})`;
+          if (shortPrompt.length > 90) shortPrompt = shortPrompt.slice(0, 90) + '...';
+
+          return `
+            <div class="analytics-bar-row">
+              <div class="analytics-bar-head">
+                <span><strong>ข้อ ${idx + 1}</strong> (${q.type === 'mcq' ? 'ปรนัย' : 'คำนวณ'}) — ${escapeHtml(shortPrompt)}</span>
+                <span class="mono"><strong>${pct}%</strong> (${correctCount}/${subsWithItems.length})</span>
+              </div>
+              <div class="analytics-track">
+                <div class="analytics-fill ${colorClass}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      el.analyticsQuestionBars.innerHTML = barsHtml;
+
+      if (lowestIdx >= 0 && lowestPct < 75) {
+        el.analyticsHardestBanner.innerHTML = `<strong>ข้อที่นักศึกษาพลาดมากที่สุด:</strong> ข้อที่ ${lowestIdx + 1} (ตอบถูกเพียง ${lowestPct}%) — แนะนำให้นำไปทบทวนช่วงต้นคาบเรียนถัดไป`;
+        el.analyticsHardestBanner.classList.remove('hidden');
+      } else {
+        el.analyticsHardestBanner.classList.add('hidden');
+      }
+    }
+
+    // 2) Per-program summary
+    const subByStudent = new Map();
+    weekSubs.forEach((s) => subByStudent.set(s.studentId, s));
+
+    const progMap = new Map();
+    roster.forEach((st) => {
+      const prog = st.programShort || st.faculty || 'อื่นๆ';
+      if (!progMap.has(prog)) progMap.set(prog, { total: 0, submitted: 0, scoreSum: 0 });
+      const entry = progMap.get(prog);
+      entry.total++;
+      const sub = subByStudent.get(st.studentId);
+      if (sub) {
+        entry.submitted++;
+        entry.scoreSum += Number(sub.score || 0);
+      }
+    });
+
+    if (progMap.size === 0) {
+      el.analyticsProgramBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">ไม่พบข้อมูลรายชื่อ</td></tr>`;
+    } else {
+      el.analyticsProgramBody.innerHTML = Array.from(progMap.entries())
+        .map(([prog, stat]) => {
+          const pctSub = stat.total > 0 ? Math.round((stat.submitted / stat.total) * 100) : 0;
+          const avgTxt =
+            stat.submitted > 0
+              ? `${(stat.scoreSum / stat.submitted).toFixed(2)} / ${qCount}`
+              : '-';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(prog)}</strong></td>
+              <td class="mono">${stat.total}</td>
+              <td class="mono">${stat.submitted}</td>
+              <td class="mono">${pctSub}%</td>
+              <td class="mono">${avgTxt}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+  }
+
   function renderAll() {
     renderWeeksTab();
     renderQuestionsTab();
     renderKpisAndRoster();
+    renderAnalyticsTab();
     renderRecordsTab();
   }
 
@@ -661,6 +799,25 @@
 
     el.btnRefreshCloud.addEventListener('click', syncFromCloud);
 
+    // Projector QR Code modal
+    const studentQuizUrl = new URL('./', window.location.href).href;
+    el.btnShowQr.addEventListener('click', () => {
+      el.qrUrlText.textContent = studentQuizUrl;
+      el.qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(studentQuizUrl)}`;
+      el.qrModal.classList.remove('hidden');
+    });
+    const closeQr = () => el.qrModal.classList.add('hidden');
+    el.btnCloseQr.addEventListener('click', closeQr);
+    el.btnCloseQrBottom.addEventListener('click', closeQr);
+    el.btnCopyQuizUrl.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(studentQuizUrl);
+        showToast('คัดลอกลิงก์แบบทดสอบแล้ว');
+      } catch {
+        showToast(studentQuizUrl);
+      }
+    });
+
     // Tabs
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -669,9 +826,13 @@
         document.getElementById('tabWeeks').classList.toggle('hidden', tab !== 'weeks');
         document.getElementById('tabQuestions').classList.toggle('hidden', tab !== 'questions');
         document.getElementById('tabRoster').classList.toggle('hidden', tab !== 'roster');
+        document.getElementById('tabAnalytics').classList.toggle('hidden', tab !== 'analytics');
         document.getElementById('tabRecords').classList.toggle('hidden', tab !== 'records');
+        if (tab === 'analytics') renderAnalyticsTab();
       });
     });
+
+    el.selectAnalyticsWeek.addEventListener('change', renderAnalyticsTab);
 
     // Questions tab events
     el.selectQuestionWeek.addEventListener('change', renderQuestionsTab);
@@ -975,6 +1136,11 @@
       const week = window.QUIZ_BANK.find((w) => w.id === weekId) || window.QUIZ_BANK[0];
       window.QuizAPI.exportClassGradebookCsv(week, getActiveRoster(), getActiveSubmissions());
       showToast(`กำลังดาวน์โหลดใบคะแนนทั้งคลาส สัปดาห์ที่ ${week.weekNumber}...`);
+    });
+
+    el.btnExportFullSemesterCsv.addEventListener('click', () => {
+      window.QuizAPI.exportFullSemesterCsv(getActiveRoster(), getActiveSubmissions());
+      showToast('กำลังดาวน์โหลดใบคะแนนรวมทั้งเทอม (W1–W14)...');
     });
 
     el.btnExportSubmittedCsv.addEventListener('click', () => {

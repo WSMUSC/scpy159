@@ -537,6 +537,71 @@ window.QuizAPI = (function () {
     );
   }
 
+  /**
+   * Export ใบคะแนนรวมทั้งภาคการศึกษา (W1–W14 + คะแนนรวม) สำหรับนักศึกษาทุกคนในรายชื่อ
+   */
+  function exportFullSemesterCsv(rosterOverride = null, submissionsOverride = null) {
+    const roster = rosterOverride || (window.STUDENT_ROSTER ? window.STUDENT_ROSTER.list : []);
+    const allSubs = submissionsOverride || loadAllSubmissions();
+    const weeks = window.QUIZ_BANK || [];
+
+    const scoreLookup = new Map(); // `${studentId}:${weekId}` -> score
+    allSubs.forEach((s) => {
+      const key = `${s.studentId}:${s.weekId}`;
+      if (!scoreLookup.has(key)) scoreLookup.set(key, Number(s.score || 0));
+    });
+
+    const totalPossible = weeks.reduce((acc, w) => acc + w.questions.length, 0);
+    const header = [
+      'ลำดับ',
+      'รหัสนักศึกษา',
+      'ชื่อ - นามสกุล',
+      'ชั้นปี',
+      'คณะ',
+      'หลักสูตร',
+      ...weeks.map((w) => `W${w.weekNumber}`),
+      'ส่งแล้ว(สัปดาห์)',
+      'คะแนนรวม',
+      `คะแนนเต็ม(${totalPossible})`,
+      'เปอร์เซ็นต์รวม',
+    ];
+
+    const data = roster.map((st) => {
+      let submittedWeeks = 0;
+      let totalScore = 0;
+      const weekCells = weeks.map((w) => {
+        const key = `${st.studentId}:${w.id}`;
+        if (scoreLookup.has(key)) {
+          const sc = scoreLookup.get(key);
+          submittedWeeks++;
+          totalScore += sc;
+          return sc;
+        }
+        return '';
+      });
+      const totalPct = totalPossible > 0 ? Math.round((totalScore / totalPossible) * 1000) / 10 : 0;
+      return [
+        st.order,
+        st.studentId,
+        st.studentName,
+        st.year,
+        st.faculty,
+        st.program,
+        ...weekCells,
+        submittedWeeks,
+        totalScore,
+        totalPossible,
+        totalPct,
+      ];
+    });
+
+    downloadCsvFile(
+      `SCPY159_Full_Semester_W1_W${weeks.length}_${new Date().toISOString().slice(0, 10)}.csv`,
+      header,
+      data
+    );
+  }
+
   return {
     getAppsScriptUrl,
     setScriptUrlOverride,
@@ -563,5 +628,6 @@ window.QuizAPI = (function () {
     submitAttempt,
     exportCsv,
     exportClassGradebookCsv,
+    exportFullSemesterCsv,
   };
 })();

@@ -462,10 +462,18 @@ function doGet(e) {
 
       const submissions = [];
       if (scoresSheet.getLastRow() >= 2) {
-        const sv = scoresSheet.getRange(2, 1, scoresSheet.getLastRow() - 1, 14).getValues();
+        const numCols = Math.max(15, scoresSheet.getLastColumn());
+        const sv = scoresSheet.getRange(2, 1, scoresSheet.getLastRow() - 1, numCols).getValues();
         sv.forEach((r) => {
           const sid = String(r[4] || '').trim();
           if (!sid) return;
+          let itemResults = [];
+          try {
+            const parsed = JSON.parse(String(r[14] || '[]'));
+            if (Array.isArray(parsed)) {
+              itemResults = parsed.map((it) => Boolean(it && it.isCorrect));
+            }
+          } catch (_) {}
           submissions.push({
             submittedAt: r[0] ? new Date(r[0]).toISOString() : '',
             weekId: String(r[1] || '').trim(),
@@ -480,6 +488,7 @@ function doGet(e) {
             percent: Number(r[10]) || 0,
             durationSec: Number(r[11]) || 0,
             receiptCode: String(r[13] || ''),
+            itemResults: itemResults,
             syncStatus: 'synced',
           });
         });
