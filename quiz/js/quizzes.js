@@ -58,16 +58,30 @@ window.QUIZ_BANK = [
         id: 'w01_q4',
         type: 'numeric',
         generate(rng) {
-          const volMl = rng.pick([600, 900, 1200, 1500]);
-          const hours = rng.pick([4, 5, 6, 8, 10]);
-          const ans = window.QuizRNG.round((volMl * 20) / (hours * 60), 1);
+          const scenario = rng.pick([
+            { volMl: 600, hours: 4 },
+            { volMl: 600, hours: 5 },
+            { volMl: 600, hours: 10 },
+            { volMl: 900, hours: 5 },
+            { volMl: 900, hours: 6 },
+            { volMl: 900, hours: 10 },
+            { volMl: 1200, hours: 4 },
+            { volMl: 1200, hours: 5 },
+            { volMl: 1200, hours: 8 },
+            { volMl: 1200, hours: 10 },
+            { volMl: 1500, hours: 5 },
+            { volMl: 1500, hours: 10 },
+          ]);
+          const { volMl, hours } = scenario;
+          const mlPerHr = volMl / hours;
+          const ans = (volMl * 20) / (hours * 60);
           return {
-            prompt: `พยาบาลต้องให้สารน้ำ (น้ำเกลือ) ปริมาตร ${volMl} mL แก่ผู้ป่วยให้หมดภายในเวลา ${hours} ชั่วโมง โดยใช้ชุดให้สารน้ำมาตรฐานที่มีอัตรา 20 หยด/mL จะต้องปรับอัตราการหยดกี่หยดต่อนาที? (ตอบเป็นทศนิยม 1 ตำแหน่ง)`,
-            formulaHint: 'หยด/นาที = (ปริมาตร mL × 20 หยด/mL) ÷ (ชั่วโมง × 60 นาที)',
+            prompt: `พยาบาลต้องให้สารน้ำ (น้ำเกลือ) ปริมาตร ${volMl} mL แก่ผู้ป่วยให้หมดภายในเวลา ${hours} ชั่วโมง โดยใช้ชุดให้สารน้ำมาตรฐานที่มีอัตรา 20 หยด/mL จะต้องปรับอัตราการหยดกี่หยดต่อนาที?`,
+            formulaHint: 'หยด/นาที = (ปริมาตร mL × 20 หยด/mL) ÷ (ชั่วโมง × 60 นาที) หรือ (mL/h) ÷ 3',
             unit: 'หยด/นาที',
             answer: ans,
             tolerancePct: 2,
-            explanation: `อัตราการไหล = ${volMl} mL ÷ ${hours} h = ${window.QuizRNG.round(volMl / hours, 1)} mL/h จากนั้นแปลงเป็นหยด/นาที: (${volMl} × 20) ÷ (${hours} × 60) = ${ans} หยด/นาที`,
+            explanation: `อัตราการไหล = ${volMl} mL ÷ ${hours} h = ${mlPerHr} mL/h จากนั้นแปลงเป็นหยด/นาที: (${mlPerHr} × 20) ÷ 60 = ${mlPerHr} ÷ 3 = ${ans} หยด/นาที`,
           };
         },
       },
@@ -75,13 +89,11 @@ window.QUIZ_BANK = [
         id: 'w01_q5',
         type: 'numeric',
         generate(rng) {
-          const forceN = rng.step(30, 80, 10);
+          const forceN = rng.step(30, 100, 10);
           const angleObj = rng.pick([
-            { deg: 30, cos: 0.87 },
-            { deg: 37, cos: 0.80 },
-            { deg: 45, cos: 0.71 },
-            { deg: 53, cos: 0.60 },
-            { deg: 60, cos: 0.50 },
+            { deg: 37, cos: 0.8 },
+            { deg: 53, cos: 0.6 },
+            { deg: 60, cos: 0.5 },
           ]);
           const ans = window.QuizRNG.round(forceN * angleObj.cos, 1);
           return {
@@ -151,9 +163,9 @@ window.QUIZ_BANK = [
         id: 'w02_q4',
         type: 'numeric',
         generate(rng) {
-          const a = rng.pick([1, 1.5, 2, 2.5, 3]);
-          const t = rng.pick([8, 10, 12, 16, 20]);
-          const ans = window.QuizRNG.round(0.5 * a * t * t, 1);
+          const a = rng.pick([1, 2, 3, 4]);
+          const t = rng.pick([4, 6, 8, 10, 20]);
+          const ans = 0.5 * a * t * t;
           return {
             prompt: `รถไฟฟ้าเคลื่อนที่ออกจากสถานีจากจุดหยุดนิ่ง (u = 0) ด้วยความเร่งคงที่ ${a} m/s² เป็นเวลา ${t} วินาที จงหาระยะทางที่เคลื่อนที่ได้ในหน่วยเมตร`,
             formulaHint: 'x = ut + ½at² (เมื่อ u = 0 จะได้ x = ½at²)',
@@ -168,16 +180,21 @@ window.QUIZ_BANK = [
         id: 'w02_q5',
         type: 'numeric',
         generate(rng) {
-          const yCm = rng.step(12, 32, 2);
+          const scenario = rng.pick([
+            { yCm: 5, tSec: 0.1 },
+            { yCm: 20, tSec: 0.2 },
+            { yCm: 45, tSec: 0.3 },
+            { yCm: 80, tSec: 0.4 },
+          ]);
+          const { yCm, tSec } = scenario;
           const yM = yCm / 100;
-          const ans = window.QuizRNG.round(Math.sqrt((2 * yM) / 9.8), 2);
           return {
-            prompt: `ในการทดสอบเวลาตอบสนองด้วยการปล่อยไม้บรรทัดให้ตกอย่างอิสระ (u = 0) นักศึกษาจับไม้บรรทัดได้เมื่อไม้บรรทัดตกลงมาเป็นระยะทาง ${yCm} cm จงหาเวลาตอบสนองในหน่วยวินาที (กำหนด g = 9.8 m/s² และตอบเป็นทศนิยม 2 ตำแหน่ง)`,
+            prompt: `ในการทดสอบเวลาตอบสนองด้วยการปล่อยไม้เมตรให้ตกอย่างอิสระ (u = 0) นักศึกษาจับได้เมื่อไม้เมตรตกลงมาเป็นระยะทาง ${yCm} cm จงหาเวลาตอบสนองในหน่วยวินาที (กำหนด g = 10 m/s²)`,
             formulaHint: 't = √(2y / g) โดยแปลงระยะ y จาก cm เป็น m ก่อน',
             unit: 's',
-            answer: ans,
-            tolerancePct: 3,
-            explanation: `แปลงระยะทาง y = ${yCm} cm = ${yM} m แล้วแทนค่าใน t = √(2 × ${yM} ÷ 9.8) = ${ans} s`,
+            answer: tSec,
+            tolerancePct: 2,
+            explanation: `แปลงระยะทาง y = ${yCm} cm = ${yM} m แล้วแทนค่าใน t = √(2 × ${yM} ÷ 10) = √${window.QuizRNG.round((2 * yM) / 10, 2)} = ${tSec} s`,
           };
         },
       },
