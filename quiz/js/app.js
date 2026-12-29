@@ -383,7 +383,7 @@
       ? state.cloudQuestionOverrides || {}
       : window.QuizAPI.loadQuestionOverrides();
 
-    return week.questions.map((q, index) => {
+    const questions = week.questions.map((q, index) => {
       const ov = overrides[q.id] || null;
       const rng = window.QuizRNG.create(`${seedBase}:${q.id}`);
 
@@ -435,6 +435,10 @@
         };
       }
     });
+
+    // สลับลำดับข้อสอบเฉพาะรหัสนักศึกษาแต่ละคน (deterministic) เพื่อลดการลอกกัน
+    const orderRng = window.QuizRNG.create(`${seedBase}:order`);
+    return orderRng.shuffle(questions);
   }
 
   /**
@@ -708,7 +712,9 @@
     const durationSec = Math.max(1, Math.round((Date.now() - state.startedAtMs) / 1000));
     let score = 0;
 
-    const gradedItems = state.activeQuestions.map((q) => {
+    // เรียงกลับตามลำดับข้อมาตรฐาน (Q1–Q5) ก่อนบันทึก เพื่อให้ระบบวิเคราะห์ผลรายข้อของอาจารย์ตรงข้อเสมอ
+    const canonicalQuestions = state.activeQuestions.slice().sort((a, b) => a.index - b.index);
+    const gradedItems = canonicalQuestions.map((q) => {
       const rawVal = state.answers[q.id];
       if (q.type === 'mcq') {
         const chosenIdx = rawVal !== undefined ? Number(rawVal) : -1;
