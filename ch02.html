@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>SCPY159 บทที่ 2 การเคลื่อนที่ในหนึ่งมิติ</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="apple-mobile-web-app-title" content="SCPY159">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf9,#12151b);--frame:light-dark(#e6e8ec,#07090c);
+--ink:light-dark(#10131a,#eceff4);--soft:light-dark(#4a5263,#a9b2c1);
+--line:light-dark(#d6dbe2,#2c333f);--pale:light-dark(#eef3f9,#1a2029);
+--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#72b6ff);
+--ok:light-dark(#0b6b3a,#5fd394);--sand:light-dark(#b07a2a,#e0b066);
+--deep:#0b4f8a;--deepink:#f3f7fb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{touch-action:manipulation;height:100%;margin:0}
+body{background:var(--frame);color:var(--ink);font:400 30px/1.45 Sarabun,"Thonburi","Leelawadee UI",Tahoma,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+#view{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:1000px;background:var(--bg);transform-origin:0 0;touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden}
+.slide{position:absolute;inset:0;padding:56px 90px 100px;display:none;flex-direction:column;gap:18px;background:var(--bg)}
+.slide.on{display:flex}
+.sec{font:500 24px/1.2 Kanit,sans-serif;color:var(--blue);margin:0}
+h1,h2,h3{font-family:Kanit,"Thonburi",sans-serif;font-weight:600;margin:0;line-height:1.15;color:var(--ink)}
+h1{font-size:80px}h2{font-size:50px}h3{font-size:32px;font-weight:500}
+p{margin:0}
+.cap{font-size:28px;color:var(--soft)}
+.small{font-size:22px;color:var(--soft)}
+.exg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.exq{justify-content:flex-start;gap:14px}
+.exqt{font:400 38px/1.5 Sarabun,sans-serif}
+.exsteps{gap:24px;justify-content:flex-start}
+.exs{display:flex;gap:18px;align-items:flex-start;font:400 34px/1.5 Sarabun,sans-serif}
+.exs .eq{font-size:37px;white-space:nowrap}
+.exn{flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 28px Kanit,sans-serif;margin-top:4px}
+.exans{background:var(--pale);border-left:10px solid var(--red);border-radius:14px;padding:18px 26px;font:500 40px/1.45 Sarabun,sans-serif}
+.hint{position:absolute;top:20px;right:44px;margin:0;font:400 19px/1.3 Sarabun,sans-serif;color:var(--soft);opacity:.8;pointer-events:none;text-align:right;max-width:640px}
+.m{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic}
+.u{font-family:"STIX Two Text","Times New Roman",serif;font-style:normal}
+.eq{font-family:"STIX Two Text","Times New Roman",serif;font-size:40px;line-height:1.35}
+.red{color:var(--red)}.blue{color:var(--blue)}.ok{color:var(--ok)}
+.fill{flex:1;min-height:0;display:grid;gap:36px}
+.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cR{grid-template-columns:minmax(0,1fr) 470px}
+.cL{grid-template-columns:470px minmax(0,1fr)}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+.card{background:var(--pale);border-radius:20px;padding:24px 28px}
+.big{font:600 64px/1.1 "STIX Two Text",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.frac>span{padding:0 .2em}
+.f{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
+.f.v{opacity:1;transform:none}
+.dark{background:var(--deep);color:var(--deepink)}
+.dark h1,.dark h2,.dark .sec{color:var(--deepink)}
+.dark .cap{color:#c9dcef}
+button{font:500 25px Kanit,sans-serif;color:var(--ink);background:var(--pale);border:2px solid var(--line);border-radius:14px;padding:8px 20px;min-height:56px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;height:52px;accent-color:var(--red)}
+label.sl{display:flex;flex-direction:column;font-size:24px;color:var(--soft)}
+label.sl b{color:var(--ink);font:600 30px "STIX Two Text",serif}
+svg{display:block;overflow:visible}
+.slide svg{width:100%;height:auto;max-height:640px}
+.slide svg.agbg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:42%;height:auto;aspect-ratio:240/160;max-height:none;opacity:.55;pointer-events:none}
+@keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+svg text{font-family:Sarabun,sans-serif}
+canvas.cv{display:block;width:100%;border-radius:16px}
+.foot{position:absolute;left:90px;bottom:30px;font:500 21px Kanit,sans-serif;color:var(--soft)}
+.dark .foot{color:#c9dcef}
+/* controls */
+#bar{position:absolute;right:18px;bottom:14px;display:flex;gap:8px;z-index:6;opacity:.55;transition:opacity .2s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{width:62px;height:62px;padding:0;display:grid;place-items:center;border-radius:16px;background:var(--bg)}
+#bar button.on{background:var(--red);border-color:var(--red);color:#fff}
+#bar svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ink{position:absolute;inset:0;width:1600px;height:1000px;pointer-events:none;z-index:5}
+#stage.pen #ink{pointer-events:auto;cursor:crosshair}
+#ov{position:fixed;inset:0;background:color-mix(in srgb,var(--frame) 94%,transparent);z-index:10;display:none;overflow:auto;padding:24px}
+#ov.open{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1300px;margin:0 auto}
+#ov button{font:400 17px/1.35 Sarabun,sans-serif;text-align:left;min-height:84px;padding:12px 14px;background:var(--bg)}
+#ov button b{display:block;font:600 15px Kanit,sans-serif;color:var(--blue)}
+#ov button.cur{border-color:var(--red)}
+#ov .top{display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:0 auto 16px;font:600 22px Kanit,sans-serif;gap:10px}
+#ov .top button,#ov .top a{min-height:48px;font:500 18px Kanit,sans-serif;padding:8px 18px}
+/* motion helpers */
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}26%{transform:scale(1)}}
+@keyframes ring{0%{transform:scale(.15);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes runx{from{transform:translateX(0)}to{transform:translateX(250px)}}
+@keyframes breathe{0%,100%{transform:scale(.82)}50%{transform:scale(1.04)}}
+@keyframes lift{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-50deg)}}
+@keyframes rise{0%{transform:translateY(16px);opacity:0}30%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-44}}
+@keyframes kibble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(0deg)}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes popin{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes kgseq{0%,10%{opacity:0}20%,100%{opacity:1}}
+@keyframes kgx{0%,35%{stroke-dashoffset:1}50%,100%{stroke-dashoffset:0}}
+@keyframes kgh{0%,55%{opacity:0;transform:translateY(12px)}70%,100%{opacity:1;transform:none}}
+.flowl{stroke-dasharray:14 8;animation:flow 1s linear infinite}
+.hot{cursor:pointer}
+.hot .ring{animation:ring 2s ease-out infinite}
+.hot.sel .dot{fill:var(--blue)}
+/* specific */
+.chip{font:400 27px Sarabun,sans-serif;min-height:60px;padding:6px 22px;border-radius:40px}
+.chip.s{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.v{background:var(--red);border-color:var(--red);color:#fff}
+.bin{border:3px dashed var(--line);border-radius:22px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;min-height:330px}
+.bin h3{width:100%;font-size:34px}
+.un{position:relative;display:inline-block}
+.un::after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.un.cut::after{transform:scaleX(1)}
+.un.cut{opacity:.5;transition:opacity .45s}
+.chain{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:"STIX Two Text",serif;font-size:52px;min-height:200px}
+.chain .fc{animation:popin .5s ease both}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder button{display:grid;grid-template-columns:80px 1fr 150px;align-items:center;text-align:left;min-height:62px;padding:4px 18px;font:400 26px Sarabun,sans-serif}
+.ladder button b{font:600 34px "STIX Two Text",serif}
+.ladder button.from{background:var(--blue);border-color:var(--blue);color:#fff}
+.ladder button.to{background:var(--red);border-color:var(--red);color:#fff}
+.digits{font:600 120px/1 "STIX Two Text",serif;letter-spacing:.02em;display:flex;align-items:baseline;justify-content:center;min-height:150px}
+.digits .pt{color:var(--red);display:inline-block;transition:transform .2s}
+.ub{display:grid;grid-template-columns:110px 64px 90px 64px;align-items:center;gap:10px;font:600 44px "STIX Two Text",serif}
+.ub button{font-size:36px;min-height:64px;padding:0}
+.ub .e{text-align:center;font-size:40px}
+.kn{font:400 26px Sarabun,sans-serif;border-radius:14px;padding:8px 16px;background:var(--pale);border:2px solid var(--line);transition:background .3s,color .3s,transform .3s}
+.kn.hit{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.08)}
+.mon{background:#0c1117;color:#e8f0f7;border-radius:24px;padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:1}
+.mon .t{background:#151c25;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;min-height:0}
+.mon .t:active{border-color:#4a90d9}
+.mon .k{font:500 22px Kanit,sans-serif;color:#9fb3c8}
+.mon .v{font:600 56px/1.1 "STIX Two Text",serif;transition:opacity .25s}
+.mon .v small{font-size:28px;color:#9fb3c8;margin-left:6px}
+.mon .t.hr{grid-column:span 2;grid-row:span 2}
+.mon .hr .v{color:#6be39b;font-size:96px}
+.mon .bp .v{color:#ff8f8f}
+.mon .tp .v{color:#ffd27a}
+.mon .sp .v{color:#8cc8ff}
+.read{font-family:"STIX Two Text",serif;font-size:31px;line-height:1.45}
+.read .k{font-family:Sarabun,sans-serif;font-size:23px;color:var(--soft)}
+:root{--grass:light-dark(#cfe6c6,#173a22);--pitch:light-dark(#ffffff,#86b592)}
+.pb{position:absolute;left:90px;right:540px;bottom:60px;display:flex;gap:8px;pointer-events:none}
+.pb>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pb span{font:500 19px/1.2 Kanit,sans-serif;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb i{display:block;height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.pb i b{display:block;height:100%;background:var(--blue)}
+.pb .c span{color:var(--ink);font-weight:600}.pb .c i b{background:var(--red)}
+.dark .pb span{color:#9fc6ea}.dark .pb i{background:rgba(255,255,255,.2)}.dark .pb i b{background:#9fc6ea}.dark .pb .c span{color:#fff}
+.warn{font-size:20px;color:var(--soft);font-style:italic}
+.ht{border-collapse:collapse;width:100%;font-size:28px}
+.ht button{width:100%;display:grid;grid-template-columns:1fr 190px 160px;text-align:left;align-items:center;font:400 28px Sarabun,sans-serif;min-height:60px;margin-bottom:8px}
+.ht button b{font:600 30px "STIX Two Text",serif;text-align:right}
+.ht button.on{background:var(--pale);border-color:var(--blue);color:var(--ink)}
+.ht button.on b{color:var(--red)}
+.nums{display:flex;flex-wrap:wrap;gap:10px 34px;font:600 40px/1.2 "STIX Two Text",serif;color:#c9dcef}
+.nums span{transition:color .3s,transform .3s;display:inline-block}
+.nums span.hi{color:#ffd27a;transform:scale(1.12)}
+.rc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1}
+.rc button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#f3f7fb;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px 20px;font:400 22px/1.3 Sarabun,sans-serif}
+.rc button b{font:600 38px/1.15 "STIX Two Text",serif;color:#ffd27a}
+.rc button i{font:500 18px Kanit,sans-serif;font-style:normal;color:#9fc6ea}
+/* v4: one fixed layout, one thing at a time */
+.lay{flex:1;min-height:0;display:grid;grid-template-columns:860px minmax(0,1fr);gap:60px;padding-top:14px}
+.lay>svg{width:860px;max-height:100%;align-self:start}
+.side{display:flex;flex-direction:column;gap:26px;font-size:32px;line-height:1.4}
+.side>div{display:flex;flex-direction:column;gap:4px}
+.side>.row{flex-direction:row;gap:12px}
+.side .k{font-size:26px;color:var(--soft)}
+.side .eq{font-size:36px;white-space:nowrap}
+#aE1{font-size:32px}
+.side .big{font-size:68px}
+.side .card{gap:6px;padding:20px 26px}
+.side .un.cut{opacity:.6}
+.un::after{background:var(--soft)}
+.u3{display:grid;grid-template-columns:80px 170px 1fr;gap:10px 14px;align-items:baseline;margin-top:8px}
+.u3 b{font:600 46px "STIX Two Text",serif;color:var(--blue)}.u3 i{font-style:normal;color:var(--soft)}
+.st1,.st2,.st3,.st4,.st5{transition:opacity .35s}
+.slide:not(.k1) .st1,.slide:not(.k2) .st2,.slide:not(.k3) .st3,.slide:not(.k4) .st4,.slide:not(.k5) .st5{opacity:0!important;visibility:hidden;pointer-events:none}
+button.go{background:var(--blue);border-color:var(--blue)}
+:root{--gob:light-dark(#0b4f8a,#1f66a8)}button.go,button.on,.exn{background:var(--gob);border-color:var(--gob)}
+input[type=range]{accent-color:var(--blue)}
+.pb{right:640px;bottom:34px;left:330px}
+.pb .c i b{background:var(--blue)}.pb i b{opacity:.45}.pb .c i b{opacity:1}
+.pb i{height:6px}
+.foot{bottom:30px}
+#bar:not(.open) .x{display:none}
+#tools{position:absolute;left:330px;bottom:18px;display:none;gap:5px;z-index:6}
+#stage.pen #tools{display:flex}#stage.pen .pb{visibility:hidden}
+#tools button{width:54px;height:54px;min-height:54px;padding:0;display:grid;place-items:center;border-radius:14px;background:var(--bg)}
+#tools button.on{background:var(--gob);border-color:var(--gob);color:#fff}
+#tools svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tools i{display:block;border-radius:50%;width:28px;height:28px}#tools #tWd{background:var(--ink)}
+#tools [data-c].cur{border:4px solid var(--ink)}
+#bar #bStep{width:104px}
+#bar #bStep.more{background:var(--gob);border-color:var(--gob);color:#fff}
+#bar{opacity:.8}
+#stage:has(#bar.open) .pb{visibility:hidden}
+#ovX{grid-column:1/-1;margin:14px 0 0;font-size:22px}
+@media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="view">
+<div id="stage">
+
+<section class="slide dark" id="open" data-t="บทนำและหัวข้อ">
+  <p class="hint" aria-hidden="true" style="color:#c9dcef">👆 แตะหัวข้อเพื่อข้ามไปส่วนนั้น</p>
+  <div class="col" style="gap:14px;margin-top:90px">
+    <p class="sec">SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p>
+    <h1>บทที่ 2<br>การเคลื่อนที่ในหนึ่งมิติ</h1>
+  </div>
+  <div class="rc ix" id="opSecs" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:90px"></div>
+</section>
+
+<section class="slide" data-sec="1" data-b="2.1" id="pos" data-steps="0" data-t="บอกตำแหน่งต้องมีจุดอ้างอิง">
+  <p class="hint" aria-hidden="true">👆 เลือกจุดเริ่มนับ</p>
+  <h2>“อยู่ตรงไหนแล้ว?” จะตอบยังไงให้เข้าใจตรงกัน</h2>
+  <div class="lay">
+    <svg id="posS" viewBox="0 0 860 560" role="img" aria-label="บอกตำแหน่งต้องมีจุดอ้างอิง"></svg>
+    <div class="side ix">
+      <div class="row" id="posB"><button data-v="0">ที่ร้านน้ำ</button><button data-v="1">ที่ตัวเรา</button><button data-v="2">ตรงกลาง</button></div>
+      <div id="posR"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="1" data-b="2.2" id="walk" data-steps="0" data-t="ระยะทางกับการกระจัด">
+  <p class="hint" aria-hidden="true">👆 เลือกเส้นทาง</p>
+  <h2>เดินไปเรียน 420 m แต่ทำไมแผนที่บอกว่าห่างแค่ 300 m?</h2>
+  <div class="lay">
+    <svg id="walkS" viewBox="0 0 860 620" role="img" aria-label="ระยะทางกับการกระจัด"></svg>
+    <div class="side ix">
+      <div class="row" id="walkB"><button data-v="0">ไปเรียน</button><button data-v="1">วิ่งรอบสนาม</button></div>
+      <div id="walkR" style="gap:14px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="1" data-b="2.2" id="line" data-steps="1" data-t="เดินไปแล้วเดินกลับ ใช้เครื่องหมาย">
+  <h2>น้องหมาวิ่งไปแล้ววิ่งกลับ สรุปไปไกลแค่ไหน?</h2>
+  <div class="lay">
+    <svg id="lineS" viewBox="0 0 860 560" role="img" aria-label="เดินไปแล้วเดินกลับ ใช้เครื่องหมาย"></svg>
+    <div class="side ix">
+      <div id="lineR" style="gap:14px"></div><div class="card st1"><p>Δx = x<sub>จบ</sub> − x<sub>เริ่ม</sub></p><p class="k">เครื่องหมายบอกแค่ทิศ + ไปขวา, − ไปซ้าย</p></div>
+      <div class="row"><button id="lineG" class="go">วิ่งอีกรอบ</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="1" data-b="2.2" id="xt" data-steps="0" data-t="อ่านกราฟตำแหน่งกับเวลา">
+  <h2>กราฟเส้นนี้กำลังเล่าเรื่องอะไร?</h2>
+  <div class="lay">
+    <svg id="xtS" viewBox="0 0 860 640" role="img" aria-label="อ่านกราฟตำแหน่งกับเวลา"></svg>
+    <div class="side ix">
+      <div class="row" id="xtB"><button data-v="0">เดินออกไป</button><button data-v="1">หยุด</button><button data-v="2">เดินกลับ</button></div>
+      <div id="xtR" style="gap:12px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2" data-b="2.3" id="avg" data-steps="2" data-t="อัตราเร็วเฉลี่ยกับความเร็วเฉลี่ย">
+  <h2>วิ่งไปซื้อชานมแล้ววิ่งกลับ เร็วเฉลี่ยเท่าไร?</h2>
+  <div class="lay">
+    <svg id="avgS" viewBox="0 0 860 560" role="img" aria-label="อัตราเร็วเฉลี่ยกับความเร็วเฉลี่ย"></svg>
+    <div class="side ix">
+      <div id="avgR"></div><div class="st1"><p class="k">อัตราเร็วเฉลี่ย (speed) = ระยะทาง ÷ เวลา</p><p class="eq"><span class="frac"><span>200 m</span><span>100 s</span></span> = <b class="red">2 m/s</b></p></div><div class="st2"><p class="k">ความเร็วเฉลี่ย (velocity) = การกระจัด ÷ เวลา</p><p class="eq"><span class="frac"><span>0 m</span><span>100 s</span></span> = <b class="red">0 m/s</b></p><p class="k">เหนื่อยแทบแย่ แต่กลับมาที่เดิม</p></div>
+      <div class="row"><button id="avgG" class="go">วิ่งอีกรอบ</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2" data-b="2.3" id="fast" data-steps="0" data-t="อะไรเร็วแค่ไหน">
+  <p class="hint" aria-hidden="true">👆 เลือกดูทีละอย่าง</p>
+  <h2>ในร่างกายกับรอบตัวเรา อะไรเร็วแค่ไหน?</h2>
+  <div class="lay">
+    <svg id="fastS" viewBox="0 0 860 640" role="img" aria-label="อะไรเร็วแค่ไหน"></svg>
+    <div class="side ix">
+      <div class="row" id="fastB"><button data-v="0">เลือด</button><button data-v="1">เดิน</button><button data-v="2">วิ่ง</button><button data-v="3">ประสาท</button><button data-v="4">เสียง</button><button data-v="5">แสง</button></div>
+      <div id="fastR"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2" data-b="2.3–2.4" id="slope" data-steps="2" data-t="ความชันคือความเร็ว">
+  <p class="hint" aria-hidden="true">👆 เลื่อนความเร็ว</p>
+  <h2>ดูกราฟแล้วรู้ได้ไงว่าใครเดินเร็วกว่า?</h2>
+  <div class="lay">
+    <svg id="slopeS" viewBox="0 0 860 640" role="img" aria-label="ความชันคือความเร็ว"></svg>
+    <div class="side ix">
+      <div><p>เส้น<b>ยิ่งชัน ยิ่งเร็ว</b></p></div><div class="st1"><p class="k">ความชัน = ขึ้นไปเท่าไร ÷ ไปทางขวาเท่าไร</p><p class="eq" id="slopeE"></p></div><div class="st2"><label class="sl">ความเร็ว <b id="slopeV"></b><input type="range" id="slopeI" min="-1" max="3" step="0.5" value="2"></label><p class="k" id="slopeK" style="min-height:76px"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2" data-b="2.4" id="inst" data-steps="2" data-t="ความเร็วขณะใดขณะหนึ่ง">
+  <p class="hint" aria-hidden="true">👆 เลื่อนช่วงเวลาให้สั้นลง</p>
+  <h2>หน้าปัดรถบอกความเร็ว “ตอนนี้” มันรู้ได้ยังไง?</h2>
+  <div class="lay">
+    <svg id="instS" viewBox="0 0 860 640" role="img" aria-label="ความเร็วขณะใดขณะหนึ่ง"></svg>
+    <div class="side ix">
+      <div><p>ดูเฉพาะช่วงเวลา<b>สั้น ๆ</b></p></div><div class="st1"><label class="sl">ช่วงเวลา Δt = <b id="instD"></b><input type="range" id="instI" min="0.1" max="4" step="0.1" value="4"></label><p class="eq" id="instE"></p></div><div class="card st2"><p><b>ความเร็วขณะใดขณะหนึ่ง</b></p><p class="k">คือความชันของเส้นที่แตะกราฟพอดี ณ จุดนั้น (เส้นสัมผัส)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="3" data-b="2.5" id="acc" data-steps="2" data-t="ความเร่งคืออะไร">
+  <h2>เหยียบคันเร่ง แล้วความเร็วเพิ่มยังไง?</h2>
+  <div class="lay">
+    <svg id="accS" viewBox="0 0 860 620" role="img" aria-label="ความเร่งคืออะไร"></svg>
+    <div class="side ix">
+      <div id="accR"></div><div class="st1"><p class="k">ความเร่ง (acceleration) = ความเร็วที่เปลี่ยน ÷ เวลา</p><p class="eq">a = <span class="frac"><span>20 − 0 m/s</span><span>5 s</span></span> = <b class="red">4 m/s²</b></p></div><div class="card st2"><p>4 m/s² แปลว่า</p><p class="k">ทุก 1 วินาที เร็วขึ้นอีก 4 m/s</p></div>
+      <div class="row"><button id="accG" class="go">ออกตัวอีกที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="3" data-b="2.5" id="sign" data-steps="1" data-t="ความเร่งเป็นลบ แปลว่าช้าลงจริงไหม">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
+  <h2>ความเร่งติดลบ แปลว่ารถช้าลงเสมอเหรอ?</h2>
+  <div class="lay">
+    <svg id="signS" viewBox="0 0 860 520" role="img" aria-label="ความเร่งเป็นลบ แปลว่าช้าลงจริงไหม"></svg>
+    <div class="side ix">
+      <div class="row" id="signB"><button data-v="0">ก</button><button data-v="1">ข</button><button data-v="2">ค</button><button data-v="3">ง</button></div>
+      <div id="signR" style="min-height:190px;gap:12px"></div><div class="card st1"><p><b>ทางเดียวกัน</b> เร็วขึ้น</p><p><b>สวนทางกัน</b> ช้าลง</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="3" data-b="2.5" id="helm" data-steps="1" data-t="หมวกกันน็อกลดความเร่ง">
+  <p class="hint" aria-hidden="true">👆 สลับใส่/ไม่ใส่</p>
+  <h2>หมวกกันน็อกช่วยหัวเราได้ยังไง?</h2>
+  <div class="lay">
+    <svg id="helmS" viewBox="0 0 860 620" role="img" aria-label="หมวกกันน็อกลดความเร่ง"></svg>
+    <div class="side ix">
+      <div class="row" id="helmB"><button data-v="0">ไม่ใส่</button><button data-v="1">ใส่หมวก</button></div>
+      <div id="helmR" style="min-height:200px"></div><div class="card st1"><p>หยุด<b>นานขึ้น</b> ความเร่งก็<b class="red">น้อยลง</b></p><p class="k">ถุงลมกับเบาะล้มตัวก็ใช้หลักเดียวกัน</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="4" data-b="2.6" id="area" data-steps="1" data-t="พื้นที่ใต้กราฟคือระยะ">
+  <p class="hint" aria-hidden="true">👆 เลือกกราฟ</p>
+  <h2>มีแค่กราฟความเร็ว จะรู้ได้ไงว่าไปไกลแค่ไหน?</h2>
+  <div class="lay">
+    <svg id="areaS" viewBox="0 0 860 620" role="img" aria-label="พื้นที่ใต้กราฟคือระยะ"></svg>
+    <div class="side ix">
+      <div class="row" id="areaB"><button data-v="0">เร็วคงที่</button><button data-v="1">ออกตัว</button><button data-v="2">เร่งแซง</button></div>
+      <div id="areaR" style="min-height:190px;gap:12px"></div><div class="card st1"><p class="eq">x = ½ (u + v) t</p><p class="k">u คือความเร็วตอนเริ่ม · v คือตอนจบ</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="4" data-b="2.6" id="eqs" data-steps="0" data-t="เลือกสมการให้ถูก">
+  <p class="hint" aria-hidden="true">👆 แตะตัวที่โจทย์ไม่พูดถึง</p>
+  <h2>สมการตั้ง 4 ตัว จะหยิบตัวไหนดี?</h2>
+  <div class="lay">
+    <svg id="eqsS" viewBox="0 0 860 560" role="img" aria-label="เลือกสมการให้ถูก"></svg>
+    <div class="side ix">
+      <div class="row" id="eqsB"><button data-v="0">x</button><button data-v="1">a</button><button data-v="2">v</button><button data-v="3">t</button></div>
+      <div><p>โจทย์<b>ไม่พูดถึง</b>ตัวไหน</p><p class="k">ก็หยิบสมการที่ไม่มีตัวนั้น</p></div><div id="eqsR" style="gap:12px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="4" data-b="2.6" id="solve" data-steps="4" data-t="ลองแก้โจทย์รถไฟฟ้า">
+  <h2>รถไฟฟ้าออกจากสถานี 20 วินาที ไปถึงไหนแล้ว?</h2>
+  <div class="lay">
+    <svg id="solveS" viewBox="0 0 860 560" role="img" aria-label="ลองแก้โจทย์รถไฟฟ้า"></svg>
+    <div class="side ix">
+      <div class="st1"><p class="k">1 · รู้อะไรบ้าง</p><p>u = 0, a = 1 m/s², t = 20 s</p></div><div class="st2"><p class="k">2 · เร็วเท่าไร?</p><p class="eq">v = u + at = 0 + 1×20 = <b class="red">20 m/s</b></p></div><div class="st3"><p class="k">3 · ไปได้ไกลแค่ไหน?</p><p class="eq">x = ½at² = ½×1×20² = <b class="red">200 m</b></p></div><p class="k st4">4 · เช็กหน่อย: 20 m/s = 72 km/h สมเหตุสมผล</p>
+      <div class="row"><button id="solveG" class="go">ออกจากสถานี</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="4" data-b="2.6" id="brake" data-steps="1" data-t="ระยะเบรก">
+  <p class="hint" aria-hidden="true">👆 เลือกความเร็ว</p>
+  <h2>ขับเร็วขึ้น 2 เท่า ต้องเบรกไกลขึ้นกี่เท่า?</h2>
+  <div class="lay">
+    <svg id="brakeS" viewBox="0 0 860 560" role="img" aria-label="ระยะเบรก"></svg>
+    <div class="side ix">
+      <div class="row" id="brakeB"><button data-v="0">36 km/h</button><button data-v="1">72 km/h</button><button data-v="2">108 km/h</button></div>
+      <div id="brakeR" style="min-height:190px;gap:12px"></div><div class="card st1"><p>เร็ว 2 เท่า เบรกไกล <b class="red">4 เท่า</b></p><p class="k">เร็ว 3 เท่า เบรกไกล 9 เท่า เพราะ x ขึ้นกับ u²</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="5" data-b="2.7" id="fall" data-steps="2" data-t="ตกอิสระ">
+  <h2>ทำของหล่น ผ่านไป 3 วินาที มันเร็วแค่ไหนแล้ว?</h2>
+  <div class="lay">
+    <svg id="fallS" viewBox="0 0 860 660" role="img" aria-label="ตกอิสระ"></svg>
+    <div class="side ix">
+      <div id="fallR"></div><div class="st1"><p>เร็วขึ้นวินาทีละ<b class="red">ราว 10 m/s</b></p><p class="k">เพราะโลกดึงลงด้วยความเร่ง g ≈ 9.8 m/s²</p></div><div class="st2"><p class="eq">v = gt</p><p class="eq">y = ½gt²</p><p class="k">ปล่อยเฉย ๆ ก็คือ u = 0</p></div>
+      <div class="row"><button id="fallG" class="go">ปล่อยอีกที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="5" data-b="2.7" id="react" data-steps="1" data-t="วัดเวลาตอบสนองด้วยไม้บรรทัด">
+  <p class="hint" aria-hidden="true">👆 กดปล่อย แล้วกดอีกทีเพื่อจับ</p>
+  <h2>เราไวแค่ไหน? ลองจับไม้บรรทัดกัน</h2>
+  <div class="lay">
+    <svg id="reactS" viewBox="0 0 860 770" role="img" aria-label="วัดเวลาตอบสนองด้วยไม้บรรทัด"></svg>
+    <div class="side ix">
+      <div id="reactR" style="min-height:170px;gap:10px"></div><div class="st1"><p class="k">รู้ว่าตกไปไกลเท่าไร ก็รู้ว่าใช้เวลาเท่าไร</p><p class="eq">t = √(2y ÷ g)</p></div>
+      <div class="row"><button id="reactG" class="go">พร้อม… ปล่อย!</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="5" data-b="2.7" id="toss" data-steps="1" data-t="โยนของขึ้นไป">
+  <h2>โยนกุญแจขึ้นไป ตอนอยู่สูงสุด ความเร่งเป็นศูนย์ไหม?</h2>
+  <div class="lay">
+    <svg id="tossS" viewBox="0 0 860 660" role="img" aria-label="โยนของขึ้นไป"></svg>
+    <div class="side ix">
+      <div class="row" id="tossB"><button data-v="0">ขาขึ้น</button><button data-v="1">ขาลง</button></div>
+      <div id="tossR" style="min-height:190px;gap:12px"></div><div class="card st1"><p>สูงสุด: v = 0 แต่ <b class="red">a ยังเท่าเดิม</b></p><p class="k">ถ้า a เป็นศูนย์ด้วย กุญแจจะลอยค้างอยู่ตรงนั้น!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" id="rtp" data-sec="5" data-t="สรุปบทที่ 2">
+  <p class="hint" aria-hidden="true" style="color:#c9dcef">👆 แตะการ์ดเพื่อย้อนไปส่วนนั้น</p>
+  <h2 style="margin-top:60px">บทนี้ จำแค่ 5 เรื่องพอ</h2>
+  <div class="rc ix" id="rtpCards" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:40px"></div>
+  <div class="row ix" style="margin-top:40px;justify-content:space-between"><p class="cap">เจอกันบทที่ 3: แรงและสมดุล</p><button id="rtpX">เรื่องเสริม ›</button></div>
+</section>
+
+<section class="slide" data-x="1" id="six" data-steps="1" data-t="ความเร็วการเดินบอกสุขภาพได้">
+  <p class="hint" aria-hidden="true">👆 เลือกคนเดิน</p>
+  <p class="sec">เรื่องเสริม</p>
+  <h2>เดิน 10 เมตร บอกอะไรเกี่ยวกับสุขภาพได้บ้าง?</h2>
+  <div class="lay">
+    <svg id="sixS" viewBox="0 0 860 560" role="img" aria-label="ความเร็วการเดินบอกสุขภาพได้"></svg>
+    <div class="side ix">
+      <div class="row" id="sixB"><button data-v="0">7 วินาที</button><button data-v="1">10 วินาที</button><button data-v="2">20 วินาที</button></div>
+      <div id="sixR" style="min-height:190px;gap:12px"></div><p class="k st1">เกณฑ์ที่ใช้กันบ่อย: ราว 0.8 m/s ขึ้นไป ถึงจะเดินนอกบ้านได้คล่อง</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-x="1" id="proj" data-steps="1" data-t="ปล่อยกับขว้าง อันไหนถึงก่อน">
+  <p class="sec">เรื่องเสริม</p>
+  <h2>ปล่อยลงตรง ๆ กับขว้างไปข้างหน้า ลูกไหนถึงพื้นก่อน?</h2>
+  <div class="lay">
+    <svg id="projS" viewBox="0 0 860 620" role="img" aria-label="ปล่อยกับขว้าง อันไหนถึงก่อน"></svg>
+    <div class="side ix">
+      <div id="projR"></div><div class="card st1"><p>ถึง<b class="red">พร้อมกัน</b></p><p class="k">แนวดิ่งตกเหมือนกันเป๊ะ แนวราบก็วิ่งของมันไป ไม่ยุ่งกัน</p></div>
+      <div class="row"><button id="projG" class="go">ปล่อยพร้อมกัน</button></div>
+    </div>
+  </div>
+</section>
+
+<canvas id="ink" width="3200" height="2000"></canvas>
+<div id="tools" role="toolbar" aria-label="เครื่องมือวาด"><button id="tPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button data-c="#e0262f" aria-label="สีแดง"><i style="background:#e0262f"></i></button><button data-c="#1d6fe0" aria-label="สีน้ำเงิน"><i style="background:#1d6fe0"></i></button><button data-c="#12924a" aria-label="สีเขียว"><i style="background:#12924a"></i></button><button data-c="#f08a00" aria-label="สีส้ม"><i style="background:#f08a00"></i></button><button data-c="auto" aria-label="สีดำ/ขาว"><i style="background:var(--ink)"></i></button><button id="tW" aria-label="ความหนาเส้น"><i id="tWd"></i></button><button id="tErase" aria-label="ยางลบ ลบทีละเส้น"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5 9-9 7 7-7 7zM8.500 9.500l7 7M9 19h11"/></svg></button><button id="tSel" aria-label="วงเลือก ย้าย ย่อขยาย"><svg viewBox="0 0 24 24"><path d="M8 16C2 13 3 5 11 4.500S22 9 20 13s-7 4-12 3" stroke-dasharray="3.200 3"/><path d="M8 16c-2 0-2 3 0 3s2 2 0 3"/></svg></button><button id="tUndo" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4"/></svg></button><button id="bClr" aria-label="ลบทั้งหมดในหน้านี้"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
+<nav id="bar" aria-label="ควบคุมสไลด์">
+  <button id="bBack" aria-label="ย้อนไปหน้าก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
+  <button id="bPrev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="bStep" aria-label="ขั้นต่อไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="bNext" aria-label="ข้ามไปหน้าถัดไป"><svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M18 5v14"/></svg></button>
+  <button id="bPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+  <button id="bMore" aria-label="เครื่องมือเพิ่มเติม"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
+  <button class="x" id="bOv" aria-label="ภาพรวมสไลด์"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
+  <button class="x" id="bFs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+</div>
+</div>
+<div id="ov" role="dialog" aria-label="ภาพรวมสไลด์"><div class="top"><span>SCPY159 · บทที่ 2 การเคลื่อนที่ในหนึ่งมิติ</span><span style="display:flex;gap:10px"><a id="ovHome" href="index.html" style="display:none;place-items:center;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--pale)">สารบัญทุกบท</a><button id="ovClose">ปิด</button></span></div><div class="g" id="ovG"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),view=$('view');
+const S=[...document.querySelectorAll('.slide')];
+const N=S.length,NM=S.filter(s=>!s.dataset.x).length;
+let cur=0,step=0,K=1;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+S.forEach((s,i)=>{if(i>0){const f=document.createElement('div');f.className='foot';s.appendChild(f)}});
+const SECN=['ตำแหน่ง','ความเร็ว','ความเร่ง','เร่งคงที่','ตกอิสระ'];
+{const cnt=[0,0,0,0,0],seen=[0,0,0,0,0];S.forEach(s=>{if(s.dataset.sec)cnt[s.dataset.sec-1]++});
+ S.forEach(s=>{if(!s.dataset.sec)return;const k=s.dataset.sec-1;seen[k]++;const d=document.createElement('div');d.className='pb';d.setAttribute('aria-hidden','true');
+  d.innerHTML=SECN.map((n,j)=>'<div class="'+(j===k?'c':'')+'" style="flex:'+(cnt[j]+2)+'"><span>'+n+'</span><i><b style="width:'+(j<k?100:j===k?Math.round(seen[k]/cnt[k]*100):0)+'%"></b></i></div>').join('');s.appendChild(d)})}
+document.querySelectorAll('.slide svg[viewBox]').forEach(v=>{const b=v.viewBox.baseVal;if(b&&b.width)v.style.aspectRatio=b.width+' / '+b.height});
+
+function fit(){const w=view.clientWidth,h=view.clientHeight;K=Math.min(w/1600,h/1000);stage.style.transform='scale('+K+') translate(-50%,-50%)'}
+addEventListener('resize',fit);fit();
+
+/* ---------- navigation ---------- */
+const frags=i=>[...S[i].querySelectorAll('.f')];
+const enter={},anim={};
+function show(i,st){
+  cur=clamp(i,0,N-1);ikDrop();
+  S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  step=st==='end'?nst(cur):clamp(st||0,0,nst(cur));mark();
+  if(location.protocol!=='data:')try{history.replaceState(null,'','#slide-'+(cur+1))}catch(e){}
+  drawInk();
+  replay();
+}
+/* each slide has a step list: 'r' reveals .st1….stn (or .f), functions play demos */
+const seq={},sq=i=>seq[S[i].id]||(seq[S[i].id]=Array(+S[i].dataset.steps||frags(i).length).fill('r')),nst=i=>sq(i).length;
+let tw=null;
+function tween(inst,f,d,lin){tw=null;if(inst)f(1);else tw={t:0,f,d,lin}}
+function mark(){const s=S[cur],lv=sq(cur).slice(0,step).filter(x=>x==='r').length;for(let k=1;k<=6;k++)s.classList.toggle('k'+k,k<=lv);frags(cur).forEach((f,k)=>f.classList.toggle('v',k<lv));$('bStep').classList.toggle('more',step<nst(cur));const f=s.querySelector('.foot'),sub=nst(cur)?'.'+(step+1):'';if(f)f.textContent=s.dataset.x?'เรื่องเสริม '+(cur+1-NM)+sub:(cur+1)+sub+'/'+NM+(s.dataset.b?' · หนังสือ '+s.dataset.b:'')}
+/* back or jump: reset the slide, then replay its demos instantly up to this step */
+function replay(){tw=null;const fn=enter[S[cur].id];if(fn)fn();sq(cur).slice(0,step).forEach(x=>{if(x!=='r')x(true)})}
+function next(){if(step<nst(cur)){if(tw){tw.f(1);tw=null}const x=sq(cur)[step];step++;mark();if(x!=='r')x(false)}else page()}
+function pageBack(){if(cur===NM)show(NM-1,0);else if(cur>0)show(cur-1,0)}
+function page(){if(cur!==NM-1&&cur<N-1)show(cur+1,0)}
+function prev(){if(step>0){const x=sq(cur)[--step];mark();if(x!=='r')replay()}else if(cur===NM)show(NM-1,'end');else if(cur>0)show(cur-1,'end')}
+function go(id){const i=S.findIndex(s=>s.id===id);if(i>=0)show(i,0)}
+$('bStep').onclick=next;$('bNext').onclick=page;$('bPrev').onclick=prev;$('bBack').onclick=pageBack;
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();ikUndo();return}
+  if(ikSel.length&&['Delete','Backspace','Escape'].includes(e.key)){e.preventDefault();if(e.key==='Escape'){ikDrop();drawInk()}else ikRemove(ikSel);return}
+  if($('ov').classList.contains('open')){if(e.key==='Escape')closeOv();return}
+  if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0,0);else if(e.key==='End')show(N-1,0);
+  else if(e.key==='o')openOv();else if(e.key==='p')togglePen();else if(e.key==='f')fs();
+});
+function openOv(x){$('ovG').innerHTML=S.map((s,i)=>(i===NM?'<h3 id="ovX">เรื่องเสริม</h3>':'')+'<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'"><b>'+(i<NM?i+1:'เสริม '+(i+1-NM))+'</b>'+(s.dataset.t||'')+'</button>').join('');$('ov').classList.add('open');if(x===true)$('ovX').scrollIntoView();else $('ov').scrollTop=0}
+function closeOv(){$('ov').classList.remove('open')}
+$('bOv').onclick=()=>openOv();$('bMore').onclick=()=>$('bar').classList.toggle('open');$('ovClose').onclick=closeOv;
+if(/github\.io$/.test(location.hostname))$('ovHome').style.display='inline-grid';
+$('ovG').onclick=e=>{const b=e.target.closest('button');if(b){closeOv();show(+b.dataset.i,0)}};
+function fs(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}}
+$('bFs').onclick=fs;
+if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('bFs').style.display='none';
+
+/* ---------- drawing: pen, stroke eraser, lasso select + move/resize, undo ---------- */
+/* Pencil taps controls and draws on empty areas; with the drawing bar open everything draws */
+const ink=$('ink'),ictx=ink.getContext('2d');ictx.scale(2,2);
+const strokes={},ikPast={},IKC=['#e0262f','#1d6fe0','#12924a','#f08a00','auto'],IKW=[3,5,9];
+let penOn=false,sw=null,ikTool='pen',ikC=IKC[0],ikW=5,ikSel=[],ikAct=null,ikLasso=null,ikLoop=null,penSeen=false;
+const ikAll=()=>strokes[cur]||(strokes[cur]=[]);
+const ikSave=()=>{const h=ikPast[cur]||(ikPast[cur]=[]);h.push(JSON.stringify(ikAll()));if(h.length>60)h.shift()};
+function toStage(e){const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*1000]}
+function ikBox(l){let a=1e9,b=1e9,c=-1e9,d=-1e9;l.forEach(s=>s.p.forEach(q=>{a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}));return{x:a-16,y:b-16,X:c+16,Y:d+16}}
+const ikCorners=b=>[[b.x,b.y],[b.X,b.y],[b.X,b.Y],[b.x,b.Y]];
+/* the delete button sits above the box, or below it when there is no room */
+const ikDel=b=>[clamp((b.x+b.X)/2,40,1560),b.y>70?b.y-40:Math.min(b.Y+40,960)];
+function ikNear(s,q,r){r+=s.w/2;for(let i=0;i<s.p.length;i++){const a=s.p[Math.max(0,i-1)],b=s.p[i],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((q[0]-a[0])*dx+(q[1]-a[1])*dy)/((dx*dx+dy*dy)||1),0,1);if(Math.hypot(a[0]+dx*t-q[0],a[1]+dy*t-q[1])<=r)return true}return false}
+/* winding number, so a loop whose end overlaps its start has no hole */
+function ikIn(q,g){let w=0;for(let i=0,j=g.length-1;i<g.length;j=i++){const a=g[j],b=g[i],c=(b[0]-a[0])*(q[1]-a[1])-(q[0]-a[0])*(b[1]-a[1]);if(a[1]<=q[1]){if(b[1]>q[1]&&c>0)w++}else if(b[1]<=q[1]&&c<0)w--}return w!==0}
+/* what gets moved or resized: the strokes plus the loop drawn around them */
+const ikGrp=()=>ikLoop?[...ikSel,ikLoop]:ikSel;
+function ikPath(g){ictx.beginPath();g.forEach((q,i)=>i?ictx.lineTo(q[0],q[1]):ictx.moveTo(q[0],q[1]));ictx.closePath();ictx.fillStyle='rgba(47,125,225,.10)';ictx.fill();ictx.setLineDash([9,8]);ictx.stroke();ictx.setLineDash([])}
+function drawInk(){ictx.clearRect(0,0,1600,1000);ictx.lineCap='round';ictx.lineJoin='round';const auto=getComputedStyle(S[cur]).color;
+  ikAll().forEach(s=>{const p=s.p;ictx.strokeStyle=s.c==='auto'?auto:s.c;ictx.lineWidth=s.w;ictx.beginPath();ictx.moveTo(p[0][0],p[0][1]);
+    for(let i=1;i<p.length-1;i++)ictx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);
+    const z=p[p.length-1];ictx.lineTo(z[0]+(p.length<2?.01:0),z[1]);ictx.stroke()});
+  ictx.strokeStyle='#2f7de1';ictx.lineWidth=2.5;
+  if(ikLasso)ikPath(ikLasso);
+  if(ikSel.length){const b=ikBox(ikGrp());ikPath(ikLoop?ikLoop.p:ikCorners(b));ictx.fillStyle='#fff';
+    ikCorners(b).forEach(q=>{ictx.beginPath();ictx.arc(q[0],q[1],11,0,7);ictx.fill();ictx.stroke()});
+    const d=ikDel(b);ictx.fillStyle='#e0262f';ictx.beginPath();ictx.arc(d[0],d[1],20,0,7);ictx.fill();ictx.strokeStyle='#fff';ictx.lineWidth=4;ictx.beginPath();ictx.moveTo(d[0]-7,d[1]-7);ictx.lineTo(d[0]+7,d[1]+7);ictx.moveTo(d[0]+7,d[1]-7);ictx.lineTo(d[0]-7,d[1]+7);ictx.stroke()}}
+function ikUi(){$('tPen').classList.toggle('on',ikTool==='pen');$('tErase').classList.toggle('on',ikTool==='erase');$('tSel').classList.toggle('on',ikTool==='select');
+  document.querySelectorAll('#tools [data-c]').forEach(b=>b.classList.toggle('cur',b.dataset.c===ikC));$('tWd').style.cssText='width:'+(ikW*2+4)+'px;height:'+(ikW*2+4)+'px'}
+function ikSet(t){ikTool=t;ikSel=[];ikLasso=ikLoop=null;ikUi();drawInk()}
+function ikDrop(){ikSel=[];ikLasso=ikLoop=null;ikAct=null}
+function ikRemove(l){ikSave();strokes[cur]=ikAll().filter(s=>!l.includes(s));ikSel=[];ikLoop=null;drawInk()}
+function ikUndo(){const h=ikPast[cur];if(h&&h.length)strokes[cur]=JSON.parse(h.pop());ikDrop();drawInk()}
+function togglePen(){penOn=!penOn;stage.classList.toggle('pen',penOn);$('bPen').classList.toggle('on',penOn);ikSet('pen')}
+$('bPen').onclick=togglePen;
+$('tPen').onclick=()=>ikSet('pen');$('tErase').onclick=()=>ikSet('erase');$('tSel').onclick=()=>ikSet('select');$('tUndo').onclick=ikUndo;
+$('bClr').onclick=()=>{if(ikAll().length)ikRemove([...ikAll()])};
+$('tW').onclick=()=>{ikW=IKW[(IKW.indexOf(ikW)+1)%3];if(ikSel.length){ikSave();ikSel.forEach(s=>s.w=ikW);drawInk()}ikUi()};
+document.querySelectorAll('#tools [data-c]').forEach(b=>b.onclick=()=>{ikC=b.dataset.c;if(ikSel.length){ikSave();ikSel.forEach(s=>s.c=ikC);ikUi();drawInk()}else ikSet('pen')});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>drawInk());
+function ikDown(q){
+  if(ikTool==='pen'){ikSave();const s={c:ikC,w:ikW,p:[q]};ikAll().push(s);return{k:'draw',s}}
+  if(ikTool==='erase'){const a={k:'erase',n:0,l:q};ikErase(a,q);return a}
+  if(ikSel.length){const b=ikBox(ikGrp()),d=ikDel(b);if(Math.hypot(q[0]-d[0],q[1]-d[1])<34){ikRemove(ikSel);return{k:'none'}}
+    const cs=ikCorners(b),i=cs.findIndex(c=>Math.hypot(c[0]-q[0],c[1]-q[1])<34);
+    const o=ikGrp().map(s=>({w:s.w,p:s.p.map(v=>[...v])}));
+    if(i>=0){ikSave();return{k:'size',a:cs[(i+2)%4],c:cs[i],o,n:0}}
+    if(q[0]>b.x&&q[0]<b.X&&q[1]>b.y&&q[1]<b.Y){ikSave();return{k:'move',f:q,o,n:0}}}
+  ikSel=[];ikLoop=null;ikLasso=[q];return{k:'lasso'}}
+function ikErase(a,q){const n=Math.max(1,Math.ceil(Math.hypot(q[0]-a.l[0],q[1]-a.l[1])/8));for(let i=1;i<=n;i++){const m=[a.l[0]+(q[0]-a.l[0])*i/n,a.l[1]+(q[1]-a.l[1])*i/n],hit=ikAll().filter(s=>ikNear(s,m,14));if(hit.length){if(!a.n++)ikSave();strokes[cur]=ikAll().filter(s=>!hit.includes(s))}}a.l=q}
+function ikMove(a,q){
+  if(a.k==='draw')a.s.p.push(q);else if(a.k==='erase')ikErase(a,q);else if(a.k==='lasso')ikLasso.push(q);
+  else if(a.k==='move'){a.n++;const dx=q[0]-a.f[0],dy=q[1]-a.f[1];ikGrp().forEach((s,i)=>s.p=a.o[i].p.map(v=>[v[0]+dx,v[1]+dy]))}
+  else if(a.k==='size'){a.n++;const ux=a.c[0]-a.a[0],uy=a.c[1]-a.a[1],k=clamp(((q[0]-a.a[0])*ux+(q[1]-a.a[1])*uy)/(ux*ux+uy*uy),.2,8);ikGrp().forEach((s,i)=>{s.w=clamp(a.o[i].w*k,1.5,40);s.p=a.o[i].p.map(v=>[a.a[0]+(v[0]-a.a[0])*k,a.a[1]+(v[1]-a.a[1])*k])})}}
+function ikUp(a){
+  if(a.k==='lasso'&&ikLasso){const g=ikLasso,b=ikBox([{p:g}]);ikLasso=null;
+    if(b.X-b.x<48&&b.Y-b.y<48){const h=[...ikAll()].reverse().find(s=>ikNear(s,g[0],18));ikSel=h?[h]:[]}
+    else{ikSel=ikAll().filter(s=>s.p.filter(q=>ikIn(q,g)).length>=s.p.length/2);ikLoop=ikSel.length?{w:3,p:g}:null}}
+  if((a.k==='move'||a.k==='size')&&!a.n)ikPast[cur].pop();
+  drawInk()}
+stage.addEventListener('pointerdown',e=>{
+  if(tw&&e.target.closest('.ix'))tw=null;
+  if(e.target.closest('#bar,#tools'))return;
+  if(e.pointerType==='pen')penSeen=true;
+  const ctl=e.target.closest('button,input,select,a,label,[data-h],[data-go],[data-i],[data-o],[data-p],[data-v],[data-r]');
+  if(penOn||(e.pointerType==='pen'&&!ctl)){e.preventDefault();e.stopPropagation();
+    if(ikAct||(penSeen&&e.pointerType==='touch'&&ikTool!=='select'))return; /* second finger or resting palm */
+    ikAct=ikDown(toStage(e));ikAct.id=e.pointerId;drawInk();try{stage.setPointerCapture(e.pointerId)}catch(_){}return}
+  if(e.target.closest('.ix,button,input'))return;
+  sw={x:e.clientX,y:e.clientY,t:Date.now()};
+},true);
+stage.addEventListener('pointermove',e=>{if(!ikAct||e.pointerId!==ikAct.id)return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(v=>ikMove(ikAct,toStage(v)));drawInk()});
+stage.addEventListener('pointerup',e=>{if(ikAct){if(e.pointerId===ikAct.id){const a=ikAct;ikAct=null;ikUp(a)}return}if(sw){const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-sw.t<800){dx<0?next():prev()}sw=null}});
+stage.addEventListener('pointercancel',e=>{if(ikAct&&e.pointerId===ikAct.id){const a=ikAct;ikAct=null;ikUp(a)}sw=null});
+ikUi();
+
+/* ---------- animation loop: only the visible slide animates ---------- */
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;if(tw){tw.t=Math.min(1,tw.t+dt/(tw.d||1.6));const q=tw;if(q.t>=1)tw=null;q.f(q.lin?q.t:ease(q.t))}const f=anim[S[cur].id];if(f){try{f(now/1000,dt)}catch(err){console.error(err)}}}
+requestAnimationFrame(loop);
+
+/* ---------- shared helpers ---------- */
+const U=50;
+function arrow(x1,y1,x2,y2,c,w,dash,op){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return'';const ux=dx/L,uy=dy/L,h=Math.min(w*3.4,L*.5),bx=x2-ux*h,by=y2-uy*h,px=-uy*h*.5,py=ux*h*.5;return'<g opacity="'+(op||1)+'"><line x1="'+x1+'" y1="'+y1+'" x2="'+bx+'" y2="'+by+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/><path d="M'+x2+' '+y2+'L'+(bx+px)+' '+(by+py)+'L'+(bx-px)+' '+(by-py)+'Z" fill="'+c+'"/></g>'}
+function grid(W,H,ox,oy,u){u=u||U;let s='<g stroke="var(--line)" stroke-width="1.5">';for(let x=ox%u;x<=W;x+=u)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'"/>';for(let y=oy%u;y<=H;y+=u)s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"/>';return s+'</g><g stroke="var(--soft)" stroke-width="2.5"><line x1="0" y1="'+oy+'" x2="'+W+'" y2="'+oy+'"/><line x1="'+ox+'" y1="0" x2="'+ox+'" y2="'+H+'"/></g>'}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+const snap=v=>Math.round(v*2)/2;
+const mag=(x,y)=>Math.hypot(x,y);
+const ang=(x,y)=>Math.atan2(y,x)*180/Math.PI;
+const f1=v=>(Math.round(v*10)/10).toFixed(1).replace('-','−');
+const f0=v=>String(Math.round(v)).replace('-','−');
+const fmt=(v,d)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d==null?2:d});
+function lbl(x,y,t,c,sz){return'<text x="'+x+'" y="'+y+'" font-family="STIX Two Text,serif" font-weight="600" font-size="'+(sz||38)+'" fill="'+c+'" stroke="var(--bg)" stroke-width="6" paint-order="stroke">'+t+'</text>'}
+function handle(x,y,c,name){return'<g data-h="'+name+'" style="cursor:grab"><circle cx="'+x+'" cy="'+y+'" r="34" fill="'+c+'" fill-opacity=".14"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--bg)" stroke="'+c+'" stroke-width="5"/></g>'}
+function dragger(svg,onMove,onEnd){let h=null;svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-h]');if(!g||penOn)return;h=g.dataset.h;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});svg.addEventListener('pointermove',e=>{if(h)onMove(h,svgPt(svg,e))});const end=()=>{if(h&&onEnd)onEnd(h);h=null};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
+const sup=n=>String(n).replace('-','−').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||(c==='−'?'⁻':c)).join('');
+const F_=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const X=s=>'<span class="un cut">'+s+'</span>';
+const ease=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function sci(v,d){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v))+1e-9);let m=v/10**e;m=Math.round(m*10**(d==null?1:d))/10**(d==null?1:d);let ee=e;if(m>=10){m/=10;ee++}return(e===0?fmt(m,3):fmt(m,3)+' × 10'+sup(ee))}
+function onBtn(row,sel){[...row.children].forEach(x=>x.classList.toggle('on',x===sel))}
+
+/* ---------- title ---------- */
+const OPS=[['pos','อยู่ตรงไหน'],['avg','เร็วแค่ไหน'],['acc','เร่งหรือหน่วง'],['area','เร่งคงที่'],['fall','ตกอิสระ']];
+$('opSecs').innerHTML=OPS.map((o,i)=>'<button data-go="'+o[0]+'" style="min-height:210px;justify-content:center;gap:12px"><b style="font-size:60px">'+(i+1)+'</b><span style="font:600 32px/1.25 Kanit,sans-serif;color:#fff">'+o[1]+'</span></button>').join('');
+$('opSecs').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+const tx=(x,y,t,sz,c,a,w)=>'<text x="'+x+'" y="'+y+'" font-size="'+(sz||28)+'" fill="'+(c||'var(--soft)')+'" text-anchor="'+(a||'middle')+'"'+(w?' font-weight="'+w+'"':'')+'>'+t+'</text>';
+const G=(k,s)=>'<g class="st'+k+'">'+s+'</g>',B_='var(--blue)',R='var(--red)',K_='var(--ink)',L_='var(--soft)';
+const ln=(x1,y1,x2,y2,c,w,d)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(c||L_)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" fill="none"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
+const sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v),1),mn=v=>(v<0?'−':'')+fmt(Math.abs(v),1);
+/* a walker (feet at y), facing f, leg phase p */
+const man=(x,y,k,c,f,p)=>{const a=26*Math.sin(p||0);return'<g transform="translate('+x+' '+y+') scale('+k*(f||1)+' '+k+')" stroke="'+c+'" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="4" cy="-134" r="19" fill="'+c+'"/><path d="M0 -106L-3 -58M-3 -58L'+(a*.8+3)+' -30L'+a+' -6M-3 -58L'+(-a*.8+3)+' -30L'+(-a)+' -6M0 -98L'+(-a*.7)+' -66M0 -98L'+a*.7+' -66"/></g>'};
+const dog=(x,y,f,p)=>{const a=14*Math.sin(p||0);return'<g transform="translate('+x+' '+y+') scale('+f+' 1)" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 -30L'+(-34+a)+' -4M-22 -30L'+(-22-a)+' -4M22 -30L'+(22+a)+' -4M32 -30L'+(32-a)+' -4" stroke="#a86a1c" stroke-width="9"/><rect x="-44" y="-56" width="86" height="32" rx="16" fill="#c98a3a"/><path d="M-42 -46Q-62 -58 -58 -76" stroke="#c98a3a" stroke-width="9" fill="none"/><circle cx="48" cy="-68" r="21" fill="#c98a3a"/><path d="M38 -86l-8 24 14 4z" fill="#8a5514"/><circle cx="55" cy="-72" r="3.500" fill="#222"/><circle cx="69" cy="-64" r="5" fill="#222"/></g>'};
+const car=(x,y,c,f,k)=>'<g transform="translate('+x+' '+y+') scale('+(k||1)*(f||1)+' '+(k||1)+')"><path d="M-62 -14V-32Q-60 -40 -48 -42L-30 -66Q-26 -72 -18 -72H16Q24 -72 28 -66L42 -44Q62 -42 64 -28V-14z" fill="'+c+'"/><path d="M-26 -46L-14 -62H-2V-46zM6 -46V-62H16L26 -46z" fill="#e6f1fa"/><circle cx="-34" cy="-13" r="13" fill="#2b2f38"/><circle cx="36" cy="-13" r="13" fill="#2b2f38"/><circle cx="-34" cy="-13" r="5" fill="#b9c0cb"/><circle cx="36" cy="-13" r="5" fill="#b9c0cb"/></g>';
+/* graph frame */
+const gr=(x,y,w,h,X,Y0,Y1,dx,dy,xl,yl)=>{const px=t=>x+t/X*w,py=v=>y+h-(v-Y0)/(Y1-Y0)*h;let s='<g stroke="var(--line)" stroke-width="2">';for(let t=dx;t<=X+1e-9;t+=dx)s+='<path d="M'+px(t)+' '+y+'V'+(y+h)+'"/>';for(let v=Y0;v<=Y1+1e-9;v+=dy)s+='<path d="M'+x+' '+py(v)+'H'+(x+w)+'"/>';s+='</g>'+ln(x,y-10,x,y+h,L_,4)+ln(x,py(0),x+w+10,py(0),L_,4);
+ for(let t=dx;t<=X+1e-9;t+=dx)s+=tx(px(t),y+h+32,fmt(t,0),24);for(let v=Y0;v<=Y1+1e-9;v+=dy)s+=tx(x-14,py(v)+8,mn(v),24,null,'end');
+ return{px,py,s:s+tx(x+w,y+h+66,xl,26,K_,'end')+tx(x-50,y-24,yl,26,K_,'start')}};
+/* one picture, scene i, progress k (0–1). chips = idB, replay = idG, text = idR */
+const SC={};
+function scene(id,draw,o){o=o||{};const i0=o.i0==null?-1:o.i0,st={i:i0,k:0},show_=()=>{draw(st.i,st.k);const b=$(id+'B');if(b)[...b.children].forEach((x,j)=>x.classList.toggle('on',j===st.i))};
+ const run=(i,inst)=>{st.i=i;st.k=0;if(!inst)show_();tween(inst,k=>{st.k=k;show_()},(o.d&&o.d[i])||o.t||2,!o.ease)},set=(i,k)=>{tw=null;st.i=i;st.k=k||0;show_()};
+ if($(id+'B'))$(id+'B').onclick=e=>{const b=e.target.closest('button');if(b)run(+b.dataset.v,false)};
+ if($(id+'G')&&!o.own)$(id+'G').onclick=()=>run(o.go||0,false);
+ enter[id]=()=>{if(o.reset)o.reset();set(i0,0)};if(o.reset)o.reset();show_();return SC[id]={st,run,set}}
+const go_=(id,i)=>inst=>SC[id].run(i,inst);
+const big=(a,b,c)=>'<div><p class="k">'+a+'</p><p style="font:600 48px/1.2 STIX Two Text,Kanit,serif" class="'+(c||'')+'">'+b+'</p></div>';
+
+/* ---------- 2.1 position ---------- */
+let poF=690;
+scene('pos',(i,k)=>{const O=[690,190,440],o=i<0?null:poF+(O[i]-poF)*k,y=430;if(i>=0&&k===1)poF=O[i];
+ let s=ln(40,y,820,y,L_,6)+man(190,y-8,1.2,'#3f86c6',1,.7)+'<g transform="translate(690 '+(y-8)+')"><rect x="-62" y="-120" width="124" height="120" rx="6" fill="#f7e3c4" stroke="#b98a4a" stroke-width="4"/><path d="M-74 -120H74L60 -160H-60z" fill="#d85a4a"/><rect x="-44" y="-92" width="88" height="42" fill="#bfe0f2"/><path d="M8 -58l6 -44" stroke="#d85a4a" stroke-width="5"/></g>'+tx(190,220,'เรา',34,K_,null,600)+tx(690,232,'ร้านน้ำ',34,K_,null,600);
+ if(o!=null){for(let m=-16;m<=16;m++){const x=o+m*50;if(x<45||x>815)continue;s+=ln(x,y-(m%5?8:14),x,y+(m%5?8:14),L_,3);if(m%5===0&&m)s+=tx(x,y+50,mn(m),28)}s+='<circle cx="'+o+'" cy="'+y+'" r="13" fill="'+R+'"/>'+tx(o,y+56,'0',40,R,null,700)}
+ if(k===1)s+=arrow(420,320,240,320,B_,6)+arrow(450,320,615,320,B_,6)+tx(435,300,'10 m',36,B_,null,600);
+ $('posS').innerHTML=s;$('posR').innerHTML=i<0?'<p>ยังตอบไม่ได้</p><p class="k">เพราะยังไม่มีจุดเริ่มนับ</p>':'<p>นับ 0 <b>'+['ที่ร้านน้ำ','ที่ตัวเรา','ตรงกลาง'][i]+'</b></p>'+big('เราอยู่ที่',['−10 m','0 m','−5 m'][i],'red')+big('ร้านอยู่ที่',['0 m','+10 m','+5 m'][i])+'<p class="k">แต่ยังห่างกัน 10 m เหมือนเดิม</p>'},{t:1.2,ease:1,reset:()=>{poF=690}});
+
+/* ---------- 2.2 distance and displacement ---------- */
+const WP=[[150,540],[150,400],[390,400],[390,180],[630,180]];
+scene('walk',(i,k)=>{let s='',D,dx;
+ if(i<=0){const t=i<0?0:k;let d=840*t,p=[...WP[0]],path='M150 540';for(let j=1;j<5&&d>0;j++){const [a,b]=WP[j-1],[c,e]=WP[j],l=Math.abs(c-a)+Math.abs(e-b),q=Math.min(1,d/l);p=[a+(c-a)*q,b+(e-b)*q];path+='L'+p.join(' ');d-=l}
+  s='<g fill="var(--pale)"><rect x="190" y="430" width="420" height="160" rx="16"/><rect x="190" y="220" width="160" height="140" rx="16"/><rect x="430" y="220" width="380" height="170" rx="16"/><rect x="60" y="40" width="290" height="140" rx="16"/></g>'+tx(150,598,'หอ',34,K_,null,600)+tx(690,160,'ห้องเรียน',34,K_,'start',600)+'<path d="M150 540V400H390V180H630" fill="none" stroke="var(--line)" stroke-width="26" stroke-linejoin="round"/><circle cx="630" cy="180" r="14" fill="'+K_+'"/>';
+  if(t>0)s+='<path d="'+path+'" fill="none" stroke="'+B_+'" stroke-width="9" stroke-dasharray="2 16" stroke-linecap="round"/>'+arrow(150,540,p[0],p[1],R,11);
+  s+=man(p[0],p[1]+8,.62,'#3f86c6',1,t*40);D=420*t;dx=Math.hypot(p[0]-150,p[1]-540)/2}
+ else{const L=260,r=130,cx=430,cy=310,P=2*L+2*Math.PI*r,d=P*k,pt=d=>{d%=P;if(d<L)return[cx-L/2+d,cy+r];d-=L;if(d<Math.PI*r){const a=Math.PI/2-d/r;return[cx+L/2+r*Math.cos(a),cy+r*Math.sin(a)]}d-=Math.PI*r;if(d<L)return[cx+L/2-d,cy-r];d-=L;const a=-Math.PI/2-d/r;return[cx-L/2+r*Math.cos(a),cy+r*Math.sin(a)]},p=pt(k===1?0:d),o=pt(0);
+  s='<rect x="'+(cx-L/2-r)+'" y="'+(cy-r)+'" width="'+(L+2*r)+'" height="'+2*r+'" rx="'+r+'" fill="#a9cf9a" fill-opacity=".45" stroke="#cf7a5a" stroke-width="34"/>'+ln(o[0],o[1]-17,o[0],o[1]+17,'#fff',6)+tx(o[0],o[1]+62,'เริ่ม/จบ',30,K_)+(k<1?arrow(o[0],o[1],p[0],p[1],R,11):'')+man(p[0],p[1]+10,.62,'#3f86c6',d%P<L?1:-1,k*50);D=400*k;dx=Math.hypot(p[0]-o[0],p[1]-o[1])*400/P}
+ $('walkS').innerHTML=s;$('walkR').innerHTML=i<0?'<p class="k">เดาก่อน: เลขสองตัวนี้ต่างกันตรงไหน?</p>':big('ระยะทาง (distance)',fmt(D,0)+' m','blue')+big('การกระจัด (displacement)',fmt(dx,0)+' m','red')+(k<1?'':i===0?'<p class="k">ระยะทาง: เดินจริงเท่าไร<br>การกระจัด: ลูกศรตรงจากเริ่มถึงจบ</p>':'<p class="k">วิ่งเหงื่อท่วม แต่การกระจัดเป็นศูนย์!</p>')},{t:4});
+
+/* ---------- 2.2 signs ---------- */
+scene('line',(i,k)=>{const X=x=>300+x*50,y=400,x=i<0?2:i===0?2+6*k:8-12*k;let s=ln(40,y,830,y,L_,6);for(let m=-5;m<=10;m++)s+=ln(X(m),y-9,X(m),y+9,L_,3)+(m%2===0?tx(X(m),y+48,mn(m),28,m?L_:R,null,m?400:700):'');
+ s+=tx(X(2),y+92,'เริ่ม',28,K_);if(i>=0)s+=ln(X(2),250,i?X(8):X(x),250,B_,9)+(i||k===1?tx(X(5),232,'6 m',32,B_,null,600):'');if(i===1)s+=ln(X(8),200,X(x),200,B_,9)+(k===1?tx(X(2),182,'12 m',32,B_,null,600):'');
+ if(i>=0&&Math.abs(x-2)>.15)s+=arrow(X(2),300,X(x),300,R,12);
+ s+=dog(X(x),y-6,i===1?-1:1,k*40);$('lineS').innerHTML=s;const D=i<0?0:i===0?6*k:6+12*k;$('lineR').innerHTML=big('ระยะทาง',fmt(D,0)+' m','blue')+big('การกระจัด',(Math.round(x-2)?sg(Math.round(x-2)):'0')+' m','red')},{t:2.4});
+$('lineG').onclick=()=>{SC.line.run(0,false);const q=tw,f=q.f;q.f=v=>{f(v);if(v>=1&&S[cur].id==='line')setTimeout(()=>{if(S[cur].id==='line'&&!tw&&SC.line.st.i===0)SC.line.run(1,false)},300)}};
+
+/* ---------- 2.2 position–time graph ---------- */
+const XT=t=>t<4?2*t:t<6?8:Math.max(0,8-2*(t-6));
+scene('xt',(i,k)=>{const t=i<0?0:[4*k,4+2*k,6+4*k][i],x=XT(t),g=gr(110,250,700,300,10,0,8,2,2,'เวลา t (s)','ตำแหน่ง x (m)');let s=ln(110,150,810,150,L_,6);for(let m=0;m<=8;m+=2)s+=ln(110+m*80,142,110+m*80,158,L_,3)+tx(110+m*80,186,m+(m===8?' m':''),24);
+ s+=man(110+x*80,144,.8,'#3f86c6',i===2?-1:1,i===1?0:t*7)+g.s;let p='M'+g.px(0)+' '+g.py(0);[4,6,10].forEach(q=>{if(t>=q)p+='L'+g.px(q)+' '+g.py(XT(q))});p+='L'+g.px(t)+' '+g.py(x);if(t>0)s+='<path d="'+p+'" fill="none" stroke="'+R+'" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>';
+ s+='<circle cx="'+g.px(t)+'" cy="'+g.py(x)+'" r="13" fill="'+R+'"/>';$('xtS').innerHTML=s;
+ $('xtR').innerHTML=i<0?'<p>คนเดินแค่ซ้าย–ขวา</p><p class="k">แล้วเส้นกราฟจะหน้าตาเป็นยังไง?</p>':['<p>เส้น<b>เฉียงขึ้น</b></p><p class="k">เดินห่างออกไปเรื่อย ๆ</p>','<p>เส้น<b>ราบ</b></p><p class="k">หยุดเม้าท์กับเพื่อน อยู่กับที่ แต่เวลายังเดิน</p>','<p>เส้น<b>เฉียงลง</b></p><p class="k">เดินกลับมาที่เดิม ไม่ได้เดินลงเขานะ!</p>'][i]},{d:[2.6,1.6,2.6]});
+
+/* ---------- 2.3 average speed / velocity ---------- */
+scene('avg',(i,k)=>{const x=i<0?0:i===0?100*k:100-100*k,t=i<0?0:i===0?40*k:40+60*k,X=m=>110+m*6.2,y=420;let s='<rect x="40" y="'+(y-4)+'" width="790" height="16" rx="8" fill="var(--line)"/>'+tx(X(0),y+58,'บ้าน',32,K_,null,600)+tx(X(100),y+58,'ร้านชานม',32,K_,null,600)+tx(X(50),y+58,'100 m',30);
+ s+='<path d="M'+(X(0)-60)+' '+(y-4)+'v-90l60 -50 60 50v90z" fill="var(--pale)" stroke="'+L_+'" stroke-width="4" stroke-linejoin="round"/><g transform="translate('+X(100)+' '+(y-4)+')"><path d="M-34 -110H34L24 0H-24z" fill="#e8cfae" stroke="#a8763c" stroke-width="4"/><path d="M8 -112L20 -160" stroke="'+R+'" stroke-width="8"/><g fill="#4a2f1a"><circle cx="-10" cy="-16" r="7"/><circle cx="8" cy="-14" r="7"/><circle cx="0" cy="-32" r="7"/></g></g>';
+ s+=man(X(x),y-6,.95,'#3f86c6',i===1?-1:1,t*.9)+tx(430,130,fmt(t,0)+' s',80,K_,null,600);$('avgS').innerHTML=s;
+ $('avgR').innerHTML='<p>'+(i<0?'ขาไป 40 s · ขากลับ 60 s':i===0?'ขาไป '+fmt(x,0)+' m':'รวมวิ่ง '+fmt(200-x,0)+' m')+'</p>'},{t:2.6});
+$('avgG').onclick=()=>{SC.avg.run(0,false);const q=tw,f=q.f;q.f=v=>{f(v);if(v>=1&&S[cur].id==='avg')setTimeout(()=>{if(S[cur].id==='avg'&&!tw&&SC.avg.st.i===0)SC.avg.run(1,false)},200)}};
+
+/* ---------- 2.3 how fast ---------- */
+const FA=[['เลือดในหลอดเลือดฝอย',5e-4,'0.5 mm/s','ช้ามาก เพราะต้องแวะส่งออกซิเจน'],['คนเดิน',1.4,'1.4 m/s','ราว 5 km/h'],['นักวิ่ง 100 m',10,'10 m/s','36 km/h เร็วกว่าจักรยานในซอย'],['สัญญาณประสาท',100,'100 m/s','จากปลายเท้าถึงสมอง แค่ 0.02 วินาที'],['เสียง',340,'340 m/s','ฟ้าร้องเลยมาช้ากว่าฟ้าแลบ'],['แสง',3e8,'3 × 10⁸ m/s','เร็วที่สุดในจักรวาล']];
+let faN=-1;
+scene('fast',(i,k)=>{if(i>faN)faN=i;let s='<g stroke="var(--line)" stroke-width="2">';for(let e=0;e<=13;e++)s+='<path d="M'+(30+e*60)+' 20V600"/>';s+='</g>';FA.forEach((f,j)=>{if(j>faN)return;const y=30+j*96,w=(Math.log10(f[1])+4)*60*(j===i?k:1);s+=tx(30,y+22,f[0],28,j===i?K_:L_,'start',600)+'<rect x="30" y="'+(y+34)+'" width="'+Math.max(6,w)+'" height="34" rx="8" fill="'+(j===i?R:B_)+'" opacity="'+(j===i?1:.55)+'"/>'});
+ $('fastS').innerHTML=s+tx(830,630,'1 ช่อง = เร็วขึ้น 10 เท่า',24,null,'end');$('fastR').innerHTML=i<0?'<p>ลองเรียงดูก่อน ช้าไปเร็ว</p><p class="k">เลือด · คนเดิน · เสียง · แสง · ประสาท · นักวิ่ง</p>':big(FA[i][0],FA[i][2],'red')+'<p class="k">'+FA[i][3]+'</p>'},{t:1.2,ease:1,reset:()=>{faN=-1}});
+
+/* ---------- 2.3–2.4 slope ---------- */
+function drawSlope(){const v=+$('slopeI').value,g=gr(110,50,690,500,4,-4,12,1,4,'เวลา t (s)','ตำแหน่ง x (m)');let s=g.s+ln(g.px(0),g.py(0),g.px(4),g.py(4),L_,6,'2 14')+tx(g.px(4)-6,g.py(4)+(v===.5?-30:v===1?50:70),'เพื่อน 1 m/s',26,null,'end');
+ s+=G(1,Math.abs(v)>.1?'<path d="M'+g.px(1)+' '+g.py(v)+'H'+g.px(3)+'V'+g.py(3*v)+'" fill="'+B_+'" fill-opacity=".1" stroke="'+B_+'" stroke-width="5" stroke-dasharray="10 8"/>'+tx(g.px(2.75),g.py(v)+(v>2.5?-10:v===.5?46:30),'2 s',28,B_,null,600)+tx(g.px(3)+12,g.py(2*v)+10,sg(2*v)+' m',28,B_,'start',600):'');
+ s+=ln(g.px(0),g.py(0),g.px(4),g.py(4*v),R,10);$('slopeS').innerHTML=s;$('slopeV').textContent=mn(v)+' m/s';$('slopeE').innerHTML=F_(mn(2*v)+' m','2 s')+' = <b class="red">'+mn(v)+' m/s</b>';
+ $('slopeK').textContent=v===0?'เส้นราบ = ยืนเฉย ๆ':v<0?'เส้นลง = เดินถอยกลับ ความเร็วเป็นลบ':v>1?'ชันกว่าเพื่อน แซงไปแล้ว!':v===1?'ชันเท่ากัน เดินคู่กันไป':'ชันน้อยกว่า โดนเพื่อนทิ้งห่าง'}
+$('slopeI').oninput=drawSlope;
+
+/* ---------- 2.4 instantaneous ---------- */
+function drawInst(){const d=+$('instI').value,g=gr(110,50,690,500,8,0,32,2,8,'เวลา t (s)','ตำแหน่ง x (m)'),f=t=>t*t/2,m=4+d/2;let p='';for(let t=0;t<=8.01;t+=.2)p+=(t?'L':'M')+g.px(t)+' '+g.py(f(t));
+ const a=Math.max(0,4-8/m),b=Math.min(8,4+24/m);let s=g.s+'<path d="'+p+'" fill="none" stroke="'+B_+'" stroke-width="8"/>'+G(1,ln(g.px(a),g.py(8+m*(a-4)),g.px(b),g.py(8+m*(b-4)),R,6)+(d>.15?'<circle cx="'+g.px(4+d)+'" cy="'+g.py(f(4+d))+'" r="12" fill="'+R+'"/>':''))+'<circle cx="'+g.px(4)+'" cy="'+g.py(8)+'" r="14" fill="'+K_+'"/>'+tx(g.px(4)+20,g.py(8)+44,'ตอนนี้ t = 4 s',30,K_,'start',600);
+ $('instS').innerHTML=s;$('instD').textContent=fmt(d,1)+' s';$('instE').innerHTML=F_(fmt(m*d,2)+' m',fmt(d,1)+' s')+' ≈ <b class="red">'+fmt(m,2)+' m/s</b>'}
+$('instI').oninput=drawInst;
+
+/* ---------- 2.5 acceleration ---------- */
+scene('acc',(i,k)=>{const t=i<0?0:5*k,v=4*t,g=gr(110,270,680,250,5,0,20,1,5,'เวลา t (s)','ความเร็ว v (m/s)');let s=ln(40,170,830,170,'var(--line)',12)+car(120+620*k*k,168,'#d85a4a',1,1.1)+tx(430,72,fmt(v,0)+' m/s',60,R,null,600)+g.s;for(let n=1;n<=Math.floor(t+1e-6);n++)s+=ln(g.px(n),g.py(4*n-4),g.px(n),g.py(4*n),B_,6)+tx(g.px(n)+10,g.py(4*n-2)+10,'+4',26,B_,'start',600);
+ s+=ln(g.px(0),g.py(0),g.px(t),g.py(v),R,9);$('accS').innerHTML=s;$('accR').innerHTML='<p>'+(i<0?'0 ถึง 20 m/s ใน 5 วินาที':'ผ่านไป <b>'+fmt(t,0)+' วินาที</b>')+'</p>'},{t:4});
+
+/* ---------- 2.5 signs of v and a ---------- */
+const SG=[[1,3,'ไปขวา','เร่งไปขวา'],[3,1,'ไปขวา','เบรก'],[-1,-3,'ไปซ้าย','เร่งไปซ้าย'],[-3,-1,'ไปซ้าย','เบรก']];
+scene('sign',(i,k)=>{let s=ln(30,400,830,400,'var(--line)',12)+tx(800,450,'+',44,L_)+tx(60,450,'−',44,L_);if(i<0)s+=car(430,398,'#d85a4a',1,1.4);else{const [a,b]=SG[i],v=a+(b-a)*k,x=(a>0?170:690)+(a*k+(b-a)*k*k/2)*115,ac=Math.sign(b-a);s+=car(x,398,'#d85a4a',Math.sign(a),1.4)+arrow(x,250,x+v*52,250,B_,13)+tx(x+v*26,226,'v',44,B_,null,700)+arrow(x,150,x+ac*90,150,R,13)+tx(x+ac*45,126,'a',44,R,null,700)}
+ $('signS').innerHTML=s;if(i<0){$('signR').innerHTML='<p>ให้ขวาเป็น + ซ้ายเป็น −</p><p class="k">ลองดูลูกศร v กับ a ทีละแบบ</p>';return}const v=SG[i][0]>0,ac=SG[i][1]>SG[i][0],up=v===ac;$('signR').innerHTML='<p><b class="blue">v '+(v?'+':'−')+'</b> · <b class="red">a '+(ac?'+':'−')+'</b></p><p class="k">'+(up?'ลูกศรชี้ทางเดียวกัน':'ลูกศรสวนทางกัน')+'</p>'+(k===1?'<p style="font:600 44px Kanit,sans-serif">'+(up?'เร็วขึ้น':'ช้าลง')+'</p>':'')},{t:2.4});
+
+/* ---------- 2.5 helmet ---------- */
+scene('helm',(i,k)=>{const f=Math.min(1,k/.45),q=clamp((k-.45)/.55,0,1),h=i===1,y=150+f*f*(h?276:300);let s='<rect x="40" y="520" width="440" height="18" rx="9" fill="'+L_+'"/><g transform="translate(250 '+y+')">'+(h?'<path d="M-92 26A92 '+(98-12*q)+' 0 0 1 92 26L84 60H-84z" transform="rotate(180) translate(0 -8)" fill="#d85a4a"/>':'')+'<circle r="64" fill="#f2c9a7" stroke="#c99a76" stroke-width="4"/><circle cx="-22" cy="-10" r="6" fill="#333"/><circle cx="22" cy="-10" r="6" fill="#333"/><path d="M-16 -36q16 '+(q>0&&!h?20:-16)+' 32 0" stroke="#333" stroke-width="5" fill="none"/></g>';
+ const H=v=>v/3000*430;s+=ln(560,520,840,520,L_,4);[[3000,'ไม่ใส่',620],[750,'ใส่หมวก',760]].forEach(([v,n,x],j)=>{if(i<0||(j===0&&i===0&&k<.45)||(j===1&&i===0))return;const u=j===i?q:1;s+='<rect x="'+(x-46)+'" y="'+(520-H(v)*u)+'" width="92" height="'+H(v)*u+'" rx="8" fill="'+(j?B_:R)+'"/>'+(u===1?tx(x,506-H(v),fmt(v,0),32,j?B_:R,null,600):'')+tx(x,560,n,28,K_)});
+ if(i>=0)s+=tx(690,34,'ความเร่ง (m/s²)',26);$('helmS').innerHTML=s;$('helmR').innerHTML=i<0?'<p>หัวกระแทกพื้นด้วย 6 m/s</p><p class="k">ต้องหยุดให้ได้ แต่หยุดในเวลาเท่าไร?</p>':'<p>หยุดใน <b>'+(h?8:2)+' ms</b></p>'+(k===1?'<p class="eq">'+F_('6 m/s',h?'0.008 s':'0.002 s')+' = <b class="red">'+(h?'750':'3,000')+' m/s²</b></p><p class="k">'+(h?'โฟมยุบตัว ซื้อเวลาให้หัวเรา':'ราว 300 เท่าของ g เลยนะ')+'</p>':'')},{t:2.4});
+
+/* ---------- 2.6 area ---------- */
+const AR=[[5,5,'5 × 4','20'],[0,10,'½ × 4 × 10','20'],[4,10,'½ × (4 + 10) × 4','28']];
+scene('area',(i,k)=>{const g=gr(110,60,690,470,5,0,12,1,2,'เวลา t (s)','ความเร็ว v (m/s)');let s=g.s;if(i>=0){const [u,v]=AR[i],t=4*k,w=u+(v-u)*k;s+='<path d="M'+g.px(0)+' '+g.py(0)+'V'+g.py(u)+'L'+g.px(t)+' '+g.py(w)+'V'+g.py(0)+'z" fill="'+B_+'" fill-opacity=".25"/>'+ln(g.px(0),g.py(u),g.px(4),g.py(v),R,9)+(k===1?tx(g.px(i===1?2.7:2),g.py(i===1?2:2.4),AR[i][3]+' m',60,B_,null,600):'')}
+ $('areaS').innerHTML=s;$('areaR').innerHTML=i<0?'<p>คำใบ้: ความเร็ว × เวลา = ระยะ</p><p class="k">ลองมองหาในกราฟดู</p>':'<p><b>พื้นที่ใต้กราฟ</b> คือระยะที่ไปได้</p>'+(k===1?'<p class="eq">'+AR[i][2]+' = <b class="red">'+AR[i][3]+' m</b></p><p class="k">'+['สี่เหลี่ยม','สามเหลี่ยม','สี่เหลี่ยมคางหมู'][i]+'</p>':'')},{t:2});
+
+/* ---------- 2.6 which equation ---------- */
+const EQ=[['v = u + at','“ออกตัวด้วย 2 m/s² นาน 5 s เร็วเท่าไร?”'],['x = ½(u + v)t','“จาก 30 m/s จนหยุดใน 60 s ไปไกลแค่ไหน?”'],['x = ut + ½at²','“เร่ง 1 m/s² นาน 20 s ไปไกลแค่ไหน?”'],['v² = u² + 2ax','“เบรก −5 m/s² จาก 20 m/s หยุดในกี่เมตร?”']];
+scene('eqs',(i,k)=>{let s='';EQ.forEach((e,j)=>{const y=30+j*130,on=i===j;s+='<rect x="40" y="'+y+'" width="780" height="104" rx="20" fill="'+(on?B_:'var(--pale)')+'" opacity="'+(i<0||on?1:.45)+'"/><text x="80" y="'+(y+70)+'" font-size="54" font-weight="600" font-family="STIX Two Text,serif" fill="'+(on?'var(--bg)':K_)+'" opacity="'+(i<0||on?1:.45)+'">'+e[0]+'</text>'+tx(790,y+66,'ไม่มี '+'xavt'[j],32,on?'var(--bg)':L_,'end')});
+ $('eqsS').innerHTML=s;$('eqsR').innerHTML=i<0?'<p class="k">u ความเร็วตอนเริ่ม · v ตอนจบ<br>a ความเร่ง · t เวลา · x การกระจัด</p>':'<p>ไม่พูดถึง <b class="red">'+'xavt'[i]+'</b></p><p class="k">'+EQ[i][1]+'</p>'},{t:.1});
+
+/* ---------- 2.6 train ---------- */
+scene('solve',(i,k)=>{const t=i<0?0:20*k,x=t*t/2,X=m=>90+m*3.4,y=400;let s=ln(30,y,840,y,L_,8);for(let m=0;m<=200;m+=50)s+=ln(X(m),y+6,X(m),y+24,L_,3)+tx(X(m),y+60,m+(m===200?' m':''),28);
+ s+='<g transform="translate('+X(x)+' '+(y-6)+')"><rect x="-150" y="-92" width="150" height="84" rx="14" fill="#f4f6f9" stroke="'+L_+'" stroke-width="4"/><path d="M-150 -30H0" stroke="#2f9e5b" stroke-width="12"/><g fill="#8fb9dc"><rect x="-136" y="-78" width="30" height="30" rx="4"/><rect x="-96" y="-78" width="30" height="30" rx="4"/><rect x="-56" y="-78" width="30" height="30" rx="4"/></g></g>';
+ [[10,50],[20,200]].forEach(([a,b])=>{if(t>=a)s+=ln(X(b),y-120,X(b),y-4,R,4,'6 8')+tx(X(b),y-134,a+' s',32,R,null,600)});s+=tx(430,110,fmt(t,0)+' s · '+fmt(t,0)+' m/s',58,K_,null,600);$('solveS').innerHTML=s},{t:4});
+
+/* ---------- 2.6 braking ---------- */
+let brN=-1;
+scene('brake',(i,k)=>{if(i>brN)brN=i;const X=m=>70+m*7.4;let s='';for(let j=0;j<3;j++){const y=170+j*150,u=10*(j+1),D=u*u/10;s+='<rect x="30" y="'+(y-10)+'" width="800" height="22" rx="8" fill="var(--line)"/>';if(j>brN){s+=car(X(0),y,'#aeb6c2',1,.95);continue}const q=j===i?k:1,x=D*(2*q-q*q);s+='<rect x="'+X(0)+'" y="'+(y-4)+'" width="'+(X(x)-X(0))+'" height="10" fill="'+R+'"/>'+car(X(x),y,['#3f86c6','#e39a2d','#d85a4a'][j],1,.95)+(q===1?tx(X(D/2)+(j?0:175),y-26,D+' m',40,R,null,600):'')+tx(40,y-88,u*3.6+' km/h',26,null,'start')}
+ for(let m=0;m<=100;m+=20)s+=tx(X(m),532,m+(m===100?' m':''),24);$('brakeS').innerHTML=s;const u=10*(i+1);$('brakeR').innerHTML=i<0?'<p>เบรกแรงเท่ากันทุกคัน</p><p class="k">a = −5 m/s² ลองทายดูก่อน</p>':'<p>u = '+u+' m/s แล้วเบรกจนหยุด</p>'+(k===1?'<p class="eq">x = '+F_('u²','2 × 5')+' = '+F_(fmt(u*u,0),'10')+' = <b class="red">'+u*u/10+' m</b></p>':'')},{d:[1.6,2.6,3.6],reset:()=>{brN=-1}});
+
+/* ---------- 2.7 free fall ---------- */
+scene('fall',(i,k)=>{const t=i<0?0:3*k,Y=t=>60+5*t*t*12,x=330;let s=ln(140,Y(0)-28,140,Y(3)+28,'var(--line)',4);for(let m=0;m<=45;m+=5)s+=ln(130,60+m*12,150,60+m*12,L_,3)+(m%10===0||m===45||m===5?tx(118,68+m*12,m+(m===45?' m':''),24,null,'end'):'');s+='<rect x="180" y="'+(Y(3)+26)+'" width="640" height="12" rx="6" fill="'+L_+'"/>';
+ for(let n=0;n<=Math.floor(t+1e-6);n++)s+='<circle cx="'+x+'" cy="'+Y(n)+'" r="24" fill="#d85a4a" opacity=".3"/>'+(n?arrow(x+60,Y(n)-(n===3?70:0),x+60,Y(n)-(n===3?70:0)+n*24,B_,9)+tx(x+92,Y(n)+(n===3?-26:12),n*10+' m/s',34,B_,'start',600)+tx(700,Y(n)+(n===3?-26:12),n+' s',34,K_,null,600):'');
+ s+='<circle cx="'+x+'" cy="'+Y(t)+'" r="24" fill="#d85a4a"/>';$('fallS').innerHTML=s;$('fallR').innerHTML='<p>'+(i<0?'ปล่อยลูกบอลจากตึกสูง 45 m':'ผ่านไป <b>'+t.toFixed(1)+' วินาที</b>')+'</p>'},{t:3});
+
+/* ---------- 2.7 reaction ruler ---------- */
+$('reactS').style.overflow='hidden';
+let rcT=0,rcS=0,rcW=0;/* 0 ready 1 waiting 2 falling 3 caught 4 missed 5 demo */
+function drawRc(){const y=Math.min(.36,4.9*rcT*rcT),o=y*1500,cm=y*100;let s='<g transform="translate(0 '+(o-90)+')"><rect x="390" y="0" width="84" height="450" rx="6" fill="#f3d27a" stroke="#b98a1c" stroke-width="4"/>';for(let c=0;c<=30;c++){const Y=450-c*15;if(c&&c<30)s+='<path d="M390 '+Y+'h'+(c%5?18:34)+'" stroke="#6b4a1e" stroke-width="3"/>';if(c%5===0&&c&&c<30)s+='<text x="462" y="'+(Y+9)+'" font-size="24" text-anchor="end" fill="#6b4a1e">'+c+'</text>'}s+='</g>';
+ const gap=rcS===3||rcS===5&&rcT>=.2?0:26,sk='fill="#f2c9a7" stroke="#c99a76" stroke-width="4"';s+='<rect x="'+(474+gap)+'" y="340" width="230" height="40" rx="20" '+sk+'/><rect x="'+(230-gap)+'" y="344" width="160" height="34" rx="17" '+sk+'/><path d="M'+(560+gap)+' 330h240v110h-240q-40 -20 -40 -50t40 -60z" '+sk+'/>'+ln(200,360,340-gap,360,R,3,'6 8')+tx(190,370,rcS>=2?Math.min(30,cm).toFixed(0)+' cm':'0 cm',38,R,'end',600);
+ $('reactS').innerHTML='<g transform="translate(0 100)">'+s+'</g>';$('reactR').innerHTML=[ '<p>ให้เพื่อนปล่อย แล้วเรารีบหนีบให้ทัน</p>','<p><b>รอ… อย่าเพิ่งกด</b></p>','<p style="font:600 60px Kanit,sans-serif" class="red">จับเลย!</p>','',"<p><b class='red'>หลุดมือ!</b></p><p class='k'>เกิน 30 cm แปลว่าช้ากว่า 0.25 s ลองใหม่นะ</p>",''][rcS]+(rcS===3||rcS===5?big('ตกไป '+cm.toFixed(0)+' cm แปลว่าใช้เวลา',rcT.toFixed(2)+' s','red')+(rcS===3?'<p class="k">'+(rcT<.18?'ไวมาก! หรือแอบเดา?':rcT<.24?'ไวกำลังดี':'พักผ่อนบ้างนะ')+'</p>':'<p class="k">ภาพช้า</p>'):'');
+ $('reactG').textContent=rcS===1||rcS===2?'จับ!':'พร้อม… ปล่อย!'}
+$('reactG').onclick=()=>{tw=null;if(rcS===1){rcS=0;rcT=0;drawRc();$('reactR').innerHTML='<p>ใจร้อน! ไม้บรรทัดยังไม่ตกเลย</p>'}else if(rcS===2){rcS=3;drawRc()}else{rcS=1;rcT=0;rcW=1+Math.random()*2;drawRc()}};
+anim.react=(t,dt)=>{if(rcS===1){rcW-=dt;if(rcW<=0){rcS=2;rcT=0;drawRc()}}else if(rcS===2){rcT+=dt;if(4.9*rcT*rcT>.3)rcS=4;drawRc()}};
+
+/* ---------- 2.7 toss ---------- */
+scene('toss',(i,k)=>{const t=i<0?0:i+k,y=10*t-5*t*t,v=10-10*t,Y=m=>560-m*88,x=400;let s=ln(150,Y(0),150,Y(5),'var(--line)',4);for(let m=0;m<=5;m++)s+=ln(140,Y(m),160,Y(m),L_,3)+tx(126,Y(m)+9,m+(m===5?' m':''),26,null,'end');
+ s+='<path d="M330 590q0 -14 18 -14h104q18 0 18 14v26h-140z" fill="#f2c9a7" stroke="#c99a76" stroke-width="4"/>';if(i>=0)s+=ln(x,Y(0),x,Y(i?5:y),L_,3,'4 10');
+ s+='<g transform="translate('+x+' '+(Y(y)-10)+') rotate('+t*220+')" fill="none" stroke="#c9971c" stroke-width="9" stroke-linecap="round"><circle cx="-14" r="15"/><path d="M1 0H34M22 0v12M32 0v10"/></g>';
+ if(i>=0){if(Math.abs(v)>.8)s+=arrow(x-90,Y(y)-10,x-90,Y(y)-10-v*11,B_,12);else s+='<circle cx="'+(x-90)+'" cy="'+(Y(y)-10)+'" r="8" fill="'+B_+'"/>';s+=tx(x-122,Y(y)+(Math.abs(v)>.8?-v*5:4),'v',42,B_,'end',700)+arrow(x+100,Y(y)-50,x+100,Y(y)+50,R,12)+tx(x+128,Y(y)+12,'a',42,R,'start',700)}
+ $('tossS').innerHTML=s;$('tossR').innerHTML=i<0?'<p>โยนขึ้นด้วยความเร็ว 10 m/s</p><p class="k">ลองโหวตก่อน: ใช่ หรือ ไม่ใช่?</p>':big('ความเร็ว',sg(Math.round(v))+' m/s','blue')+big('ความเร่ง','−10 m/s²','red')+'<p class="k">'+(i===0?(k===1?'สูงสุดที่ 5 m ใน 1 วินาที':'สวนทางกัน เลยช้าลง'):k===1?'กลับถึงมือ เร็วเท่าตอนโยนเป๊ะ':'ทางเดียวกัน เลยเร็วขึ้น')+'</p>'},{t:2.2});
+
+/* ---------- extras ---------- */
+scene('six',(i,k)=>{const T=[7,10,20],X=m=>110+m*64,y=400;let s='<rect x="'+X(0)+'" y="'+(y-4)+'" width="640" height="16" fill="var(--line)"/>'+[0,5,10].map(m=>ln(X(m),y-30,X(m),y+16,L_,4)+tx(X(m),y+56,m+' m',30)).join('');const x=i<0?0:10*k;s+=man(X(x),y-6,1.1,['#2f9e5b','#3f86c6','#a86a1c'][Math.max(0,i)],1,i<0?0:k*[26,30,44][i])+(i===2?ln(X(x)+44,y-90,X(x)+48,y-4,'#a86a1c',7):'')+tx(430,120,i<0?'0 s':(T[i]*k).toFixed(1)+' s',72,K_,null,600);$('sixS').innerHTML=s;
+ $('sixR').innerHTML=i<0?'<p>จับเวลาเดิน 10 m แค่นั้นเอง</p>':'<p class="eq">'+F_('10 m',T[i]+' s')+' '+(i===0?'≈':'=')+' <b class="red">'+['1.4','1.0','0.5'][i]+' m/s</b></p>'+(k===1?'<p class="k">'+['เดินคล่องปร๋อ','เดินสบาย ๆ','ข้ามถนนอาจไม่ทันไฟเขียว'][i]+'</p>':'')},{d:[2,2.9,5.7]});
+scene('proj',(i,k)=>{const Y=q=>90+430*q*q,x=q=>230+500*q;let s='<rect x="40" y="540" width="790" height="14" rx="7" fill="'+L_+'"/><rect x="60" y="112" width="190" height="430" fill="var(--pale)"/>';for(let n=0;n<=4;n++){const q=n/4;if(i<0?n:q>k+1e-6)continue;s+=ln(200,Y(q),x(q)+(n?0:30),Y(q),L_,2,'6 8')+'<circle cx="200" cy="'+Y(q)+'" r="20" fill="'+B_+'" opacity=".3"/><circle cx="'+(x(q)+(n?0:30))+'" cy="'+Y(q)+'" r="20" fill="'+R+'" opacity=".3"/>'}
+ const q=i<0?0:k;s+='<circle cx="200" cy="'+Y(q)+'" r="20" fill="'+B_+'"/><circle cx="'+(x(q)+(q?0:30))+'" cy="'+Y(q)+'" r="20" fill="'+R+'"/>';$('projS').innerHTML=s;$('projR').innerHTML='<p><b class="blue">น้ำเงิน</b> ปล่อยลงตรง ๆ<br><b class="red">แดง</b> ขว้างไปข้างหน้า</p>'},{t:2.6});
+
+/* ---------- summary ---------- */
+const RTP=[['walk','เดินจริง vs ลูกศร','ระยะทาง กับ การกระจัด'],['slope','ความชัน = ความเร็ว','ชันมาก เร็วมาก ชี้ลงคือเดินกลับ'],['sign','v กับ a','ทางเดียวกันเร็วขึ้น สวนทางช้าลง'],['brake','เร็ว 2 เท่า เบรก 4 เท่า','เพราะระยะเบรกขึ้นกับ u²'],['fall','g ≈ 10 m/s²','ตกเร็วขึ้นวินาทีละ 10 m/s']];
+$('rtpCards').innerHTML=RTP.map((c,i)=>'<button data-go="'+c[0]+'" style="min-height:330px;justify-content:flex-start;gap:16px;font-size:28px;padding:24px 22px"><i style="font-size:28px">'+(i+1)+'</i><b style="font-size:40px;min-height:98px;font-family:STIX Two Text,Kanit,serif">'+c[1]+'</b><span>'+c[2]+'</span></button>').join('');
+$('rtpCards').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+$('rtpX').onclick=()=>openOv(true);
+
+/* ---------- step order ---------- */
+const setR=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+const slide_=(id,to)=>inst=>{const a=+$(id).value;tween(inst,k=>setR(id,k===1?to:a+(to-a)*k))};
+const rcDemo=inst=>{rcS=5;tween(inst,k=>{rcT=.2*k;drawRc()},2.4,1)};
+const all=(id,n)=>Array.from({length:n},(_,i)=>go_(id,i));
+Object.assign(seq,{pos:all('pos',3),walk:all('walk',2),line:[...all('line',2),'r'],xt:all('xt',3),avg:[...all('avg',2),'r','r'],fast:all('fast',6),slope:['r','r',slide_('slopeI',3),slide_('slopeI',0),slide_('slopeI',-1)],inst:['r',slide_('instI',.1),'r'],
+ acc:[go_('acc',0),'r','r'],sign:[...all('sign',4),'r'],helm:[...all('helm',2),'r'],area:[...all('area',3),'r'],eqs:all('eqs',4),solve:['r','r','r','r',go_('solve',0)],brake:[go_('brake',0),go_('brake',1),'r',go_('brake',2)],fall:[go_('fall',0),'r','r'],react:[rcDemo,'r'],toss:[...all('toss',2),'r'],six:[...all('six',3),'r'],proj:[go_('proj',0),'r']});
+Object.assign(enter,{slope:()=>setR('slopeI',2),inst:()=>setR('instI',4),react:()=>{rcS=0;rcT=0;drawRc()}});
+Object.values(enter).forEach(f=>f());
+
+/* ---------- block page zoom (iPad pinch / double-tap) ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+
+/* ---------- start ---------- */
+window.deck={show,next,prev,page,at:()=>[S[cur].id,step,nst(cur)],ink:()=>ikAll()};
+const m0=/^#slide-(\d+)$/.exec(location.hash);show(m0?+m0[1]-1:0,0);
+}
+</script>
+</body>
+</html>
