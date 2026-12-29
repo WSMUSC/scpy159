@@ -80,7 +80,6 @@ svg text{font-family:Sarabun,sans-serif}
 canvas.cv{display:block;width:100%;border-radius:16px}
 .foot{position:absolute;left:90px;bottom:30px;font:500 21px Kanit,sans-serif;color:var(--soft)}
 .dark .foot{color:#c9dcef}
-aside.note{display:none}
 /* controls */
 #bar{position:absolute;right:18px;bottom:14px;display:flex;gap:8px;z-index:6;opacity:.55;transition:opacity .2s}
 #bar:hover,#bar:focus-within{opacity:1}
@@ -89,9 +88,6 @@ aside.note{display:none}
 #bar svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #ink{position:absolute;inset:0;width:1600px;height:1000px;pointer-events:none;z-index:5}
 #stage.pen #ink{pointer-events:auto;cursor:crosshair}
-#notePanel{position:absolute;left:90px;right:520px;bottom:92px;z-index:7;background:var(--ink);color:var(--bg);border-radius:18px;padding:20px 26px;font-size:24px;line-height:1.5;display:none;max-height:420px;overflow:auto}
-#notePanel.open{display:block}
-#notePanel b{font-family:Kanit,sans-serif}
 #ov{position:fixed;inset:0;background:color-mix(in srgb,var(--frame) 94%,transparent);z-index:10;display:none;overflow:auto;padding:24px}
 #ov.open{display:block}
 #ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1300px;margin:0 auto}
@@ -230,7 +226,6 @@ input[type=range]{accent-color:var(--blue)}
     <h1>บทที่ 1<br>ฟิสิกส์และปริมาณทางฟิสิกส์</h1>
   </div>
   <div class="rc ix" id="opSecs" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:90px"></div>
-  <aside class="note">บอกนักศึกษาก่อนเริ่มว่า บทนี้ไม่ต้องมีพื้นฐานฟิสิกส์มาก่อน มี 5 เรื่องสั้น ๆ ต่อกัน: ฟิสิกส์คืออะไร → หน่วย → การแปลงหน่วย → เวกเตอร์ → การวัดทางสุขภาพ เรียงตามหัวข้อ 1.1–1.10 ในหนังสือฟิสิกส์เบื้องต้น เล่ม 1 เลขหัวข้อในหนังสืออยู่ข้างเลขหน้าของทุกสไลด์ ทุกสไลด์เริ่มจากคำถามหนึ่งข้อกับภาพหนึ่งภาพ ให้นักศึกษาลองเดาก่อน แล้วกดปุ่ม › (ปุ่มกว้าง) เพื่อเปิดทีละขั้นและเล่นตัวอย่างตามลำดับจนครบแล้วจึงขึ้นหน้าใหม่ ปุ่มเป็นสีน้ำเงินเมื่อสไลด์นั้นยังมีขั้นต่อไป ปุ่ม ›| ข้ามไปหน้าถัดไป และปุ่ม |‹ ย้อนไปต้นหน้าก่อนหน้า</aside>
 </section>
 
 <section class="slide" data-sec="1" data-b="1.1" id="body" data-t="ฟิสิกส์อยู่ตรงไหนในร่างกาย">
@@ -240,7 +235,6 @@ input[type=range]{accent-color:var(--blue)}
     <svg id="boSvg" class="ix" viewBox="0 0 860 660" aria-label="ร่างกายมนุษย์กับจุดที่เกี่ยวข้องกับฟิสิกส์"></svg>
     <div class="side" id="boRead"></div>
   </div>
-  <aside class="note"><b>หนังสือ 1.1 หน้า 2–5</b> ถามก่อนว่า “คณะของเราใช้ฟิสิกส์ตรงไหน” แล้วกด › ไล่ไปทีละจุด แต่ละจุดคือหนึ่งบทในวิชานี้ จึงใช้เป็นแผนที่ของทั้งเทอมได้ ชวนให้แต่ละคณะเลือกจุดของตัวเอง เช่น กายภาพบำบัดกับข้อเข่า ความผิดปกติของการสื่อความหมายกับหู พยาบาลกับหัวใจและความดันเลือด</aside>
 </section>
 
 <section class="slide" data-sec="1" data-b="1.2–1.3" id="model" data-steps="3" data-t="แบบจำลองกับการทดลอง">
@@ -254,7 +248,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="card st3"><p><b>ทฤษฎี</b> คือแบบจำลองที่ทดสอบกี่ทีก็ยังผ่าน</p><p><b>กฎ</b> บอกว่าธรรมชาติเป็นแบบไหน แต่ไม่ได้บอกว่าทำไม</p></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.2–1.3 หน้า 5–7</b> <b>เริ่ม:</b> ให้ยกมือทายว่าตุ้ม 1 kg กับ 5 kg อันไหนถึงพื้นก่อน <b>ขั้น 1:</b> สิ่งที่เราเชื่อคือแบบจำลอง <b>ขั้น 2:</b> ทดลอง <b>ขั้น 3:</b> ตกพร้อมกัน (แรงต้านอากาศน้อยมากสำหรับตุ้มน้ำหนัก) ถ้าผลขัดกับแบบจำลองต้องแก้แบบจำลอง การแต่งผลให้ตรงกับที่อยากได้เป็นเรื่องที่ทำไม่ได้ เทียบกับการวิจัยทางสุขภาพ: ยาที่ “น่าจะได้ผล” ต้องผ่านการทดลองก่อน <b>ขั้น 4:</b> ความหมายของทฤษฎีและกฎ ตัวอย่างกฎคือกฎการเคลื่อนที่ของนิวตันในบทที่ 3</aside>
 </section>
 
 <section class="slide" data-sec="2" data-b="1.4" id="si" data-steps="3" data-t="ทำไม 1 เมตรจึงยาวเท่ากันทั้งโลก">
@@ -267,7 +260,6 @@ input[type=range]{accent-color:var(--blue)}
       <p class="k st3">จริง ๆ SI มี 7 ตัว อีก 4 ตัวคือ A, K, mol, cd เดี๋ยวค่อยเจอกัน</p>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.4 หน้า 8–9</b> <b>เริ่ม:</b> ถามว่า “ไม้บรรทัดที่ซื้อในกรุงเทพฯ กับที่โตเกียว ทำไมยาวเท่ากัน” <b>ขั้น 1:</b> 1 เมตรคือระยะที่แสงเดินทางใน 1/299,792,458 วินาที (ราว 3.34 นาโนวินาที) ใครจะวัดที่ไหนก็ได้เท่ากัน ไม่ต้องอ้างอิงแท่งโลหะแท่งเดียว <b>ขั้น 2:</b> บทนี้ใช้สามหน่วยนี้เป็นหลัก <b>ขั้น 3:</b> A กระแสไฟฟ้า, K อุณหภูมิ, mol ปริมาณสาร, cd ความเข้มแสง จะเจอในบทหลัง ๆ <b>ต่างจากหนังสือ:</b> หนังสือ (2550) นิยามกิโลกรัมด้วยแท่งโลหะใกล้กรุงปารีส ซึ่งเลิกใช้แล้ว ตั้งแต่ปี 2562 กิโลกรัมนิยามด้วยค่าคงตัวของพลังค์ รายละเอียดอยู่ในเรื่องเสริม 1</aside>
 </section>
 
 <section class="slide" data-sec="2" data-b="1.5" id="derive" data-steps="1" data-t="หน่วยอนุพันธ์ N Pa J">
@@ -281,7 +273,6 @@ input[type=range]{accent-color:var(--blue)}
       <div id="deRead" style="gap:8px"></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.5 หน้า 9 และตารางที่ 1-2</b> <b>เริ่ม:</b> มีแค่หน่วยพื้นฐานสามตัวจากหน้าที่แล้ว <b>อัตราเร็ว:</b> ระยะทางหารด้วยเวลา จึงเป็น m/s <b>แรง:</b> kg·m/s² ยาวเกินไป จึงตั้งชื่อใหม่ว่านิวตัน (N) <b>ความดัน:</b> แรงต่อพื้นที่ N/m² เรียกว่าปาสคาล (Pa) <b>พลังงาน:</b> แรงคูณระยะทาง N·m เรียกว่าจูล (J) ไม่ต้องท่อง แค่ให้เห็นว่าชื่อหน่วยใหม่แยกกลับเป็น m, kg, s ได้เสมอ ความดันเลือด 120 mmHg ≈ 16,000 Pa และ 1 kcal = 4,186 J</aside>
 </section>
 
 <section class="slide" data-sec="2" data-b="1.5" id="feel" data-t="1 N, 1 Pa, 1 J แค่ไหน">
@@ -294,7 +285,6 @@ input[type=range]{accent-color:var(--blue)}
       <div id="feRead" style="gap:14px"></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.5 หน้า 9</b> หน้านี้ให้นักศึกษา “รู้สึก” ถึงขนาดของหน่วย ลองให้หยิบของใกล้ตัวหนักราว 100 g (ส้มลูกเล็กหนึ่งลูก) มาถือ <b>1 N:</b> 0.1 kg × 9.8 m/s² ≈ 1 N <b>1 Pa:</b> กระดาษ 80 แกรม 1 ตารางเมตรหนัก 0.08 kg กดโต๊ะราว 0.8 Pa ความดันเลือดตัวบน 120 mmHg ≈ 16,000 Pa จึงเท่ากระดาษซ้อนกันราว 20,000 แผ่น <b>1 J:</b> 1 N × 1 m <b>ข้าว 1 จาน:</b> 600 kcal × 4,186 ≈ 2.5 ล้าน J พลังงานในอาหารเยอะกว่าที่คิดมาก แต่ร่างกายใช้ส่วนใหญ่ไปกับการมีชีวิตอยู่และกลายเป็นความร้อน (บทที่ 4–5) ตัวเลขแคลอรีเป็นค่าประมาณ</aside>
 </section>
 
 <section class="slide" data-sec="2" data-b="1.6" id="dimchk" data-steps="2" data-t="ใช้หน่วยจับผิดสูตร">
@@ -308,7 +298,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="card st2"><p><b>หน่วยสองข้างต้องเหมือนกัน</b></p><p class="k">ถ้าไม่เหมือน สูตรนั้นผิดชัวร์</p></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.6 หน้า 10–11</b> <b>เริ่ม:</b> ให้ยกมือทายก่อนแตะแต่ละสูตร <b>ขั้น 1:</b> แรงใช้หน่วยจากหน้าที่แล้ว ส่วนสูตรสุดท้ายผิดเพราะบวกได้เฉพาะปริมาณที่หน่วยเดียวกัน <b>ขั้น 2:</b> สรุปกฎ เรียกว่าการวิเคราะห์หน่วย (dimensional analysis) ข้อควรระวัง: หน่วยตรงไม่ได้แปลว่าสูตรถูกเสมอ เช่น ลืมคูณ 2 หน่วยก็ยังตรง ให้ลองเองจากแบบฝึกหัดท้ายบทข้อ 1 และ 10 การใช้หน่วยหาเลขยกกำลัง (แนวข้อ 11) อยู่ในเรื่องเสริม “การเดิน”</aside>
 </section>
 
 <section class="slide" data-sec="3" data-b="1.7" id="amb" data-steps="3" data-t="km/h เป็น m/s">
@@ -322,7 +311,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="st3"><label class="sl">อัตราเร็ว <b id="aVv"></b><input type="range" id="aV" min="36" max="108" step="18" value="72"></label><div class="row"><button id="aGo" class="go">▶︎ ออกรถ</button></div></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.7 หน้า 11–12 (แนวเดียวกับตัวอย่างที่ 1.3)</b> <b>ขั้น 1:</b> หัวใจของการแปลงหน่วย: 1,000 m กับ 1 km เท่ากัน เศษส่วนนี้จึงมีค่าเท่ากับ 1 คูณแล้วอัตราเร็วไม่เปลี่ยน เปลี่ยนแค่หน่วย วางหน่วยที่ไม่ต้องการ (km) ไว้ล่างเพื่อให้ตัดกัน <b>ขั้น 2:</b> เปลี่ยนชั่วโมงเป็นวินาทีด้วยวิธีเดียวกัน <b>ขั้น 3:</b> กด ▶︎ ดูว่าทุก 1 วินาทีรถผ่านไป 20 m ถามต่อ: ถ้าคนขับละสายตา 2 วินาที รถไปแล้วกี่เมตร (40 m) ทางลัด: km/h ÷ 3.6 = m/s หน่วยอื่นใช้วิธีเดียวกัน เช่น 1 นิ้ว = 2.54 cm</aside>
 </section>
 
 <section class="slide" data-sec="3" data-b="1.7" id="iv" data-steps="4" data-t="น้ำเกลือต้องหยดเร็วแค่ไหน">
@@ -337,7 +325,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="st4"><label class="sl">ให้หมดใน <b id="ivHv"></b><input type="range" id="ivH" min="4" max="24" step="1" value="8"></label><div class="row"><button id="ivCount" class="go">นับหยด 15 วินาที</button></div><p class="k" id="ivCnt" style="min-height:76px;margin-top:8px"></p></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.7</b> ใช้วิธีเดียวกับสไลด์ก่อนหน้า คือคูณด้วยเศษส่วนที่เท่ากับ 1 ทีละขั้น <b>ขั้น 1:</b> 125 mL ต่อชั่วโมง ถ้ามีเครื่องควบคุมการให้สารน้ำ (infusion pump) ตั้งเลขนี้ได้เลย <b>ขั้น 2:</b> เปลี่ยน mL เป็นหยด ชุดให้สารน้ำชุดนี้ให้ 20 หยดต่อ mL (มีแบบ 15 และ 60 ด้วย) <b>ขั้น 3:</b> เปลี่ยนชั่วโมงเป็นนาที ได้ราว 42 หยดต่อนาที <b>ขั้น 4:</b> ให้นักศึกษานับหยดพร้อมกัน 15 วินาที แล้วคูณ 4 เป็นวิธีที่ใช้ตรวจอัตราหยดข้างเตียงจริง ตัวเลขประกอบการสอน เรื่องชุด 60 หยด/mL อยู่ในสไลด์เสริม</aside>
 </section>
 
 <section class="slide" data-sec="3" data-b="1.7" id="conv" data-t="ลองแปลงของใกล้ตัว">
@@ -352,7 +339,6 @@ input[type=range]{accent-color:var(--blue)}
       <div id="cvA" style="gap:12px"></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.7 หน้า 11–13 และตารางที่ 1-3</b> ทุกข้อใช้ท่าเดียวกันคือคูณด้วย 1 ให้เวลานักศึกษาคิดข้อละครึ่งนาทีก่อนกด › เฉลย <b>ยา:</b> 1 ช้อนชา = 5 mL ควรใช้ช้อนตวงหรือไซริงค์ที่มากับยา ช้อนกินข้าวที่บ้านแต่ละคันไม่เท่ากัน <b>ทีวี:</b> 55 นิ้วคือความยาวเส้นทแยงมุม <b>น้ำหนัก:</b> 1 kg ≈ 2.2 lb ถามเช็กความเข้าใจ: ทำไมเลขกิโลกรัมต้องน้อยกว่าเลขปอนด์ <b>อายุ:</b> 20 ปี ≈ 630 ล้านวินาที แบบฝึกหัดท้ายบทข้อ 4 และ 7 เป็นแนวเดียวกัน</aside>
 </section>
 
 <section class="slide" data-sec="3" data-b="1.7" id="pre" data-steps="5" data-t="k, m, µ แปลว่ากี่เท่า">
@@ -367,7 +353,6 @@ input[type=range]{accent-color:var(--blue)}
       <p class="k st5">เจอบ่อยอีก: M (เมกะ) = 10⁶ · c (เซนติ) = 10⁻² · n (นาโน) = 10⁻⁹</p>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.7 หน้า 12–14 และตารางที่ 1-4</b> <b>เริ่ม:</b> มีแค่ 1 เมตร หนึ่งก้าวยาว ๆ <b>ขั้น 1:</b> ลงหนึ่งขั้น เล็กลง 1,000 เท่า ได้มิลลิเมตร <b>ขั้น 2:</b> ลงอีกขั้น เล็กลงอีก 1,000 เท่า ได้ไมโครเมตร ขนาดราวแบคทีเรีย <b>ขั้น 3:</b> ขึ้นหนึ่งขั้น ใหญ่ขึ้น 1,000 เท่า ได้กิโลเมตร <b>ขั้น 4:</b> แตะแต่ละขั้นเพื่อดูเลขยกกำลัง แล้วสลับเป็นกรัม ให้เห็นว่าตัวอักษรเดิมมีความหมายเดิมไม่ว่าจะนำหน้าหน่วยอะไร ระวัง: m ตัวหน้าคือ “มิลลิ” แต่ m ตัวหลังคือ “เมตร” ใต้ µ ยังมี n (นาโน) เล็กลงอีก 1,000 เท่า ในใบสั่งยามักเขียน mcg แทน µg</aside>
 </section>
 
 <section class="slide" data-sec="3" data-b="1.7" id="zoom" data-t="ซูมจาก 1 km ถึง 1 nm">
@@ -381,7 +366,6 @@ input[type=range]{accent-color:var(--blue)}
       <label class="sl">ซูม<input type="range" id="zoR" min="0" max="1000" step="1" value="0"></label>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.7 ตารางที่ 1-4</b> กด › แต่ละครั้งจะซูมลงหนึ่งคำอุปสรรค คือ k → (ไม่มี) → m → µ → n แต่ละช่วงเล็กลงราว 1,000 เท่า ให้นักศึกษาทายก่อนว่าจะเจออะไร ระหว่างทางจะผ่านโรงพยาบาล ฝ่ามือ และไวรัส ลากแถบเลื่อนเพื่อหยุดดูได้ <b>ครั้งสุดท้าย</b> ซูมกลับออกมารวดเดียวจาก nm ถึง km คือ 12 หลัก ดูแถบมาตราส่วนที่มุมล่างซ้าย ตัวอักษรนำหน้าหน่วยเปลี่ยนไปเรื่อย ๆ ขนาดทั้งหมดเป็นค่าโดยประมาณ และสีเป็นสีสมมติ ยุงดูดเลือดจึงเจอเม็ดเลือดแดงในท้องยุง</aside>
 </section>
 
 <section class="slide" data-sec="3" data-b="1.7" id="hop" data-steps="0" data-t="จุดทศนิยมกระโดด 3 หลัก">
@@ -395,7 +379,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="card" id="hoRead" style="visibility:hidden"></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.7 หน้า 12</b> ก่อนกด › ให้นักศึกษาชี้นิ้วไปทางที่คิดว่าจุดจะกระโดด หลักจำง่าย: <b>หน่วยเล็กลง ตัวเลขต้องใหญ่ขึ้น</b> เพราะของชิ้นเดิมยาวเท่าเดิม k, (ไม่มี), m, µ, n ห่างกันขั้นละ 1,000 เท่า จุดจึงกระโดดทีละ 3 หลัก ส่วน c (เซนติ) กระโดดแค่ 2 หลัก เช่น 1.70 m = 170 cm วิธีเช็ก: ถ้าได้ว่ายา 0.25 mg คือ 0.00025 µg แสดงว่ากระโดดผิดทาง</aside>
 </section>
 
 <section class="slide" data-sec="3" data-b="1.7" id="dose" data-steps="3" data-t="อ่าน µg เป็น mg ผิดกี่เท่า">
@@ -410,7 +393,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="row st3"><button id="dsOk" class="on">อ่านถูก µg</button><button id="dsBad">อ่านผิด mg</button></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.7</b> <b>เริ่ม:</b> อ่านคำสั่งยาพร้อมกัน ให้นักศึกษาบอกขนาดยาของคนหนัก 70 kg <b>ขั้น 1:</b> 70 µg <b>ขั้น 2:</b> ดูดยา 1.4 mL ไม่ถึงหนึ่งหลอด (หลอดละ 2 mL) <b>ขั้น 3:</b> ให้เดาก่อนว่าถ้าอ่านผิดต้องใช้กี่หลอด แล้วกด “อ่านผิด mg”: กลายเป็น 1,400 mL หรือ 700 หลอด ผิดไป 1,000 เท่าเพราะตัวอักษรตัวเดียว ตัวเลขที่เป็นไปไม่ได้แบบนี้คือสัญญาณให้หยุดและตรวจหน่วย แนวปฏิบัติด้านความปลอดภัยทางยาแนะนำให้เขียน mcg แทน µg, เขียน 1 mg ไม่ใช่ 1.0 mg และเขียน 0.5 mg ไม่ใช่ .5 mg</aside>
 </section>
 
 <section class="slide" data-sec="4" data-b="1.8" id="scav" data-steps="2" data-t="สเกลาร์และเวกเตอร์">
@@ -425,7 +407,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="card st2"><p><b>สเกลาร์</b> (scalar)</p><p class="k">บอกแค่ตัวเลขก็รู้เรื่อง เช่น มวล เวลา อุณหภูมิ</p></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.8 หน้า 14–15</b> กด › ไล่สามทิศ ให้ทายก่อนทุกครั้งว่ารถเข็นจะไปทางไหน ขนาดแรงเท่ากันทั้งสามครั้ง ต่างกันแค่ทิศ จากนั้นจึงบอกชื่อ: ปริมาณที่ต้องรู้ทิศเรียกว่าเวกเตอร์ วาดเป็นลูกศร ความยาวคือขนาด หัวลูกศรคือทิศ หนังสือพิมพ์เวกเตอร์ด้วยตัวหนา เช่น <b>A</b> ถามต่อ: อุณหภูมิ −5 °C มีเครื่องหมายลบ เป็นเวกเตอร์ไหม (ไม่ เพราะลบไม่ได้บอกทิศในที่ว่าง) การกดลงทำให้รถไม่เคลื่อนที่ในแนวราบ</aside>
 </section>
 
 <section class="slide" data-sec="4" data-b="1.9" id="trac" data-steps="3" data-t="บวกลูกศรแบบหัวต่อหาง">
@@ -440,7 +421,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="st3"><label class="sl">มุมเชือกจากแนวขา <b id="trAv"></b><input type="range" id="trA" min="10" max="60" step="5" value="30"></label></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.9 หน้า 15</b> นี่คือการดึงถ่วง (traction) <b>เริ่ม:</b> ให้ทาย หลายคนจะตอบ 80 N นิวตัน (N) เป็นหน่วยของแรง ของ 1 kg หนักราว 10 N <b>ขั้น 1:</b> บวกเวกเตอร์ด้วยการต่อหัวกับหาง ลูกศรย้ายที่ได้ถ้าความยาวและทิศไม่เปลี่ยน <b>ขั้น 2:</b> แรงลัพธ์ R ลากจากจุดเริ่มถึงปลายสุด ได้ราว 69 N ไม่ใช่ 80 N เพราะส่วนที่ดึงขึ้นกับดึงลงหักล้างกัน <b>ขั้น 3:</b> ยิ่งกางเชือก แรงลัพธ์ยิ่งน้อย ที่ 60° เหลือ 40 N เท่าเชือกเส้นเดียว สำหรับคนที่อยากได้สูตร: R = 2T cos θ</aside>
 </section>
 
 <section class="slide" data-sec="4" data-b="1.9" id="vec" data-steps="0" data-t="ยืด กลับทิศ และลบลูกศร">
@@ -453,7 +433,6 @@ input[type=range]{accent-color:var(--blue)}
       <div id="veRead"></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.9 หน้า 15–16</b> <b>2A:</b> ทิศเดิม ยาวเป็นสองเท่า <b>−A:</b> ยาวเท่าเดิม กลับทิศ บวกกับ A แล้วเป็นศูนย์ <b>A − B:</b> ไม่ต้องจำวิธีใหม่ กลับทิศ B ให้เป็น −B แล้วบวกแบบหัวต่อหางเหมือนหน้าที่แล้ว ลองลากหัวลูกศร A แล้วสลับปุ่มดูว่ากฎยังเหมือนเดิม ลำดับการบวกสลับกันได้ (A + B = B + A) แต่การลบสลับไม่ได้: B − A ชี้ตรงข้ามกับ A − B</aside>
 </section>
 
 <section class="slide" data-sec="4" data-b="1.9" id="comp" data-steps="3" data-t="องค์ประกอบ x และ y">
@@ -468,7 +447,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="card st3"><p class="k">เขียนสั้น ๆ ได้ว่า</p><p class="eq" id="coV"></p><p class="k"><b>i</b> คือทิศ x · <b>j</b> คือทิศ y</p></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.9 หน้า 16–18 (แนวเดียวกับตัวอย่างที่ 1.8)</b> <b>เริ่ม:</b> ให้ทาย 50 N ทั้งหมดหรือไม่ <b>ขั้น 1:</b> แรงเฉียงหนึ่งแรงเท่ากับแรงแนวราบบวกแรงแนวดิ่ง ต่อหัวต่อหางแล้วได้ F กลับมา <b>ขั้น 2:</b> F<sub>x</sub> = F cos θ, F<sub>y</sub> = F sin θ โดย θ วัดจากแกน x <b>ขั้น 3:</b> i และ j คือเวกเตอร์หนึ่งหน่วย (unit vector) ยาว 1 หน่วย บอกแค่ทิศ ตัวเลขข้างหน้าบอกว่ายาวกี่หน่วย แบบฝึกหัดท้ายบทใช้รูปแบบนี้หลายข้อ <b>ขั้น 4:</b> ยิ่งดึงชัน แรงที่พาไปข้างหน้ายิ่งน้อย ตัวอย่างที่แกนเอียงตามเท้าอยู่ในเรื่องเสริม “ยางยืด”</aside>
 </section>
 
 <section class="slide" data-sec="4" data-b="1.9" id="sum" data-steps="3" data-t="บวกแรงด้วยตัวเลข">
@@ -483,7 +461,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="st3"><p class="k">ไปทางไหน? (วัดจากแกน x)</p><p class="eq" id="suA"></p></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.9 หน้า 17–20 (แนวเดียวกับตัวอย่างที่ 1.7 และ 1.9)</b> 1 ช่อง = 10 N <b>ขั้น 1:</b> x กับ y ไม่เกี่ยวกัน บวกแยกกันได้เลย <b>ขั้น 2:</b> R<sub>x</sub> กับ R<sub>y</sub> ตั้งฉากกัน จึงใช้พีทาโกรัส <b>ขั้น 3:</b> tan θ = R<sub>y</sub> ÷ R<sub>x</sub> แล้วกด tan⁻¹ ระวังเครื่องคิดเลข: ถ้า R<sub>x</sub> ติดลบต้องดูรูปประกอบว่าลูกศรอยู่ฝั่งไหน แรงที่ทำให้ข้อเท้าอยู่นิ่ง (สมดุล) เรียนต่อในบทที่ 3</aside>
 </section>
 
 <section class="slide" data-sec="4" data-b="1.9" id="vex" data-t="เวกเตอร์ในชีวิตประจำวัน">
@@ -498,7 +475,6 @@ input[type=range]{accent-color:var(--blue)}
       <div id="vxA" style="gap:10px"></div>
     </div>
   </div>
-  <aside class="note"><b>หนังสือ 1.9 หน้า 15–18</b> สามเรื่องนี้เรียงจากง่ายไปยาก <b>เป้:</b> ทิศเดียวกัน บวกกันตรง ๆ <b>ชักเย่อ:</b> ทิศตรงข้าม หักกัน ทีมแดงชนะเพราะแรงที่เหลือชี้ไปทางนั้น <b>ว่ายข้ามคลอง:</b> ตั้งฉากกัน ใช้พีทาโกรัส ความเร็วก็เป็นเวกเตอร์เหมือนแรง คนว่ายพุ่งตรงไปฝั่งโน้น แต่น้ำพาเฉียงไปขึ้นฝั่งด้านข้าง ถามต่อ: ถ้าอยากขึ้นฝั่งตรงข้ามพอดี ต้องหันหน้าไปทางไหน (เฉียงทวนน้ำ) ตัวเลขสองเส้นเท่ากันแต่คนละทิศ ผลรวมต่างกันได้มาก</aside>
 </section>
 
 <section class="slide" data-sec="5" data-b="1.10" id="meas" data-t="การวัดทางสุขภาพ">
@@ -508,7 +484,6 @@ input[type=range]{accent-color:var(--blue)}
     <svg id="meSvg" class="ix" viewBox="0 0 860 640" aria-label="เครื่องมือวัดหกชนิด"></svg>
     <div class="side" id="meRead"></div>
   </div>
-  <aside class="note"><b>หนังสือ 1.10 หน้า 20</b> ก่อนแตะแต่ละอัน ให้นักศึกษาตอบว่า “วัดปริมาณอะไร หน่วยอะไร” แล้วลองแปลงเป็นหน่วย SI ด้วยวิธีคูณด้วย 1 ที่เพิ่งเรียน จุดที่ควรย้ำ: cc กับ mL เท่ากัน, เครื่องชั่งบอกมวล (kg) แต่คนทั่วไปเรียกว่าน้ำหนัก ซึ่งในฟิสิกส์น้ำหนักเป็นแรง (N), อุณหภูมิแปลงเป็นเคลวินด้วยการบวก 273 ไม่ใช่การคูณ เครื่องมืออื่นในหนังสือ: หูฟัง และเครื่องวัดความถ่วงจำเพาะของปัสสาวะ</aside>
 </section>
 
 <section class="slide dark" id="rtp" data-sec="5" data-t="สรุปบทที่ 1">
@@ -516,7 +491,6 @@ input[type=range]{accent-color:var(--blue)}
   <h2 style="margin-top:60px">บทนี้ จำแค่ 5 เรื่องพอ</h2>
   <div class="rc ix" id="rtpCards" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:40px"></div>
   <div class="row ix" style="margin-top:40px;justify-content:space-between"><p class="cap">เจอกันบทที่ 2: การเคลื่อนที่</p><button id="rtpX">เรื่องเสริม ›</button></div>
-  <aside class="note">ทบทวนทีละการ์ด ถามคำถามสั้นหนึ่งข้อต่อการ์ด: 0.25 mg เท่ากับกี่ µg (250), 90 นาทีเท่ากับกี่ชั่วโมง (1.5), แรง 30 i + 40 j N มีขนาดเท่าไร (50 N) ถ้ามีเวลาเหลือ กด “เรื่องเสริม” มี 10 เรื่องให้เลือกตามความสนใจของกลุ่ม การบ้าน: แบบฝึกหัดท้ายบทที่ 1 หน้า 21</aside>
 </section>
 
 <section class="slide" data-x="1" id="siref" data-t="เมตร วินาที กิโลกรัม นิยามอย่างไร">
@@ -566,7 +540,6 @@ input[type=range]{accent-color:var(--blue)}
       <p class="small">ล็อกค่า <span class="m">h</span> ไว้ตายตัว เมื่อรู้ <b class="blue">m</b> กับ <b class="blue">s</b> แล้ว <b class="red">kg</b> ก็ถูกกำหนดตาม (ตั้งแต่ปี 2019)</p>
     </div>
   </div>
-  <aside class="note">ประเด็นเดียวของสไลด์นี้: หน่วยที่ดีต้องสร้างซ้ำได้ทุกที่ในโลก จึงผูกไว้กับค่าคงตัวธรรมชาติ ไม่ใช่วัตถุชิ้นใดชิ้นหนึ่ง เมตรผูกกับอัตราเร็วแสง วินาทีผูกกับการสั่นของอะตอมซีเซียม ส่วนกิโลกรัมเดิมเป็นก้อนโลหะต้นแบบใกล้ปารีส ซึ่งมวลเปลี่ยนไปราว 50 µg ในร้อยปี ปี 2019 จึงล็อกค่าคงตัวของพลังค์ h ไว้ เพราะหน่วยของ h มี kg, m และ s อยู่ด้วยกัน เมื่อ m กับ s รู้แล้ว kg ก็ถูกกำหนดตาม วัดจริงด้วยตาชั่งคิบเบิล ไม่ต้องลงรายละเอียด เครื่อง GPS ทุกเครื่องในโลกจึงใช้ “เมตร” เดียวกัน</aside>
 </section>
 
 <section class="slide" data-x="1" id="clock" data-t="นาฬิกาคลาด 1 µs">
@@ -585,7 +558,6 @@ input[type=range]{accent-color:var(--blue)}
       <p class="eq" id="ck3" style="font-size:36px"></p>
     </div>
   </div>
-  <aside class="note">เครื่อง GPS คำนวณระยะจากเวลาที่สัญญาณวิทยุเดินทางจากดาวเทียม ซึ่งเร็วเท่าแสง ระยะคลาด = c × เวลาคลาด ฝึกคำอุปสรรค: 10⁸ × 10⁻⁶ = 10² จึงได้ 300 m โดยไม่ต้องกดเครื่องคิดเลข ลองเลื่อนไป 1 ns (30 cm) และ 1 ms (300 km) แต่ละขั้น 1-2-5 คือการเปลี่ยนอันดับขนาด (order of magnitude) สังเกตไม้บรรทัดด้านบน: ช่องห่างเท่ากันทีละ ×10 เรื่องเสริม: นาฬิกาบนดาวเทียมเดินเร็วกว่าบนพื้นราว 38 µs ต่อวัน เพราะสัมพัทธภาพ ถ้าไม่แก้ ตำแหน่งจะคลาดสะสมราว 11 km ต่อวัน</aside>
 </section>
 
 <section class="slide" data-x="1" id="hear" data-t="ตรวจการได้ยิน 250 Hz – 8 kHz">
@@ -603,7 +575,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="row"><button id="hePlay">♪ ฟังเสียง</button></div>
     </div>
   </div>
-  <aside class="note">ออดิโอแกรม (audiogram) แกนนอนเป็นความถี่ ช่องละสองเท่า (octave) คือแกนลอการิทึม กดแกนเชิงเส้นให้ดู: 250 ถึง 2,000 Hz อัดอยู่ทางซ้ายแทบอ่านไม่ออก ทั้งที่เป็นช่วงสำคัญของเสียงพูด แกนตั้งเป็นระดับการได้ยิน (dB HL) ยิ่งลงล่างยิ่งได้ยินน้อย ค่าปกติไม่เกินราว 25 dB HL ตัวอย่างนี้มีรอยบุ๋มที่ 4 kHz ซึ่งเป็นลักษณะของการได้ยินเสียงดังนาน ๆ เช่น เสียงเชียร์ในสนาม (ข้อมูลสมมติ) ฝึกคำอุปสรรค: 8 kHz = 8 × 10³ Hz คาบ 0.125 ms ความยาวคลื่นในอากาศ λ = v/f จาก 1.4 m ถึง 4 cm ลดเสียงลำโพงก่อนกดฟัง โดยเฉพาะ 4–8 kHz</aside>
 </section>
 
 <section class="slide" data-x="1" id="pub" data-t="ทั้งประเทศปีละกี่คน">
@@ -622,7 +593,6 @@ input[type=range]{accent-color:var(--blue)}
       <p class="warn">ค่าโดยประมาณ อัตราอ้างอิงจากข้อมูลห้องฉุกเฉินต่างประเทศ (~2 ต่อ 1,000 คนต่อปี)</p>
     </div>
   </div>
-  <aside class="note">การประมาณแบบนี้ใช้วางแผนกำลังคนและงบประมาณ ข้อมูลห้องฉุกเฉินในสหรัฐอเมริกาพบข้อเท้าพลิกราว 2 ต่อ 1,000 คนต่อปี (Waterman และคณะ 2010) คิดเป็น 200 ต่อ 100,000 ของไทยยังไม่มีตัวเลขระดับประเทศที่ชัดเจน จึงยืมอัตรามาประมาณ คิดในใจด้วยเลขยกกำลัง: 6.6 × 10⁷ × 2 × 10² ÷ 10⁵ = 13.2 × 10⁴ ≈ 1.3 × 10⁵ ราย หรือราว 360 รายต่อวัน ตัวเลขจริงน่าจะสูงกว่านี้ เพราะหลายคนไม่ไปโรงพยาบาล ชวนถาม: คำตอบนี้แม่นได้แค่หลักแรก ทำไมจึงไม่ควรเขียน 132,000 ราย</aside>
 </section>
 
 <section class="slide" data-x="1" id="ivx" data-t="ทางลัดชุด 60 หยด/mL">
@@ -639,7 +609,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="f exans">ผู้ใหญ่ใช้ชุด <b class="red">20 หยด/mL</b> ตั้ง ≈ 42 หยด/นาที · ชุด 60 เหมาะกับอัตราช้า เช่น เด็ก</div>
     </div>
   </div>
-  <aside class="note">ขั้น 1 ใช้หลัก “คูณด้วย 1” เหมือนการแปลงหน่วยทุกครั้ง ขีดฆ่าหน่วยที่ตัดกันให้เห็น ขั้น 2 คือเหตุผลที่พยาบาลจำได้ว่าชุด micro drip “หยด/นาที = mL/h” ไม่ต้องท่อง แค่ดูหน่วย ขั้น 3–4 คือการตัดสินใจจริง: ตัวเลขที่ถูกต้องแต่ทำไม่ได้ในทางปฏิบัติก็ไม่มีประโยชน์</aside>
 </section>
 
 <section class="slide" data-x="1" id="herb" data-t="ลูกประคบ: ตำลึง บาท สลึง เป็นกรัม">
@@ -655,7 +624,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="row"><button id="hbAll" class="go">แปลงทุกแถว</button><button id="hbClr">เริ่มใหม่</button></div>
     </div>
   </div>
-  <aside class="note">มาตราชั่งไทยตามกฎหมาย: 1 บาท = 15 g, 1 สลึง = ¼ บาท = 3.75 g, 1 ตำลึง = 4 บาท = 60 g, 1 ชั่ง = 20 ตำลึง = 1.2 kg ระวัง “บาท” ของทองคำไม่เท่ากัน (ทองแท่ง 15.244 g ทองรูปพรรณ 15.16 g) สูตรในสไลด์เป็นตัวอย่างประกอบการสอน สัดส่วนจริงต่างกันไปตามตำรา หลักการแปลงเหมือนหน่วยเมตริกทุกอย่าง คือคูณด้วยเศษส่วนที่มีค่าเท่ากับ 1 จนหน่วยเดิมตัดกัน ถามนักศึกษา: ทำ 10 ลูก ต้องซื้อสมุนไพรรวมกี่กิโลกรัม</aside>
 </section>
 
 <section class="slide" data-x="1" id="froude" data-t="ใช้หน่วยหากฎการเดิน">
@@ -669,7 +637,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="card col" id="frRes" style="gap:8px;flex:1"></div>
     </div>
   </div>
-  <aside class="note">ขาที่ก้าวเดินแกว่งเหมือนลูกตุ้มกลับหัว ความเร็วการเดินจึงน่าจะขึ้นกับ g (m/s²) และความยาวขา L (m) เทียบหน่วย: m/s = m^(p+q) · s^(−2p) ได้ −2p = −1 และ p + q = 1 จึงได้ p = q = ½ คือ v = k√(gL) ค่า k หาจากหน่วยไม่ได้ ต้องวัด การทดลองพบว่าคนและสัตว์เปลี่ยนจากเดินเป็นวิ่งเมื่อ v²/(gL) ≈ 0.5 (เรียกว่าเลขฟรูด Froude number) ขายาว 0.9 m ได้ราว 2.1 m/s หรือ 7.6 km/h เด็กขาสั้นต้องเปลี่ยนเป็นวิ่งเร็วกว่า บนดวงจันทร์ g น้อย นักบินอวกาศจึงต้องกระโดดแทนการเดิน ใช้จริงในการตั้งความเร็วลู่วิ่งตอนฝึกเดินผู้ป่วย</aside>
 </section>
 
 <section class="slide" data-x="1" id="gps" data-t="วิ่ง 9.8 km แต่ห่างจุดเริ่ม 30 m">
@@ -686,7 +653,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="row"><button id="gPlay" class="go">▶︎ เล่นทั้งเกม</button></div>
     </div>
   </div>
-  <aside class="note">ข้อมูลจำลองจากรูปแบบจริง: กองหลังระดับอาชีพวิ่ง 9–11 km ต่อเกม เครื่อง GPS บันทึกตำแหน่ง 10 ครั้งต่อวินาที แล้วบวกระยะของทุกช่วงสั้น ๆ ได้เป็นระยะทาง ซึ่งเป็นสเกลาร์ ส่วนการกระจัดดูแค่จุดเริ่มกับจุดปัจจุบัน ได้ลูกศรสีแดงยาว 30 m ซึ่งเป็นเวกเตอร์ ถามนักศึกษา: ทีมวิทยาศาสตร์การกีฬาใช้ตัวไหนวางแผนการซ้อมและดูความล้า? (ระยะทาง เพราะบอกภาระงานของร่างกาย ส่วนการกระจัดแทบไม่มีความหมายในเกมที่วิ่งไปกลับ) ความเร็วเฉลี่ยประมาณ 2 m/s แต่ตอนวิ่งเร็วสุดจริงได้ราว 9 m/s</aside>
 </section>
 
 <section class="slide" data-x="1" id="crutch" data-t="ไม้ค้ำเอียงได้กี่องศา">
@@ -701,7 +667,6 @@ input[type=range]{accent-color:var(--blue)}
       <div class="card read" id="cuRead"></div>
     </div>
   </div>
-  <aside class="note">แรงที่ผู้ป่วยกดผ่านไม้ค้ำ (สมมติ 300 N) แยกได้สองส่วน: แนวดิ่ง F cos θ กดปลายไม้ลงพื้น และแนวราบ F sin θ ดันปลายไม้ออกจากตัว พื้นต้านได้มากสุด μ × (แรงกดแนวดิ่ง) จึงลื่นเมื่อ tan θ > μ ค่า μ เป็นค่าประมาณเพื่อการสอน: พื้นแห้งราว 0.6 (เอียงได้ถึง ~31°) พื้นเปียกราว 0.25 (ได้แค่ ~14°) นักกิจกรรมบำบัดจึงสอนให้วางปลายไม้ใกล้เท้าเมื่ออยู่บนพื้นห้องน้ำ เป็นการแนะนำเรื่องแรงเสียดทานในบทที่ 3 ตัวอย่างอื่นในชีวิตประจำวัน: ลุกจากเก้าอี้ต้องโน้มตัวให้น้ำหนักอยู่เหนือเท้า หิ้วของหนักแขนเหยียดตรงดีกว่างอแขน</aside>
 </section>
 
 <section class="slide" data-x="1" id="band" data-steps="3" data-t="แยกแรงเป็นสองส่วน">
@@ -718,11 +683,9 @@ input[type=range]{accent-color:var(--blue)}
       <p class="k st3" id="bdK"></p>
     </div>
   </div>
-  <aside class="note"><b>เริ่ม:</b> ผู้ป่วยใช้ยางยืดฝึกข้อเท้า ยางดึงเฉียง ถามว่าแรง 50 N ได้ใช้ฝึกทั้งหมดไหม <b>ขั้น 1:</b> แยกแรงเหมือนในหน้าองค์ประกอบ x และ y แต่คราวนี้แกนเอียงตามเท้า แนวหนึ่งตั้งฉากกับเท้า อีกแนวไปตามเท้า <b>ขั้น 2:</b> ส่วนตั้งฉาก 40 N หมุนข้อเท้า ส่วนตามแนวเท้า 30 N แค่ดึงหรือดันข้อ (40² + 30² = 50²) <b>ขั้น 3:</b> ให้หาตำแหน่งที่ได้แรงหมุนเต็ม 50 N คือเมื่อยางตั้งฉากกับเท้า สูตร: F⊥ = F sin φ และ F‖ = F cos φ โดย φ คือมุมระหว่างยางกับแนวเท้า</aside>
 </section>
 
 <canvas id="ink" width="3200" height="2000"></canvas>
-<div id="notePanel" aria-live="polite"></div>
 <div id="tools" role="toolbar" aria-label="เครื่องมือวาด"><button id="tPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button data-c="#e0262f" aria-label="สีแดง"><i style="background:#e0262f"></i></button><button data-c="#1d6fe0" aria-label="สีน้ำเงิน"><i style="background:#1d6fe0"></i></button><button data-c="#12924a" aria-label="สีเขียว"><i style="background:#12924a"></i></button><button data-c="#f08a00" aria-label="สีส้ม"><i style="background:#f08a00"></i></button><button data-c="auto" aria-label="สีดำ/ขาว"><i style="background:var(--ink)"></i></button><button id="tW" aria-label="ความหนาเส้น"><i id="tWd"></i></button><button id="tErase" aria-label="ยางลบ ลบทีละเส้น"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5 9-9 7 7-7 7zM8.500 9.500l7 7M9 19h11"/></svg></button><button id="tSel" aria-label="วงเลือก ย้าย ย่อขยาย"><svg viewBox="0 0 24 24"><path d="M8 16C2 13 3 5 11 4.500S22 9 20 13s-7 4-12 3" stroke-dasharray="3.200 3"/><path d="M8 16c-2 0-2 3 0 3s2 2 0 3"/></svg></button><button id="tUndo" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4"/></svg></button><button id="bClr" aria-label="ลบทั้งหมดในหน้านี้"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
 <nav id="bar" aria-label="ควบคุมสไลด์">
   <button id="bBack" aria-label="ย้อนไปหน้าก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
@@ -732,7 +695,6 @@ input[type=range]{accent-color:var(--blue)}
   <button id="bPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
   <button id="bMore" aria-label="เครื่องมือเพิ่มเติม"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
   <button class="x" id="bOv" aria-label="ภาพรวมสไลด์"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
-  <button class="x" id="bNote" aria-label="โน้ตผู้สอน"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></button>
   <button class="x" id="bFs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 </div>
@@ -766,7 +728,7 @@ function show(i,st){
   S.forEach((s,k)=>s.classList.toggle('on',k===cur));
   step=st==='end'?nst(cur):clamp(st||0,0,nst(cur));mark();
   if(location.protocol!=='data:')try{history.replaceState(null,'','#slide-'+(cur+1))}catch(e){}
-  drawInk();setNote();
+  drawInk();
   replay();
 }
 /* each slide has a step list: 'r' reveals .st1….stn (or .f), functions play demos */
@@ -790,17 +752,13 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next()}
   else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==='Home')show(0,0);else if(e.key==='End')show(N-1,0);
-  else if(e.key==='o')openOv();else if(e.key==='p')togglePen();else if(e.key==='f')fs();else if(e.key==='n')toggleNote();
+  else if(e.key==='o')openOv();else if(e.key==='p')togglePen();else if(e.key==='f')fs();
 });
 function openOv(x){$('ovG').innerHTML=S.map((s,i)=>(i===NM?'<h3 id="ovX">เรื่องเสริม</h3>':'')+'<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'"><b>'+(i<NM?i+1:'เสริม '+(i+1-NM))+'</b>'+(s.dataset.t||'')+'</button>').join('');$('ov').classList.add('open');if(x===true)$('ovX').scrollIntoView();else $('ov').scrollTop=0}
 function closeOv(){$('ov').classList.remove('open')}
 $('bOv').onclick=()=>openOv();$('bMore').onclick=()=>$('bar').classList.toggle('open');$('ovClose').onclick=closeOv;
 if(/github\.io$/.test(location.hostname))$('ovHome').style.display='inline-grid';
 $('ovG').onclick=e=>{const b=e.target.closest('button');if(b){closeOv();show(+b.dataset.i,0)}};
-let noteOn=false;
-function setNote(){const a=S[cur].querySelector('aside.note');$('notePanel').innerHTML='<b>โน้ตผู้สอน</b><br>'+(a?a.innerHTML:'—');$('notePanel').classList.toggle('open',noteOn)}
-function toggleNote(){noteOn=!noteOn;$('bNote').classList.toggle('on',noteOn);setNote()}
-$('bNote').onclick=toggleNote;
 function fs(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}}
 $('bFs').onclick=fs;
 if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('bFs').style.display='none';
@@ -867,7 +825,7 @@ function ikUp(a){
   drawInk()}
 stage.addEventListener('pointerdown',e=>{
   if(tw&&e.target.closest('.ix'))tw=null;
-  if(e.target.closest('#bar,#tools,#notePanel'))return;
+  if(e.target.closest('#bar,#tools'))return;
   if(e.pointerType==='pen')penSeen=true;
   const ctl=e.target.closest('button,input,select,a,label,[data-h],[data-go],[data-i],[data-o],[data-p],[data-v],[data-r]');
   if(penOn||(e.pointerType==='pen'&&!ctl)){e.preventDefault();e.stopPropagation();
