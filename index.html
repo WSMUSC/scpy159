@@ -24,8 +24,8 @@ ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 li a,li span{display:block;padding:18px 22px;border-radius:16px;background:var(--pale);color:var(--ink);text-decoration:none;min-height:96px;border:2px solid transparent}
 li a:hover,li a:focus-visible{border-color:var(--blue);outline:none}
 li b{display:block;font:600 16px Kanit,sans-serif;color:var(--blue)}
-li span{opacity:.5}
-li small{display:block;color:var(--soft);font-size:15px}
+li span{opacity:.45;cursor:default}
+li span,li span b{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -34,7 +34,7 @@ li small{display:block;color:var(--soft);font-size:15px}
 <script>
 {
 const ch=[['บทนำ: หน่วยและเวกเตอร์','ch01.html'],['การเคลื่อนที่'],['แรงและสมดุล'],['งานและพลังงาน'],['ความร้อน'],['ของไหลสถิต'],['ของไหลพลศาสตร์'],['คลื่น'],['เสียง'],['ไฟฟ้าสถิต'],['ไฟฟ้ากระแส'],['แม่เหล็ก'],['คลื่นแม่เหล็กไฟฟ้า'],['ทัศนศาสตร์']];
-document.getElementById('list').innerHTML=ch.map((c,i)=>'<li>'+(c[1]?'<a href="'+c[1]+'">':'<span>')+'<b>บทที่ '+(i+1)+'</b>'+c[0]+(c[1]?'</a>':'<small>เร็ว ๆ นี้</small></span>')+'</li>').join('');
+document.getElementById('list').innerHTML=ch.map((c,i)=>'<li>'+(c[1]?'<a href="'+c[1]+'">':'<span aria-disabled="true">')+'<b>บทที่ '+(i+1)+'</b>'+c[0]+(c[1]?'</a>':'</span>')+'</li>').join('');
 }
 </script>
 </body>
