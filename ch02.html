@@ -218,7 +218,7 @@ input[type=range]{accent-color:var(--blue)}
 #bar #bSv{width:104px;display:flex;align-items:center;justify-content:center;gap:4px;font:600 22px Kanit,sans-serif;color:var(--blue);border-color:var(--blue)}#bar #bSv svg{width:24px;height:24px}#bar #bSv.on{background:var(--gob);border-color:var(--gob);color:#fff}
 #sv.open{display:flex}#sv h3{font-size:30px}#sv p{color:var(--soft);font-size:22px}
 #sv button{text-align:left;min-height:64px}#sv button:disabled{opacity:.4}
-#sv #svC.ask{background:#c1121f;border-color:#c1121f;color:#fff}
+#sv .row{gap:10px;flex-wrap:nowrap}#sv .row button{flex:1;padding:8px 14px}#sv #svC.ask,#sv #svR.ask{background:#c1121f;border-color:#c1121f;color:#fff}
 .slide svg.ikp{position:absolute;left:0;top:0;width:1600px;height:1000px;max-height:none;aspect-ratio:auto}
 #tools{gap:4px}#tools button{width:52px}#tools #tNew{color:var(--blue);border-color:var(--blue)}
 .slide.blank{background-image:radial-gradient(circle,var(--line) 2px,transparent 2.5px);background-size:50px 50px;background-position:-5px -5px}
@@ -479,7 +479,7 @@ input[type=range]{accent-color:var(--blue)}
 
 <canvas id="ink" width="3200" height="2000"></canvas>
 <div id="tools" role="toolbar" aria-label="เครื่องมือวาด"><button id="tPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button data-c="#e0262f" aria-label="สีแดง"><i style="background:#e0262f"></i></button><button data-c="#1d6fe0" aria-label="สีน้ำเงิน"><i style="background:#1d6fe0"></i></button><button data-c="#12924a" aria-label="สีเขียว"><i style="background:#12924a"></i></button><button data-c="#f08a00" aria-label="สีส้ม"><i style="background:#f08a00"></i></button><button data-c="auto" aria-label="สีดำ/ขาว"><i style="background:var(--ink)"></i></button><button id="tW" aria-label="ความหนาเส้น"><i id="tWd"></i></button><button id="tNew" aria-label="เพิ่มกระดานเปล่า"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v5M6 3v18h6M18 15v6M15 18h6"/></svg></button><button id="tErase" aria-label="ยางลบ ลบทีละเส้น"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5 9-9 7 7-7 7zM8.500 9.500l7 7M9 19h11"/></svg></button><button id="tSel" aria-label="วงเลือก ย้าย ย่อขยาย"><svg viewBox="0 0 24 24"><path d="M8 16C2 13 3 5 11 4.500S22 9 20 13s-7 4-12 3" stroke-dasharray="3.200 3"/><path d="M8 16c-2 0-2 3 0 3s2 2 0 3"/></svg></button><button id="tUndo" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4"/></svg></button><button id="bClr" aria-label="ลบทั้งหมดในหน้านี้"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
-<div id="sv" role="dialog" aria-label="งานเขียนบนสไลด์"><h3>งานเขียนบนสไลด์</h3><p id="svI"></p><button id="svA">บันทึก PDF ทุกหน้า</button><button id="svD">บันทึก PDF เฉพาะหน้าที่เขียน</button><p>หน้าละ 1 สไลด์ แนวนอน เปิดต่อใน Goodnotes หรือเก็บลงไฟล์ได้</p><button id="svC"></button></div>
+<div id="sv" role="dialog" aria-label="งานเขียนบนสไลด์"><h3>งานเขียนบนสไลด์</h3><p id="svI"></p><button id="svA">บันทึก PDF ทุกหน้า</button><button id="svD">บันทึก PDF เฉพาะหน้าที่เขียน</button><p>หน้าละ 1 สไลด์ แนวนอน เปิดต่อใน Goodnotes หรือเก็บลงไฟล์ได้</p><div class="row"><button id="svB">สำรองงานเขียน</button><button id="svR">กู้คืนจากไฟล์</button></div><input type="file" id="svF" accept=".json,application/json" hidden><button id="svC"></button></div>
 <nav id="bar" aria-label="ควบคุมสไลด์">
   <button id="bBack" aria-label="ย้อนไปหน้าก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
   <button id="bPrev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -649,7 +649,8 @@ function blankCut(i){const s=S[i],k=+s.dataset.k||0;S.filter(q=>q.dataset.blank=
 $('tNew').onclick=blankAdd;
 const inked=()=>S.map((s,i)=>i).filter(i=>strokes[i]&&strokes[i].length);
 const ikText=()=>{const o={},b=blanks();if(b.length)o._b=b.map(s=>[s.id,s.dataset.blank,+s.dataset.k||0]);inked().forEach(i=>o[S[i].id]={k:ikStep[i],s:strokes[i].map(s=>({c:s.c,w:+s.w.toFixed(1),p:s.p.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)])}))});return JSON.stringify(o)};
-function ikStore(){clearTimeout(ikTm);ikTm=0;const t=ikText();if(t===ikLast)return;try{t==='{}'?localStorage.removeItem(KEY):localStorage.setItem(KEY,t);ikLast=t;ikBad=false}catch(e){ikBad=true}svUi()}
+let ikHold=false;
+function ikStore(){clearTimeout(ikTm);ikTm=0;if(ikHold)return;const t=ikText();if(t===ikLast)return;try{t==='{}'?localStorage.removeItem(KEY):localStorage.setItem(KEY,t);ikLast=t;ikBad=false}catch(e){ikBad=true}svUi()}
 function ikKeep(){if(!ikAct&&!ikTm)ikTm=setTimeout(ikStore,400)}
 /* remember how the slide looked when it was written on */
 function ikMark(){ikStep[cur]=step;ikSnap[cur]=S[cur].cloneNode(true)}
@@ -659,7 +660,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');(o._b||[]).forEach(([id,
 let svAsk=false;
 function svUi(){const n=inked().length;$('svI').textContent=ikBad?'เครื่องนี้ไม่ยอมให้บันทึก ปิดหน้าแล้วงานเขียนจะหาย บันทึก PDF ไว้ก่อนนะ':n?'เขียนไว้ '+n+' หน้า เก็บไว้ในเครื่องนี้ให้อัตโนมัติแล้ว':'ยังไม่ได้เขียนอะไร พอเขียนแล้วจะเก็บไว้ในเครื่องนี้ให้เอง';
   $('svA').disabled=pdfBusy;$('svD').disabled=!n||pdfBusy;$('svC').disabled=!(n||blanks().length)||pdfBusy;$('svC').textContent=svAsk?'แตะอีกครั้งเพื่อล้างทั้ง '+n+' หน้า'+(blanks().length?' และเอากระดานเปล่าออก':''):'ล้างงานเขียนทุกหน้า';$('svC').classList.toggle('ask',svAsk)}
-function svShow(v){if(pdfBusy)return;svAsk=false;pdfReset();if(v)ikStore();svUi();$('sv').classList.toggle('open',v);$('bSv').classList.toggle('on',v)}
+function svShow(v){if(pdfBusy)return;svAsk=false;bkNew=null;bkUi();pdfReset();if(v)ikStore();svUi();$('sv').classList.toggle('open',v);$('bSv').classList.toggle('on',v)}
 $('bSv').onclick=()=>svShow(!$('sv').classList.contains('open'));
 $('svC').onclick=()=>{if(!svAsk){svAsk=true;svUi();return}
   inked().forEach(i=>{(ikPast[i]||(ikPast[i]=[])).push(JSON.stringify(strokes[i]));strokes[i]=[];delete ikSnap[i]});ikDrop();
@@ -707,6 +708,24 @@ async function pdfOut(id,L){if(pdfBusy)return;if(pdfOne&&pdfOne.id===id)return p
 function pdfGive(){const o=pdfOne;if(o.sh){navigator.share({files:[o.f]}).catch(()=>{});return}
   const a=document.createElement('a');a.href=URL.createObjectURL(o.f);a.download=o.f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 $('svA').onclick=()=>pdfOut('svA',S.map((s,i)=>i).filter(i=>!S[i].dataset.blank||(strokes[i]&&strokes[i].length)));$('svD').onclick=()=>pdfOut('svD',inked());
+/* Backup: one file with the writing of every chapter on this device. Restoring replaces the chapters that are in the file. */
+let bkNew=null;
+const bkKey=/^scpy159-ink-[\w.\/-]+$/,bkSay=t=>$('svI').textContent=t;
+function bkUi(){$('svR').textContent=bkNew?'แตะอีกครั้งเพื่อแทนที่':'กู้คืนจากไฟล์';$('svR').classList.toggle('ask',!!bkNew)}
+function bkSave(){ikStore();const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(bkKey.test(k))o[k]=JSON.parse(localStorage.getItem(k))}}catch(e){}
+  const t=ikText();if(t==='{}')delete o[KEY];else o[KEY]=JSON.parse(t);if(!Object.keys(o).length){bkSay('ยังไม่มีงานเขียนให้สำรอง');return}
+  const d=new Date(),z=v=>String(v).padStart(2,'0'),f=new File([JSON.stringify({app:'scpy159-writing',v:1,saved:d.toISOString(),ink:o})],'SCPY159-writing-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json',{type:'application/json'});
+  pdfOne={f,sh:navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]})};pdfGive();pdfOne=null;bkSay('ไฟล์สำรองมีงานเขียน '+Object.keys(o).length+' บท เก็บไว้ใน iCloud Drive ได้เลย')}
+/* keep only what a real backup holds: known colours and plain numbers */
+function bkClean(o){const n=v=>typeof v==='number'&&isFinite(v),r={},id=/^[\w-]{1,40}$/;for(const k in o){if(k==='_b'){if(Array.isArray(o._b))r._b=o._b.filter(b=>Array.isArray(b)&&id.test(b[0])&&id.test(b[1])).map(b=>[b[0],b[1],n(b[2])?b[2]:0]);continue}
+    const q=o[k];if(!id.test(k)||!q||!Array.isArray(q.s))continue;const l=q.s.filter(s=>s&&Array.isArray(s.p)&&s.p.length&&s.p.every(a=>Array.isArray(a)&&n(a[0])&&n(a[1]))).map(s=>({c:IKC.includes(s.c)?s.c:'auto',w:n(s.w)?clamp(s.w,1,60):5,p:s.p.map(a=>[a[0],a[1]])}));if(l.length)r[k]={k:n(q.k)?q.k:undefined,s:l}}return r}
+$('svB').onclick=bkSave;
+$('svR').onclick=()=>{if(!bkNew){$('svF').value='';$('svF').click();return}
+  const old={};try{ikStore();for(const k in bkNew)old[k]=localStorage.getItem(k);for(const k in bkNew)localStorage.setItem(k,JSON.stringify(bkNew[k]));ikHold=true;location.reload()}
+  catch(e){try{for(const k in old)old[k]==null?localStorage.removeItem(k):localStorage.setItem(k,old[k])}catch(_){}bkNew=null;bkUi();bkSay('กู้คืนไม่สำเร็จ งานเขียนเดิมยังอยู่ครบ')}};
+$('svF').onchange=async()=>{const f=$('svF').files[0];if(!f)return;let o={};try{const j=JSON.parse(await f.text());if(j.app==='scpy159-writing')for(const k in j.ink)if(bkKey.test(k)){const c=bkClean(j.ink[k]);if(Object.keys(c).length)o[k]=c}
+    const n=Object.keys(o);if(!n.length)throw 0;bkNew=o;bkUi();bkSay('ไฟล์นี้มีงานเขียนบทที่ '+n.map(k=>k.split('-').pop()).sort((a,b)=>a-b).join(', ')+' ถ้ากู้คืน งานเขียนตอนนี้ในบทเหล่านี้จะถูกแทนที่')}
+  catch(e){bkNew=null;bkUi();bkSay('ไฟล์นี้ไม่ใช่ไฟล์สำรองงานเขียน')}};
 stage.addEventListener('pointerdown',e=>{if(!pdfBusy&&!e.target.closest('#sv,#bSv')&&$('sv').classList.contains('open'))svShow(false)},true);
 svUi();
 
