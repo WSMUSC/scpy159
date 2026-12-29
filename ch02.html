@@ -212,6 +212,23 @@ input[type=range]{accent-color:var(--blue)}
 #bar{opacity:.8}
 #stage:has(#bar.open) .pb{visibility:hidden}
 #ovX{grid-column:1/-1;margin:14px 0 0;font-size:22px}
+/* saved drawings and PDF */
+#sv{position:absolute;right:18px;bottom:90px;z-index:8;width:560px;display:none;flex-direction:column;gap:14px;background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:0 12px 40px rgba(0,0,0,.22);font-size:24px;color:var(--ink)}
+#stage.pen:has(#bar.open) #tools{left:90px}#stage.pen:has(#bar.open) .foot{visibility:hidden}
+#sv.open{display:flex}#sv h3{font-size:30px}#sv p{color:var(--soft);font-size:22px}
+#sv button{text-align:left;min-height:64px}#sv button:disabled{opacity:.4}
+#sv #svC.ask{background:#c1121f;border-color:#c1121f;color:#fff}
+#pdf{position:absolute;left:0;top:0;width:700px;visibility:hidden;z-index:-1;pointer-events:none;height:0;overflow:hidden}
+#pdf .pg{position:relative;width:700px;height:437.5px;overflow:hidden;color-scheme:light;color:var(--ink);background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pdf .slide{display:flex;inset:auto;left:0;top:0;width:1600px;height:1000px;transform:scale(.4375);transform-origin:0 0}
+#pdf .slide *{animation:none!important;transition:none!important}
+#pdf .hint,#pdf .pb,#pdf aside{display:none}
+#pdf .slide svg.ikp{position:absolute;left:0;top:0;width:1600px;height:1000px;max-height:none;aspect-ratio:auto}
+@media print{@page{margin:12mm}
+body.pdf,html:has(body.pdf){height:auto;overflow:visible;background:#fff}
+body.pdf #view,body.pdf #ov{display:none!important}
+body.pdf #pdf{position:static;visibility:visible;height:auto;overflow:visible;margin:0 auto}
+#pdf .pg{break-inside:avoid;page-break-inside:avoid;margin:0 0 22px;outline:1px solid #cfd4db}}
 @media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -469,6 +486,7 @@ input[type=range]{accent-color:var(--blue)}
 
 <canvas id="ink" width="3200" height="2000"></canvas>
 <div id="tools" role="toolbar" aria-label="เครื่องมือวาด"><button id="tPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button data-c="#e0262f" aria-label="สีแดง"><i style="background:#e0262f"></i></button><button data-c="#1d6fe0" aria-label="สีน้ำเงิน"><i style="background:#1d6fe0"></i></button><button data-c="#12924a" aria-label="สีเขียว"><i style="background:#12924a"></i></button><button data-c="#f08a00" aria-label="สีส้ม"><i style="background:#f08a00"></i></button><button data-c="auto" aria-label="สีดำ/ขาว"><i style="background:var(--ink)"></i></button><button id="tW" aria-label="ความหนาเส้น"><i id="tWd"></i></button><button id="tErase" aria-label="ยางลบ ลบทีละเส้น"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5 9-9 7 7-7 7zM8.500 9.500l7 7M9 19h11"/></svg></button><button id="tSel" aria-label="วงเลือก ย้าย ย่อขยาย"><svg viewBox="0 0 24 24"><path d="M8 16C2 13 3 5 11 4.500S22 9 20 13s-7 4-12 3" stroke-dasharray="3.200 3"/><path d="M8 16c-2 0-2 3 0 3s2 2 0 3"/></svg></button><button id="tUndo" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4"/></svg></button><button id="bClr" aria-label="ลบทั้งหมดในหน้านี้"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
+<div id="sv" role="dialog" aria-label="งานเขียนบนสไลด์"><h3>งานเขียนบนสไลด์</h3><p id="svI"></p><button id="svA">บันทึก PDF ทุกหน้า</button><button id="svD">บันทึก PDF เฉพาะหน้าที่เขียน</button><p>iPad: พอหน้าพิมพ์ขึ้นมา ให้แตะปุ่มแชร์ แล้วเลือกบันทึกไปยังไฟล์</p><button id="svC"></button></div>
 <nav id="bar" aria-label="ควบคุมสไลด์">
   <button id="bBack" aria-label="ย้อนไปหน้าก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
   <button id="bPrev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -477,10 +495,12 @@ input[type=range]{accent-color:var(--blue)}
   <button id="bPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
   <button id="bMore" aria-label="เครื่องมือเพิ่มเติม"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
   <button class="x" id="bOv" aria-label="ภาพรวมสไลด์"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
+  <button class="x" id="bSv" aria-label="บันทึก PDF และล้างงานเขียน"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></button>
   <button class="x" id="bFs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 </div>
 </div>
+<div id="pdf" aria-hidden="true"></div>
 <div id="ov" role="dialog" aria-label="ภาพรวมสไลด์"><div class="top"><span>SCPY159 · บทที่ 2 การเคลื่อนที่ในหนึ่งมิติ</span><span style="display:flex;gap:10px"><a id="ovHome" href="index.html" style="display:none;place-items:center;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--pale)">สารบัญทุกบท</a><button id="ovClose">ปิด</button></span></div><div class="g" id="ovG"></div></div>
 
 <script>
@@ -563,7 +583,7 @@ function ikIn(q,g){let w=0;for(let i=0,j=g.length-1;i<g.length;j=i++){const a=g[
 /* what gets moved or resized: the strokes plus the loop drawn around them */
 const ikGrp=()=>ikLoop?[...ikSel,ikLoop]:ikSel;
 function ikPath(g){ictx.beginPath();g.forEach((q,i)=>i?ictx.lineTo(q[0],q[1]):ictx.moveTo(q[0],q[1]));ictx.closePath();ictx.fillStyle='rgba(47,125,225,.10)';ictx.fill();ictx.setLineDash([9,8]);ictx.stroke();ictx.setLineDash([])}
-function drawInk(){ictx.clearRect(0,0,1600,1000);ictx.lineCap='round';ictx.lineJoin='round';const auto=getComputedStyle(S[cur]).color;
+function drawInk(){ikKeep();ictx.clearRect(0,0,1600,1000);ictx.lineCap='round';ictx.lineJoin='round';const auto=getComputedStyle(S[cur]).color;
   ikAll().forEach(s=>{const p=s.p;ictx.strokeStyle=s.c==='auto'?auto:s.c;ictx.lineWidth=s.w;ictx.beginPath();ictx.moveTo(p[0][0],p[0][1]);
     for(let i=1;i<p.length-1;i++)ictx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);
     const z=p[p.length-1];ictx.lineTo(z[0]+(p.length<2?.01:0),z[1]);ictx.stroke()});
@@ -604,10 +624,11 @@ function ikUp(a){
     if(b.X-b.x<48&&b.Y-b.y<48){const h=[...ikAll()].reverse().find(s=>ikNear(s,g[0],18));ikSel=h?[h]:[]}
     else{ikSel=ikAll().filter(s=>s.p.filter(q=>ikIn(q,g)).length>=s.p.length/2);ikLoop=ikSel.length?{w:3,p:g}:null}}
   if((a.k==='move'||a.k==='size')&&!a.n)ikPast[cur].pop();
+  if(a.k==='draw'||a.n)ikMark();
   drawInk()}
 stage.addEventListener('pointerdown',e=>{
   if(tw&&e.target.closest('.ix'))tw=null;
-  if(e.target.closest('#bar,#tools'))return;
+  if(e.target.closest('#bar,#tools,#sv'))return;
   if(e.pointerType==='pen')penSeen=true;
   const ctl=e.target.closest('button,input,select,a,label,[data-h],[data-go],[data-i],[data-o],[data-p],[data-v],[data-r]');
   if(penOn||(e.pointerType==='pen'&&!ctl)){e.preventDefault();e.stopPropagation();
@@ -620,6 +641,41 @@ stage.addEventListener('pointermove',e=>{if(!ikAct||e.pointerId!==ikAct.id)retur
 stage.addEventListener('pointerup',e=>{if(ikAct){if(e.pointerId===ikAct.id){const a=ikAct;ikAct=null;ikUp(a)}return}if(sw){const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-sw.t<800){dx<0?next():prev()}sw=null}});
 stage.addEventListener('pointercancel',e=>{if(ikAct&&e.pointerId===ikAct.id){const a=ikAct;ikAct=null;ikUp(a)}sw=null});
 ikUi();
+
+/* ---------- keep drawings on this device, and save slides + drawings as PDF ---------- */
+/* one record per chapter: slide id -> strokes and the step they were drawn on */
+const KEY='scpy159-ink-'+((/บทที่ (\d+)/.exec(document.title)||[])[1]||location.pathname),ikStep={},ikSnap={};
+let ikTm=0,ikLast='',ikBad=false;
+const inked=()=>S.map((s,i)=>i).filter(i=>strokes[i]&&strokes[i].length);
+const ikText=()=>{const o={};inked().forEach(i=>o[S[i].id]={k:ikStep[i],s:strokes[i].map(s=>({c:s.c,w:+s.w.toFixed(1),p:s.p.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)])}))});return JSON.stringify(o)};
+function ikStore(){clearTimeout(ikTm);ikTm=0;const t=ikText();if(t===ikLast)return;try{t==='{}'?localStorage.removeItem(KEY):localStorage.setItem(KEY,t);ikLast=t;ikBad=false}catch(e){ikBad=true}svUi()}
+function ikKeep(){if(!ikAct&&!ikTm)ikTm=setTimeout(ikStore,400)}
+/* remember how the slide looked when it was written on */
+function ikMark(){ikStep[cur]=step;ikSnap[cur]=S[cur].cloneNode(true)}
+addEventListener('pagehide',ikStore);document.addEventListener('visibilitychange',()=>{if(document.hidden)ikStore()});
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S.forEach((s,i)=>{const r=o[s.id];if(r&&Array.isArray(r.s)&&r.s.length){strokes[i]=r.s;ikStep[i]=r.k}});ikLast=ikText()}catch(e){}
+
+let svAsk=false;
+function svUi(){const n=inked().length;$('svI').textContent=ikBad?'เครื่องนี้ไม่ยอมให้บันทึก ปิดหน้าแล้วงานเขียนจะหาย บันทึก PDF ไว้ก่อนนะ':n?'เขียนไว้ '+n+' หน้า เก็บไว้ในเครื่องนี้ให้อัตโนมัติแล้ว':'ยังไม่ได้เขียนอะไร พอเขียนแล้วจะเก็บไว้ในเครื่องนี้ให้เอง';
+  $('svD').disabled=$('svC').disabled=!n;$('svC').textContent=svAsk?'แตะอีกครั้งเพื่อล้างทั้ง '+n+' หน้า':'ล้างงานเขียนทุกหน้า';$('svC').classList.toggle('ask',svAsk)}
+function svShow(v){svAsk=false;if(v)ikStore();svUi();$('sv').classList.toggle('open',v);$('bSv').classList.toggle('on',v)}
+$('bSv').onclick=()=>svShow(!$('sv').classList.contains('open'));
+$('svC').onclick=()=>{if(!svAsk){svAsk=true;svUi();return}
+  inked().forEach(i=>{(ikPast[i]||(ikPast[i]=[])).push(JSON.stringify(strokes[i]));strokes[i]=[];delete ikSnap[i]});ikDrop();drawInk();ikStore();svShow(false)};
+$('svA').onclick=()=>pdfOut(S.map((s,i)=>i));$('svD').onclick=()=>pdfOut(inked());
+const ikSvg=l=>{const n=v=>v.toFixed(1);return'<svg class="ikp" viewBox="0 0 1600 1000" fill="none" stroke-linecap="round" stroke-linejoin="round">'+l.map(s=>{const p=s.p,z=p[p.length-1];let d='M'+n(p[0][0])+' '+n(p[0][1]);for(let i=1;i<p.length-1;i++)d+='Q'+n(p[i][0])+' '+n(p[i][1])+' '+n((p[i][0]+p[i+1][0])/2)+' '+n((p[i][1]+p[i+1][1])/2);return'<path d="'+d+'L'+n(z[0]+(p.length<2?.1:0))+' '+n(z[1])+'" stroke="'+(s.c==='auto'?'currentColor':s.c)+'" stroke-width="'+s.w+'"/>'}).join('')+'</svg>'};
+/* written slides look as they did when written on; the others show their last step */
+function pdfMake(L){const box=$('pdf'),c0=cur,k0=step;box.innerHTML='';
+  L.forEach(i=>{const w=strokes[i]&&strokes[i].length;let c=w&&ikSnap[i];if(c)c=c.cloneNode(true);else{show(i,w&&ikStep[i]!=null?ikStep[i]:'end');c=S[i].cloneNode(true)}
+    c.classList.add('on');c.querySelectorAll('aside,.pb,.hint').forEach(e=>e.remove());if(w)c.insertAdjacentHTML('beforeend',ikSvg(strokes[i]));
+    const g=document.createElement('div');g.className='pg';g.appendChild(c);box.appendChild(g)});
+  if(cur!==c0||step!==k0)show(c0,k0);document.body.classList.add('pdf')}
+function pdfClear(){if(document.body.classList.contains('pdf')){document.body.classList.remove('pdf');$('pdf').innerHTML=''}}
+async function pdfOut(L){svShow(false);pdfMake(L);const wait=t=>new Promise(r=>setTimeout(r,t));await wait(60);if(document.fonts)await Promise.race([document.fonts.ready,wait(2500)]);
+  const t=document.title;document.title=t.replace(/[\/:]/g,' ')+' '+new Date().toLocaleDateString('sv');print();setTimeout(()=>document.title=t,3000)}
+/* the print sheet may redraw while it is open, so the pages go away on the next touch */
+stage.addEventListener('pointerdown',e=>{pdfClear();if(!e.target.closest('#sv,#bSv')&&$('sv').classList.contains('open'))svShow(false)},true);
+svUi();
 
 /* ---------- animation loop: only the visible slide animates ---------- */
 let last=performance.now();
