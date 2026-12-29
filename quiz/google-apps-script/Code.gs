@@ -20,6 +20,9 @@ const SHEET_SETTINGS = 'Settings';
 const SHEET_QUESTIONS = 'Questions';
 const SHEET_MAKEUPS = 'Makeups';
 const SHEET_DELETED_SCORES = 'DeletedScores';
+const SHEET_CLASSROOM = 'Classroom';
+const SHEET_CLASSROOM_MAP = 'ClassroomMap';
+const QUIZ_WEB_URL = 'https://wsmusc.github.io/scpy159/quiz/';
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
 const DEFAULT_WEEKS = [
@@ -351,6 +354,27 @@ function lookupRosterStudent_(studentId) {
     }
   }
   return { hasRoster: validCount > 0, student: null };
+}
+
+function getAllRosterStudents_() {
+  const sheet = getOrCreateRosterSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return [];
+  const values = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+  const list = [];
+  for (let i = 0; i < values.length; i++) {
+    const id = String(values[i][1] || '').trim();
+    if (!id) continue;
+    list.push({
+      order: Number(values[i][0]) || i + 1,
+      studentId: id,
+      studentName: String(values[i][2] || '').trim(),
+      year: String(values[i][3] || '').trim(),
+      faculty: String(values[i][4] || '').trim(),
+      program: String(values[i][5] || '').trim(),
+    });
+  }
+  return list;
 }
 
 function getSubmittedWeeksForStudent_(studentId) {
@@ -820,5 +844,530 @@ function doPost(e) {
     try {
       lock.releaseLock();
     } catch (_) {}
+  }
+}
+
+/* ============================================================================
+ * GOOGLE CLASSROOM GRADEBOOK SYNC (เมนูใน Google Sheets — รันในนามผู้ที่คลิกเมนู)
+ * ต้องเปิด Advanced Service: Services (+) -> Google Classroom API (Identifier: Classroom)
+ * ========================================================================== */
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('SCPY159 Classroom')
+    .addItem('1. เลือกห้องเรียน Google Classroom', 'classroomSelectCourseMenu')
+    .addItem('2. จับคู่นักศึกษา (Roster ↔ Classroom)', 'classroomSyncStudentMapMenu')
+    .addSeparator()
+    .addItem('3. สร้างงาน Weekly Quiz ใน Classroom', 'classroomCreateAssignmentMenu')
+    .addItem('4. ส่งคะแนนเข้า Classroom (เลือกสัปดาห์)', 'classroomPushWeekGradesMenu')
+    .addItem('5. ส่งคะแนนเข้า Classroom (ทุกสัปดาห์ที่มีงานแล้ว)', 'classroomPushAllGradesMenu')
+    .addToUi();
+}
+
+function getOrCreateClassroomSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_CLASSROOM);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_CLASSROOM);
+    sheet.appendRow([
+      'WeekID',
+      'WeekNumber',
+      'AssignmentTitle',
+      'CourseID',
+      'CourseWorkID',
+      'State',
+      'LastSyncedAt',
+      'SyncedCount',
+    ]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getOrCreateClassroomMapSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_CLASSROOM_MAP);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_CLASSROOM_MAP);
+    sheet.appendRow([
+      'StudentID',
+      'RosterName',
+      'ClassroomEmail',
+      'ClassroomUserID',
+      'ClassroomName',
+      'MatchStatus',
+    ]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function assertClassroomService_() {
+  if (typeof Classroom === 'undefined' || !Classroom.Courses) {
+    throw new Error(
+      'ยังไม่ได้เปิดบริการ Google Classroom API ใน Apps Script กรุณาเปิดที่เมนู Services (+) -> Google Classroom API'
+    );
+  }
+}
+
+function getSavedClassroomCourse_() {
+  const props = PropertiesService.getDocumentProperties();
+  return {
+    courseId: props.getProperty('CLASSROOM_COURSE_ID') || '',
+    courseName: props.getProperty('CLASSROOM_COURSE_NAME') || '',
+  };
+}
+
+function normalizeNameForMatch_(name) {
+  return String(name || '')
+    .replace(/^(น\.ส\.|นางสาว|นาง|นาย|ด\.ช\.|ด\.ญ\.|Mr\.|Mrs\.|Ms\.|Miss)\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function extractStudentIdFromText_(text) {
+  const m = String(text || '').match(/\b(\d{7})\b/);
+  return m ? m[1] : '';
+}
+
+function listAllClassroomStudents_(courseId) {
+  const students = [];
+  let pageToken = null;
+  do {
+    const opts = { pageSize: 100 };
+    if (pageToken) opts.pageToken = pageToken;
+    const resp = Classroom.Courses.Students.list(courseId, opts);
+    if (resp && Array.isArray(resp.students)) {
+      resp.students.forEach((st) => students.push(st));
+    }
+    pageToken = resp && resp.nextPageToken ? resp.nextPageToken : null;
+  } while (pageToken);
+  return students;
+}
+
+function listAllClassroomSubmissions_(courseId, courseWorkId) {
+  const list = [];
+  let pageToken = null;
+  do {
+    const opts = { pageSize: 100 };
+    if (pageToken) opts.pageToken = pageToken;
+    const resp = Classroom.Courses.CourseWork.StudentSubmissions.list(courseId, courseWorkId, opts);
+    if (resp && Array.isArray(resp.studentSubmissions)) {
+      resp.studentSubmissions.forEach((sub) => list.push(sub));
+    }
+    pageToken = resp && resp.nextPageToken ? resp.nextPageToken : null;
+  } while (pageToken);
+  return list;
+}
+
+function classroomSelectCourseMenu() {
+  const ui = SpreadsheetApp.getUi();
+  try {
+    assertClassroomService_();
+    const resp = Classroom.Courses.list({ teacherId: 'me', courseStates: ['ACTIVE'], pageSize: 50 });
+    const courses = (resp && resp.courses) || [];
+    if (courses.length === 0) {
+      ui.alert(
+        'ไม่พบห้องเรียน Google Classroom',
+        'บัญชีที่กำลังใช้งาน (' +
+          Session.getActiveUser().getEmail() +
+          ') ไม่มีห้องเรียนที่เป็นผู้สอน (ACTIVE)\nกรุณาเปิดชีตนี้ด้วยบัญชีผู้สอน Google Classroom (เช่น wisit.sin@mahidol.ac.th)',
+        ui.ButtonSet.OK
+      );
+      return;
+    }
+
+    const lines = courses.map(
+      (c, idx) => `${idx + 1}. ${c.name}${c.section ? ' (' + c.section + ')' : ''} [ID: ${c.id}]`
+    );
+    const current = getSavedClassroomCourse_();
+    const promptMsg =
+      (current.courseId ? `ห้องเรียนปัจจุบัน: ${current.courseName} (${current.courseId})\n\n` : '') +
+      'พิมพ์หมายเลขห้องเรียนที่ต้องการเชื่อมต่อ:\n\n' +
+      lines.join('\n');
+
+    const res = ui.prompt('เลือกห้องเรียน Google Classroom', promptMsg, ui.ButtonSet.OK_CANCEL);
+    if (res.getSelectedButton() !== ui.Button.OK) return;
+
+    const num = Number(res.getResponseText().trim());
+    if (!Number.isInteger(num) || num < 1 || num > courses.length) {
+      ui.alert('หมายเลขไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+      return;
+    }
+
+    const chosen = courses[num - 1];
+    const props = PropertiesService.getDocumentProperties();
+    props.setProperty('CLASSROOM_COURSE_ID', chosen.id);
+    props.setProperty('CLASSROOM_COURSE_NAME', chosen.name + (chosen.section ? ' (' + chosen.section + ')' : ''));
+
+    ui.alert(
+      'เชื่อมต่อห้องเรียนเรียบร้อยแล้ว',
+      `ห้องเรียน: ${chosen.name}\nCourse ID: ${chosen.id}\n\nขั้นตอนถัดไป: กดเมนู "2. จับคู่นักศึกษา (Roster ↔ Classroom)"`,
+      ui.ButtonSet.OK
+    );
+  } catch (err) {
+    ui.alert('เกิดข้อผิดพลาด', String(err), ui.ButtonSet.OK);
+  }
+}
+
+function classroomSyncStudentMapMenu() {
+  const ui = SpreadsheetApp.getUi();
+  try {
+    assertClassroomService_();
+    const course = getSavedClassroomCourse_();
+    if (!course.courseId) {
+      ui.alert('กรุณาเลือกห้องเรียน Google Classroom ในเมนูข้อ 1 ก่อนครับ');
+      return;
+    }
+
+    const classroomStudents = listAllClassroomStudents_(course.courseId);
+    const byId = {};
+    const byNormName = {};
+    const byEmail = {};
+
+    classroomStudents.forEach((st) => {
+      const profile = st.profile || {};
+      const email = String(profile.emailAddress || '').trim().toLowerCase();
+      const fullName = String((profile.name && profile.name.fullName) || '').trim();
+      const info = {
+        userId: String(st.userId || profile.id || '').trim(),
+        email,
+        fullName,
+      };
+      if (email) byEmail[email] = info;
+      const extractedId = extractStudentIdFromText_(email) || extractStudentIdFromText_(fullName);
+      if (extractedId) byId[extractedId] = info;
+      const norm = normalizeNameForMatch_(fullName);
+      if (norm) byNormName[norm] = info;
+    });
+
+    // อ่านการจับคู่เดิมที่อาจารย์อาจกรอกอีเมลไว้เองในแท็บ ClassroomMap
+    const mapSheet = getOrCreateClassroomMapSheet_();
+    const existingEmailBySid = {};
+    if (mapSheet.getLastRow() >= 2) {
+      const existingVals = mapSheet.getRange(2, 1, mapSheet.getLastRow() - 1, 6).getValues();
+      existingVals.forEach((r) => {
+        const sid = String(r[0] || '').trim();
+        const em = String(r[2] || '').trim().toLowerCase();
+        if (sid && em) existingEmailBySid[sid] = em;
+      });
+    }
+
+    const roster = getAllRosterStudents_();
+    if (roster.length === 0) {
+      ui.alert('ไม่พบรายชื่อนักศึกษาในแท็บ Roster');
+      return;
+    }
+
+    let matchedCount = 0;
+    let unmatchedCount = 0;
+    const rows = roster.map((r) => {
+      const sid = String(r.studentId || '').trim();
+      const rosterName = String(r.studentName || '').trim();
+      let hit = null;
+      let status = 'UNMATCHED';
+
+      if (existingEmailBySid[sid] && byEmail[existingEmailBySid[sid]]) {
+        hit = byEmail[existingEmailBySid[sid]];
+        status = 'MANUAL_EMAIL';
+      } else if (byId[sid]) {
+        hit = byId[sid];
+        status = 'AUTO_ID';
+      } else {
+        const norm = normalizeNameForMatch_(rosterName);
+        if (norm && byNormName[norm]) {
+          hit = byNormName[norm];
+          status = 'AUTO_NAME';
+        }
+      }
+
+      if (hit) {
+        matchedCount++;
+        return [sid, rosterName, hit.email, hit.userId, hit.fullName, status];
+      }
+      unmatchedCount++;
+      return [sid, rosterName, existingEmailBySid[sid] || '', '', '', 'UNMATCHED'];
+    });
+
+    if (mapSheet.getLastRow() >= 2) {
+      mapSheet.getRange(2, 1, mapSheet.getLastRow() - 1, 6).clearContent();
+    }
+    if (rows.length > 0) {
+      mapSheet.getRange(2, 1, rows.length, 6).setValues(rows);
+    }
+
+    ui.alert(
+      'จับคู่นักศึกษาเสร็จสิ้น',
+      `ห้องเรียน: ${course.courseName}\n` +
+        `นักศึกษาใน Classroom: ${classroomStudents.length} คน\n` +
+        `จับคู่สำเร็จ: ${matchedCount} / ${roster.length} คน\n` +
+        `ยังไม่จับคู่: ${unmatchedCount} คน\n\n` +
+        (unmatchedCount > 0
+          ? 'หมายเหตุ: สำหรับรายชื่อที่เป็น UNMATCHED (เช่น ชื่อภาษาอังกฤษใน Classroom) สามารถกรอกอีเมล Classroom ในคอลัมน์ C ของแท็บ "ClassroomMap" แล้วกดเมนูนี้อีกครั้งได้เลยครับ'
+          : 'จับคู่ครบทุกคนแล้ว พร้อมส่งคะแนนเข้า Classroom ได้ทันที!'),
+      ui.ButtonSet.OK
+    );
+  } catch (err) {
+    ui.alert('เกิดข้อผิดพลาด', String(err), ui.ButtonSet.OK);
+  }
+}
+
+function classroomCreateAssignmentMenu() {
+  const ui = SpreadsheetApp.getUi();
+  try {
+    assertClassroomService_();
+    const course = getSavedClassroomCourse_();
+    if (!course.courseId) {
+      ui.alert('กรุณาเลือกห้องเรียน Google Classroom ในเมนูข้อ 1 ก่อนครับ');
+      return;
+    }
+
+    const res = ui.prompt(
+      'สร้างงาน Weekly Quiz ใน Classroom',
+      'พิมพ์เลขสัปดาห์ที่ต้องการสร้าง (1–14) หรือพิมพ์ ALL เพื่อสร้างทั้งหมด 14 สัปดาห์ (แบบฉบับร่าง Draft):',
+      ui.ButtonSet.OK_CANCEL
+    );
+    if (res.getSelectedButton() !== ui.Button.OK) return;
+
+    const input = res.getResponseText().trim().toUpperCase();
+    const settingsSheet = getOrCreateSettingsSheet_();
+    const settingsRows = settingsSheet.getRange(2, 1, settingsSheet.getLastRow() - 1, 3).getValues();
+    const weekMetaByNum = {};
+    settingsRows.forEach((r) => {
+      const wn = Number(r[1]);
+      if (wn) weekMetaByNum[wn] = { weekId: String(r[0]).trim(), weekNum: wn, title: String(r[2] || '').trim() };
+    });
+
+    const targetWeeks = [];
+    if (input === 'ALL') {
+      for (let w = 1; w <= 14; w++) {
+        if (weekMetaByNum[w]) targetWeeks.push(weekMetaByNum[w]);
+      }
+    } else {
+      const wn = Number(input);
+      if (!Number.isInteger(wn) || wn < 1 || wn > 14 || !weekMetaByNum[wn]) {
+        ui.alert('กรุณาพิมพ์เลขสัปดาห์ 1–14 หรือพิมพ์ ALL');
+        return;
+      }
+      targetWeeks.push(weekMetaByNum[wn]);
+    }
+
+    const crSheet = getOrCreateClassroomSheet_();
+    const existingByWeek = {};
+    if (crSheet.getLastRow() >= 2) {
+      const existing = crSheet.getRange(2, 1, crSheet.getLastRow() - 1, 8).getValues();
+      existing.forEach((r) => {
+        if (String(r[3]).trim() === course.courseId && String(r[4]).trim()) {
+          existingByWeek[String(r[0]).trim()] = String(r[4]).trim();
+        }
+      });
+    }
+
+    const stateMode = input === 'ALL' ? 'DRAFT' : 'PUBLISHED';
+    let createdCount = 0;
+    let skippedCount = 0;
+
+    targetWeeks.forEach((wk) => {
+      if (existingByWeek[wk.weekId]) {
+        skippedCount++;
+        return;
+      }
+      const title = `SCPY159 Weekly Quiz — สัปดาห์ที่ ${wk.weekNum}: ${wk.title}`;
+      const work = {
+        title,
+        description: `แบบทดสอบประจำสัปดาห์ที่ ${wk.weekNum} (${wk.title}) วิชา SCPY159\nทำแบบทดสอบได้ที่: ${QUIZ_WEB_URL}`,
+        materials: [{ link: { url: QUIZ_WEB_URL, title: 'SCPY159 Weekly Quiz' } }],
+        workType: 'ASSIGNMENT',
+        maxPoints: 5,
+        state: stateMode,
+      };
+      const created = Classroom.Courses.CourseWork.create(work, course.courseId);
+      crSheet.appendRow([wk.weekId, wk.weekNum, title, course.courseId, created.id, stateMode, '', 0]);
+      createdCount++;
+    });
+
+    ui.alert(
+      'สร้างงานใน Classroom เรียบร้อยแล้ว',
+      `สร้างงานใหม่: ${createdCount} งาน (${stateMode})\nข้ามงานที่มีอยู่แล้ว: ${skippedCount} งาน\n\nบันทึก CourseWorkID ไว้ในแท็บ "Classroom" แล้ว`,
+      ui.ButtonSet.OK
+    );
+  } catch (err) {
+    ui.alert('เกิดข้อผิดพลาด', String(err), ui.ButtonSet.OK);
+  }
+}
+
+function readClassroomUserIdMap_() {
+  const mapSheet = getOrCreateClassroomMapSheet_();
+  const userIdToSid = {};
+  if (mapSheet.getLastRow() < 2) return userIdToSid;
+  const values = mapSheet.getRange(2, 1, mapSheet.getLastRow() - 1, 6).getValues();
+  values.forEach((r) => {
+    const sid = String(r[0] || '').trim();
+    const uid = String(r[3] || '').trim();
+    if (sid && uid) userIdToSid[uid] = sid;
+  });
+  return userIdToSid;
+}
+
+function pushGradesForWeekInternal_(courseId, weekId, courseWorkId, publishFinalGrade) {
+  const userIdToSid = readClassroomUserIdMap_();
+  const scoresSheet = getOrCreateScoresSheet_();
+  const scoreBySid = {};
+
+  if (scoresSheet.getLastRow() >= 2) {
+    const vals = scoresSheet.getRange(2, 1, scoresSheet.getLastRow() - 1, 10).getValues();
+    vals.forEach((r) => {
+      if (String(r[1] || '').trim() === weekId) {
+        const sid = String(r[4] || '').trim();
+        if (sid) scoreBySid[sid] = Number(r[8]) || 0;
+      }
+    });
+  }
+
+  const submissions = listAllClassroomSubmissions_(courseId, courseWorkId);
+  let synced = 0;
+  let noScore = 0;
+  let unmapped = 0;
+
+  submissions.forEach((sub) => {
+    const uid = String(sub.userId || '').trim();
+    const sid = userIdToSid[uid];
+    if (!sid) {
+      unmapped++;
+      return;
+    }
+    if (!(sid in scoreBySid)) {
+      noScore++;
+      return;
+    }
+    const grade = scoreBySid[sid];
+    const body = publishFinalGrade ? { draftGrade: grade, assignedGrade: grade } : { draftGrade: grade };
+    const mask = publishFinalGrade ? 'draftGrade,assignedGrade' : 'draftGrade';
+    Classroom.Courses.CourseWork.StudentSubmissions.patch(body, courseId, courseWorkId, sub.id, {
+      updateMask: mask,
+    });
+    synced++;
+  });
+
+  return { synced, noScore, unmapped, totalSubmissions: submissions.length };
+}
+
+function classroomPushWeekGradesMenu() {
+  const ui = SpreadsheetApp.getUi();
+  try {
+    assertClassroomService_();
+    const course = getSavedClassroomCourse_();
+    if (!course.courseId) {
+      ui.alert('กรุณาเลือกห้องเรียน Google Classroom ในเมนูข้อ 1 ก่อนครับ');
+      return;
+    }
+
+    const res = ui.prompt(
+      'ส่งคะแนนเข้า Google Classroom',
+      'พิมพ์เลขสัปดาห์ที่ต้องการส่งคะแนน (1–14):',
+      ui.ButtonSet.OK_CANCEL
+    );
+    if (res.getSelectedButton() !== ui.Button.OK) return;
+
+    const wn = Number(res.getResponseText().trim());
+    if (!Number.isInteger(wn) || wn < 1 || wn > 14) {
+      ui.alert('กรุณาพิมพ์เลขสัปดาห์ 1–14');
+      return;
+    }
+    const weekId = 'w' + String(wn).padStart(2, '0');
+
+    const crSheet = getOrCreateClassroomSheet_();
+    let rowIdx = -1;
+    let courseWorkId = '';
+    if (crSheet.getLastRow() >= 2) {
+      const rows = crSheet.getRange(2, 1, crSheet.getLastRow() - 1, 8).getValues();
+      for (let i = 0; i < rows.length; i++) {
+        if (String(rows[i][0]).trim() === weekId && String(rows[i][3]).trim() === course.courseId) {
+          rowIdx = i + 2;
+          courseWorkId = String(rows[i][4]).trim();
+          break;
+        }
+      }
+    }
+
+    if (!courseWorkId) {
+      ui.alert(
+        'ยังไม่มีงานของสัปดาห์นี้ใน Classroom',
+        `กรุณากดเมนู "3. สร้างงาน Weekly Quiz ใน Classroom" สำหรับสัปดาห์ที่ ${wn} ก่อนครับ`,
+        ui.ButtonSet.OK
+      );
+      return;
+    }
+
+    const modeChoice = ui.alert(
+      'รูปแบบการบันทึกคะแนนใน Classroom',
+      'กด "Yes" เพื่อบันทึกและแสดงคะแนนให้นักศึกษาเห็นทันที (Assigned)\nกด "No" เพื่อบันทึกเป็นฉบับร่างไว้ตรวจก่อน (Draft)',
+      ui.ButtonSet.YES_NO_CANCEL
+    );
+    if (modeChoice === ui.Button.CANCEL) return;
+    const publishFinal = modeChoice === ui.Button.YES;
+
+    const stats = pushGradesForWeekInternal_(course.courseId, weekId, courseWorkId, publishFinal);
+    crSheet.getRange(rowIdx, 7, 1, 2).setValues([[new Date(), stats.synced]]);
+
+    ui.alert(
+      `ส่งคะแนนสัปดาห์ที่ ${wn} เสร็จสิ้น`,
+      `ส่งคะแนนสำเร็จ: ${stats.synced} คน\n` +
+        `ยังไม่ได้ทำแบบทดสอบ: ${stats.noScore} คน\n` +
+        `ยังไม่จับคู่ใน ClassroomMap: ${stats.unmapped} คน`,
+      ui.ButtonSet.OK
+    );
+  } catch (err) {
+    ui.alert('เกิดข้อผิดพลาด', String(err), ui.ButtonSet.OK);
+  }
+}
+
+function classroomPushAllGradesMenu() {
+  const ui = SpreadsheetApp.getUi();
+  try {
+    assertClassroomService_();
+    const course = getSavedClassroomCourse_();
+    if (!course.courseId) {
+      ui.alert('กรุณาเลือกห้องเรียน Google Classroom ในเมนูข้อ 1 ก่อนครับ');
+      return;
+    }
+
+    const crSheet = getOrCreateClassroomSheet_();
+    if (crSheet.getLastRow() < 2) {
+      ui.alert('ยังไม่มีงานที่สร้างไว้ในแท็บ Classroom กรุณากดเมนูข้อ 3 ก่อนครับ');
+      return;
+    }
+
+    const modeChoice = ui.alert(
+      'ส่งคะแนนทุกสัปดาห์เข้า Classroom',
+      'กด "Yes" เพื่อบันทึกและแสดงคะแนนให้นักศึกษาเห็นทันที (Assigned)\nกด "No" เพื่อบันทึกเป็นฉบับร่างไว้ตรวจก่อน (Draft)',
+      ui.ButtonSet.YES_NO_CANCEL
+    );
+    if (modeChoice === ui.Button.CANCEL) return;
+    const publishFinal = modeChoice === ui.Button.YES;
+
+    const rows = crSheet.getRange(2, 1, crSheet.getLastRow() - 1, 8).getValues();
+    let totalWeeks = 0;
+    let totalSynced = 0;
+
+    for (let i = 0; i < rows.length; i++) {
+      if (String(rows[i][3]).trim() !== course.courseId) continue;
+      const weekId = String(rows[i][0]).trim();
+      const cwId = String(rows[i][4]).trim();
+      if (!weekId || !cwId) continue;
+      const stats = pushGradesForWeekInternal_(course.courseId, weekId, cwId, publishFinal);
+      crSheet.getRange(i + 2, 7, 1, 2).setValues([[new Date(), stats.synced]]);
+      totalWeeks++;
+      totalSynced += stats.synced;
+    }
+
+    ui.alert(
+      'ส่งคะแนนทุกสัปดาห์เสร็จสิ้น',
+      `อัปเดตทั้งหมด ${totalWeeks} สัปดาห์\nส่งคะแนนรวม ${totalSynced} รายการ`,
+      ui.ButtonSet.OK
+    );
+  } catch (err) {
+    ui.alert('เกิดข้อผิดพลาด', String(err), ui.ButtonSet.OK);
   }
 }
