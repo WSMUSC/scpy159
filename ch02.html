@@ -215,20 +215,11 @@ input[type=range]{accent-color:var(--blue)}
 /* saved drawings and PDF */
 #sv{position:absolute;right:18px;bottom:90px;z-index:8;width:560px;display:none;flex-direction:column;gap:14px;background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:0 12px 40px rgba(0,0,0,.22);font-size:24px;color:var(--ink)}
 #stage.pen:has(#bar.open) #tools{left:90px}#stage.pen:has(#bar.open) .foot{visibility:hidden}
+#bar #bSv{width:104px;display:flex;align-items:center;justify-content:center;gap:4px;font:600 22px Kanit,sans-serif;color:var(--blue);border-color:var(--blue)}#bar #bSv svg{width:24px;height:24px}#bar #bSv.on{background:var(--gob);border-color:var(--gob);color:#fff}
 #sv.open{display:flex}#sv h3{font-size:30px}#sv p{color:var(--soft);font-size:22px}
 #sv button{text-align:left;min-height:64px}#sv button:disabled{opacity:.4}
 #sv #svC.ask{background:#c1121f;border-color:#c1121f;color:#fff}
-#pdf{position:absolute;left:0;top:0;width:700px;visibility:hidden;z-index:-1;pointer-events:none;height:0;overflow:hidden}
-#pdf .pg{position:relative;width:700px;height:437.5px;overflow:hidden;color-scheme:light;color:var(--ink);background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#pdf .slide{display:flex;inset:auto;left:0;top:0;width:1600px;height:1000px;transform:scale(.4375);transform-origin:0 0}
-#pdf .slide *{animation:none!important;transition:none!important}
-#pdf .hint,#pdf .pb,#pdf aside{display:none}
-#pdf .slide svg.ikp{position:absolute;left:0;top:0;width:1600px;height:1000px;max-height:none;aspect-ratio:auto}
-@media print{@page{margin:12mm}
-body.pdf,html:has(body.pdf){height:auto;overflow:visible;background:#fff}
-body.pdf #view,body.pdf #ov{display:none!important}
-body.pdf #pdf{position:static;visibility:visible;height:auto;overflow:visible;margin:0 auto}
-#pdf .pg{break-inside:avoid;page-break-inside:avoid;margin:0 0 22px;outline:1px solid #cfd4db}}
+.slide svg.ikp{position:absolute;left:0;top:0;width:1600px;height:1000px;max-height:none;aspect-ratio:auto}
 @media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -486,21 +477,20 @@ body.pdf #pdf{position:static;visibility:visible;height:auto;overflow:visible;ma
 
 <canvas id="ink" width="3200" height="2000"></canvas>
 <div id="tools" role="toolbar" aria-label="เครื่องมือวาด"><button id="tPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button data-c="#e0262f" aria-label="สีแดง"><i style="background:#e0262f"></i></button><button data-c="#1d6fe0" aria-label="สีน้ำเงิน"><i style="background:#1d6fe0"></i></button><button data-c="#12924a" aria-label="สีเขียว"><i style="background:#12924a"></i></button><button data-c="#f08a00" aria-label="สีส้ม"><i style="background:#f08a00"></i></button><button data-c="auto" aria-label="สีดำ/ขาว"><i style="background:var(--ink)"></i></button><button id="tW" aria-label="ความหนาเส้น"><i id="tWd"></i></button><button id="tErase" aria-label="ยางลบ ลบทีละเส้น"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5 9-9 7 7-7 7zM8.500 9.500l7 7M9 19h11"/></svg></button><button id="tSel" aria-label="วงเลือก ย้าย ย่อขยาย"><svg viewBox="0 0 24 24"><path d="M8 16C2 13 3 5 11 4.500S22 9 20 13s-7 4-12 3" stroke-dasharray="3.200 3"/><path d="M8 16c-2 0-2 3 0 3s2 2 0 3"/></svg></button><button id="tUndo" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4"/></svg></button><button id="bClr" aria-label="ลบทั้งหมดในหน้านี้"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
-<div id="sv" role="dialog" aria-label="งานเขียนบนสไลด์"><h3>งานเขียนบนสไลด์</h3><p id="svI"></p><button id="svA">บันทึก PDF ทุกหน้า</button><button id="svD">บันทึก PDF เฉพาะหน้าที่เขียน</button><p>iPad: พอหน้าพิมพ์ขึ้นมา ให้แตะปุ่มแชร์ แล้วเลือกบันทึกไปยังไฟล์</p><button id="svC"></button></div>
+<div id="sv" role="dialog" aria-label="งานเขียนบนสไลด์"><h3>งานเขียนบนสไลด์</h3><p id="svI"></p><button id="svA">บันทึก PDF ทุกหน้า</button><button id="svD">บันทึก PDF เฉพาะหน้าที่เขียน</button><p>หน้าละ 1 สไลด์ แนวนอน เปิดต่อใน Goodnotes หรือเก็บลงไฟล์ได้</p><button id="svC"></button></div>
 <nav id="bar" aria-label="ควบคุมสไลด์">
   <button id="bBack" aria-label="ย้อนไปหน้าก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
   <button id="bPrev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="bStep" aria-label="ขั้นต่อไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <button id="bNext" aria-label="ข้ามไปหน้าถัดไป"><svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M18 5v14"/></svg></button>
   <button id="bPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+  <button id="bSv" aria-label="บันทึก PDF และล้างงานเขียน"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>PDF</button>
   <button id="bMore" aria-label="เครื่องมือเพิ่มเติม"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
   <button class="x" id="bOv" aria-label="ภาพรวมสไลด์"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
-  <button class="x" id="bSv" aria-label="บันทึก PDF และล้างงานเขียน"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></button>
   <button class="x" id="bFs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 </div>
 </div>
-<div id="pdf" aria-hidden="true"></div>
 <div id="ov" role="dialog" aria-label="ภาพรวมสไลด์"><div class="top"><span>SCPY159 · บทที่ 2 การเคลื่อนที่ในหนึ่งมิติ</span><span style="display:flex;gap:10px"><a id="ovHome" href="index.html" style="display:none;place-items:center;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--pale)">สารบัญทุกบท</a><button id="ovClose">ปิด</button></span></div><div class="g" id="ovG"></div></div>
 
 <script>
@@ -657,24 +647,55 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S.forEach((s,i)=>{const 
 
 let svAsk=false;
 function svUi(){const n=inked().length;$('svI').textContent=ikBad?'เครื่องนี้ไม่ยอมให้บันทึก ปิดหน้าแล้วงานเขียนจะหาย บันทึก PDF ไว้ก่อนนะ':n?'เขียนไว้ '+n+' หน้า เก็บไว้ในเครื่องนี้ให้อัตโนมัติแล้ว':'ยังไม่ได้เขียนอะไร พอเขียนแล้วจะเก็บไว้ในเครื่องนี้ให้เอง';
-  $('svD').disabled=$('svC').disabled=!n;$('svC').textContent=svAsk?'แตะอีกครั้งเพื่อล้างทั้ง '+n+' หน้า':'ล้างงานเขียนทุกหน้า';$('svC').classList.toggle('ask',svAsk)}
-function svShow(v){svAsk=false;if(v)ikStore();svUi();$('sv').classList.toggle('open',v);$('bSv').classList.toggle('on',v)}
+  $('svA').disabled=pdfBusy;$('svD').disabled=$('svC').disabled=!n||pdfBusy;$('svC').textContent=svAsk?'แตะอีกครั้งเพื่อล้างทั้ง '+n+' หน้า':'ล้างงานเขียนทุกหน้า';$('svC').classList.toggle('ask',svAsk)}
+function svShow(v){if(pdfBusy)return;svAsk=false;pdfReset();if(v)ikStore();svUi();$('sv').classList.toggle('open',v);$('bSv').classList.toggle('on',v)}
 $('bSv').onclick=()=>svShow(!$('sv').classList.contains('open'));
 $('svC').onclick=()=>{if(!svAsk){svAsk=true;svUi();return}
   inked().forEach(i=>{(ikPast[i]||(ikPast[i]=[])).push(JSON.stringify(strokes[i]));strokes[i]=[];delete ikSnap[i]});ikDrop();drawInk();ikStore();svShow(false)};
-$('svA').onclick=()=>pdfOut(S.map((s,i)=>i));$('svD').onclick=()=>pdfOut(inked());
 const ikSvg=l=>{const n=v=>v.toFixed(1);return'<svg class="ikp" viewBox="0 0 1600 1000" fill="none" stroke-linecap="round" stroke-linejoin="round">'+l.map(s=>{const p=s.p,z=p[p.length-1];let d='M'+n(p[0][0])+' '+n(p[0][1]);for(let i=1;i<p.length-1;i++)d+='Q'+n(p[i][0])+' '+n(p[i][1])+' '+n((p[i][0]+p[i+1][0])/2)+' '+n((p[i][1]+p[i+1][1])/2);return'<path d="'+d+'L'+n(z[0]+(p.length<2?.1:0))+' '+n(z[1])+'" stroke="'+(s.c==='auto'?'currentColor':s.c)+'" stroke-width="'+s.w+'"/>'}).join('')+'</svg>'};
-/* written slides look as they did when written on; the others show their last step */
-function pdfMake(L){const box=$('pdf'),c0=cur,k0=step;box.innerHTML='';
-  L.forEach(i=>{const w=strokes[i]&&strokes[i].length;let c=w&&ikSnap[i];if(c)c=c.cloneNode(true);else{show(i,w&&ikStep[i]!=null?ikStep[i]:'end');c=S[i].cloneNode(true)}
-    c.classList.add('on');c.querySelectorAll('aside,.pb,.hint').forEach(e=>e.remove());if(w)c.insertAdjacentHTML('beforeend',ikSvg(strokes[i]));
-    const g=document.createElement('div');g.className='pg';g.appendChild(c);box.appendChild(g)});
-  if(cur!==c0||step!==k0)show(c0,k0);document.body.classList.add('pdf')}
-function pdfClear(){if(document.body.classList.contains('pdf')){document.body.classList.remove('pdf');$('pdf').innerHTML=''}}
-async function pdfOut(L){svShow(false);pdfMake(L);const wait=t=>new Promise(r=>setTimeout(r,t));await wait(60);if(document.fonts)await Promise.race([document.fonts.ready,wait(2500)]);
-  const t=document.title;document.title=t.replace(/[\/:]/g,' ')+' '+new Date().toLocaleDateString('sv');print();setTimeout(()=>document.title=t,3000)}
-/* the print sheet may redraw while it is open, so the pages go away on the next touch */
-stage.addEventListener('pointerdown',e=>{pdfClear();if(!e.target.closest('#sv,#bSv')&&$('sv').classList.contains('open'))svShow(false)},true);
+/* The PDF is made here, one landscape page per slide: each slide is drawn as a picture, then the pictures are put in a file.
+   (The iPad print screen ignores landscape, so printing is not used.) Written slides look as they did when written on; the others show their last step. */
+const b64=async u=>{const b=await(await fetch(u)).blob();return new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)})};
+let pdfCss=null;
+/* the page style plus the web fonts in use, packed so a picture can carry them */
+async function pdfStyle(){if(pdfCss)return pdfCss;let css=[...document.querySelectorAll('style')].map(e=>e.textContent).join('\n'),ok=true;
+  const cp=new Set([...stage.textContent].map(c=>c.codePointAt(0)));[...'0123456789−+×÷=≈√½'].forEach(c=>cp.add(c.codePointAt(0)));
+  for(const l of document.querySelectorAll('link[rel=stylesheet]'))try{const t=await(await fetch(l.href)).text();
+    const F=[...t.matchAll(/@font-face\s*\{[^}]*\}/g)].map(m=>m[0]).filter(f=>{const u=/unicode-range:([^;}]*)/.exec(f);return!u||u[1].split(',').some(r=>{const m=/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/i.exec(r);if(!m)return false;const a=parseInt(m[1],16),b=parseInt(m[2]||m[1],16);for(const c of cp)if(c>=a&&c<=b)return true;return false})});
+    const D={};await Promise.all([...new Set(F.map(f=>/url\(([^)]+)\)/.exec(f)[1]))].map(async u=>D[u]=await b64(u.replace(/["']/g,''))));
+    css+=F.map(f=>f.replace(/url\(([^)]+)\)/,(m,u)=>'url('+D[u]+')')).join('\n')}catch(e){ok=false}
+  if(ok)pdfCss=css;return css}
+function pdfPages(L){const c0=cur,k0=step,out=L.map(i=>{const w=strokes[i]&&strokes[i].length;let c=w&&ikSnap[i];if(!c){show(i,w&&ikStep[i]!=null?ikStep[i]:'end');c=S[i]}
+    const q=[...c.querySelectorAll('input')].map(x=>x.value);c=c.cloneNode(true);c.querySelectorAll('input').forEach((x,j)=>x.setAttribute('value',q[j]));
+    c.classList.add('on');c.querySelectorAll('aside,.pb,.hint').forEach(e=>e.remove());if(w)c.insertAdjacentHTML('beforeend',ikSvg(strokes[i]));return c});
+  if(cur!==c0||step!==k0)show(c0,k0);return out}
+async function pdfPic(c,css,cv){const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),f=document.createElementNS(n,'foreignObject'),d=document.createElement('div'),y=document.createElement('style');
+  s.setAttribute('width',1600);s.setAttribute('height',1000);s.setAttribute('viewBox','0 0 1600 1000');f.setAttribute('width',1600);f.setAttribute('height',1000);
+  y.textContent=css+'\n:root{color-scheme:light}*{animation:none!important;transition:none!important}';d.style.cssText='position:relative;width:1600px;height:1000px;overflow:hidden;color-scheme:light;background:var(--bg);color:var(--ink);font:400 30px/1.45 Sarabun,Thonburi,sans-serif';
+  d.append(y,c);f.append(d);s.append(f);const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s));await im.decode();
+  const g=cv.getContext('2d');/* Safari may need a second go before packed fonts show */
+  for(const t of pdfPic.warm?[40]:[300,300]){await new Promise(r=>setTimeout(r,t));g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)}pdfPic.warm=true;
+  return new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(Error('no picture')),'image/jpeg',.9))}
+function pdfFile(J,w,h){const P=[],at=[];let n=0;const put=x=>{P.push(x);n+=x.size==null?x.length:x.size},obj=x=>{at.push(n);put(at.length+' 0 obj\n'+x)};
+  put('%PDF-1.4\n');obj('<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj('<</Type/Pages/Count '+J.length+'/Kids['+J.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>\nendobj\n');
+  J.forEach((b,i)=>{const k=3+i*3,c='q 960 0 0 600 0 0 cm /I Do Q';obj('<</Type/Page/Parent 2 0 R/MediaBox[0 0 960 600]/Resources<</XObject<</I '+(k+2)+' 0 R>>>>/Contents '+(k+1)+' 0 R>>\nendobj\n');obj('<</Length '+c.length+'>>\nstream\n'+c+'\nendstream\nendobj\n');
+    obj('<</Type/XObject/Subtype/Image/Width '+w+'/Height '+h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+b.size+'>>\nstream\n');put(b);put('\nendstream\nendobj\n')});
+  const x=n;put('xref\n0 '+(at.length+1)+'\n0000000000 65535 f \n'+at.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(at.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF\n');return new Blob(P,{type:'application/pdf'})}
+let pdfBusy=false,pdfOne=null;
+const svDef={svA:'บันทึก PDF ทุกหน้า',svD:'บันทึก PDF เฉพาะหน้าที่เขียน'};
+function pdfReset(){pdfOne=null;for(const k in svDef){$(k).textContent=svDef[k];$(k).classList.remove('go')}}
+async function pdfOut(id,L){if(pdfBusy)return;if(pdfOne&&pdfOne.id===id)return pdfGive();
+  pdfReset();pdfBusy=true;svUi();const b=$(id);try{b.textContent='กำลังทำ PDF…';await new Promise(r=>setTimeout(r,60));const css=await pdfStyle(),C=pdfPages(L),J=[],cv=document.createElement('canvas');cv.width=2400;cv.height=1500;
+    for(let i=0;i<C.length;i++){b.textContent='กำลังทำ PDF… '+(i+1)+'/'+C.length;J.push(await pdfPic(C[i],css,cv))}cv.width=cv.height=0;
+    const d=new Date(),z=v=>String(v).padStart(2,'0'),f=new File([pdfFile(J,2400,1500)],'SCPY159-ch'+KEY.split('-').pop()+'-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.pdf',{type:'application/pdf'});
+    pdfOne={id,f};pdfBusy=false;svUi();const sh=navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]});
+    b.textContent=sh?'เสร็จแล้ว แตะเพื่อเปิดหรือแชร์':'เสร็จแล้ว แตะเพื่อดาวน์โหลด';b.classList.add('go');pdfOne.sh=sh}
+  catch(e){pdfBusy=false;pdfReset();svUi();$('svI').textContent='ทำ PDF ไม่สำเร็จ ลองใหม่อีกครั้งนะ';console.warn(e)}}
+/* sharing needs its own tap, so it is the second press of the same button */
+function pdfGive(){const o=pdfOne;if(o.sh){navigator.share({files:[o.f]}).catch(()=>{});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(o.f);a.download=o.f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+$('svA').onclick=()=>pdfOut('svA',S.map((s,i)=>i));$('svD').onclick=()=>pdfOut('svD',inked());
+stage.addEventListener('pointerdown',e=>{if(!pdfBusy&&!e.target.closest('#sv,#bSv')&&$('sv').classList.contains('open'))svShow(false)},true);
 svUi();
 
 /* ---------- animation loop: only the visible slide animates ---------- */
