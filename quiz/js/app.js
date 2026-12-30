@@ -662,8 +662,8 @@
           `;
           btnHtml = `<button type="button" class="btn btn-primary btn-full" data-action="start-quiz" data-week="${week.id}">เริ่มทำแบบทดสอบ (ย้อนหลัง)</button>`;
         } else if (week.status === 'closed') {
-          statusHtml = `<span class="status-dot-closed" title="ปิดรับคำตอบแล้ว" aria-label="ปิดรับคำตอบแล้ว"></span>`;
-          btnHtml = `<button type="button" class="btn btn-ghost btn-full" disabled>ปิดรับคำตอบแล้ว</button>`;
+          statusHtml = `<span class="status-dot-closed" title="ปิดรับคำตอบ" aria-label="ปิดรับคำตอบ"></span>`;
+          btnHtml = `<button type="button" class="btn btn-ghost btn-full" disabled>ปิดรับคำตอบ</button>`;
         }
 
         const numCalc = week.questions.filter((q) => q.type === 'numeric').length;
