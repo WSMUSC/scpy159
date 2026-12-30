@@ -455,7 +455,7 @@
       el.verifiedStudentCard.classList.add('hidden');
       el.studentChip.classList.add('hidden');
       el.weekSummaryText.textContent =
-        'กรุณาเข้าสู่ระบบด้วยบัญชี Google ของมหาวิทยาลัย (@student.mahidol.edu) ก่อนเริ่มทำแบบทดสอบ';
+        'กรุณาเข้าสู่ระบบด้วยบัญชี Google ของมหาวิทยาลัย (@student.mahidol.ac.th) ก่อนเริ่มทำแบบทดสอบ';
       initGoogleSignInButton();
     } else {
       if (el.googleSignInCard) el.googleSignInCard.classList.add('hidden');

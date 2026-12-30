@@ -24,7 +24,7 @@ const SHEET_CLASSROOM = 'Classroom';
 const SHEET_CLASSROOM_MAP = 'ClassroomMap';
 const QUIZ_WEB_URL = 'https://wsmusc.github.io/scpy159/quiz/';
 const GOOGLE_CLIENT_ID = '448196846067-i7m4uf4maqnuvjd8ubffmbi58ao0d5gl.apps.googleusercontent.com';
-const ALLOWED_EMAIL_DOMAINS = ['student.mahidol.edu', 'mahidol.edu', 'mahidol.ac.th'];
+const ALLOWED_EMAIL_DOMAINS = ['student.mahidol.ac.th', 'student.mahidol.edu', 'mahidol.edu', 'mahidol.ac.th'];
 const ALLOWED_TEST_EMAILS = ['w.singhsomroje@gmail.com'];
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
@@ -883,6 +883,50 @@ function doPost(e) {
       });
     }
 
+    // 1.11) นำเข้ารายชื่อนักศึกษาประจำภาคการศึกษาใหม่ + ผูกอีเมลล่วงหน้าใน ClassroomMap + ล้างข้อมูลทดสอบเก่า (เฉพาะอาจารย์)
+    if (data.action === 'importSemesterRoster') {
+      if (String(data.pin || '') !== INSTRUCTOR_PIN) {
+        return jsonOutput_({ status: 'error', message: 'Invalid instructor PIN' });
+      }
+      let rosterCount = 0;
+      let mapCount = 0;
+
+      if (Array.isArray(data.rosterRows) && data.rosterRows.length > 0) {
+        const rSheet = getOrCreateRosterSheet_();
+        if (rSheet.getLastRow() >= 2) {
+          rSheet.getRange(2, 1, rSheet.getLastRow() - 1, 6).clearContent();
+        }
+        rSheet.getRange(2, 1, data.rosterRows.length, 6).setValues(data.rosterRows);
+        rosterCount = data.rosterRows.length;
+      }
+
+      if (Array.isArray(data.classroomMapRows) && data.classroomMapRows.length > 0) {
+        const mSheet = getOrCreateClassroomMapSheet_();
+        if (mSheet.getLastRow() >= 2) {
+          mSheet.getRange(2, 1, mSheet.getLastRow() - 1, Math.max(6, mSheet.getLastColumn())).clearContent();
+        }
+        mSheet.getRange(2, 1, data.classroomMapRows.length, 6).setValues(data.classroomMapRows);
+        mapCount = data.classroomMapRows.length;
+      }
+
+      let clearedTestData = false;
+      if (data.clearTestData === true) {
+        [getOrCreateScoresSheet_(), getOrCreateMakeupsSheet_(), getOrCreateDeletedScoresSheet_()].forEach((sh) => {
+          if (sh.getLastRow() >= 2) {
+            sh.deleteRows(2, sh.getLastRow() - 1);
+          }
+        });
+        clearedTestData = true;
+      }
+
+      return jsonOutput_({
+        status: 'ok',
+        rosterCount,
+        mapCount,
+        clearedTestData,
+      });
+    }
+
     // 2) นักศึกษาส่งคะแนนควิซ
     const studentId = String(data.studentId || '').trim();
     const weekId = String(data.weekId || '').trim();
@@ -978,7 +1022,7 @@ function verifyGoogleIdToken_(idToken) {
     if (!isAllowedDomain && !isAllowedTest) {
       return {
         ok: false,
-        message: 'กรุณาใช้บัญชี Google ของมหาวิทยาลัยมหิดล (@student.mahidol.edu) เท่านั้น',
+        message: 'กรุณาใช้บัญชี Google ของมหาวิทยาลัยมหิดล (@student.mahidol.ac.th) เท่านั้น',
       };
     }
     return {
