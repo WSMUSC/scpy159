@@ -26,6 +26,16 @@ const QUIZ_WEB_URL = 'https://wsmusc.github.io/scpy159/quiz/';
 const GOOGLE_CLIENT_ID = '448196846067-i7m4uf4maqnuvjd8ubffmbi58ao0d5gl.apps.googleusercontent.com';
 const ALLOWED_EMAIL_DOMAINS = ['student.mahidol.ac.th', 'student.mahidol.edu', 'mahidol.edu', 'mahidol.ac.th'];
 const ALLOWED_TEST_EMAILS = ['w.singhsomroje@gmail.com'];
+const TEACHER_TEST_EMAILS = ['wisit.sin@mahidol.ac.th', 'w.singhsomroje@gmail.com'];
+const TEACHER_TEST_STUDENT = {
+  order: 0,
+  studentId: '0000000',
+  studentName: 'อาจารย์ผู้สอน (บัญชีทดสอบ)',
+  year: '',
+  faculty: 'SC',
+  program: 'บัญชีทดสอบสำหรับอาจารย์ผู้สอน',
+  programShort: 'บัญชีทดสอบอาจารย์',
+};
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
 const DEFAULT_WEEKS = [
@@ -443,9 +453,13 @@ function doGet(e) {
     }
 
     if (action === 'lookup' && params.studentId) {
-      const res = lookupRosterStudent_(params.studentId);
-      const submittedMap = getSubmittedWeeksForStudent_(params.studentId);
-      const makeups = getMakeupsForStudent_(params.studentId);
+      const cleanSid = String(params.studentId).trim();
+      const res =
+        cleanSid === TEACHER_TEST_STUDENT.studentId
+          ? { hasRoster: true, student: TEACHER_TEST_STUDENT }
+          : lookupRosterStudent_(cleanSid);
+      const submittedMap = getSubmittedWeeksForStudent_(cleanSid);
+      const makeups = getMakeupsForStudent_(cleanSid);
       return jsonOutput_({
         status: 'ok',
         hasRoster: res.hasRoster,
@@ -794,11 +808,22 @@ function doPost(e) {
       });
     }
 
-    // 1.9) ยืนยันตัวตนด้วย Google Sign-In (@student.mahidol.edu)
+    // 1.9) ยืนยันตัวตนด้วย Google Sign-In (@student.mahidol.ac.th)
     if (data.action === 'googleSignIn') {
       const auth = verifyGoogleIdToken_(data.idToken);
       if (!auth.ok) {
         return jsonOutput_({ status: 'error', message: auth.message });
+      }
+      if (TEACHER_TEST_EMAILS.indexOf(auth.email) >= 0) {
+        return jsonOutput_({
+          status: 'ok',
+          linked: true,
+          email: auth.email,
+          googleName: auth.name,
+          student: TEACHER_TEST_STUDENT,
+          submitted: getSubmittedWeeksForStudent_(TEACHER_TEST_STUDENT.studentId),
+          makeups: getMakeupsForStudent_(TEACHER_TEST_STUDENT.studentId),
+        });
       }
       const existingLink = findClassroomMapByEmail_(auth.email);
       if (existingLink && existingLink.studentId) {
@@ -944,8 +969,11 @@ function doPost(e) {
       });
     }
 
-    // ตรวจกับ Roster ฝั่งเซิร์ฟเวอร์ (ถ้ามีข้อมูลในแท็บ Roster)
-    const rosterCheck = lookupRosterStudent_(studentId);
+    // ตรวจกับ Roster ฝั่งเซิร์ฟเวอร์ (ถ้ามีข้อมูลในแท็บ Roster ยกเว้นบัญชีทดสอบอาจารย์ 0000000)
+    const isTeacherTest = studentId === TEACHER_TEST_STUDENT.studentId;
+    const rosterCheck = isTeacherTest
+      ? { hasRoster: true, student: TEACHER_TEST_STUDENT }
+      : lookupRosterStudent_(studentId);
     if (rosterCheck.hasRoster && !rosterCheck.student) {
       return jsonOutput_({
         status: 'error',

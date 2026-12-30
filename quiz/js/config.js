@@ -39,5 +39,5 @@ window.QUIZ_CONFIG = {
   /**
    * ค่าความคลาดเคลื่อนที่ยอมรับได้สำหรับโจทย์คำนวณ (%)
    */
-  defaultNumericTolerancePct: 2.0,
+  defaultNumericTolerancePct: 5.0,
 };

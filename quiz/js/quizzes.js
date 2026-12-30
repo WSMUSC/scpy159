@@ -80,7 +80,7 @@ window.QUIZ_BANK = [
             formulaHint: 'หยด/นาที = (ปริมาตร mL × 20 หยด/mL) ÷ (ชั่วโมง × 60 นาที) หรือ (mL/h) ÷ 3',
             unit: 'หยด/นาที',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `อัตราการไหล = ${volMl} mL ÷ ${hours} h = ${mlPerHr} mL/h จากนั้นแปลงเป็นหยด/นาที: (${mlPerHr} × 20) ÷ 60 = ${mlPerHr} ÷ 3 = ${ans} หยด/นาที`,
           };
         },
@@ -101,7 +101,7 @@ window.QUIZ_BANK = [
             formulaHint: 'องค์ประกอบแนวราบ F_x = F cos θ',
             unit: 'N',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `แยกองค์ประกอบแรงในแนวราบ: F_x = F cos θ = ${forceN} × ${angleObj.cos} = ${ans} N`,
           };
         },
@@ -171,7 +171,7 @@ window.QUIZ_BANK = [
             formulaHint: 'x = ut + ½at² (เมื่อ u = 0 จะได้ x = ½at²)',
             unit: 'm',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `จาก x = ½at² = 0.5 × ${a} × ${t}² = ${ans} m`,
           };
         },
@@ -193,7 +193,7 @@ window.QUIZ_BANK = [
             formulaHint: 't = √(2y / g) โดยแปลงระยะ y จาก cm เป็น m ก่อน',
             unit: 's',
             answer: tSec,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `แปลงระยะทาง y = ${yCm} cm = ${yM} m แล้วแทนค่าใน t = √(2 × ${yM} ÷ 10) = √${window.QuizRNG.round((2 * yM) / 10, 2)} = ${tSec} s`,
           };
         },
@@ -263,7 +263,7 @@ window.QUIZ_BANK = [
             formulaHint: 'W = m × g',
             unit: 'N',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `W = ${mass} kg × 9.8 m/s² = ${ans} N`,
           };
         },
@@ -280,7 +280,7 @@ window.QUIZ_BANK = [
             formulaHint: 'ΣF = m × a',
             unit: 'N',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `จากกฎข้อที่ 2 ของนิวตัน ΣF = ma = ${m} × ${a} = ${ans} N`,
           };
         },
@@ -351,7 +351,7 @@ window.QUIZ_BANK = [
             formulaHint: 'P = W / t = (m·g·h) / t',
             unit: 'W',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `งาน W = mgh = ${m} × 9.8 × ${h} = ${window.QuizRNG.round(m * 9.8 * h, 1)} J ดังนั้น P = W/t = ${ans} W`,
           };
         },
@@ -368,7 +368,7 @@ window.QUIZ_BANK = [
             formulaHint: 'ประสิทธิภาพ (%) = (งานที่ได้ / พลังงานที่ใช้) × 100%',
             unit: 'kJ',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `พลังงานที่ใช้ = งานที่ได้ ÷ ประสิทธิภาพ = ${workOut} ÷ (${effPct}/100) = ${ans} kJ`,
           };
         },
@@ -437,7 +437,7 @@ window.QUIZ_BANK = [
             formulaHint: 'T(K) = T(°C) + 273.15',
             unit: 'K',
             answer: ans,
-            tolerancePct: 0.5,
+            tolerancePct: 5,
             explanation: `T(K) = ${tempC} + 273.15 = ${ans} K`,
           };
         },
@@ -455,7 +455,7 @@ window.QUIZ_BANK = [
             formulaHint: 'Q = m·c·ΔT (อย่าลืมแปลงจาก J เป็น kJ โดยหาร 1,000)',
             unit: 'kJ',
             answer: ansKj,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `Q = ${mass} × 3500 × ${dT} = ${mass * c * dT} J = ${ansKj} kJ`,
           };
         },
@@ -524,7 +524,7 @@ window.QUIZ_BANK = [
             formulaHint: 'P(kPa) = P(mmHg) × 0.1333',
             unit: 'kPa',
             answer: ansKpa,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `P = ${mmHg} × 0.1333 = ${ansKpa} kPa`,
           };
         },
@@ -543,7 +543,7 @@ window.QUIZ_BANK = [
             formulaHint: 'P = ρ·g·h (แปลง h เป็นเมตร และหาร 1,000 เป็น kPa)',
             unit: 'kPa',
             answer: ansKpa,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `P = 1000 × 9.8 × ${hM} = ${window.QuizRNG.round(rho * g * hM, 0)} Pa = ${ansKpa} kPa`,
           };
         },
@@ -614,7 +614,7 @@ window.QUIZ_BANK = [
             formulaHint: 'A₁v₁ = A₂v₂ (หน่วย cm² ตัดกันได้โดยตรง)',
             unit: 'm/s',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `v₂ = (A₁v₁)/A₂ = (${a1} × ${v1}) / ${a2} = ${ans} m/s`,
           };
         },
@@ -631,7 +631,7 @@ window.QUIZ_BANK = [
             formulaHint: 'Q = A × v (1 cm³ = 1 mL)',
             unit: 'mL/s',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `Q = ${aCm2} cm² × ${vCms} cm/s = ${ans} cm³/s = ${ans} mL/s`,
           };
         },
@@ -701,7 +701,7 @@ window.QUIZ_BANK = [
             formulaHint: 'v = f × λ',
             unit: 'm/s',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `v = fλ = ${f} × ${lambda} = ${ans} m/s`,
           };
         },
@@ -717,7 +717,7 @@ window.QUIZ_BANK = [
             formulaHint: 'ความถี่ f (Hz) = จำนวนรอบต่อวินาที = bpm ÷ 60',
             unit: 'Hz',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `f = ${bpm} ÷ 60 = ${ans} Hz`,
           };
         },
@@ -787,7 +787,7 @@ window.QUIZ_BANK = [
             formulaHint: 'λ = v / f แล้วคูณ 1,000 เพื่อแปลงจาก m เป็น mm (1 MHz = 10⁶ Hz)',
             unit: 'mm',
             answer: lambdaMm,
-            tolerancePct: 3,
+            tolerancePct: 5,
             explanation: `λ = 1540 / (${fMhz} × 10⁶) = ${window.QuizRNG.round(v / (fMhz * 1e6), 6)} m = ${lambdaMm} mm`,
           };
         },
@@ -804,7 +804,7 @@ window.QUIZ_BANK = [
             formulaHint: 'f_beat = |f₁ - f₂|',
             unit: 'Hz',
             answer: diff,
-            tolerancePct: 1,
+            tolerancePct: 5,
             explanation: `ความถี่บีตส์ f_beat = |${f1} - ${f2}| = ${diff} Hz`,
           };
         },
@@ -874,7 +874,7 @@ window.QUIZ_BANK = [
             formulaHint: 'E = ½ C V² (1 μF = 10⁻⁶ F)',
             unit: 'J',
             answer: energyJ,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `E = 0.5 × (${cMicroF} × 10⁻⁶) × (${vVolt})² = ${energyJ} J`,
           };
         },
@@ -891,7 +891,7 @@ window.QUIZ_BANK = [
             formulaHint: 'Q = C × V (แปลงจาก C เป็น mC โดยคูณ 1,000)',
             unit: 'mC',
             answer: qMc,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `Q = (${cMicroF} × 10⁻⁶ F) × ${vVolt} V = ${window.QuizRNG.round(cMicroF * 1e-6 * vVolt, 4)} C = ${qMc} mC`,
           };
         },
@@ -961,7 +961,7 @@ window.QUIZ_BANK = [
             formulaHint: 'I = V / R (แปลง A เป็น mA โดยคูณ 1,000)',
             unit: 'mA',
             answer: iMa,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `I = ${v} V ÷ (${rKohm} × 1,000 Ω) = ${window.QuizRNG.round(v / (rKohm * 1000), 4)} A = ${iMa} mA`,
           };
         },
@@ -978,7 +978,7 @@ window.QUIZ_BANK = [
             formulaHint: 'P = I × V  ⇒  I = P / V',
             unit: 'A',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `I = ${p} W ÷ ${v} V = ${ans} A`,
           };
         },
@@ -1047,7 +1047,7 @@ window.QUIZ_BANK = [
             formulaHint: 'B(Gauss) = B(T) × 10,000',
             unit: 'Gauss',
             answer: ansGauss,
-            tolerancePct: 1,
+            tolerancePct: 5,
             explanation: `B = ${bTesla} T × 10,000 = ${ansGauss} Gauss`,
           };
         },
@@ -1065,7 +1065,7 @@ window.QUIZ_BANK = [
             formulaHint: 'F = q·v·B (1 μC = 10⁻⁶ C, แปลง N เป็น mN โดยคูณ 1,000)',
             unit: 'mN',
             answer: ansMn,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `F = (${qMc} × 10⁻⁶) × ${v} × ${b} = ${window.QuizRNG.round(qMc * 1e-6 * v * b, 6)} N = ${ansMn} mN`,
           };
         },
@@ -1135,7 +1135,7 @@ window.QUIZ_BANK = [
             formulaHint: 'λ = c / f (1 MHz = 10⁶ Hz)',
             unit: 'm',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `λ = (3.0 × 10⁸) / (${fMhz} × 10⁶) = ${ans} m`,
           };
         },
@@ -1152,7 +1152,7 @@ window.QUIZ_BANK = [
             formulaHint: 'f = c / λ แล้วหารด้วย 10¹² เพื่อแปลงเป็น THz',
             unit: 'THz',
             answer: fThz,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `f = (3.0 × 10⁸) / (${lambdaNm} × 10⁻⁹) = ${fThz} × 10¹² Hz = ${fThz} THz`,
           };
         },
@@ -1222,7 +1222,7 @@ window.QUIZ_BANK = [
             formulaHint: 'สำหรับสายตาสั้น f = -d_far (หน่วยเมตร) และกำลังเลนส์ P = 1 / f',
             unit: 'D',
             answer: ans,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `ระยะไกลสุด = ${farPointCm / 100} m ⇒ f = -${farPointCm / 100} m ⇒ P = 1 / (${fMeter}) = ${ans} D`,
           };
         },
@@ -1238,7 +1238,7 @@ window.QUIZ_BANK = [
             formulaHint: 'f(m) = 1 / P แล้วคูณ 100 เพื่อแปลงจากเมตรเป็นเซนติเมตร',
             unit: 'cm',
             answer: fCm,
-            tolerancePct: 2,
+            tolerancePct: 5,
             explanation: `f = 1 / ${pDiopter} = ${window.QuizRNG.round(1 / pDiopter, 3)} m = ${fCm} cm`,
           };
         },
