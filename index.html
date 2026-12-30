@@ -27,13 +27,13 @@ li b{display:block;font:600 16px Kanit,sans-serif;color:var(--blue)}
 li span{opacity:.45;cursor:default}
 li span,li span b{color:var(--soft)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px 24px}
-.quiz{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;border:2px solid #9cc3e6;color:#fff;font:500 17px/1.2 Kanit,sans-serif;text-decoration:none}
+.quiz{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 20px;border-radius:22px;border:2px solid #9cc3e6;color:#fff;font:500 17px/1.2 Kanit,sans-serif;text-decoration:none}
 .quiz:hover,.quiz:focus-visible{background:#fff;color:#0b4f8a;outline:none}
-@media (max-width:640px){header{align-items:flex-start;padding-top:32px}.quiz{padding:8px 16px;font-size:16px}}
+@media (max-width:640px){header{flex-direction:column-reverse;align-items:stretch;gap:12px;padding-top:20px;padding-bottom:32px}.quiz{align-self:flex-end;padding:8px 16px;font-size:16px}}
 </style>
 </head>
 <body>
-<header><div><p>SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p><h1>สไลด์ประกอบการสอน</h1><p>Elementary Physics for Health Science</p></div><a class="quiz" href="quiz/">แบบทดสอบ</a></header>
+<header><div><p>SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p><h1>สไลด์ประกอบการสอน</h1><p>Elementary Physics for Health Science</p></div><a class="quiz" href="quiz/">แบบทดสอบ<svg viewBox="0 0 20 14" width="20" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7H18M12.5 1.5L18 7L12.5 12.5"/></svg></a></header>
 <main><ol id="list"></ol></main>
 <script>
 {
