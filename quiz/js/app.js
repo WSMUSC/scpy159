@@ -45,6 +45,8 @@
     studentForm: document.getElementById('studentForm'),
     btnSaveStudent: document.getElementById('btnSaveStudent'),
     googleSignInCard: document.getElementById('googleSignInCard'),
+    inAppBrowserBanner: document.getElementById('inAppBrowserBanner'),
+    btnOpenExternalBrowser: document.getElementById('btnOpenExternalBrowser'),
     googleSignInBtnWrap: document.getElementById('googleSignInBtnWrap'),
     googleAuthStatus: document.getElementById('googleAuthStatus'),
     googleAuthError: document.getElementById('googleAuthError'),
@@ -331,6 +333,26 @@
     const match = window.STUDENT_ROSTER ? window.STUDENT_ROSTER.findById(cleanId) : null;
     showRosterPreview(match);
     return match;
+  }
+
+  function checkInAppBrowserWarning() {
+    if (!el.inAppBrowserBanner) return;
+    const ua = navigator.userAgent || '';
+    const isInApp = /Line\/|FBAN|FBAV|Instagram|Messenger/i.test(ua);
+    if (!isInApp) {
+      el.inAppBrowserBanner.classList.add('hidden');
+      return;
+    }
+    el.inAppBrowserBanner.classList.remove('hidden');
+    if (el.btnOpenExternalBrowser) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('openExternalBrowser', '1');
+        el.btnOpenExternalBrowser.href = u.toString();
+      } catch {
+        el.btnOpenExternalBrowser.href = 'https://wsmusc.github.io/scpy159/quiz/?openExternalBrowser=1';
+      }
+    }
   }
 
   function isGoogleAuthRequired() {
@@ -1487,6 +1509,7 @@
   // ===================== INIT =====================
   async function init() {
     applyRandomHeroQuote();
+    checkInAppBrowserWarning();
     el.headerCourseCode.textContent = window.QUIZ_CONFIG.courseCode;
     el.headerCourseName.textContent = window.QUIZ_CONFIG.courseName;
     state.student = window.QuizAPI.loadStudent();
