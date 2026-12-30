@@ -222,6 +222,18 @@ input[type=range]{accent-color:var(--blue)}
 .slide svg.ikp{position:absolute;left:0;top:0;width:1600px;height:1000px;max-height:none;aspect-ratio:auto}
 #tools{gap:4px}#tools button{width:52px}#tools #tNew{color:var(--blue);border-color:var(--blue)}
 .slide.blank{background-image:radial-gradient(circle,var(--line) 2px,transparent 2.5px);background-size:50px 50px;background-position:-5px -5px}
+#ph{display:none}
+#ph button{width:var(--g);min-height:0;flex:0 1 48px;padding:0;display:grid;place-items:center;border-radius:14px;background:var(--bg);color:var(--ink);touch-action:manipulation}
+#ph svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#ph .lg{flex:1 1 90px;max-height:130px}#ph .lg svg{width:38px;height:38px}
+#ph .pdf{display:flex;align-items:center;justify-content:center;gap:3px;font:600 15px Kanit,sans-serif;color:var(--blue);border-color:var(--blue)}#ph .pdf svg{width:18px;height:18px}
+#ph .more,#ph .pdf.on{background:var(--gob);border-color:var(--gob);color:#fff}#ph .o5.on{background:var(--red);border-color:var(--red);color:#fff}
+.pl #bar,.pp #bar{display:none}.pl #ph,.pp #ph{display:block}
+.pl #ph>div{position:absolute;top:8px;bottom:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.pl #ph>div:first-child{left:var(--m)}.pl #ph>div:last-child{right:var(--m)}
+.pp #ph{position:absolute;left:12px;right:12px;top:var(--t);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pp #ph>div{display:contents}.pp #ph button{width:auto;height:56px}
+.pp .o1{order:1}.pp .o2{order:2}.pp .o3{order:3}.pp .o4{order:4}.pp .o5{order:5}.pp .o6{order:6}.pp .o7{order:7}
+.pl #tools,.pp #tools,.pl #stage.pen #tools,.pp #stage.pen #tools{left:50%;transform:translateX(-50%) scale(2);transform-origin:50% 100%}.pl .pen .foot,.pp .pen .foot{visibility:hidden}
+.pl #sv,.pp #sv{bottom:18px;transform:scale(1.6);transform-origin:100% 100%}
 @media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -496,7 +508,63 @@ input[type=range]{accent-color:var(--blue)}
   </div>
 </section>
 
-<section class="slide dark" id="rtp" data-sec="5" data-t="สรุปบทที่ 1">
+<section class="slide" data-sec="6" data-b="1.7" id="pSleep" data-steps="3" data-t="ลองทำ: นอนปีละกี่วัน">
+  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="sec">ลองทำ · ข้อ 1 จาก 4</p>
+  <h2>นอนวันละ 8 ชั่วโมง ปีหนึ่งเรานอนไปกี่วัน?</h2>
+  <div class="lay">
+    <svg id="pSleepS" viewBox="0 0 860 560" role="img" aria-label="นอนปีละกี่วัน"></svg>
+    <div class="side ix" style="gap:22px">
+      <p>1 ปี = 365 วัน</p>
+      <div class="st1"><p class="k">ปีหนึ่งนอนกี่ชั่วโมง?</p><p class="eq">8 × 365 = 2,920 h</p></div><div class="st2"><p class="k">1 วันมี 24 h</p><p class="eq">2,920 ÷ 24 ≈ <b class="red">122 วัน</b></p></div><p class="st3">ราว 4 เดือน หรือ 1 ใน 3 ของปี!</p>
+      <div class="row st3"><button id="pSleepG" class="go">ดูทั้งปี</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6" data-b="1.7" id="pHeart" data-steps="4" data-t="ลองทำ: หัวใจสูบเลือดวินาทีละเท่าไร">
+  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="sec">ลองทำ · ข้อ 2 จาก 4</p>
+  <h2>หัวใจสูบเลือดนาทีละ 5 ลิตร วินาทีละกี่ mL?</h2>
+  <div class="lay">
+    <svg id="pHeartS" viewBox="0 0 860 600" role="img" aria-label="หัวใจสูบเลือดวินาทีละเท่าไร"></svg>
+    <div class="side ix" style="gap:22px">
+      <p>5 L/min คือค่าทั่วไปตอนนั่งพัก</p>
+      <div class="st1"><p class="k">เปลี่ยน L เป็น mL</p><p class="eq">5 L = 5,000 mL</p></div><div class="st2"><p class="k">เปลี่ยนนาทีเป็นวินาที</p><p class="eq">1 min = 60 s</p></div><div class="st3"><p class="k">หารกัน</p><p class="eq"><span class="frac"><span>5,000 mL</span><span>60 s</span></span> ≈ <b class="red">83 mL/s</b></p></div><p class="k st4">3 วินาทีก็เต็มแก้ว 250 mL แล้ว</p>
+      <div class="row st4"><button id="pHeartG" class="go">จับเวลา 3 วินาที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6" data-b="1.7" id="pTank" data-steps="4" data-t="ลองทำ: ตู้ปลาจุกี่ลิตร">
+  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="sec">ลองทำ · ข้อ 3 จาก 4</p>
+  <h2>ตู้ปลา 60 × 30 × 40 cm ต้องใช้น้ำกี่ลิตร?</h2>
+  <div class="lay">
+    <svg id="pTankS" viewBox="0 0 860 600" role="img" aria-label="ตู้ปลาจุกี่ลิตร"></svg>
+    <div class="side ix" style="gap:22px">
+      <p>1 L = 1,000 cm³</p>
+      <div class="st1"><p class="k">ปริมาตร</p><p class="eq">60 × 30 × 40 = 72,000 cm³</p></div><div class="st2"><p class="k">เป็นลิตร</p><p class="eq">72,000 ÷ 1,000 = <b class="red">72 L</b></p></div><div class="st3"><p class="k">แล้วเป็น m³ ล่ะ?</p><p class="eq">0.6 × 0.3 × 0.4 = <b class="red">0.072 m³</b></p></div><div class="card st4"><p>1 m³ = 1,000,000 cm³</p><p class="k">100 × 100 × 100 ไม่ใช่แค่ 100</p></div>
+      <div class="row st4"><button id="pTankG" class="go">เติมน้ำ</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6" data-b="1.9" id="pDrone" data-steps="4" data-t="ลองทำ: โดรนบินสองช่วง">
+  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="sec">ลองทำ · ข้อ 4 จาก 4</p>
+  <h2>โดรนบินสองช่วง สุดท้ายอยู่ห่างจุดเริ่มเท่าไร?</h2>
+  <div class="lay">
+    <svg id="pDroneS" viewBox="0 0 860 640" role="img" aria-label="โดรนบินสองช่วง"></svg>
+    <div class="side ix" style="gap:22px">
+      <p><b>A</b> = 30 <b>i</b> + 40 <b>j</b> m<br><b>B</b> = 50 <b>i</b> + 20 <b>j</b> m</p>
+      <div class="st1"><p class="k">รวมแกน x</p><p class="eq">30 + 50 = 80 m</p></div><div class="st2"><p class="k">รวมแกน y</p><p class="eq">40 + 20 = 60 m</p></div><div class="st3"><p class="k">ห่างจากจุดเริ่ม</p><p class="eq">√(80² + 60²) = <b class="red">100 m</b></p></div><div class="st4"><p class="k">ทำมุมกับแกน x</p><p class="eq">tan θ = 60 ÷ 80 → θ ≈ <b class="red">37°</b></p></div>
+      <div class="row st4"><button id="pDroneG" class="go">บินเลย</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" id="rtp" data-sec="6" data-t="สรุปบทที่ 1">
   <p class="hint" aria-hidden="true" style="color:#c9dcef">👆 แตะการ์ดเพื่อย้อนไปส่วนนั้น</p>
   <h2 style="margin-top:60px">บทนี้ จำแค่ 5 เรื่องพอ</h2>
   <div class="rc ix" id="rtpCards" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:40px"></div>
@@ -724,13 +792,14 @@ let cur=0,step=0,K=1;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 S.forEach((s,i)=>{if(i>0){const f=document.createElement('div');f.className='foot';s.appendChild(f)}});
-const SECN=['ฟิสิกส์','หน่วย','แปลงหน่วย','เวกเตอร์','การวัด'];
-{const cnt=[0,0,0,0,0],seen=[0,0,0,0,0];S.forEach(s=>{if(s.dataset.sec)cnt[s.dataset.sec-1]++});
+const SECN=['ฟิสิกส์','หน่วย','แปลงหน่วย','เวกเตอร์','การวัด','ลองทำ'];
+{const cnt=[0,0,0,0,0,0],seen=[0,0,0,0,0,0];S.forEach(s=>{if(s.dataset.sec)cnt[s.dataset.sec-1]++});
  S.forEach(s=>{if(!s.dataset.sec)return;const k=s.dataset.sec-1;seen[k]++;const d=document.createElement('div');d.className='pb';d.setAttribute('aria-hidden','true');
-  d.innerHTML=SECN.map((n,j)=>'<div class="'+(j===k?'c':'')+'" style="flex:'+(cnt[j]+2)+'"><span>'+n+'</span><i><b style="width:'+(j<k?100:j===k?Math.round(seen[k]/cnt[k]*100):0)+'%"></b></i></div>').join('');s.appendChild(d)})}
+  d.innerHTML=SECN.map((n,j)=>'<div class="'+(j===k?'c':'')+'" style="flex:'+(cnt[j]+5)+'"><span>'+n+'</span><i><b style="width:'+(j<k?100:j===k?Math.round(seen[k]/cnt[k]*100):0)+'%"></b></i></div>').join('');s.appendChild(d)})}
 document.querySelectorAll('.slide svg[viewBox]').forEach(v=>{const b=v.viewBox.baseVal;if(b&&b.width)v.style.aspectRatio=b.width+' / '+b.height});
 
-function fit(){const w=view.clientWidth,h=view.clientHeight;K=Math.min(w/1600,h/1000);stage.style.transform='scale('+K+') translate(-50%,-50%)'}
+let phK=null;
+function fit(){const w=view.clientWidth,h=view.clientHeight;K=phK?phK(w,h):Math.min(w/1600,h/1000);stage.style.transform='scale('+K+') translate(-50%,-50%)'}
 addEventListener('resize',fit);fit();
 
 /* ---------- navigation ---------- */
@@ -1509,6 +1578,21 @@ Object.assign(enter,{
  crutch:()=>{setR('cuA',10);$('cuDry').click()}
 });
 
+/* ---------- practice: picture stays still while the answer is worked out, the last tap plays it ---------- */
+const PB='var(--blue)',PR_='var(--red)',PK='var(--ink)',PS='var(--soft)',PL='var(--line)';
+const pl=(x1,y1,x2,y2,c,w,d)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(c||PS)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" fill="none"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
+function prob(id,draw,sec){const put=k=>{$(id+'S').innerHTML=draw(k)},play=inst=>{put(0);tween(inst,put,sec,1)};
+ enter[id]=()=>put(0);seq[id]=[...Array(+$(id).dataset.steps).fill('r'),play];$(id+'G').onclick=()=>play(false);put(0)}
+prob('pSleep',k=>{const n=k*4;let s='';for(let i=0;i<12;i++){const x=40+i%4*200,y=30+Math.floor(i/4)*170,f=clamp(n-i,0,1);s+='<rect x="'+x+'" y="'+y+'" width="180" height="150" rx="18" fill="var(--pale)"/><rect x="'+x+'" y="'+(y+150-150*f)+'" width="180" height="'+150*f+'" rx="'+Math.min(18,75*f)+'" fill="#2f4a80"/>'+tx(x+90,y+88,'ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split(' ')[i],34,f>.6?'#fff':PK,null,600)}return s},3);
+prob('pHeart',k=>{const v=250*k,p=k>0&&k<1?1+.07*Math.max(0,Math.sin(k*3*1.2*6.283)):1,h=v*1.2;return'<g transform="translate(240 250) scale('+p+')"><path d="M0 120C-150 20 -130 -110 -50 -110C-20 -110 0 -85 0 -65C0 -85 20 -110 50 -110C130 -110 150 20 0 120Z" fill="#c8323f"/></g><path d="M330 190H600V250" fill="none" stroke="#c8323f" stroke-width="26" stroke-linejoin="round"/>'+(k>0&&k<1?'<rect x="592" y="246" width="16" height="'+(300-h)+'" fill="#c8323f"/>':'')+'<rect x="500" y="'+(546-h)+'" width="200" height="'+h+'" fill="#c8323f" opacity=".85"/><path d="M496 236V550H704V236" fill="none" stroke="'+PS+'" stroke-width="7" stroke-linejoin="round"/>'+[100,200,250].map(m=>pl(704,546-m*1.2,722,546-m*1.2,PS,4)+tx(732,555-m*1.2,m+(m===250?' mL':''),28,PK,'start')).join('')+tx(240,470,fmt(3*k,1)+' s',58,PK,null,600)+tx(240,520,'5 L/min',32)},3);
+prob('pTank',k=>{const x=150,y=170,w=450,h=320,d=150,e=-80,q=h*k;let s='<path d="M'+x+' '+(y+h)+'l'+d+' '+e+'h'+w+'" fill="none" stroke="'+PS+'" stroke-width="4" stroke-dasharray="8 8"/><path d="M'+(x+d)+' '+(y+h+e)+'V'+(y+e)+'" stroke="'+PS+'" stroke-width="4" stroke-dasharray="8 8"/>';
+ if(q>0)s+='<path d="M'+x+' '+(y+h)+'v'+(-q)+'l'+d+' '+e+'h'+w+'v'+q+'l'+(-d)+' '+(-e)+'z" fill="#5aa9dc" opacity=".55"/><path d="M'+x+' '+(y+h-q)+'l'+d+' '+e+'h'+w+'l'+(-d)+' '+(-e)+'z" fill="#8cc8ea" opacity=".9"/>';
+ s+='<path d="M'+x+' '+y+'h'+w+'v'+h+'h'+(-w)+'zM'+x+' '+y+'l'+d+' '+e+'h'+w+'l'+(-d)+' '+(-e)+'M'+(x+w+d)+' '+(y+e)+'v'+h+'l'+(-d)+' '+(-e)+'" fill="none" stroke="'+PK+'" stroke-width="6" stroke-linejoin="round"/>'+tx(x+w/2,y+h+48,'60 cm',36,PK,null,600)+tx(x+w+96,y+h-12,'30 cm',36,PK,'start',600)+tx(x-16,y+h/2+12,'40 cm',36,PK,'end',600);
+ return s+(k>0?tx(x+w/2,y+h/2+24,fmt(72*k,0)+' L',72,PK,null,600):'')},3);
+prob('pDrone',k=>{const X=m=>90+m*8,Y=m=>560-m*8,a=clamp(k/.5,0,1),b=clamp((k-.5)/.5,0,1),x=30*a+50*b,y=40*a+20*b;let s='<g stroke="'+PL+'" stroke-width="2">';for(let m=0;m<=90;m+=10)s+='<path d="M'+X(m)+' '+Y(65)+'V'+Y(0)+'"/>'+(m<=60?'<path d="M'+X(0)+' '+Y(m)+'H'+X(92)+'"/>':'');s+='</g>'+pl(X(0),Y(0),X(93),Y(0),PS,4)+pl(X(0),Y(0),X(0),Y(66),PS,4)+tx(X(90),Y(0)-16,'x',32,PS)+tx(X(0)+24,Y(63),'y',32,PS);
+ s+=G(1,arrow(X(0),Y(-3),X(80),Y(-3),PB,7)+tx(X(40),Y(-3)+42,'80 m',34,PB,null,600))+G(2,arrow(X(83),Y(0),X(83),Y(60),PB,7)+tx(X(84.5),Y(30),'60 m',32,PB,'start',600));
+ s+=arrow(X(0),Y(0),X(30),Y(40),PK,8)+arrow(X(30),Y(40),X(80),Y(60),PK,8)+tx(X(12),Y(26),'A',42,PK,null,700)+tx(X(54),Y(54),'B',42,PK,null,700)+G(3,arrow(X(0),Y(0),X(80),Y(60),PR_,9)+tx(X(46),Y(27),'100 m',38,PR_,'start',600))+G(4,'<path d="M'+X(14)+' '+Y(0)+'A112 112 0 0 0 '+X(11.2)+' '+Y(8.4)+'" fill="none" stroke="'+PR_+'" stroke-width="5"/>'+tx(X(16),Y(3.6),'37°',34,PR_,'start',600));
+ const p=X(x),q=Y(y);return s+(k>0?'<g stroke="var(--ink)" stroke-width="7" stroke-linecap="round"><path d="M'+(p-34)+' '+(q-12)+'H'+(p+34)+'"/><path d="M'+(p-50)+' '+(q-22)+'h32M'+(p+18)+' '+(q-22)+'h32" stroke="#8a93a3"/></g><rect x="'+(p-17)+'" y="'+(q-16)+'" width="34" height="22" rx="8" fill="#e39a2d"/>':'')},4);
 /* ---------- block page zoom (iPad pinch / double-tap) ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
@@ -1516,6 +1600,13 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 /* ---------- start ---------- */
 window.deck={show,next,prev,page,at:()=>[S[cur].id,step,nst(cur)],ink:()=>ikAll()};
 const m0=/^#slide-(\d+)$/.exec(location.hash);show(m0?+m0[1]-1:0,0);
+/* ---------- phones: finger-size buttons beside the slide (landscape) or under it (portrait) ---------- */
+{const ph=document.createElement('nav'),L=document.createElement('div'),R=document.createElement('div');ph.id='ph';ph.setAttribute('aria-label','ปุ่มสำหรับมือถือ');ph.append(L,R);view.append(ph);
+ const add=(box,b,c)=>{if(!b||b.style.display==='none')return;const q=b.cloneNode(true);q.removeAttribute('id');q.onclick=()=>b.click();const s=()=>{q.className=c+(b.classList.contains('on')?' on':'')+(b.classList.contains('more')?' more':'')};s();new MutationObserver(s).observe(b,{attributes:true,attributeFilter:['class']});box.append(q)};
+ $('bar').querySelectorAll('.x').forEach(b=>add(L,b,'o7'));add(L,$('bBack'),'o1');add(L,$('bPrev'),'o2 lg');add(R,$('bPen'),'o5');add(R,$('bSv'),'o6 pdf');add(R,$('bNext'),'o4');add(R,$('bStep'),'o3 lg');
+ phK=(w,h)=>{const l=w>h&&h<=500,p=w<=h&&w<=500,c=document.body.classList;c.toggle('pl',l);c.toggle('pp',p);if(l||p)$('bar').classList.remove('open');
+  const k=Math.min((l?w-136:w)/1600,h/1000),g=(w-1600*k)/2;ph.style.setProperty('--g',Math.min(84,g-12)+'px');ph.style.setProperty('--m',Math.max(6,(g-Math.min(84,g-12))/2)+'px');ph.style.setProperty('--t',(h/2+500*k+18)+'px');return k};
+ fit();new ResizeObserver(fit).observe(view);addEventListener('orientationchange',()=>[100,400,900].forEach(t=>setTimeout(fit,t)))}
 }
 </script>
 </body>
