@@ -927,7 +927,7 @@ function normalizeNameForMatch_(name) {
 }
 
 function extractStudentIdFromText_(text) {
-  const m = String(text || '').match(/\b(\d{7})\b/);
+  const m = String(text || '').match(/(?:^|\D)(\d{7})(?:\D|$)/);
   return m ? m[1] : '';
 }
 
@@ -1095,6 +1095,23 @@ function classroomSyncStudentMapMenu() {
     }
     if (rows.length > 0) {
       mapSheet.getRange(2, 1, rows.length, 6).setValues(rows);
+    }
+
+    // บันทึกรายชื่อจาก Google Classroom ทั้งหมดไว้ในคอลัมน์ H–J เพื่อใช้อ้างอิงและตรวจสอบรูปแบบอีเมล/ชื่อ
+    mapSheet.getRange(1, 8, 1, 3).setValues([['CR_Email', 'CR_Name', 'CR_UserID']]);
+    if (mapSheet.getMaxRows() >= 2) {
+      mapSheet.getRange(2, 8, Math.max(1, mapSheet.getLastRow() - 1), 3).clearContent();
+    }
+    if (classroomStudents.length > 0) {
+      const crRows = classroomStudents.map((st) => {
+        const p = st.profile || {};
+        return [
+          String(p.emailAddress || '').trim(),
+          String((p.name && p.name.fullName) || '').trim(),
+          String(st.userId || p.id || '').trim(),
+        ];
+      });
+      mapSheet.getRange(2, 8, crRows.length, 3).setValues(crRows);
     }
 
     ui.alert(
