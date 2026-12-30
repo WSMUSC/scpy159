@@ -786,7 +786,6 @@
                 <span class="q-type-tag numeric">คำนวณ (สุ่มตัวเลขเฉพาะบุคคล)</span>
               </div>
               <p class="q-prompt">${escapeHtml(q.prompt)}</p>
-              ${q.formulaHint ? `<div class="q-hint">คำใบ้สูตร/หน่วย: ${escapeHtml(q.formulaHint)}</div>` : ''}
               <div class="numeric-input-wrap">
                 <input
                   type="text"
