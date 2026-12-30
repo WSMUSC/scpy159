@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>SCPY159 บทที่ 3 แรงและสมดุลของแรง</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="apple-mobile-web-app-title" content="SCPY159">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:ital,wght@0,400;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf9,#12151b);--frame:light-dark(#e6e8ec,#07090c);
+--ink:light-dark(#10131a,#eceff4);--soft:light-dark(#4a5263,#a9b2c1);
+--line:light-dark(#d6dbe2,#2c333f);--pale:light-dark(#eef3f9,#1a2029);
+--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#72b6ff);
+--ok:light-dark(#0b6b3a,#5fd394);--sand:light-dark(#b07a2a,#e0b066);
+--deep:#0b4f8a;--deepink:#f3f7fb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{touch-action:manipulation;height:100%;margin:0}
+body{background:var(--frame);color:var(--ink);font:400 30px/1.45 Sarabun,"Thonburi","Leelawadee UI",Tahoma,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+#view{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:1000px;background:var(--bg);transform-origin:0 0;touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden}
+.slide{position:absolute;inset:0;padding:56px 90px 100px;display:none;flex-direction:column;gap:18px;background:var(--bg)}
+.slide.on{display:flex}
+.sec{font:500 24px/1.2 Kanit,sans-serif;color:var(--blue);margin:0}
+h1,h2,h3{font-family:Kanit,"Thonburi",sans-serif;font-weight:600;margin:0;line-height:1.15;color:var(--ink)}
+h1{font-size:80px}h2{font-size:50px}h3{font-size:32px;font-weight:500}
+p{margin:0}
+.cap{font-size:28px;color:var(--soft)}
+.small{font-size:22px;color:var(--soft)}
+.exg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.exq{justify-content:flex-start;gap:14px}
+.exqt{font:400 38px/1.5 Sarabun,sans-serif}
+.exsteps{gap:24px;justify-content:flex-start}
+.exs{display:flex;gap:18px;align-items:flex-start;font:400 34px/1.5 Sarabun,sans-serif}
+.exs .eq{font-size:37px;white-space:nowrap}
+.exn{flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 28px Kanit,sans-serif;margin-top:4px}
+.exans{background:var(--pale);border-left:10px solid var(--red);border-radius:14px;padding:18px 26px;font:500 40px/1.45 Sarabun,sans-serif}
+.hint{position:absolute;top:20px;right:44px;margin:0;font:400 19px/1.3 Sarabun,sans-serif;color:var(--soft);opacity:.8;pointer-events:none;text-align:right;max-width:640px}
+.m{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic}
+.u{font-family:"STIX Two Text","Times New Roman",serif;font-style:normal}
+.eq{font-family:"STIX Two Text","Times New Roman",serif;font-size:40px;line-height:1.35}
+.red{color:var(--red)}.blue{color:var(--blue)}.ok{color:var(--ok)}
+.fill{flex:1;min-height:0;display:grid;gap:36px}
+.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cR{grid-template-columns:minmax(0,1fr) 470px}
+.cL{grid-template-columns:470px minmax(0,1fr)}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+.card{background:var(--pale);border-radius:20px;padding:24px 28px}
+.big{font:600 64px/1.1 "STIX Two Text",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.frac>span{padding:0 .2em}
+.f{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
+.f.v{opacity:1;transform:none}
+.dark{background:var(--deep);color:var(--deepink)}
+.dark h1,.dark h2,.dark .sec{color:var(--deepink)}
+.dark .cap{color:#c9dcef}
+button{font:500 25px Kanit,sans-serif;color:var(--ink);background:var(--pale);border:2px solid var(--line);border-radius:14px;padding:8px 20px;min-height:56px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;height:52px;accent-color:var(--red)}
+label.sl{display:flex;flex-direction:column;font-size:24px;color:var(--soft)}
+label.sl b{color:var(--ink);font:600 30px "STIX Two Text",serif}
+svg{display:block;overflow:visible}
+.slide svg{width:100%;height:auto;max-height:640px}
+.slide svg.agbg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:42%;height:auto;aspect-ratio:240/160;max-height:none;opacity:.55;pointer-events:none}
+@keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+svg text{font-family:Sarabun,sans-serif}
+canvas.cv{display:block;width:100%;border-radius:16px}
+.foot{position:absolute;left:90px;bottom:30px;font:500 21px Kanit,sans-serif;color:var(--soft)}
+.dark .foot{color:#c9dcef}
+/* controls */
+#bar{position:absolute;right:18px;bottom:14px;display:flex;gap:8px;z-index:6;opacity:.55;transition:opacity .2s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{width:62px;height:62px;padding:0;display:grid;place-items:center;border-radius:16px;background:var(--bg)}
+#bar button.on{background:var(--red);border-color:var(--red);color:#fff}
+#bar svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ink{position:absolute;inset:0;width:1600px;height:1000px;pointer-events:none;z-index:5}
+#stage.pen #ink{pointer-events:auto;cursor:crosshair}
+#ov{position:fixed;inset:0;background:color-mix(in srgb,var(--frame) 94%,transparent);z-index:10;display:none;overflow:auto;padding:24px}
+#ov.open{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1300px;margin:0 auto}
+#ov button{font:400 17px/1.35 Sarabun,sans-serif;text-align:left;min-height:84px;padding:12px 14px;background:var(--bg)}
+#ov button b{display:block;font:600 15px Kanit,sans-serif;color:var(--blue)}
+#ov button.cur{border-color:var(--red)}
+#ov .top{display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:0 auto 16px;font:600 22px Kanit,sans-serif;gap:10px}
+#ov .top button,#ov .top a{min-height:48px;font:500 18px Kanit,sans-serif;padding:8px 18px}
+/* motion helpers */
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}26%{transform:scale(1)}}
+@keyframes ring{0%{transform:scale(.15);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes runx{from{transform:translateX(0)}to{transform:translateX(250px)}}
+@keyframes breathe{0%,100%{transform:scale(.82)}50%{transform:scale(1.04)}}
+@keyframes lift{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-50deg)}}
+@keyframes rise{0%{transform:translateY(16px);opacity:0}30%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-44}}
+@keyframes kibble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(0deg)}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes popin{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes kgseq{0%,10%{opacity:0}20%,100%{opacity:1}}
+@keyframes kgx{0%,35%{stroke-dashoffset:1}50%,100%{stroke-dashoffset:0}}
+@keyframes kgh{0%,55%{opacity:0;transform:translateY(12px)}70%,100%{opacity:1;transform:none}}
+.flowl{stroke-dasharray:14 8;animation:flow 1s linear infinite}
+.hot{cursor:pointer}
+.hot .ring{animation:ring 2s ease-out infinite}
+.hot.sel .dot{fill:var(--blue)}
+/* specific */
+.chip{font:400 27px Sarabun,sans-serif;min-height:60px;padding:6px 22px;border-radius:40px}
+.chip.s{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.v{background:var(--red);border-color:var(--red);color:#fff}
+.bin{border:3px dashed var(--line);border-radius:22px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;min-height:330px}
+.bin h3{width:100%;font-size:34px}
+.un{position:relative;display:inline-block}
+.un::after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.un.cut::after{transform:scaleX(1)}
+.un.cut{opacity:.5;transition:opacity .45s}
+.chain{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:"STIX Two Text",serif;font-size:52px;min-height:200px}
+.chain .fc{animation:popin .5s ease both}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder button{display:grid;grid-template-columns:80px 1fr 150px;align-items:center;text-align:left;min-height:62px;padding:4px 18px;font:400 26px Sarabun,sans-serif}
+.ladder button b{font:600 34px "STIX Two Text",serif}
+.ladder button.from{background:var(--blue);border-color:var(--blue);color:#fff}
+.ladder button.to{background:var(--red);border-color:var(--red);color:#fff}
+.digits{font:600 120px/1 "STIX Two Text",serif;letter-spacing:.02em;display:flex;align-items:baseline;justify-content:center;min-height:150px}
+.digits .pt{color:var(--red);display:inline-block;transition:transform .2s}
+.ub{display:grid;grid-template-columns:110px 64px 90px 64px;align-items:center;gap:10px;font:600 44px "STIX Two Text",serif}
+.ub button{font-size:36px;min-height:64px;padding:0}
+.ub .e{text-align:center;font-size:40px}
+.kn{font:400 26px Sarabun,sans-serif;border-radius:14px;padding:8px 16px;background:var(--pale);border:2px solid var(--line);transition:background .3s,color .3s,transform .3s}
+.kn.hit{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.08)}
+.mon{background:#0c1117;color:#e8f0f7;border-radius:24px;padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:1}
+.mon .t{background:#151c25;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:2px solid transparent;min-height:0}
+.mon .t:active{border-color:#4a90d9}
+.mon .k{font:500 22px Kanit,sans-serif;color:#9fb3c8}
+.mon .v{font:600 56px/1.1 "STIX Two Text",serif;transition:opacity .25s}
+.mon .v small{font-size:28px;color:#9fb3c8;margin-left:6px}
+.mon .t.hr{grid-column:span 2;grid-row:span 2}
+.mon .hr .v{color:#6be39b;font-size:96px}
+.mon .bp .v{color:#ff8f8f}
+.mon .tp .v{color:#ffd27a}
+.mon .sp .v{color:#8cc8ff}
+.read{font-family:"STIX Two Text",serif;font-size:31px;line-height:1.45}
+.read .k{font-family:Sarabun,sans-serif;font-size:23px;color:var(--soft)}
+:root{--grass:light-dark(#cfe6c6,#173a22);--pitch:light-dark(#ffffff,#86b592)}
+.pb{position:absolute;left:90px;right:540px;bottom:60px;display:flex;gap:8px;pointer-events:none}
+.pb>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pb span{font:500 19px/1.2 Kanit,sans-serif;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb i{display:block;height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.pb i b{display:block;height:100%;background:var(--blue)}
+.pb .c span{color:var(--ink);font-weight:600}.pb .c i b{background:var(--red)}
+.dark .pb span{color:#9fc6ea}.dark .pb i{background:rgba(255,255,255,.2)}.dark .pb i b{background:#9fc6ea}.dark .pb .c span{color:#fff}
+.warn{font-size:20px;color:var(--soft);font-style:italic}
+.ht{border-collapse:collapse;width:100%;font-size:28px}
+.ht button{width:100%;display:grid;grid-template-columns:1fr 190px 160px;text-align:left;align-items:center;font:400 28px Sarabun,sans-serif;min-height:60px;margin-bottom:8px}
+.ht button b{font:600 30px "STIX Two Text",serif;text-align:right}
+.ht button.on{background:var(--pale);border-color:var(--blue);color:var(--ink)}
+.ht button.on b{color:var(--red)}
+.nums{display:flex;flex-wrap:wrap;gap:10px 34px;font:600 40px/1.2 "STIX Two Text",serif;color:#c9dcef}
+.nums span{transition:color .3s,transform .3s;display:inline-block}
+.nums span.hi{color:#ffd27a;transform:scale(1.12)}
+.rc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1}
+.rc button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#f3f7fb;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px 20px;font:400 22px/1.3 Sarabun,sans-serif}
+.rc button b{font:600 38px/1.15 "STIX Two Text",serif;color:#ffd27a}
+.rc button i{font:500 18px Kanit,sans-serif;font-style:normal;color:#9fc6ea}
+/* v4: one fixed layout, one thing at a time */
+.lay{flex:1;min-height:0;display:grid;grid-template-columns:860px minmax(0,1fr);gap:60px;padding-top:14px}
+.lay>svg{width:860px;max-height:100%;align-self:start}
+.side{display:flex;flex-direction:column;gap:26px;font-size:32px;line-height:1.4}
+.side>div{display:flex;flex-direction:column;gap:4px}
+.side>.row{flex-direction:row;gap:12px}
+.side .k{font-size:26px;color:var(--soft)}
+.side .eq{font-size:36px;white-space:nowrap}
+#aE1{font-size:32px}
+.side .big{font-size:68px}
+.side .card{gap:6px;padding:20px 26px}
+.side .un.cut{opacity:.6}
+.un::after{background:var(--soft)}
+.u3{display:grid;grid-template-columns:80px 170px 1fr;gap:10px 14px;align-items:baseline;margin-top:8px}
+.u3 b{font:600 46px "STIX Two Text",serif;color:var(--blue)}.u3 i{font-style:normal;color:var(--soft)}
+.st1,.st2,.st3,.st4,.st5{transition:opacity .35s}
+.slide:not(.k1) .st1,.slide:not(.k2) .st2,.slide:not(.k3) .st3,.slide:not(.k4) .st4,.slide:not(.k5) .st5{opacity:0!important;visibility:hidden;pointer-events:none}
+button.go{background:var(--blue);border-color:var(--blue)}
+:root{--gob:light-dark(#0b4f8a,#1f66a8)}button.go,button.on,.exn{background:var(--gob);border-color:var(--gob)}
+input[type=range]{accent-color:var(--blue)}
+.pb{right:640px;bottom:34px;left:330px}
+.pb .c i b{background:var(--blue)}.pb i b{opacity:.45}.pb .c i b{opacity:1}
+.pb i{height:6px}
+.foot{bottom:30px}
+#bar:not(.open) .x{display:none}
+#tools{position:absolute;left:330px;bottom:18px;display:none;gap:5px;z-index:6}
+#stage.pen #tools{display:flex}#stage.pen .pb{visibility:hidden}
+#tools button{width:54px;height:54px;min-height:54px;padding:0;display:grid;place-items:center;border-radius:14px;background:var(--bg)}
+#tools button.on{background:var(--gob);border-color:var(--gob);color:#fff}
+#tools svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tools i{display:block;border-radius:50%;width:28px;height:28px}#tools #tWd{background:var(--ink)}
+#tools [data-c].cur{border:4px solid var(--ink)}
+#bar #bStep{width:104px}
+#bar #bStep.more{background:var(--gob);border-color:var(--gob);color:#fff}
+#bar{opacity:.8}
+#stage:has(#bar.open) .pb{visibility:hidden}
+#ovX{grid-column:1/-1;margin:14px 0 0;font-size:22px}
+/* saved drawings and PDF */
+#sv{position:absolute;right:18px;bottom:90px;z-index:8;width:560px;display:none;flex-direction:column;gap:14px;background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:0 12px 40px rgba(0,0,0,.22);font-size:24px;color:var(--ink)}
+#stage.pen:has(#bar.open) #tools{left:90px}#stage.pen:has(#bar.open) .foot{visibility:hidden}
+#bar #bSv{width:104px;display:flex;align-items:center;justify-content:center;gap:4px;font:600 22px Kanit,sans-serif;color:var(--blue);border-color:var(--blue)}#bar #bSv svg{width:24px;height:24px}#bar #bSv.on{background:var(--gob);border-color:var(--gob);color:#fff}
+#sv.open{display:flex}#sv h3{font-size:30px}#sv p{color:var(--soft);font-size:22px}
+#sv button{text-align:left;min-height:64px}#sv button:disabled{opacity:.4}
+#sv .row{gap:10px;flex-wrap:nowrap}#sv .row button{flex:1;padding:8px 14px}#sv #svC.ask,#sv #svR.ask{background:#c1121f;border-color:#c1121f;color:#fff}
+.slide svg.ikp{position:absolute;left:0;top:0;width:1600px;height:1000px;max-height:none;aspect-ratio:auto}
+#tools{gap:4px}#tools button{width:52px}#tools #tNew{color:var(--blue);border-color:var(--blue)}
+.slide.blank{background-image:radial-gradient(circle,var(--line) 2px,transparent 2.5px);background-size:50px 50px;background-position:-5px -5px}
+#ph{display:none}
+#ph button{width:var(--g);min-height:0;flex:0 1 48px;padding:0;display:grid;place-items:center;border-radius:14px;background:var(--bg);color:var(--ink);touch-action:manipulation}
+#ph svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#ph .lg{flex:1 1 90px;max-height:130px}#ph .lg svg{width:38px;height:38px}
+#ph .pdf{display:flex;align-items:center;justify-content:center;gap:3px;font:600 15px Kanit,sans-serif;color:var(--blue);border-color:var(--blue)}#ph .pdf svg{width:18px;height:18px}
+#ph .more,#ph .pdf.on{background:var(--gob);border-color:var(--gob);color:#fff}#ph .o5.on{background:var(--red);border-color:var(--red);color:#fff}
+.pl #bar,.pp #bar{display:none}.pl #ph,.pp #ph{display:block}
+.pl #ph>div{position:absolute;top:8px;bottom:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.pl #ph>div:first-child{left:var(--m)}.pl #ph>div:last-child{right:var(--m)}
+.pp #ph{position:absolute;left:12px;right:12px;top:var(--t);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pp #ph>div{display:contents}.pp #ph button{width:auto;height:56px}
+.pp .o1{order:1}.pp .o2{order:2}.pp .o3{order:3}.pp .o4{order:4}.pp .o5{order:5}.pp .o6{order:6}.pp .o7{order:7}
+.pl #tools,.pp #tools,.pl #stage.pen #tools,.pp #stage.pen #tools{left:50%;transform:translateX(-50%) scale(2);transform-origin:50% 100%}.pl .pen .foot,.pp .pen .foot{visibility:hidden}
+.pl #sv,.pp #sv{bottom:18px;transform:scale(1.6);transform-origin:100% 100%}
+@media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
+.slide.k1 .q1,.slide.k2 .q2,.slide.k3 .q3{display:none}
+.br{position:absolute;left:96px;bottom:104px;margin:0;font:500 32px/1.3 Kanit,sans-serif;color:var(--blue)}
+.map{display:block;width:100%}.map [data-go]{cursor:pointer}.mapR{min-height:150px;text-align:center}
+#opSecs{gap:44px}#opSecs button{position:relative;overflow:visible}#opSecs button+button::before{content:"→";position:absolute;left:-42px;width:40px;text-align:center;top:50%;transform:translateY(-50%);font:600 34px Kanit,sans-serif;color:#fff}
+</style>
+</head>
+<body>
+<div id="view">
+<div id="stage">
+
+<section class="slide dark" id="open" data-t="บทนำและหัวข้อ">
+  <p class="hint" aria-hidden="true" style="color:#c9dcef">👆 แตะหัวข้อเพื่อข้ามไปส่วนนั้น</p>
+  <div class="col" style="gap:14px;margin-top:90px">
+    <p class="sec">SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p>
+    <h1>บทที่ 3<br>แรงและสมดุลของแรง</h1>
+  </div>
+  <div class="rc ix" id="opSecs" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:90px"></div>
+</section>
+
+<section class="slide" data-sec="1" data-b="3.1" id="mass" data-steps="2" data-t="มวลคืออะไร">
+  <h2>วันย้ายหอ ผลักกล่องสองใบแรงเท่ากัน ใบไหนขยับง่ายกว่า?</h2>
+  <div class="lay">
+    <svg id="massS" viewBox="0 0 860 600" role="img" aria-label="มวลคืออะไร"></svg>
+    <div class="side ix">
+      <div id="massR"></div><div class="card st1"><p><b>มวล</b> (mass)</p><p class="k">บอกว่าเปลี่ยนการเคลื่อนที่ยากแค่ไหน<br>หน่วยเป็น kg</p></div>
+      <div class="row"><button id="massG" class="go">ผลักอีกที</button></div>
+    </div>
+  </div>
+  <p class="br st2">→ แล้ว “หนัก” กับ “มวล” เหมือนกันไหม?</p>
+</section>
+
+<section class="slide" data-sec="1" data-b="3.1" id="wt" data-steps="2" data-t="น้ำหนักคือแรง">
+  <p class="hint" aria-hidden="true">👆 เลือกสถานที่</p>
+  <h2>กล่อง 20 kg ไปอยู่บนดวงจันทร์ อะไรเปลี่ยน?</h2>
+  <div class="lay">
+    <svg id="wtS" viewBox="0 0 860 620" role="img" aria-label="น้ำหนักคือแรง"></svg>
+    <div class="side ix">
+      <div class="row" id="wtB"><button data-v="0">บนโลก</button><button data-v="1">บนดวงจันทร์</button></div>
+      <div id="wtR" style="min-height:290px;gap:14px"></div><div class="card st1"><p class="eq">w = mg</p><p class="k">น้ำหนัก (weight) คือแรงโน้มถ่วงที่ดึงของ<br>หน่วยเป็นนิวตัน (N)</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ โลกดึงกล่องได้ทั้งที่ไม่ได้แตะเลย แรงนี้มาจากไหน?</p>
+</section>
+
+<section class="slide" data-sec="1" data-b="3.2" id="grav" data-steps="1" data-t="กฎความโน้มถ่วง">
+  <p class="hint" aria-hidden="true">👆 เลือกว่าใครดึง</p>
+  <h2>โลกดึงเราไว้ แล้วเพื่อนที่นั่งข้าง ๆ ดึงเราด้วยไหม?</h2>
+  <div class="lay">
+    <svg id="gravS" viewBox="0 0 860 600" role="img" aria-label="กฎความโน้มถ่วง"></svg>
+    <div class="side ix">
+      <div class="row" id="gravB"><button data-v="0">เพื่อน</button><button data-v="1">โลก</button></div>
+      <div id="gravR" style="min-height:220px;gap:14px"></div><div class="card st1"><p class="eq">F = G <span class="frac"><span>Mm</span><span>d²</span></span></p><p class="k">มวลยิ่งมาก ยิ่งดึงแรง<br>ยิ่งไกล ยิ่งดึงน้อยลง</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2" id="m2" data-steps="1" data-t="แผนที่: น้ำหนัก → จุดศูนย์ถ่วง">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>รู้แล้วว่าโลกดึงกล่อง แต่ดึงตรงไหนของกล่อง?</h2>
+  <svg id="m2S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: น้ำหนัก → จุดศูนย์ถ่วง"></svg>
+  <div id="m2R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="2" data-b="3.3" id="broom" data-steps="2" data-t="จุดศูนย์ถ่วง">
+  <p class="hint" aria-hidden="true">👆 เลือกที่วางนิ้ว</p>
+  <h2>วางไม้กวาดบนนิ้วเดียว ต้องวางนิ้วตรงไหน?</h2>
+  <div class="lay">
+    <svg id="broomS" viewBox="0 0 860 520" role="img" aria-label="จุดศูนย์ถ่วง"></svg>
+    <div class="side ix">
+      <div class="row" id="broomB"><button data-v="0">ตรงกลาง</button><button data-v="1">ใกล้หัว</button></div>
+      <div id="broomR" style="min-height:130px"></div><div class="card st1"><p><b>จุดศูนย์ถ่วง</b> (c.g.)</p><p class="k">center of gravity คือจุดที่คิดได้ว่า<br>น้ำหนักทั้งหมดรวมอยู่ตรงนั้น</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ ไม่ต้องลองทุกครั้ง คำนวณเอาก็ได้</p>
+</section>
+
+<section class="slide" data-sec="2" data-b="3.3" id="cgc" data-steps="3" data-t="คำนวณจุดศูนย์ถ่วง">
+  <p class="hint" aria-hidden="true">👆 เลือกจุดรอง</p>
+  <h2>วางกล่องสองใบบนไม้กระดาน ต้องรองตรงไหนถึงจะไม่เอียง?</h2>
+  <div class="lay">
+    <svg id="cgcS" viewBox="0 0 860 560" role="img" aria-label="คำนวณจุดศูนย์ถ่วง"></svg>
+    <div class="side ix">
+      <div class="row" id="cgcB"><button data-v="0">ตรงกลาง</button><button data-v="1">ใกล้ใบหนัก</button></div>
+      <div id="cgcR" style="min-height:90px"></div><div class="st1"><p class="k">ตำแหน่ง × มวล รวมกัน แล้วหารด้วยมวลทั้งหมด</p><p class="eq">x = <span class="frac"><span>0×10 + 4×30</span><span>10 + 30</span></span> = <b class="red">3 m</b></p></div><p class="k st2">ใกล้กล่องหนักกว่า เพราะกล่องนั้นมีส่วนมากกว่า</p>
+    </div>
+  </div>
+  <p class="br st3">→ ร่างกายเราขยับได้ จุดศูนย์ถ่วงจะอยู่ที่เดิมไหม?</p>
+</section>
+
+<section class="slide" data-sec="2" data-b="3.3" id="cgb" data-steps="1" data-t="จุดศูนย์ถ่วงของร่างกาย">
+  <p class="hint" aria-hidden="true">👆 เลือกท่า</p>
+  <h2>ก้มแตะปลายเท้า จุดศูนย์ถ่วงย้ายไปอยู่ตรงไหน?</h2>
+  <div class="lay">
+    <svg id="cgbS" viewBox="0 0 860 620" role="img" aria-label="จุดศูนย์ถ่วงของร่างกาย"></svg>
+    <div class="side ix">
+      <div class="row" id="cgbB"><button data-v="0">ยืนตรง</button><button data-v="1">ชูแขน</button><button data-v="2">ก้มแตะเท้า</button></div>
+      <div id="cgbR" style="min-height:150px"></div><div class="card st1"><p>เปลี่ยนท่า จุดศูนย์ถ่วงก็ย้าย</p><p class="k">อยู่นอกตัวก็ได้</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="3" id="m3" data-steps="1" data-t="แผนที่: จุดศูนย์ถ่วง → กฎของนิวตัน">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>รู้ว่าแรงดึงตรงไหนแล้ว แรงทำอะไรกับกล่อง?</h2>
+  <svg id="m3S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: จุดศูนย์ถ่วง → กฎของนิวตัน"></svg>
+  <div id="m3R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="3" data-b="3.4" id="glide" data-steps="2" data-t="กฎข้อที่หนึ่ง">
+  <p class="hint" aria-hidden="true">👆 เลือกพื้น</p>
+  <h2>ผลักกล่องแล้วปล่อยมือ ทำไมกล่องหยุด?</h2>
+  <div class="lay">
+    <svg id="glideS" viewBox="0 0 860 540" role="img" aria-label="กฎข้อที่หนึ่ง"></svg>
+    <div class="side ix">
+      <div class="row" id="glideB"><button data-v="0">พื้นห้อง</button><button data-v="1">พื้นขัดมัน</button><button data-v="2">ลื่นสมบูรณ์</button></div>
+      <div id="glideR" style="min-height:140px"></div><div class="card st1"><p><b>กฎข้อที่หนึ่งของนิวตัน</b></p><p class="k">ถ้าแรงลัพธ์เป็นศูนย์<br>ของที่นิ่งจะนิ่งต่อไป ของที่เคลื่อนที่<br>จะไปต่อเป็นเส้นตรงด้วยความเร็วเท่าเดิม</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ ของที่เคลื่อนที่อยู่จะไปต่อ แล้วคนบนรถล่ะ?</p>
+</section>
+
+<section class="slide" data-sec="3" data-b="3.4" id="iner" data-steps="2" data-t="ความเฉื่อย">
+  <p class="hint" aria-hidden="true">👆 สลับคาด/ไม่คาด</p>
+  <h2>ขนของกลับหอ รถเบรกกะทันหัน ทำไมตัวเราพุ่งไปข้างหน้า?</h2>
+  <div class="lay">
+    <svg id="inerS" viewBox="0 0 860 520" role="img" aria-label="ความเฉื่อย"></svg>
+    <div class="side ix">
+      <div class="row" id="inerB"><button data-v="0">ไม่คาดเข็มขัด</button><button data-v="1">คาดเข็มขัด</button></div>
+      <div id="inerR" style="min-height:170px"></div><div class="card st1"><p>เบรกหยุดแค่<b>รถ</b></p><p class="k">ตัวเรายังไปต่อด้วยความเร็วเดิม<br>จนกว่าจะมีแรงมาหยุด</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ อยากให้การเคลื่อนที่เปลี่ยน ต้องมีแรง ถ้ามีหลายแรงล่ะ?</p>
+</section>
+
+<section class="slide" data-sec="3" data-b="3.4" id="net" data-steps="2" data-t="แรงลัพธ์">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
+  <h2>เพื่อนมาช่วยผลักกล่อง แรงรวมเป็นเท่าไร?</h2>
+  <div class="lay">
+    <svg id="netS" viewBox="0 0 860 560" role="img" aria-label="แรงลัพธ์"></svg>
+    <div class="side ix">
+      <div class="row" id="netB"><button data-v="0">คนเดียว</button><button data-v="1">ช่วยกัน</button><button data-v="2">ผลักสวนกัน</button></div>
+      <div id="netR" style="min-height:210px;gap:14px"></div><div class="card st1"><p><b>แรงลัพธ์</b> (net force)</p><p class="k">ทางเดียวกันบวกกัน สวนทางกันลบกัน</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ รู้แรงลัพธ์แล้ว กล่องจะเร่งเท่าไร?</p>
+</section>
+
+<section class="slide" data-sec="3" data-b="3.4" id="fma" data-steps="3" data-t="กฎข้อที่สอง">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
+  <h2>ผลักแรงขึ้น 2 เท่า กล่องเร่งขึ้นกี่เท่า?</h2>
+  <div class="lay">
+    <svg id="fmaS" viewBox="0 0 860 620" role="img" aria-label="กฎข้อที่สอง"></svg>
+    <div class="side ix">
+      <div class="row" id="fmaB"><button data-v="0">แบบแรก</button><button data-v="1">แรง 2 เท่า</button><button data-v="2">มวล 2 เท่า</button></div>
+      <div id="fmaR" style="min-height:190px;gap:14px"></div><div class="card st1"><p class="eq">F = ma</p><p class="k">F ต้องเป็นแรงลัพธ์</p></div><p class="k st2">1 N คือแรงที่ทำให้ 1 kg เร่ง 1 m/s²</p>
+    </div>
+  </div>
+  <p class="br st3">→ เราผลักกล่องแล้ว กล่องผลักเราไหม?</p>
+</section>
+
+<section class="slide" data-sec="3" data-b="3.4" id="act" data-steps="2" data-t="กฎข้อที่สาม">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
+  <h2>เดินไปข้างหน้าได้ เพราะแรงอะไร?</h2>
+  <div class="lay">
+    <svg id="actS" viewBox="0 0 860 560" role="img" aria-label="กฎข้อที่สาม"></svg>
+    <div class="side ix">
+      <div class="row" id="actB"><button data-v="0">เดิน</button><button data-v="1">ถีบขอบสระ</button></div>
+      <div id="actR" style="min-height:170px"></div><div class="card st1"><p><b>กฎข้อที่สามของนิวตัน</b></p><p class="k">A ออกแรงกับ B<br>B จะออกแรงกับ A ขนาดเท่ากัน<br>ทิศตรงข้ามกันเสมอ</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ แรงเท่ากัน สวนทางกัน แล้วทำไมไม่หักล้างกัน?</p>
+</section>
+
+<section class="slide" data-sec="3" data-b="3.4" id="pair" data-steps="2" data-t="แรงคู่นี้ไม่หักล้างกัน">
+  <h2>แรงเท่ากัน สวนทางกัน ทำไมไม่หักล้างกัน?</h2>
+  <div class="lay">
+    <svg id="pairS" viewBox="0 0 860 540" role="img" aria-label="แรงคู่นี้ไม่หักล้างกัน"></svg>
+    <div class="side ix">
+      <div id="pairR"></div><div class="card st1"><p>แรงสองแรงนี้อยู่<b class="red">คนละคน</b></p><p class="k">จะหักล้างกันได้<br>ต้องกระทำกับของชิ้นเดียวกัน</p></div><div class="st2"><p class="k">แรงเท่ากัน แต่มวลไม่เท่ากัน</p><p class="eq">a = <span class="frac"><span>60</span><span>60</span></span> = 1 , <span class="frac"><span>60</span><span>30</span></span> = <b class="red">2 m/s²</b></p></div>
+      <div class="row"><button id="pairG" class="go">ผลักอีกที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="4" id="m4" data-steps="1" data-t="แผนที่: กฎของนิวตัน → แรงรอบตัว">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>รู้กฎแล้ว ในชีวิตจริงมีแรงอะไรบ้าง?</h2>
+  <svg id="m4S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: กฎของนิวตัน → แรงรอบตัว"></svg>
+  <div id="m4R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="4" data-b="3.5" id="norm" data-steps="2" data-t="แรงตั้งฉาก">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
+  <h2>โลกดึงกล่องลงตลอด ทำไมกล่องไม่ทะลุโต๊ะ?</h2>
+  <div class="lay">
+    <svg id="normS" viewBox="0 0 860 620" role="img" aria-label="แรงตั้งฉาก"></svg>
+    <div class="side ix">
+      <div class="row" id="normB"><button data-v="0">วางเฉย ๆ</button><button data-v="1">กดลง</button><button data-v="2">ช่วยยก</button></div>
+      <div id="normR" style="min-height:210px;gap:14px"></div><div class="card st1"><p><b>แรงตั้งฉาก</b> (normal force, N)</p><p class="k">แรงที่พื้นผิวดันของที่มาสัมผัส<br>ตั้งฉากกับผิวเสมอ</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ กล่องวางบนพื้นแล้ว ลองผลักไปตามพื้น</p>
+</section>
+
+<section class="slide" data-sec="4" data-b="3.5" id="fric" data-steps="2" data-t="แรงเสียดทาน">
+  <p class="hint" aria-hidden="true">👆 เลื่อนแรงผลัก</p>
+  <h2>ผลักกล่องอยู่ตั้งนานไม่ขยับ พอขยับแล้วทำไมเบาลง?</h2>
+  <div class="lay">
+    <svg id="fricS" viewBox="0 0 860 650" role="img" aria-label="แรงเสียดทาน"></svg>
+    <div class="side ix">
+      <div><label class="sl">แรงที่ผลัก <b id="fricV"></b><input type="range" id="fricI" min="0" max="140" step="1" value="0"></label></div><div id="fricR" style="min-height:140px;gap:12px"></div><div class="card st1"><p class="eq">f<sub>s</sub> ≤ μ<sub>s</sub>N</p><p class="k">ยังไม่ขยับ: แรงเสียดทานสถิต</p><p class="eq">f<sub>k</sub> = μ<sub>k</sub>N</p><p class="k">ขยับแล้ว: แรงเสียดทานจลน์</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ μ ขึ้นกับชนิดของผิว แต่ละผิวต่างกันแค่ไหน?</p>
+</section>
+
+<section class="slide" data-sec="4" data-b="3.5" id="mu" data-steps="1" data-t="สัมประสิทธิ์ความเสียดทาน">
+  <p class="hint" aria-hidden="true">👆 เลือกดูทีละอย่าง</p>
+  <h2>ผิวไหนลื่นที่สุด? ข้อเข่า น้ำแข็ง หรือถนนเปียก</h2>
+  <div class="lay">
+    <svg id="muS" viewBox="0 0 860 620" role="img" aria-label="สัมประสิทธิ์ความเสียดทาน"></svg>
+    <div class="side ix">
+      <div class="row" id="muB"><button data-v="0">ข้อเข่า</button><button data-v="1">น้ำแข็ง</button><button data-v="2">ไม้</button><button data-v="3">ถนนเปียก</button><button data-v="4">ถนนแห้ง</button></div>
+      <div id="muR"></div>
+    </div>
+  </div>
+  <p class="br st1">→ ถ้าใช้เชือกลากแทนการผลักล่ะ?</p>
+</section>
+
+<section class="slide" data-sec="4" data-b="3.5" id="ten" data-steps="1" data-t="แรงตึงเชือก">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
+  <h2>ถ่วงลูกตุ้ม 3 kg ผ่านรอก เชือกดึงผู้ป่วยแรงเท่าไร?</h2>
+  <div class="lay">
+    <svg id="tenS" viewBox="0 0 860 580" role="img" aria-label="แรงตึงเชือก"></svg>
+    <div class="side ix">
+      <div class="row" id="tenB"><button data-v="0">แขวนตรง ๆ</button><button data-v="1">ผ่านรอก</button></div>
+      <div id="tenR" style="min-height:190px;gap:14px"></div><div class="card st1"><p>เชือกเส้นเดียวกัน<br>แรงตึงเท่ากันทั้งเส้น</p><p class="k">รอกแค่เปลี่ยนทิศของแรง</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="5" id="m5" data-steps="1" data-t="แผนที่: แรงรอบตัว → สมดุล">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>แรงลัพธ์เป็นศูนย์แล้ว อยู่นิ่งแน่ไหม?</h2>
+  <svg id="m5S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: แรงรอบตัว → สมดุล"></svg>
+  <div id="m5R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.6" id="spin" data-steps="2" data-t="แรงลัพธ์เป็นศูนย์แต่หมุน">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
+  <h2>ดันหนังสือสองข้างแรงเท่ากัน ทำไมบางทีหมุน?</h2>
+  <div class="lay">
+    <svg id="spinS" viewBox="0 0 860 560" role="img" aria-label="แรงลัพธ์เป็นศูนย์แต่หมุน"></svg>
+    <div class="side ix">
+      <div class="row" id="spinB"><button data-v="0">ดันตรงกัน</button><button data-v="1">ดันเยื้องกัน</button></div>
+      <div id="spinR" style="min-height:190px"></div><div class="card st1"><p>สมดุลต้องครบ<b>สองข้อ</b></p><p class="k">แรงลัพธ์เป็นศูนย์ และไม่มีอะไรทำให้หมุน</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ อะไรทำให้หมุนมากหรือน้อย?</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.6" id="door" data-steps="2" data-t="ทอร์ค">
+  <p class="hint" aria-hidden="true">👆 เลือกจุดที่ผลัก</p>
+  <h2>ขนกล่องเข้าห้อง ผลักประตูตรงไหนเปิดง่ายที่สุด?</h2>
+  <div class="lay">
+    <svg id="doorS" viewBox="0 0 860 620" role="img" aria-label="ทอร์ค"></svg>
+    <div class="side ix">
+      <div class="row" id="doorB"><button data-v="0">มือจับ</button><button data-v="1">กลางบาน</button><button data-v="2">ใกล้บานพับ</button><button data-v="3">ดันเข้าหา</button></div>
+      <div id="doorR" style="min-height:200px;gap:14px"></div><div class="card st1"><p><b>ทอร์ค</b> (torque)</p><p class="eq">τ = lF</p><p class="k">l คือระยะตั้งฉากจากจุดหมุนถึงแนวแรง</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ ถ้ามีคนดันให้หมุนสองทาง ใครชนะ?</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.6" id="bal" data-steps="2" data-t="สมดุลของการหมุน">
+  <p class="hint" aria-hidden="true">👆 เลื่อนที่นั่งของพี่</p>
+  <h2>น้อง 20 kg เล่นไม้กระดกกับพี่ 60 kg ได้ไหม?</h2>
+  <div class="lay">
+    <svg id="balS" viewBox="0 0 860 560" role="img" aria-label="สมดุลของการหมุน"></svg>
+    <div class="side ix">
+      <div><label class="sl">พี่นั่งห่างจุดหมุน <b id="balV"></b><input type="range" id="balI" min="0.5" max="3" step="0.5" value="3"></label></div><div id="balR" style="min-height:220px;gap:12px"></div><div class="card st1"><p>ทวนเข็ม = ตามเข็ม</p><p class="eq">196 × 3 = 588 × 1</p><p class="k">หนัก 3 เท่า นั่งใกล้กว่า 3 เท่า</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ แขนขาเราก็เป็นไม้กระดกแบบนี้</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.6" id="lever" data-steps="2" data-t="คานในร่างกาย">
+  <p class="hint" aria-hidden="true">👆 เลือกทีละอันดับ</p>
+  <h2>ในร่างกายเรามีคานอยู่ตรงไหนบ้าง?</h2>
+  <div class="lay">
+    <svg id="leverS" viewBox="0 0 860 640" role="img" aria-label="คานในร่างกาย"></svg>
+    <div class="side ix">
+      <div class="row" id="leverB"><button data-v="0">อันดับ 1</button><button data-v="1">อันดับ 2</button><button data-v="2">อันดับ 3</button></div>
+      <div id="leverR" style="min-height:230px;gap:12px"></div><div class="card st1"><p>ดูว่า<b>อะไรอยู่ตรงกลาง</b></p><p class="k">1 จุดหมุน · 2 น้ำหนัก · 3 กล้ามเนื้อ</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ ลองคำนวณคานอันดับ 3 ตอนถือของ</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.6" id="bic" data-steps="4" data-t="แรงของกล้ามเนื้อแขน">
+  <h2>ถือของ 2 kg กล้ามเนื้อแขนออกแรงแค่ 2 kg หรือเปล่า?</h2>
+  <div class="lay">
+    <svg id="bicS" viewBox="0 0 860 600" role="img" aria-label="แรงของกล้ามเนื้อแขน"></svg>
+    <div class="side ix">
+      <div><p class="k">ของหนัก 2 × 9.8 = 19.6 N</p></div><div class="st1"><p class="k">ทอร์คจากของ</p><p class="eq">19.6 × 0.36 = 7.06 N·m</p></div><div class="st2"><p class="k">กล้ามเนื้อต้องได้ทอร์คเท่ากัน</p><p class="eq">F × 0.04 = 7.06</p></div><div class="st3"><p class="eq">F = <b class="red">176 N</b></p><p class="k">9 เท่าของน้ำหนักของ<br>เพราะเกาะใกล้ข้อศอกมาก</p></div>
+      <div class="row"><button id="bicG" class="go">ยกอีกที</button></div>
+    </div>
+  </div>
+  <p class="br st4">→ กล้ามเนื้อหลังก็อยู่ใกล้จุดหมุนเหมือนกัน</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.6" id="back" data-steps="2" data-t="ยกของไม่ให้ปวดหลัง">
+  <p class="hint" aria-hidden="true">👆 เลือกท่ายก</p>
+  <h2>ยกกล่อง 20 kg ก้มหลังหรือย่อเข่า ต่างกันแค่ไหน?</h2>
+  <div class="lay">
+    <svg id="backS" viewBox="0 0 860 620" role="img" aria-label="ยกของไม่ให้ปวดหลัง"></svg>
+    <div class="side ix">
+      <div class="row" id="backB"><button data-v="0">ก้มหลัง</button><button data-v="1">ย่อเข่า</button></div>
+      <div id="backR" style="min-height:230px;gap:14px"></div><div class="card st1"><p>ถือของ<b>ชิดตัว</b> หลังตรง</p><p class="k">l สั้นลง กล้ามเนื้อหลังก็ออกแรงน้อยลง</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ ยกกล่องขึ้นโต๊ะแล้ว วางอย่างไรไม่ให้ตก?</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.7" id="edge" data-steps="2" data-t="เมื่อไรถึงจะล้ม">
+  <p class="hint" aria-hidden="true">👆 เลื่อนกล่องออกไป</p>
+  <h2>วางกล่องเลยขอบโต๊ะ เลยได้แค่ไหนก่อนตก?</h2>
+  <div class="lay">
+    <svg id="edgeS" viewBox="0 0 860 560" role="img" aria-label="เมื่อไรถึงจะล้ม"></svg>
+    <div class="side ix">
+      <div><label class="sl">เลยขอบโต๊ะ <b id="edgeV"></b><input type="range" id="edgeI" min="0" max="70" step="5" value="0"></label></div><div id="edgeR" style="min-height:130px"></div><div class="card st1"><p>c.g. ต้องอยู่เหนือ<b>พื้นที่รองรับ</b></p><p class="k">ถ้าเลยออกไป จะมีทอร์คทำให้หมุนแล้วล้ม</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ ตัวเราเองก็ล้มได้ ใช้หลักเดียวกันไหม?</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.7" id="base" data-steps="2" data-t="พื้นที่รองรับ">
+  <p class="hint" aria-hidden="true">👆 เลือกท่ายืน</p>
+  <h2>ยืนอย่างไรไม่ให้ล้มง่าย?</h2>
+  <div class="lay">
+    <svg id="baseS" viewBox="0 0 860 620" role="img" aria-label="พื้นที่รองรับ"></svg>
+    <div class="side ix">
+      <div class="row" id="baseB"><button data-v="0">เท้าชิด</button><button data-v="1">กางขา</button><button data-v="2">ใช้ไม้เท้า</button></div>
+      <div id="baseR" style="min-height:150px"></div><div class="card st1"><p>พื้นที่รองรับ<b>กว้าง</b> ล้มยาก</p><p class="k">นับพื้นที่ทั้งหมดระหว่างจุดที่แตะพื้น</p></div>
+    </div>
+  </div>
+  <p class="br st2">→ นอกจากฐานกว้าง ยังมีอะไรช่วยอีก?</p>
+</section>
+
+<section class="slide" data-sec="5" data-b="3.7" id="tip" data-steps="1" data-t="จุดศูนย์ถ่วงต่ำ ล้มยาก">
+  <p class="hint" aria-hidden="true">👆 เลือกที่วาง</p>
+  <h2>จัดชั้นหนังสือ กล่องหนักควรอยู่ชั้นบนหรือชั้นล่าง?</h2>
+  <div class="lay">
+    <svg id="tipS" viewBox="0 0 860 620" role="img" aria-label="จุดศูนย์ถ่วงต่ำ ล้มยาก"></svg>
+    <div class="side ix">
+      <div class="row" id="tipB"><button data-v="0">ชั้นบน</button><button data-v="1">ชั้นล่าง</button></div>
+      <div id="tipR" style="min-height:140px"></div><div class="card st1"><p><b>ล้มยาก</b> เมื่อ</p><p class="k">จุดศูนย์ถ่วงต่ำ และฐานกว้าง</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6" id="m6" data-steps="1" data-t="แผนที่: ทวนทั้งบทก่อนลองทำ">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>ครบทั้งเส้นทางแล้ว ลองทำโจทย์กัน</h2>
+  <svg id="m6S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: ทวนทั้งบทก่อนลองทำ"></svg>
+  <div id="m6R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="6" data-b="3.4" id="pTug" data-steps="3" data-t="ลองทำ: แย่งรถของเล่น">
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
+  <p class="sec">ลองทำ · ข้อ 1 จาก 4</p>
+  <h2>เด็กสองคนแย่งรถของเล่นกัน รถไปทางไหน เร่งเท่าไร?</h2>
+  <div class="lay">
+    <svg id="pTugS" viewBox="0 0 860 560" role="img" aria-label="แย่งรถของเล่น"></svg>
+    <div class="side ix" style="gap:22px">
+      <p>รถของเล่นมวล 10 kg<br>ไม่คิดแรงเสียดทาน</p>
+      <div class="st1"><p class="k">แรงลัพธ์</p><p class="eq">50 − 30 = 20 N ไปทางขวา</p></div><div class="st2"><p class="k">ใช้ F = ma</p><p class="eq">20 = 10 × a</p></div><div class="st3"><p class="k">ความเร่ง</p><p class="eq">a = 20 ÷ 10 = <b class="red">2 m/s²</b></p></div>
+      <div class="row st3"><button id="pTugG" class="go">ดึงอีกที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6" data-b="3.4" id="pStop" data-steps="3" data-t="ลองทำ: เบรกรถให้หยุด">
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
+  <p class="sec">ลองทำ · ข้อ 2 จาก 4</p>
+  <h2>รถวิ่ง 20 m/s เบรกแล้วหยุดในกี่วินาที ไกลแค่ไหน?</h2>
+  <div class="lay">
+    <svg id="pStopS" viewBox="0 0 860 540" role="img" aria-label="เบรกรถให้หยุด"></svg>
+    <div class="side ix" style="gap:22px">
+      <p>รถมวล 1,000 kg<br>แรงเบรก 4,000 N</p>
+      <div class="st1"><p class="k">ความเร่ง (หน่วง)</p><p class="eq">a = 4,000 ÷ 1,000 = 4 m/s²</p></div><div class="st2"><p class="k">เวลาที่ใช้หยุด</p><p class="eq">t = 20 ÷ 4 = <b class="red">5 s</b></p></div><div class="st3"><p class="k">ระยะที่ใช้หยุด</p><p class="eq">x = ½ × 20 × 5 = <b class="red">50 m</b></p></div>
+      <div class="row st3"><button id="pStopG" class="go">เบรกอีกที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6" data-b="3.5" id="pBed" data-steps="3" data-t="ลองทำ: เข็นเตียง หาแรงเสียดทาน">
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
+  <p class="sec">ลองทำ · ข้อ 3 จาก 4</p>
+  <h2>เข็นเตียงผู้ป่วยด้วยแรง 80 N พื้นต้านไว้กี่นิวตัน?</h2>
+  <div class="lay">
+    <svg id="pBedS" viewBox="0 0 860 540" role="img" aria-label="เข็นเตียง หาแรงเสียดทาน"></svg>
+    <div class="side ix" style="gap:22px">
+      <p>เตียงกับผู้ป่วยมวล 100 kg<br>เร่งได้ 0.5 m/s²</p>
+      <div class="st1"><p class="k">แรงลัพธ์ที่ต้องมี</p><p class="eq">F = 100 × 0.5 = 50 N</p></div><div class="st2"><p class="k">แรงเข็น − แรงเสียดทาน</p><p class="eq">80 − f = 50</p></div><div class="st3"><p class="k">แรงเสียดทาน</p><p class="eq">f = 80 − 50 = <b class="red">30 N</b></p></div>
+      <div class="row st3"><button id="pBedG" class="go">เข็นอีกที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6" data-b="3.6" id="pLie" data-steps="4" data-t="ลองทำ: หาจุดศูนย์ถ่วงของคน">
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
+  <p class="sec">ลองทำ · ข้อ 4 จาก 4</p>
+  <h2>นอนบนตาชั่งสองเครื่อง จุดศูนย์ถ่วงอยู่ห่างจากเท้าเท่าไร?</h2>
+  <div class="lay">
+    <svg id="pLieS" viewBox="0 0 860 560" role="img" aria-label="หาจุดศูนย์ถ่วงของคน"></svg>
+    <div class="side ix" style="gap:22px">
+      <p>ตาชั่งห่างกัน 1.6 m<br>ฝั่งเท้า 240 N ฝั่งศีรษะ 360 N</p>
+      <div class="st1"><p class="k">น้ำหนักทั้งตัว</p><p class="eq">240 + 360 = 600 N</p></div><div class="st2"><p class="k">ให้ฝั่งเท้าเป็นจุดหมุน</p><p class="eq">600 × x = 360 × 1.6</p></div><div class="st3"><p class="k">หา x</p><p class="eq">x = 576 ÷ 600 = <b class="red">0.96 m</b></p></div><p class="k st4">เลยครึ่งทางไปทางศีรษะ เพราะตัวส่วนบนหนักกว่าขา</p>
+      <div class="row st4"><button id="pLieG" class="go">ชั่งอีกที</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" id="rtp" data-sec="6" data-t="สรุปบทที่ 3">
+  <p class="hint" aria-hidden="true" style="color:#c9dcef">👆 แตะการ์ดเพื่อย้อนไปส่วนนั้น</p>
+  <h2 style="margin-top:60px">สรุปบทนี้ 5 เรื่อง</h2>
+  <div class="rc ix" id="rtpCards" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:40px"></div>
+  <div class="row ix" style="margin-top:40px;justify-content:space-between"><p class="cap">เจอกันบทที่ 4: งานและพลังงาน</p><button id="rtpX">เรื่องเสริม ›</button></div>
+</section>
+
+<section class="slide" data-x="1" id="high" data-steps="1" data-t="ขึ้นที่สูง น้ำหนักลดไหม">
+  <p class="hint" aria-hidden="true">👆 เลือกความสูง</p>
+  <p class="sec">เรื่องเสริม</p>
+  <h2>นักบินอวกาศลอยได้ เพราะไม่มีแรงโน้มถ่วงจริงไหม?</h2>
+  <div class="lay">
+    <svg id="highS" viewBox="0 0 860 620" role="img" aria-label="ขึ้นที่สูง น้ำหนักลดไหม"></svg>
+    <div class="side ix">
+      <div class="row" id="highB"><button data-v="0">พื้นดิน</button><button data-v="1">เครื่องบิน</button><button data-v="2">สถานีอวกาศ</button><button data-v="3">ไกล 2 เท่า</button></div>
+      <div id="highR" style="min-height:260px;gap:14px"></div><p class="k st1">บนสถานีอวกาศ โลกยังดึงอยู่เกือบ 9 ใน 10 ที่ลอยได้เพราะกำลังตกอิสระไปพร้อมกันทั้งหมด</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-x="1" id="pool" data-steps="1" data-t="แรงโน้มถ่วงกับเลือดที่ขา">
+  <p class="hint" aria-hidden="true">👆 เลือกท่า</p>
+  <p class="sec">เรื่องเสริม</p>
+  <h2>ยืนนาน ๆ ทำไมขาบวม?</h2>
+  <div class="lay">
+    <svg id="poolS" viewBox="0 0 860 600" role="img" aria-label="แรงโน้มถ่วงกับเลือดที่ขา"></svg>
+    <div class="side ix">
+      <div class="row" id="poolB"><button data-v="0">ยืนนาน ๆ</button><button data-v="1">นอนยกขา</button></div>
+      <div id="poolR" style="min-height:200px"></div><p class="k st1">เปลี่ยนท่าบ่อย ๆ หรือขยับน่อง ช่วยให้เลือดไหลกลับได้</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-x="1" id="sys" data-steps="1" data-t="เลือกระบบก่อนคิด">
+  <p class="hint" aria-hidden="true">👆 เลือกระบบ</p>
+  <p class="sec">เรื่องเสริม</p>
+  <h2>กล่องสองใบผูกกัน เชือกเส้นกลางดึงแรงเท่าไร?</h2>
+  <div class="lay">
+    <svg id="sysS" viewBox="0 0 860 520" role="img" aria-label="เลือกระบบก่อนคิด"></svg>
+    <div class="side ix">
+      <div class="row" id="sysB"><button data-v="0">ทั้งสองใบ</button><button data-v="1">ใบหลังใบเดียว</button></div>
+      <div id="sysR" style="min-height:210px;gap:12px"></div><p class="k st1">แรงที่อยากรู้ ต้องอยู่นอกกรอบของระบบ</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-x="1" id="lift" data-steps="1" data-t="ตัวหนักตัวเบาในลิฟต์">
+  <p class="hint" aria-hidden="true">👆 เลือกจังหวะ</p>
+  <p class="sec">เรื่องเสริม</p>
+  <h2>ขึ้นลิฟต์แล้วตัวหนักขึ้นจริงไหม?</h2>
+  <div class="lay">
+    <svg id="liftS" viewBox="0 0 860 620" role="img" aria-label="ตัวหนักตัวเบาในลิฟต์"></svg>
+    <div class="side ix">
+      <div class="row" id="liftB"><button data-v="0">จอดนิ่ง</button><button data-v="1">เริ่มขึ้น</button><button data-v="2">เริ่มลง</button></div>
+      <div id="liftR" style="min-height:240px;gap:14px"></div><p class="k st1">น้ำหนักจริงไม่เปลี่ยน ที่เปลี่ยนคือแรงที่พื้นดันเรา</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-x="1" id="ear" data-steps="1" data-t="หูชั้นในกับอาการเวียนหัว">
+  <p class="hint" aria-hidden="true">👆 เลือกจังหวะ</p>
+  <p class="sec">เรื่องเสริม</p>
+  <h2>หยุดหมุนตัวแล้ว ทำไมยังรู้สึกว่าหมุนอยู่?</h2>
+  <div class="lay">
+    <svg id="earS" viewBox="0 0 860 600" role="img" aria-label="หูชั้นในกับอาการเวียนหัว"></svg>
+    <div class="side ix">
+      <div class="row" id="earB"><button data-v="0">เริ่มหมุน</button><button data-v="1">หมุนไปสักพัก</button><button data-v="2">หยุดหมุน</button></div>
+      <div id="earR" style="min-height:210px"></div><p class="k st1">ของเหลวในหูมีความเฉื่อย จึงเริ่มช้าและหยุดช้ากว่าศีรษะ</p>
+    </div>
+  </div>
+</section>
+
+<canvas id="ink" width="3200" height="2000"></canvas>
+<div id="tools" role="toolbar" aria-label="เครื่องมือวาด"><button id="tPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button data-c="#e0262f" aria-label="สีแดง"><i style="background:#e0262f"></i></button><button data-c="#1d6fe0" aria-label="สีน้ำเงิน"><i style="background:#1d6fe0"></i></button><button data-c="#12924a" aria-label="สีเขียว"><i style="background:#12924a"></i></button><button data-c="#f08a00" aria-label="สีส้ม"><i style="background:#f08a00"></i></button><button data-c="auto" aria-label="สีดำ/ขาว"><i style="background:var(--ink)"></i></button><button id="tW" aria-label="ความหนาเส้น"><i id="tWd"></i></button><button id="tNew" aria-label="เพิ่มกระดานเปล่า"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v5M6 3v18h6M18 15v6M15 18h6"/></svg></button><button id="tErase" aria-label="ยางลบ ลบทีละเส้น"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5 9-9 7 7-7 7zM8.500 9.500l7 7M9 19h11"/></svg></button><button id="tSel" aria-label="วงเลือก ย้าย ย่อขยาย"><svg viewBox="0 0 24 24"><path d="M8 16C2 13 3 5 11 4.500S22 9 20 13s-7 4-12 3" stroke-dasharray="3.200 3"/><path d="M8 16c-2 0-2 3 0 3s2 2 0 3"/></svg></button><button id="tUndo" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4"/></svg></button><button id="bClr" aria-label="ลบทั้งหมดในหน้านี้"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
+<div id="sv" role="dialog" aria-label="งานเขียนบนสไลด์"><h3>งานเขียนบนสไลด์</h3><p id="svI"></p><button id="svA">บันทึก PDF ทุกหน้า</button><button id="svD">บันทึก PDF เฉพาะหน้าที่เขียน</button><p>หน้าละ 1 สไลด์ แนวนอน เปิดต่อใน Goodnotes หรือเก็บลงไฟล์ได้</p><div class="row"><button id="svB">สำรองงานเขียน</button><button id="svR">กู้คืนจากไฟล์</button></div><input type="file" id="svF" accept=".json,application/json" hidden><button id="svC"></button></div>
+<nav id="bar" aria-label="ควบคุมสไลด์">
+  <button id="bBack" aria-label="ย้อนไปหน้าก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
+  <button id="bPrev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="bStep" aria-label="ขั้นต่อไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="bNext" aria-label="ข้ามไปหน้าถัดไป"><svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M18 5v14"/></svg></button>
+  <button id="bPen" aria-label="ปากกา"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+  <button id="bSv" aria-label="บันทึก PDF และล้างงานเขียน"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>PDF</button>
+  <button id="bMore" aria-label="เครื่องมือเพิ่มเติม"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
+  <button class="x" id="bOv" aria-label="ภาพรวมสไลด์"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
+  <button class="x" id="bFs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+</div>
+</div>
+<div id="ov" role="dialog" aria-label="ภาพรวมสไลด์"><div class="top"><span>SCPY159 · บทที่ 3 แรงและสมดุลของแรง</span><span style="display:flex;gap:10px"><a id="ovHome" href="index.html" style="display:none;place-items:center;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--pale)">สารบัญทุกบท</a><button id="ovClose">ปิด</button></span></div><div class="g" id="ovG"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),view=$('view');
+const S=[...document.querySelectorAll('.slide')];
+let N=S.length,NM=S.filter(s=>!s.dataset.x).length;
+const pno=i=>S.slice(0,i+1).filter(s=>!s.dataset.blank&&!s.dataset.x===!S[i].dataset.x).length,pall=()=>S.filter(s=>!s.dataset.x&&!s.dataset.blank).length;
+let cur=0,step=0,K=1;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+S.forEach((s,i)=>{if(i>0){const f=document.createElement('div');f.className='foot';s.appendChild(f)}});
+const SECN=['น้ำหนัก','c.g.','กฎนิวตัน','แรงรอบตัว','สมดุล','ลองทำ'];
+{const cnt=[0,0,0,0,0,0],seen=[0,0,0,0,0,0];S.forEach(s=>{if(s.dataset.sec)cnt[s.dataset.sec-1]++});
+ S.forEach(s=>{if(!s.dataset.sec)return;const k=s.dataset.sec-1;seen[k]++;const d=document.createElement('div');d.className='pb';d.setAttribute('aria-hidden','true');
+  d.innerHTML=SECN.map((n,j)=>'<div class="'+(j===k?'c':'')+'" style="flex:'+(cnt[j]+5)+'"><span>'+n+'</span><i><b style="width:'+(j<k?100:j===k?Math.round(seen[k]/cnt[k]*100):0)+'%"></b></i></div>').join('');s.appendChild(d)})}
+document.querySelectorAll('.slide svg[viewBox]').forEach(v=>{const b=v.viewBox.baseVal;if(b&&b.width)v.style.aspectRatio=b.width+' / '+b.height});
+
+let phK=null;
+function fit(){const w=view.clientWidth,h=view.clientHeight;K=phK?phK(w,h):Math.min(w/1600,h/1000);stage.style.transform='scale('+K+') translate(-50%,-50%)'}
+addEventListener('resize',fit);fit();
+
+/* ---------- navigation ---------- */
+const frags=i=>[...S[i].querySelectorAll('.f')];
+const enter={},anim={};
+function show(i,st){
+  cur=clamp(i,0,N-1);ikDrop();
+  S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  step=st==='end'?nst(cur):clamp(st||0,0,nst(cur));mark();
+  if(location.protocol!=='data:')try{history.replaceState(null,'','#slide-'+(cur+1))}catch(e){}
+  drawInk();
+  replay();
+}
+/* each slide has a step list: 'r' reveals .st1….stn (or .f), functions play demos */
+const seq={},sq=i=>seq[S[i].id]||(seq[S[i].id]=Array(+S[i].dataset.steps||frags(i).length).fill('r')),nst=i=>sq(i).length;
+let tw=null;
+function tween(inst,f,d,lin){tw=null;if(inst)f(1);else tw={t:0,f,d,lin}}
+function mark(){const s=S[cur],lv=sq(cur).slice(0,step).filter(x=>x==='r').length;for(let k=1;k<=6;k++)s.classList.toggle('k'+k,k<=lv);frags(cur).forEach((f,k)=>f.classList.toggle('v',k<lv));$('bStep').classList.toggle('more',step<nst(cur));const f=s.querySelector('.foot'),sub=nst(cur)?'.'+(step+1):'';if(f)f.textContent=s.dataset.blank?'ต่อจาก'+(s.dataset.x?'เสริม ':'หน้า ')+pno(cur):s.dataset.x?'เรื่องเสริม '+pno(cur)+sub:pno(cur)+sub+'/'+pall()+(s.dataset.b?' · หนังสือ '+s.dataset.b:'')}
+/* back or jump: reset the slide, then replay its demos instantly up to this step */
+function replay(){tw=null;const fn=enter[S[cur].id];if(fn)fn();sq(cur).slice(0,step).forEach(x=>{if(x!=='r')x(true)})}
+function next(){if(step<nst(cur)){if(tw){tw.f(1);tw=null}const x=sq(cur)[step];step++;mark();if(x!=='r')x(false)}else page()}
+function pageBack(){if(S[cur].dataset.blank)return prev();if(cur===NM)show(NM-1,0);else if(cur>0)show(cur-1,0)}
+function page(){if(cur!==NM-1&&cur<N-1)show(cur+1,0)}
+function prev(){if(step>0){const x=sq(cur)[--step];mark();if(x!=='r')replay()}else if(S[cur].dataset.blank)show(cur-1,S[cur-1].id===S[cur].dataset.blank?+S[cur].dataset.k:'end');else if(cur===NM)show(NM-1,'end');else if(cur>0)show(cur-1,'end')}
+function go(id){const i=S.findIndex(s=>s.id===id);if(i>=0)show(i,0)}
+$('bStep').onclick=next;$('bNext').onclick=page;$('bPrev').onclick=prev;$('bBack').onclick=pageBack;
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();ikUndo();return}
+  if(ikSel.length&&['Delete','Backspace','Escape'].includes(e.key)){e.preventDefault();if(e.key==='Escape'){ikDrop();drawInk()}else ikRemove(ikSel);return}
+  if($('ov').classList.contains('open')){if(e.key==='Escape')closeOv();return}
+  if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0,0);else if(e.key==='End')show(N-1,0);
+  else if(e.key==='o')openOv();else if(e.key==='p')togglePen();else if(e.key==='b')blankAdd();else if(e.key==='f')fs();
+});
+function openOv(x){$('ovG').innerHTML=S.map((s,i)=>(i===NM?'<h3 id="ovX">เรื่องเสริม</h3>':'')+'<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'"><b>'+(s.dataset.blank?'+':i<NM?pno(i):'เสริม '+pno(i))+'</b>'+(s.dataset.t||'')+'</button>').join('');$('ov').classList.add('open');if(x===true)$('ovX').scrollIntoView();else $('ov').scrollTop=0}
+function closeOv(){$('ov').classList.remove('open')}
+$('bOv').onclick=()=>openOv();$('bMore').onclick=()=>$('bar').classList.toggle('open');$('ovClose').onclick=closeOv;
+if(/github\.io$/.test(location.hostname))$('ovHome').style.display='inline-grid';
+$('ovG').onclick=e=>{const b=e.target.closest('button');if(b){closeOv();show(+b.dataset.i,0)}};
+function fs(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}}
+$('bFs').onclick=fs;
+if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('bFs').style.display='none';
+
+/* ---------- drawing: pen, stroke eraser, lasso select + move/resize, undo ---------- */
+/* Pencil taps controls and draws on empty areas; with the drawing bar open everything draws */
+const ink=$('ink'),ictx=ink.getContext('2d');ictx.scale(2,2);
+const strokes={},ikPast={},IKC=['#e0262f','#1d6fe0','#12924a','#f08a00','auto'],IKW=[3,5,9];
+let penOn=false,sw=null,ikTool='pen',ikC=IKC[0],ikW=5,ikSel=[],ikAct=null,ikLasso=null,ikLoop=null,penSeen=false;
+const ikAll=()=>strokes[cur]||(strokes[cur]=[]);
+const ikSave=()=>{const h=ikPast[cur]||(ikPast[cur]=[]);h.push(JSON.stringify(ikAll()));if(h.length>60)h.shift()};
+function toStage(e){const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*1000]}
+function ikBox(l){let a=1e9,b=1e9,c=-1e9,d=-1e9;l.forEach(s=>s.p.forEach(q=>{a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}));return{x:a-16,y:b-16,X:c+16,Y:d+16}}
+const ikCorners=b=>[[b.x,b.y],[b.X,b.y],[b.X,b.Y],[b.x,b.Y]];
+/* the delete button sits above the box, or below it when there is no room */
+const ikDel=b=>[clamp((b.x+b.X)/2,40,1560),b.y>70?b.y-40:Math.min(b.Y+40,960)];
+function ikNear(s,q,r){r+=s.w/2;for(let i=0;i<s.p.length;i++){const a=s.p[Math.max(0,i-1)],b=s.p[i],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((q[0]-a[0])*dx+(q[1]-a[1])*dy)/((dx*dx+dy*dy)||1),0,1);if(Math.hypot(a[0]+dx*t-q[0],a[1]+dy*t-q[1])<=r)return true}return false}
+/* winding number, so a loop whose end overlaps its start has no hole */
+function ikIn(q,g){let w=0;for(let i=0,j=g.length-1;i<g.length;j=i++){const a=g[j],b=g[i],c=(b[0]-a[0])*(q[1]-a[1])-(q[0]-a[0])*(b[1]-a[1]);if(a[1]<=q[1]){if(b[1]>q[1]&&c>0)w++}else if(b[1]<=q[1]&&c<0)w--}return w!==0}
+/* what gets moved or resized: the strokes plus the loop drawn around them */
+const ikGrp=()=>ikLoop?[...ikSel,ikLoop]:ikSel;
+function ikPath(g){ictx.beginPath();g.forEach((q,i)=>i?ictx.lineTo(q[0],q[1]):ictx.moveTo(q[0],q[1]));ictx.closePath();ictx.fillStyle='rgba(47,125,225,.10)';ictx.fill();ictx.setLineDash([9,8]);ictx.stroke();ictx.setLineDash([])}
+function drawInk(){ikKeep();ictx.clearRect(0,0,1600,1000);ictx.lineCap='round';ictx.lineJoin='round';const auto=getComputedStyle(S[cur]).color;
+  ikAll().forEach(s=>{const p=s.p;ictx.strokeStyle=s.c==='auto'?auto:s.c;ictx.lineWidth=s.w;ictx.beginPath();ictx.moveTo(p[0][0],p[0][1]);
+    for(let i=1;i<p.length-1;i++)ictx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);
+    const z=p[p.length-1];ictx.lineTo(z[0]+(p.length<2?.01:0),z[1]);ictx.stroke()});
+  ictx.strokeStyle='#2f7de1';ictx.lineWidth=2.5;
+  if(ikLasso)ikPath(ikLasso);
+  if(ikSel.length){const b=ikBox(ikGrp());ikPath(ikLoop?ikLoop.p:ikCorners(b));ictx.fillStyle='#fff';
+    ikCorners(b).forEach(q=>{ictx.beginPath();ictx.arc(q[0],q[1],11,0,7);ictx.fill();ictx.stroke()});
+    const d=ikDel(b);ictx.fillStyle='#e0262f';ictx.beginPath();ictx.arc(d[0],d[1],20,0,7);ictx.fill();ictx.strokeStyle='#fff';ictx.lineWidth=4;ictx.beginPath();ictx.moveTo(d[0]-7,d[1]-7);ictx.lineTo(d[0]+7,d[1]+7);ictx.moveTo(d[0]+7,d[1]-7);ictx.lineTo(d[0]-7,d[1]+7);ictx.stroke()}}
+function ikUi(){$('tPen').classList.toggle('on',ikTool==='pen');$('tErase').classList.toggle('on',ikTool==='erase');$('tSel').classList.toggle('on',ikTool==='select');
+  document.querySelectorAll('#tools [data-c]').forEach(b=>b.classList.toggle('cur',b.dataset.c===ikC));$('tWd').style.cssText='width:'+(ikW*2+4)+'px;height:'+(ikW*2+4)+'px'}
+function ikSet(t){ikTool=t;ikSel=[];ikLasso=ikLoop=null;ikUi();drawInk()}
+function ikDrop(){ikSel=[];ikLasso=ikLoop=null;ikAct=null}
+function ikRemove(l){ikSave();strokes[cur]=ikAll().filter(s=>!l.includes(s));ikSel=[];ikLoop=null;drawInk()}
+function ikUndo(){const h=ikPast[cur];if(h&&h.length)strokes[cur]=JSON.parse(h.pop());ikDrop();drawInk()}
+function togglePen(){penOn=!penOn;stage.classList.toggle('pen',penOn);$('bPen').classList.toggle('on',penOn);ikSet('pen')}
+$('bPen').onclick=togglePen;
+$('tPen').onclick=()=>ikSet('pen');$('tErase').onclick=()=>ikSet('erase');$('tSel').onclick=()=>ikSet('select');$('tUndo').onclick=ikUndo;
+$('bClr').onclick=()=>{if(ikAll().length)ikRemove([...ikAll()]);else if(S[cur].dataset.blank){const i=cur,k=blankCut(i);show(i-1,k)}};
+$('tW').onclick=()=>{ikW=IKW[(IKW.indexOf(ikW)+1)%3];if(ikSel.length){ikSave();ikSel.forEach(s=>s.w=ikW);drawInk()}ikUi()};
+document.querySelectorAll('#tools [data-c]').forEach(b=>b.onclick=()=>{ikC=b.dataset.c;if(ikSel.length){ikSave();ikSel.forEach(s=>s.c=ikC);ikUi();drawInk()}else ikSet('pen')});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>drawInk());
+function ikDown(q){
+  if(ikTool==='pen'){ikSave();const s={c:ikC,w:ikW,p:[q]};ikAll().push(s);return{k:'draw',s}}
+  if(ikTool==='erase'){const a={k:'erase',n:0,l:q};ikErase(a,q);return a}
+  if(ikSel.length){const b=ikBox(ikGrp()),d=ikDel(b);if(Math.hypot(q[0]-d[0],q[1]-d[1])<34){ikRemove(ikSel);return{k:'none'}}
+    const cs=ikCorners(b),i=cs.findIndex(c=>Math.hypot(c[0]-q[0],c[1]-q[1])<34);
+    const o=ikGrp().map(s=>({w:s.w,p:s.p.map(v=>[...v])}));
+    if(i>=0){ikSave();return{k:'size',a:cs[(i+2)%4],c:cs[i],o,n:0}}
+    if(q[0]>b.x&&q[0]<b.X&&q[1]>b.y&&q[1]<b.Y){ikSave();return{k:'move',f:q,o,n:0}}}
+  ikSel=[];ikLoop=null;ikLasso=[q];return{k:'lasso'}}
+function ikErase(a,q){const n=Math.max(1,Math.ceil(Math.hypot(q[0]-a.l[0],q[1]-a.l[1])/8));for(let i=1;i<=n;i++){const m=[a.l[0]+(q[0]-a.l[0])*i/n,a.l[1]+(q[1]-a.l[1])*i/n],hit=ikAll().filter(s=>ikNear(s,m,14));if(hit.length){if(!a.n++)ikSave();strokes[cur]=ikAll().filter(s=>!hit.includes(s))}}a.l=q}
+function ikMove(a,q){
+  if(a.k==='draw')a.s.p.push(q);else if(a.k==='erase')ikErase(a,q);else if(a.k==='lasso')ikLasso.push(q);
+  else if(a.k==='move'){a.n++;const dx=q[0]-a.f[0],dy=q[1]-a.f[1];ikGrp().forEach((s,i)=>s.p=a.o[i].p.map(v=>[v[0]+dx,v[1]+dy]))}
+  else if(a.k==='size'){a.n++;const ux=a.c[0]-a.a[0],uy=a.c[1]-a.a[1],k=clamp(((q[0]-a.a[0])*ux+(q[1]-a.a[1])*uy)/(ux*ux+uy*uy),.2,8);ikGrp().forEach((s,i)=>{s.w=clamp(a.o[i].w*k,1.5,40);s.p=a.o[i].p.map(v=>[a.a[0]+(v[0]-a.a[0])*k,a.a[1]+(v[1]-a.a[1])*k])})}}
+function ikUp(a){
+  if(a.k==='lasso'&&ikLasso){const g=ikLasso,b=ikBox([{p:g}]);ikLasso=null;
+    if(b.X-b.x<48&&b.Y-b.y<48){const h=[...ikAll()].reverse().find(s=>ikNear(s,g[0],18));ikSel=h?[h]:[]}
+    else{ikSel=ikAll().filter(s=>s.p.filter(q=>ikIn(q,g)).length>=s.p.length/2);ikLoop=ikSel.length?{w:3,p:g}:null}}
+  if((a.k==='move'||a.k==='size')&&!a.n)ikPast[cur].pop();
+  if(a.k==='draw'||a.n)ikMark();
+  drawInk()}
+stage.addEventListener('pointerdown',e=>{
+  if(tw&&e.target.closest('.ix'))tw=null;
+  if(e.target.closest('#bar,#tools,#sv'))return;
+  if(e.pointerType==='pen')penSeen=true;
+  const ctl=e.target.closest('button,input,select,a,label,[data-h],[data-go],[data-i],[data-o],[data-p],[data-v],[data-r]');
+  if(penOn||(e.pointerType==='pen'&&!ctl)){e.preventDefault();e.stopPropagation();
+    if(ikAct||(penSeen&&e.pointerType==='touch'&&ikTool!=='select'))return; /* second finger or resting palm */
+    ikAct=ikDown(toStage(e));ikAct.id=e.pointerId;drawInk();try{stage.setPointerCapture(e.pointerId)}catch(_){}return}
+  if(e.target.closest('.ix,button,input'))return;
+  sw={x:e.clientX,y:e.clientY,t:Date.now()};
+},true);
+stage.addEventListener('pointermove',e=>{if(!ikAct||e.pointerId!==ikAct.id)return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(v=>ikMove(ikAct,toStage(v)));drawInk()});
+stage.addEventListener('pointerup',e=>{if(ikAct){if(e.pointerId===ikAct.id){const a=ikAct;ikAct=null;ikUp(a)}return}if(sw){const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-sw.t<800){dx<0?next():prev()}sw=null}});
+stage.addEventListener('pointercancel',e=>{if(ikAct&&e.pointerId===ikAct.id){const a=ikAct;ikAct=null;ikUp(a)}sw=null});
+ikUi();
+
+/* ---------- keep drawings on this device, and save slides + drawings as PDF ---------- */
+/* one record per chapter: slide id -> strokes and the step they were drawn on */
+const KEY='scpy159-ink-'+((/บทที่ (\d+)/.exec(document.title)||[])[1]||location.pathname),ikStep={},ikSnap={};
+let ikTm=0,ikLast='',ikBad=false;
+/* blank pages: added after the page on screen, not counted in the page numbers */
+const blanks=()=>S.filter(s=>s.dataset.blank);
+function ikShift(from,d){[strokes,ikPast,ikStep,ikSnap].forEach(o=>{const m=Object.entries(o).map(([k,v])=>[+k,v]);for(const k in o)delete o[k];m.forEach(([k,v])=>{if(d<0&&k===from)return;o[k>=from?k+d:k]=v})})}
+function blankPut(at,id,k){const p=S[at],s=document.createElement('section');s.className='slide blank';s.id=id;s.dataset.blank=p.id;s.dataset.k=k;s.dataset.t='กระดานเปล่า';if(p.dataset.x)s.dataset.x='1';
+  s.innerHTML='<p class="hint" aria-hidden="true">กระดานเปล่า เขียนได้เลย · ไม่ใช้แล้วกดถังขยะตอนหน้าว่าง</p><div class="foot"></div>';p.after(s);S.splice(at+1,0,s);N++;if(!p.dataset.x)NM++;ikShift(at+1,1)}
+function blankAdd(){blankPut(cur,'b'+Date.now().toString(36),step);if(!penOn)togglePen();show(cur+1,0)}
+function blankCut(i){const s=S[i],k=+s.dataset.k||0;S.filter(q=>q.dataset.blank===s.id).forEach(q=>q.dataset.blank=S[i-1].id);S.splice(i,1);N--;if(!s.dataset.x)NM--;s.remove();ikShift(i,-1);return k}
+$('tNew').onclick=blankAdd;
+const inked=()=>S.map((s,i)=>i).filter(i=>strokes[i]&&strokes[i].length);
+const ikText=()=>{const o={},b=blanks();if(b.length)o._b=b.map(s=>[s.id,s.dataset.blank,+s.dataset.k||0]);inked().forEach(i=>o[S[i].id]={k:ikStep[i],s:strokes[i].map(s=>({c:s.c,w:+s.w.toFixed(1),p:s.p.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)])}))});return JSON.stringify(o)};
+let ikHold=false;
+function ikStore(){clearTimeout(ikTm);ikTm=0;if(ikHold)return;const t=ikText();if(t===ikLast)return;try{t==='{}'?localStorage.removeItem(KEY):localStorage.setItem(KEY,t);ikLast=t;ikBad=false}catch(e){ikBad=true}svUi()}
+function ikKeep(){if(!ikAct&&!ikTm)ikTm=setTimeout(ikStore,400)}
+/* remember how the slide looked when it was written on */
+function ikMark(){ikStep[cur]=step;ikSnap[cur]=S[cur].cloneNode(true)}
+addEventListener('pagehide',ikStore);document.addEventListener('visibilitychange',()=>{if(document.hidden)ikStore()});
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');(o._b||[]).forEach(([id,p,k])=>{const i=S.findIndex(s=>s.id===p);if(i>=0)blankPut(i,id,k)});S.forEach((s,i)=>{const r=o[s.id];if(r&&Array.isArray(r.s)&&r.s.length){strokes[i]=r.s;ikStep[i]=r.k}});ikLast=ikText()}catch(e){}
+
+let svAsk=false;
+function svUi(){const n=inked().length;$('svI').textContent=ikBad?'เครื่องนี้บันทึกไม่ได้ ปิดหน้าแล้วงานเขียนจะหาย บันทึก PDF ไว้ก่อน':n?'เขียนไว้ '+n+' หน้า เก็บไว้ในเครื่องนี้ให้อัตโนมัติแล้ว':'ยังไม่ได้เขียนอะไร พอเขียนแล้วจะเก็บไว้ในเครื่องนี้ให้เอง';
+  $('svA').disabled=pdfBusy;$('svD').disabled=!n||pdfBusy;$('svC').disabled=!(n||blanks().length)||pdfBusy;$('svC').textContent=svAsk?'แตะอีกครั้งเพื่อล้างทั้ง '+n+' หน้า'+(blanks().length?' และเอากระดานเปล่าออก':''):'ล้างงานเขียนทุกหน้า';$('svC').classList.toggle('ask',svAsk)}
+function svShow(v){if(pdfBusy)return;svAsk=false;bkNew=null;bkUi();pdfReset();if(v)ikStore();svUi();$('sv').classList.toggle('open',v);$('bSv').classList.toggle('on',v)}
+$('bSv').onclick=()=>svShow(!$('sv').classList.contains('open'));
+$('svC').onclick=()=>{if(!svAsk){svAsk=true;svUi();return}
+  inked().forEach(i=>{(ikPast[i]||(ikPast[i]=[])).push(JSON.stringify(strokes[i]));strokes[i]=[];delete ikSnap[i]});ikDrop();
+  if(blanks().length){let a=cur;while(S[a].dataset.blank)a--;const id=S[a].id,k=a===cur?step:+S[a+1].dataset.k||0;for(let i=N-1;i>0;i--)if(S[i].dataset.blank)blankCut(i);show(S.findIndex(s=>s.id===id),k)}drawInk();ikStore();svShow(false)};
+const ikSvg=l=>{const n=v=>v.toFixed(1);return'<svg class="ikp" viewBox="0 0 1600 1000" fill="none" stroke-linecap="round" stroke-linejoin="round">'+l.map(s=>{const p=s.p,z=p[p.length-1];let d='M'+n(p[0][0])+' '+n(p[0][1]);for(let i=1;i<p.length-1;i++)d+='Q'+n(p[i][0])+' '+n(p[i][1])+' '+n((p[i][0]+p[i+1][0])/2)+' '+n((p[i][1]+p[i+1][1])/2);return'<path d="'+d+'L'+n(z[0]+(p.length<2?.1:0))+' '+n(z[1])+'" stroke="'+(s.c==='auto'?'currentColor':s.c)+'" stroke-width="'+s.w+'"/>'}).join('')+'</svg>'};
+/* The PDF is made here, one landscape page per slide: each slide is drawn as a picture, then the pictures are put in a file.
+   (The iPad print screen ignores landscape, so printing is not used.) Written slides look as they did when written on; the others show their last step. */
+const b64=async u=>{const b=await(await fetch(u)).blob();return new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)})};
+let pdfCss=null;
+/* the page style plus the web fonts in use, packed so a picture can carry them */
+async function pdfStyle(){if(pdfCss)return pdfCss;let css=[...document.querySelectorAll('style')].map(e=>e.textContent).join('\n'),ok=true;
+  const cp=new Set([...stage.textContent].map(c=>c.codePointAt(0)));[...'0123456789−+×÷=≈√½'].forEach(c=>cp.add(c.codePointAt(0)));
+  for(const l of document.querySelectorAll('link[rel=stylesheet]'))try{const t=await(await fetch(l.href)).text();
+    const F=[...t.matchAll(/@font-face\s*\{[^}]*\}/g)].map(m=>m[0]).filter(f=>{const u=/unicode-range:([^;}]*)/.exec(f);return!u||u[1].split(',').some(r=>{const m=/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/i.exec(r);if(!m)return false;const a=parseInt(m[1],16),b=parseInt(m[2]||m[1],16);for(const c of cp)if(c>=a&&c<=b)return true;return false})});
+    const D={};await Promise.all([...new Set(F.map(f=>/url\(([^)]+)\)/.exec(f)[1]))].map(async u=>D[u]=await b64(u.replace(/["']/g,''))));
+    css+=F.map(f=>f.replace(/url\(([^)]+)\)/,(m,u)=>'url('+D[u]+')')).join('\n')}catch(e){ok=false}
+  if(ok)pdfCss=css;return css}
+function pdfPages(L){const c0=cur,k0=step,out=L.map(i=>{const w=strokes[i]&&strokes[i].length;let c=w&&ikSnap[i];if(!c){show(i,w&&ikStep[i]!=null?ikStep[i]:'end');c=S[i]}
+    const q=[...c.querySelectorAll('input')].map(x=>x.value);c=c.cloneNode(true);c.querySelectorAll('input').forEach((x,j)=>x.setAttribute('value',q[j]));
+    c.classList.add('on');c.querySelectorAll('aside,.pb,.hint').forEach(e=>e.remove());if(w)c.insertAdjacentHTML('beforeend',ikSvg(strokes[i]));return c});
+  if(cur!==c0||step!==k0)show(c0,k0);return out}
+async function pdfPic(c,css,cv){const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),f=document.createElementNS(n,'foreignObject'),d=document.createElement('div'),y=document.createElement('style');
+  s.setAttribute('width',1600);s.setAttribute('height',1000);s.setAttribute('viewBox','0 0 1600 1000');f.setAttribute('width',1600);f.setAttribute('height',1000);
+  y.textContent=css+'\n:root{color-scheme:light}*{animation:none!important;transition:none!important}';d.style.cssText='position:relative;width:1600px;height:1000px;overflow:hidden;color-scheme:light;background:var(--bg);color:var(--ink);font:400 30px/1.45 Sarabun,Thonburi,sans-serif';
+  d.append(y,c);f.append(d);s.append(f);const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s));await im.decode();
+  const g=cv.getContext('2d');/* Safari may need a second go before packed fonts show */
+  for(const t of pdfPic.warm?[40]:[300,300]){await new Promise(r=>setTimeout(r,t));g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height)}pdfPic.warm=true;
+  return new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(Error('no picture')),'image/jpeg',.9))}
+function pdfFile(J,w,h){const P=[],at=[];let n=0;const put=x=>{P.push(x);n+=x.size==null?x.length:x.size},obj=x=>{at.push(n);put(at.length+' 0 obj\n'+x)};
+  put('%PDF-1.4\n');obj('<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj('<</Type/Pages/Count '+J.length+'/Kids['+J.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>\nendobj\n');
+  J.forEach((b,i)=>{const k=3+i*3,c='q 960 0 0 600 0 0 cm /I Do Q';obj('<</Type/Page/Parent 2 0 R/MediaBox[0 0 960 600]/Resources<</XObject<</I '+(k+2)+' 0 R>>>>/Contents '+(k+1)+' 0 R>>\nendobj\n');obj('<</Length '+c.length+'>>\nstream\n'+c+'\nendstream\nendobj\n');
+    obj('<</Type/XObject/Subtype/Image/Width '+w+'/Height '+h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+b.size+'>>\nstream\n');put(b);put('\nendstream\nendobj\n')});
+  const x=n;put('xref\n0 '+(at.length+1)+'\n0000000000 65535 f \n'+at.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(at.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF\n');return new Blob(P,{type:'application/pdf'})}
+let pdfBusy=false,pdfOne=null;
+const svDef={svA:'บันทึก PDF ทุกหน้า',svD:'บันทึก PDF เฉพาะหน้าที่เขียน'};
+function pdfReset(){pdfOne=null;for(const k in svDef){$(k).textContent=svDef[k];$(k).classList.remove('go')}}
+async function pdfOut(id,L){if(pdfBusy)return;if(pdfOne&&pdfOne.id===id)return pdfGive();
+  pdfReset();pdfBusy=true;svUi();const b=$(id);try{b.textContent='กำลังทำ PDF…';await new Promise(r=>setTimeout(r,60));const css=await pdfStyle(),C=pdfPages(L),J=[],cv=document.createElement('canvas');cv.width=2400;cv.height=1500;
+    for(let i=0;i<C.length;i++){b.textContent='กำลังทำ PDF… '+(i+1)+'/'+C.length;J.push(await pdfPic(C[i],css,cv))}cv.width=cv.height=0;
+    const d=new Date(),z=v=>String(v).padStart(2,'0'),f=new File([pdfFile(J,2400,1500)],'SCPY159-ch'+KEY.split('-').pop()+'-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.pdf',{type:'application/pdf'});
+    pdfOne={id,f};pdfBusy=false;svUi();const sh=navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]});
+    b.textContent=sh?'เสร็จแล้ว แตะเพื่อเปิดหรือแชร์':'เสร็จแล้ว แตะเพื่อดาวน์โหลด';b.classList.add('go');pdfOne.sh=sh}
+  catch(e){pdfBusy=false;pdfReset();svUi();$('svI').textContent='ทำ PDF ไม่สำเร็จ ลองใหม่อีกครั้ง';console.warn(e)}}
+/* sharing needs its own tap, so it is the second press of the same button */
+function pdfGive(){const o=pdfOne;if(o.sh){navigator.share({files:[o.f]}).catch(()=>{});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(o.f);a.download=o.f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+$('svA').onclick=()=>pdfOut('svA',S.map((s,i)=>i).filter(i=>!S[i].dataset.blank||(strokes[i]&&strokes[i].length)));$('svD').onclick=()=>pdfOut('svD',inked());
+/* Backup: one file with the writing of every chapter on this device. Restoring replaces the chapters that are in the file. */
+let bkNew=null;
+const bkKey=/^scpy159-ink-[\w.\/-]+$/,bkSay=t=>$('svI').textContent=t;
+function bkUi(){$('svR').textContent=bkNew?'แตะอีกครั้งเพื่อแทนที่':'กู้คืนจากไฟล์';$('svR').classList.toggle('ask',!!bkNew)}
+function bkSave(){ikStore();const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(bkKey.test(k))o[k]=JSON.parse(localStorage.getItem(k))}}catch(e){}
+  const t=ikText();if(t==='{}')delete o[KEY];else o[KEY]=JSON.parse(t);if(!Object.keys(o).length){bkSay('ยังไม่มีงานเขียนให้สำรอง');return}
+  const d=new Date(),z=v=>String(v).padStart(2,'0'),f=new File([JSON.stringify({app:'scpy159-writing',v:1,saved:d.toISOString(),ink:o})],'SCPY159-writing-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json',{type:'application/json'});
+  pdfOne={f,sh:navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]})};pdfGive();pdfOne=null;bkSay('ไฟล์สำรองมีงานเขียน '+Object.keys(o).length+' บท เก็บไว้ใน iCloud Drive ได้เลย')}
+/* keep only what a real backup holds: known colours and plain numbers */
+function bkClean(o){const n=v=>typeof v==='number'&&isFinite(v),r={},id=/^[\w-]{1,40}$/;for(const k in o){if(k==='_b'){if(Array.isArray(o._b))r._b=o._b.filter(b=>Array.isArray(b)&&id.test(b[0])&&id.test(b[1])).map(b=>[b[0],b[1],n(b[2])?b[2]:0]);continue}
+    const q=o[k];if(!id.test(k)||!q||!Array.isArray(q.s))continue;const l=q.s.filter(s=>s&&Array.isArray(s.p)&&s.p.length&&s.p.every(a=>Array.isArray(a)&&n(a[0])&&n(a[1]))).map(s=>({c:IKC.includes(s.c)?s.c:'auto',w:n(s.w)?clamp(s.w,1,60):5,p:s.p.map(a=>[a[0],a[1]])}));if(l.length)r[k]={k:n(q.k)?q.k:undefined,s:l}}return r}
+$('svB').onclick=bkSave;
+$('svR').onclick=()=>{if(!bkNew){$('svF').value='';$('svF').click();return}
+  const old={};try{ikStore();for(const k in bkNew)old[k]=localStorage.getItem(k);for(const k in bkNew)localStorage.setItem(k,JSON.stringify(bkNew[k]));ikHold=true;location.reload()}
+  catch(e){try{for(const k in old)old[k]==null?localStorage.removeItem(k):localStorage.setItem(k,old[k])}catch(_){}bkNew=null;bkUi();bkSay('กู้คืนไม่สำเร็จ งานเขียนเดิมยังอยู่ครบ')}};
+$('svF').onchange=async()=>{const f=$('svF').files[0];if(!f)return;let o={};try{const j=JSON.parse(await f.text());if(j.app==='scpy159-writing')for(const k in j.ink)if(bkKey.test(k)){const c=bkClean(j.ink[k]);if(Object.keys(c).length)o[k]=c}
+    const n=Object.keys(o);if(!n.length)throw 0;bkNew=o;bkUi();bkSay('ไฟล์นี้มีงานเขียนบทที่ '+n.map(k=>k.split('-').pop()).sort((a,b)=>a-b).join(', ')+' ถ้ากู้คืน งานเขียนตอนนี้ในบทเหล่านี้จะถูกแทนที่')}
+  catch(e){bkNew=null;bkUi();bkSay('ไฟล์นี้ไม่ใช่ไฟล์สำรองงานเขียน')}};
+stage.addEventListener('pointerdown',e=>{if(!pdfBusy&&!e.target.closest('#sv,#bSv')&&$('sv').classList.contains('open'))svShow(false)},true);
+svUi();
+
+/* ---------- animation loop: only the visible slide animates ---------- */
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;if(tw){tw.t=Math.min(1,tw.t+dt/(tw.d||1.6));const q=tw;if(q.t>=1)tw=null;q.f(q.lin?q.t:ease(q.t))}const f=anim[S[cur].id];if(f){try{f(now/1000,dt)}catch(err){console.error(err)}}}
+requestAnimationFrame(loop);
+
+/* ---------- shared helpers ---------- */
+const U=50;
+function arrow(x1,y1,x2,y2,c,w,dash,op){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return'';const ux=dx/L,uy=dy/L,h=Math.min(w*3.4,L*.5),bx=x2-ux*h,by=y2-uy*h,px=-uy*h*.5,py=ux*h*.5;return'<g opacity="'+(op||1)+'"><line x1="'+x1+'" y1="'+y1+'" x2="'+bx+'" y2="'+by+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/><path d="M'+x2+' '+y2+'L'+(bx+px)+' '+(by+py)+'L'+(bx-px)+' '+(by-py)+'Z" fill="'+c+'"/></g>'}
+function grid(W,H,ox,oy,u){u=u||U;let s='<g stroke="var(--line)" stroke-width="1.5">';for(let x=ox%u;x<=W;x+=u)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'"/>';for(let y=oy%u;y<=H;y+=u)s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"/>';return s+'</g><g stroke="var(--soft)" stroke-width="2.5"><line x1="0" y1="'+oy+'" x2="'+W+'" y2="'+oy+'"/><line x1="'+ox+'" y1="0" x2="'+ox+'" y2="'+H+'"/></g>'}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+const snap=v=>Math.round(v*2)/2;
+const mag=(x,y)=>Math.hypot(x,y);
+const ang=(x,y)=>Math.atan2(y,x)*180/Math.PI;
+const f1=v=>(Math.round(v*10)/10).toFixed(1).replace('-','−');
+const f0=v=>String(Math.round(v)).replace('-','−');
+const fmt=(v,d)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d==null?2:d});
+function lbl(x,y,t,c,sz){return'<text x="'+x+'" y="'+y+'" font-family="STIX Two Text,serif" font-weight="600" font-size="'+(sz||38)+'" fill="'+c+'" stroke="var(--bg)" stroke-width="6" paint-order="stroke">'+t+'</text>'}
+function handle(x,y,c,name){return'<g data-h="'+name+'" style="cursor:grab"><circle cx="'+x+'" cy="'+y+'" r="34" fill="'+c+'" fill-opacity=".14"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--bg)" stroke="'+c+'" stroke-width="5"/></g>'}
+function dragger(svg,onMove,onEnd){let h=null;svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-h]');if(!g||penOn)return;h=g.dataset.h;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});svg.addEventListener('pointermove',e=>{if(h)onMove(h,svgPt(svg,e))});const end=()=>{if(h&&onEnd)onEnd(h);h=null};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
+const sup=n=>String(n).replace('-','−').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||(c==='−'?'⁻':c)).join('');
+const F_=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const X=s=>'<span class="un cut">'+s+'</span>';
+const ease=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function sci(v,d){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v))+1e-9);let m=v/10**e;m=Math.round(m*10**(d==null?1:d))/10**(d==null?1:d);let ee=e;if(m>=10){m/=10;ee++}return(e===0?fmt(m,3):fmt(m,3)+' × 10'+sup(ee))}
+function onBtn(row,sel){[...row.children].forEach(x=>x.classList.toggle('on',x===sel))}
+
+/* ---------- the map between topics (all chapters): finished boxes stay lit, the walker is where we are ----------
+   ops: [[slide id, name, symbol] x5], arrows: 4 labels, q: {map slide id: [next box 1-4, or 5 = whole chain, question, detail]} */
+const man=(x,y,k,c,f,p)=>{const a=26*Math.sin(p||0);return'<g transform="translate('+x+' '+y+') scale('+k*(f||1)+' '+k+')" stroke="'+c+'" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="4" cy="-134" r="19" fill="'+c+'"/><path d="M0 -106L-3 -58M-3 -58L'+(a*.8+3)+' -30L'+a+' -6M-3 -58L'+(-a*.8+3)+' -30L'+(-a)+' -6M0 -98L'+(-a*.7)+' -66M0 -98L'+a*.7+' -66"/></g>'};
+const mapCards=ops=>{$('opSecs').innerHTML=ops.map(o=>'<button data-go="'+o[0]+'" style="min-height:210px;justify-content:center;gap:12px"><b style="font:600 '+(o[2].length>1?46:64)+'px/78px STIX Two Text,Kanit,serif">'+o[2]+'</b><span style="font:600 32px/1.25 Kanit,sans-serif;color:#fff">'+o[1]+'</span></button>').join('');
+ $('opSecs').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)}};
+const mapRun=(ops,arrows,q)=>Object.entries(q).forEach(([id,[n,ask,more]])=>{
+ const T=(x,y,t,sz,c,w)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" font-weight="'+w+'">'+t+'</text>',BL='var(--blue)',RD='var(--red)',end=n===5,X=j=>118+j*316;
+ const draw=k=>{let s='';ops.forEach((o,j)=>{const on=!end&&j===n&&k===1,lit=j<n||on;
+   s+='<g data-go="'+o[0]+'"><rect x="'+(X(j)-112)+'" y="130" width="224" height="190" rx="24" fill="'+(on?BL:lit?'var(--pale)':'var(--bg)')+'" stroke="'+(lit?BL:'var(--line)')+'" stroke-width="'+(on?6:4)+'"'+(lit?'':' stroke-dasharray="12 10"')+'/><text x="'+X(j)+'" y="226" text-anchor="middle" font-size="'+(o[2].length>1?54:80)+'" font-weight="600" font-family="STIX Two Text,Kanit,serif" fill="'+(on?'var(--bg)':lit?BL:'var(--soft)')+'">'+o[2]+'</text>'+T(X(j),288,o[1],34,on?'var(--bg)':lit?'var(--ink)':'var(--soft)',600)+'</g>';
+   if(j<4){const p=j<n-1?1:j===n-1?k:0;if(p>0)s+=arrow(X(j)+116,225,X(j)+116+84*p,225,RD,8)+(p===1?T((X(j)+X(j+1))/2,96,arrows[j],30,RD,500):'')}});
+  s+='<path d="M20 516H1480" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>'+man(X(end?4*k:n-1+k),510,1,'#3f86c6',1,(end?4*k:k)*6*Math.PI+.8);
+  $(id+'S').innerHTML=s;$(id+'R').innerHTML=k===1?'<p style="font:600 44px/1.4 Kanit,sans-serif">'+ask+'</p>'+(more?'<p class="k">'+more+'</p>':''):''};
+ seq[id]=[inst=>tween(inst,draw,end?3:1.6,1)];enter[id]=()=>draw(0);draw(0);
+ $(id+'S').onclick=e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)}});
+
+/* ---------- title ---------- */
+const OPS=[['mass','น้ำหนัก','w'],['m2','จุดศูนย์ถ่วง','c.g.'],['m3','กฎนิวตัน','F = ma'],['m4','แรงรอบตัว','N f T'],['m5','สมดุล','<tspan style="font-family:STIX Two Text,serif;font-size:1.45em">τ</tspan>']];
+mapCards(OPS);
+const tx=(x,y,t,sz,c,a,w)=>'<text x="'+x+'" y="'+y+'" font-size="'+(sz||28)+'" fill="'+(c||'var(--soft)')+'" text-anchor="'+(a||'middle')+'"'+(w?' font-weight="'+w+'"':'')+'>'+t+'</text>';
+const G=(k,s)=>'<g class="st'+k+'">'+s+'</g>',B_='var(--blue)',R='var(--red)',K_='var(--ink)',L_='var(--soft)';
+const ln=(x1,y1,x2,y2,c,w,d)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(c||L_)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" fill="none"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
+const sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v),1),mn=v=>(v<0?'−':'')+fmt(Math.abs(v),1);
+const car=(x,y,c,f,k)=>'<g transform="translate('+x+' '+y+') scale('+(k||1)*(f||1)+' '+(k||1)+')"><path d="M-62 -14V-32Q-60 -40 -48 -42L-30 -66Q-26 -72 -18 -72H16Q24 -72 28 -66L42 -44Q62 -42 64 -28V-14z" fill="'+c+'"/><path d="M-26 -46L-14 -62H-2V-46zM6 -46V-62H16L26 -46z" fill="#e6f1fa"/><circle cx="-34" cy="-13" r="13" fill="#2b2f38"/><circle cx="36" cy="-13" r="13" fill="#2b2f38"/><circle cx="-34" cy="-13" r="5" fill="#b9c0cb"/><circle cx="36" cy="-13" r="5" fill="#b9c0cb"/></g>';
+/* graph frame */
+const gr=(x,y,w,h,X,Y0,Y1,dx,dy,xl,yl)=>{const px=t=>x+t/X*w,py=v=>y+h-(v-Y0)/(Y1-Y0)*h;let s='<g stroke="var(--line)" stroke-width="2">';for(let t=dx;t<=X+1e-9;t+=dx)s+='<path d="M'+px(t)+' '+y+'V'+(y+h)+'"/>';for(let v=Y0;v<=Y1+1e-9;v+=dy)s+='<path d="M'+x+' '+py(v)+'H'+(x+w)+'"/>';s+='</g>'+ln(x,y-10,x,y+h,L_,4)+ln(x,py(0),x+w+10,py(0),L_,4);
+ for(let t=dx;t<=X+1e-9;t+=dx)s+=tx(px(t),y+h+32,fmt(t,0),24);for(let v=Y0;v<=Y1+1e-9;v+=dy)s+=tx(x-14,py(v)+8,mn(v),24,null,'end');
+ return{px,py,s:s+tx(x+w,y+h+66,xl,26,K_,'end')+tx(x-50,y-24,yl,26,K_,'start')}};
+/* one picture, scene i, progress k (0–1). chips = idB, replay = idG, text = idR */
+const SC={};
+function scene(id,draw,o){o=o||{};const i0=o.i0==null?-1:o.i0,st={i:i0,k:0},show_=()=>{draw(st.i,st.k);const b=$(id+'B');if(b)[...b.children].forEach((x,j)=>x.classList.toggle('on',j===st.i))};
+ const run=(i,inst)=>{st.i=i;st.k=0;if(!inst)show_();tween(inst,k=>{st.k=k;show_()},(o.d&&o.d[i])||o.t||2,!o.ease)},set=(i,k)=>{tw=null;st.i=i;st.k=k||0;show_()};
+ if($(id+'B'))$(id+'B').onclick=e=>{const b=e.target.closest('button');if(b)run(+b.dataset.v,false)};
+ if($(id+'G')&&!o.own)$(id+'G').onclick=()=>run(o.go||0,false);
+ enter[id]=()=>{if(o.reset)o.reset();set(i0,0)};if(o.reset)o.reset();show_();return SC[id]={st,run,set}}
+const go_=(id,i)=>inst=>SC[id].run(i,inst);
+const big=(a,b,c)=>'<div><p class="k">'+a+'</p><p style="font:600 48px/1.2 STIX Two Text,Kanit,serif" class="'+(c||'')+'">'+b+'</p></div>';
+const US='#3f86c6',FR='#d98a2b';
+/* jointed figure, feet at (x,y), 153 units tall; J: h head, n neck, p pelvis, a arms, l legs */
+const fig=(x,y,k,c,f,J,ex)=>{const P=q=>q[0]+' '+q[1],L=(o,q)=>'M'+P(o)+'L'+q.map(P).join('L');return'<g transform="translate('+x+' '+y+') scale('+k*(f||1)+' '+k+')'+(ex||'')+'" stroke="'+c+'" stroke-width="'+(J.w||13)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="'+J.h[0]+'" cy="'+J.h[1]+'" r="'+(J.w?14:19)+'" fill="'+c+'"/><path d="'+L(J.n,[J.p])+J.a.map(q=>L(J.n,q)).join('')+J.l.map(q=>L(J.p,q)).join('')+'"/></g>'};
+const mixJ=(A,B,k)=>{const m=(a,b)=>typeof a==='number'?a+(b-a)*k:a.map((v,i)=>m(v,b[i]));return{h:m(A.h,B.h),n:m(A.n,B.n),p:m(A.p,B.p),a:m(A.a,B.a),l:m(A.l,B.l)}};
+const STD={h:[0,-134],n:[0,-106],p:[0,-60],a:[[[-15,-84],[-13,-58]],[[15,-84],[13,-58]]],l:[[[-6,-32],[-8,-6]],[[6,-32],[8,-6]]]};
+const push_=(x,y,k,c,f,p)=>{const s=22*Math.sin(p||0);return fig(x,y,k,c,f,{h:[20,-128],n:[10,-102],p:[-10,-56],a:[[[34,-88],[58,-86]]],l:[[[10+s*.4,-32],[4+s,-6]],[[-18-s*.4,-30],[-34-s,-6]]]})};
+const crate=(x,y,w,h,t,sz)=>'<g><rect x="'+(x-w/2)+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" rx="5" fill="#e0b981" stroke="#a87b45" stroke-width="4"/><path d="M'+(x-w/2)+' '+(y-h*.78)+'H'+(x+w/2)+'" stroke="#c59a5c" stroke-width="'+Math.max(5,h*.1)+'"/>'+(t?'<text x="'+x+'" y="'+(y-h*.28)+'" font-size="'+(sz||32)+'" font-weight="600" fill="#5b3d17" text-anchor="middle">'+t+'</text>':'')+'</g>';
+const fl=(y,c)=>'<rect x="30" y="'+y+'" width="800" height="14" rx="7" fill="'+(c||'var(--line)')+'"/>';
+const whl=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2b2f38"/><circle cx="'+x+'" cy="'+y+'" r="'+r*.4+'" fill="#b9c0cb"/>';
+const cart=(x,y,w)=>'<rect x="'+(x-w/2)+'" y="'+(y-34)+'" width="'+w+'" height="12" rx="4" fill="#7d8796"/>'+whl(x-w*.32,y-12,12)+whl(x+w*.32,y-12,12);
+const tri=(x,y,h)=>'<path d="M'+x+' '+y+'l'+h*.55+' '+h+'h'+(-h*1.1)+'z" fill="'+L_+'"/>';
+const cgDot=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r||15)+'" fill="'+R+'" stroke="#fff" stroke-width="4"/>';
+const p_=(a,b)=>'<p>'+a+'</p>'+(b?'<p class="k">'+b+'</p>':'');
+
+/* ---------- the map between topics ---------- */
+mapRun(OPS,['ดึงตรงไหน','แล้วขยับไหม','มีแรงอะไรบ้าง','ไม่หมุนด้วย'],{m2:[1,'น้ำหนักทั้งหมดรวมอยู่ที่จุดไหน?','ไม้กวาดหนึ่งด้าม วางบนนิ้วเดียวได้ไหม'],m3:[2,'แรงทำให้การเคลื่อนที่เปลี่ยนอย่างไร?','ผลักกล่องแล้วปล่อยมือ กล่องไปต่อหรือหยุด'],m4:[3,'กล่องที่วางอยู่บนพื้น มีแรงอะไรกระทำบ้าง?','น้ำหนักดึงลง แล้วมีอะไรอีก'],m5:[4,'แรงรวมเป็นศูนย์ แต่ยังหมุนได้ไหม?','ลองดันหนังสือบนโต๊ะสองข้างพร้อมกัน'],m6:[5,'ก่อนคิด ดูก่อนว่าโจทย์ถามเรื่องในกล่องไหน','']});
+
+/* ---------- 3.1 mass ---------- */
+scene('mass',(i,k)=>{const q=i<0?0:k*k;let s='';[[230,78,70,430,'5 kg',26],[530,150,130,107,'20 kg',36]].forEach(([y,w,h,D,t,z])=>{const x=80+D*q;s+=fl(y)+push_(x,y+2,1,US,1,i<0||k===1?.6:k*16)+crate(x+62+w/2,y,w,h,t,z)+arrow(x+62+w,y-h/2,x+182+w,y-h/2,R,11)+tx(x+122+w,y-h/2-22,'F',36,R,null,700)});
+ $('massS').innerHTML=s;$('massR').innerHTML=i<0?p_('ลูกศรแดงคือแรงผลัก','เท่ากันทั้งสองใบ เดาก่อนว่าใบไหนไปไกลกว่า'):k<1?p_('ผลักแรงเท่ากัน เวลาเท่ากัน'):p_('<b>ใบเบา</b>ขยับง่ายกว่า','ใบหนัก 4 เท่า ไปได้แค่ 1 ใน 4')},{t:2.4});
+
+/* ---------- 3.1 weight ---------- */
+scene('wt',(i,k)=>{const g=[9.8,1.7][Math.max(0,i)],w=20*g*(i<0?0:k),yy=350+w/196*40,moon=i===1;let s='<rect x="30" y="20" width="800" height="580" rx="24" fill="'+(moon?'#1b2130':'#dcedfa')+'"/>'+(moon?[[120,90],[230,170],[690,80],[760,230],[90,300],[600,190]].map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="#fff"/>').join(''):'<g fill="#fff"><ellipse cx="170" cy="120" rx="70" ry="24"/><ellipse cx="700" cy="170" rx="80" ry="26"/></g>')+'<path d="M30 556q400 -46 800 0v20a24 24 0 0 1 -24 24H54a24 24 0 0 1 -24 -24z" fill="'+(moon?'#9aa1ad':'#7fb56b')+'"/>'+(moon?'<ellipse cx="200" cy="572" rx="46" ry="10" fill="#7c8492"/><ellipse cx="640" cy="570" rx="60" ry="11" fill="#7c8492"/>':'');
+ const ink=moon?'#eef2f7':'#10131a';
+ s+='<path d="M330 40H530M430 40V80M430 180V'+(yy-128)+'" stroke="'+(moon?'#b9c0cb':'#4a5263')+'" stroke-width="8" stroke-linecap="round"/><rect x="330" y="78" width="200" height="104" rx="18" fill="#fff" stroke="#4a5263" stroke-width="5"/><text x="430" y="146" font-size="46" font-weight="700" fill="#10131a" text-anchor="middle">'+(i<0?'? N':fmt(w,0)+' N')+'</text>'+crate(430,yy,150,130,'20 kg',36);
+ if(w>5)s+=arrow(430,yy+6,430,yy+6+w*.72,moon?'#ff7a7a':'#c1121f',14)+'<text x="462" y="'+(yy+24+w*.4)+'" font-size="44" font-weight="700" fill="'+(moon?'#ff7a7a':'#c1121f')+'">w</text>';
+ $('wtS').innerHTML=s;$('wtR').innerHTML=i<0?p_('กล่องหนังสือ 20 kg แขวนบนตาชั่งสปริง','เดาก่อน: มวลเปลี่ยน หรือน้ำหนักเปลี่ยน?'):big('มวล (m)','20 kg','blue')+big('น้ำหนัก (w)',fmt(w,0)+' N','red')+(k===1?'<p class="k">20 × '+g+' '+(moon?'ดึงเบากว่าโลกเกือบ 6 เท่า':'โลกดึงด้วย g = 9.8 m/s²')+'</p>':'')},{t:1.4,ease:1});
+
+/* ---------- 3.2 gravitation ---------- */
+scene('grav',(i,k)=>{let s='';const y=430;
+ if(i<1){s=fl(y)+fig(290,y+2,1.9,US,1,STD)+fig(570,y+2,1.9,FR,1,STD)+tx(290,y+60,'เรา 60 kg',32,K_,null,600)+tx(570,y+60,'เพื่อน 60 kg',32,K_,null,600)+ln(290,y+100,570,y+100,L_,3)+tx(430,y+142,'ห่างกัน 1 m',30);if(i===0&&k>.5)s+=arrow(336,260,376,260,R,7)+arrow(524,260,484,260,R,7)}
+ else{s='<path d="M30 620V599A500 500 0 0 1 830 599V620z" fill="#7db3dd"/><path d="M120 560q60 -80 170 -70t110 80q-60 40 -160 34zM480 470q110 -20 200 30t60 90q-130 30 -200 -20z" fill="#86bb6d"/>'+fig(430,428,1.9,US,1,STD)+arrow(430,300,430,300+230*k,R,14)+(k===1?tx(460,510,'588 N',44,R,'start',700):'')+tx(200,200,'เรา 60 kg',32,K_,null,600)+tx(640,585,'โลก 6 × 10²⁴ kg',32,'#10131a',null,600)}
+ $('gravS').innerHTML=s;$('gravR').innerHTML=i<0?p_('ลองโหวตก่อน','ดึง หรือ ไม่ดึง?'):k<1?p_(i?'โลกดึงเรา':'เพื่อนดึงเรา'):big(i?'โลกดึงเรา':'เพื่อนดึงเรา',i?'588 N':'0.00000024 N','red')+'<p class="k">'+(i?'มวลของโลกมาก แรงจึงมาก':'ดึงจริง แต่น้อยจนไม่รู้สึก')+'</p>'},{t:1.4,ease:1});
+
+/* ---------- 3.3 balancing a broom ---------- */
+scene('broom',(i,k)=>{const X0=110,mid=X0+320,cg=X0+472,pv=i===1?mid+(cg-mid)*k:mid,an=i<0?0:i===0?15*k*k:15*(1-k),y=250;let s='<g transform="rotate('+an+' '+pv+' '+y+')"><rect x="'+X0+'" y="'+(y-14)+'" width="500" height="14" rx="7" fill="#b98a4a"/><rect x="'+(X0+490)+'" y="'+(y-46)+'" width="44" height="78" rx="8" fill="#d85a4a"/><path d="M'+(X0+534)+' '+(y-46)+'l118 -26v130l-118 -26z" fill="#e6c56a" stroke="#b3913a" stroke-width="4"/>'+[-24,0,24].map(d=>ln(X0+544,y-7+d*.7,X0+642,y-7+d*1.6,'#b3913a',3)).join('')+(i===1&&k===1?cgDot(cg,y-7):'')+'</g>';
+ s+='<path d="M'+(pv-17)+' 470V'+(y+18)+'a17 17 0 0 1 34 0V470z" fill="#f2c9a7" stroke="#c99a76" stroke-width="4"/><path d="M'+(pv-70)+' 500v-30q0 -24 24 -24h92q24 0 24 24v30z" fill="#f2c9a7" stroke="#c99a76" stroke-width="4"/>';
+ if(i===1&&k===1)s+=tx(cg-30,y-60,'c.g.',38,R,null,700);
+ $('broomS').innerHTML=s;$('broomR').innerHTML=i<0?p_('ตอนนี้นิ้วอยู่กลางด้ามพอดี','ปล่อยมืออีกข้างแล้ว จะเอียงไปทางไหน?'):i===0?p_('เอียงไปทางหัวไม้กวาด','เพราะฝั่งนั้นหนักกว่า'):k<1?p_('ค่อย ๆ เลื่อนนิ้ว'):p_('<b>สมดุลพอดี</b>','จุดนี้ไม่ใช่กลางด้าม แต่ใกล้ฝั่งหนัก')},{t:1.5,ease:1});
+
+/* ---------- 3.3 centre of gravity by calculation ---------- */
+scene('cgc',(i,k)=>{const X=m=>130+150*m,y=330,p=i===1?2+k:2,an=i<0?0:i===0?9*k*k:9*(1-k);let s=fl(y+118)+'<g transform="rotate('+an+' '+X(p)+' '+y+')"><rect x="60" y="'+(y-16)+'" width="740" height="16" rx="6" fill="#b98a4a"/>'+crate(X(0),y-16,100,84,'10 kg',28)+crate(X(4),y-16,140,140,'30 kg',36)+'</g>'+tri(X(p),y+2,112);
+ for(let m=0;m<=4;m++)s+=ln(X(m),y+140,X(m),y+156,L_,3)+tx(X(m),y+192,m+(m===4?' m':''),30,i===1&&k===1&&m===3?R:null,null,i===1&&k===1&&m===3?700:400);
+ $('cgcS').innerHTML=s;$('cgcR').innerHTML=i<0?p_('10 kg กับ 30 kg','เดาก่อนว่าต้องรองที่กี่เมตร'):i===0?p_('รองตรงกลาง เอียงไปทางใบหนัก'):p_(k===1?'รองที่ 3 m <b>ไม่เอียง</b>':'เลื่อนไปหาใบหนัก')},{t:1.5,ease:1});
+
+/* ---------- 3.3 body ---------- */
+const CG=[[STD,[0,-84]],[{h:[0,-134],n:[0,-106],p:[0,-60],a:[[[-24,-124],[-26,-158]],[[24,-124],[26,-158]]],l:STD.l},[0,-91]],[{h:[50,-50],n:[34,-68],p:[-14,-66],a:[[[36,-42],[28,-14]],[[40,-42],[34,-14]]],l:[[[-6,-34],[-4,-6]],[[0,-34],[6,-6]]]},[13,-46]]];
+let cgF=0;
+scene('cgb',(i,k)=>{const j=Math.max(0,i),A=CG[cgF],B=CG[j],J=mixJ(A[0],B[0],k),c=[0,1].map(n=>A[1][n]+(B[1][n]-A[1][n])*k),z=3.1,X=400,y=540;J.w=10;if(k===1&&i>=0)cgF=j;let s=fl(y)+fig(X,y+2,z,US,1,J);
+ if(i>=0){s+=cgDot(X+c[0]*z,y+c[1]*z,18)+ln(X+c[0]*z,y+c[1]*z+26,X+c[0]*z,y-4,R,4,'8 10')+(i===2?(k===1?ln(X+c[0]*z,y+c[1]*z-24,X+c[0]*z,250,R,3)+tx(X+c[0]*z,236,'c.g.',38,R,null,700):''):tx(X+c[0]*z+72,y+c[1]*z+14,'c.g.',38,R,'start',700))}
+ $('cgbS').innerHTML=s;$('cgbR').innerHTML=i<0?p_('เดาก่อน','จุดแดงจะอยู่ในตัว หรือนอกตัว?'):k<1?p_('จุดแดงคือจุดศูนย์ถ่วง'):[p_('อยู่แถวใต้สะดือ','สูงประมาณ 55% ของความสูง'),p_('เลื่อนขึ้นเล็กน้อย','เพราะแขนย้ายขึ้นไปข้างบน'),p_('ออกมา<b>นอกตัว</b>','แต่ยังอยู่เหนือเท้า จึงไม่ล้ม')][i]},{t:1.4,ease:1,reset:()=>{cgF=0}});
+
+/* ---------- 3.4 first law ---------- */
+scene('glide',(i,k)=>{const j=Math.max(0,i),y=360,D=[170,390,760][j],x=i<0?190:190+(j<2?D*(1-(1-k)*(1-k)):D*k),C=['#c9b08a','#cfe0ee','#dff3f7'][j];let s='<rect x="30" y="'+y+'" width="800" height="40" rx="8" fill="'+C+'"/>'+(j===0?Array.from({length:19},(_,n)=>ln(50+n*42,y+10,62+n*42,y+30,'#9d8357',3)).join(''):'')+tx(430,y+92,['พื้นห้อง','พื้นขัดมัน','พื้นลื่นสมบูรณ์ ไม่มีแรงเสียดทาน'][j],32,K_,null,600);
+ s+=push_(90,y+2,1.1,US,1,.6)+'<g style="clip-path:inset(0)">'+(x<900?crate(x+40,y,110,96,'20 kg',30):'')+'</g>';if(i>=0&&(k<1||j===2)&&x<700)s+=arrow(x+104,y-48,x+104+(j<2?110*(1-k):110),y-48,B_,10)+tx(x+118,y-74,'v',36,B_,'start',700);if(i>=0&&j<2&&k<1)s+=arrow(x-20,y-12,x-20-[80,36][j],y-12,R,9);
+ if(j===2&&k===1&&i>=0)s+=tx(620,y-90,'เลยจอไปแล้ว →',36,B_,null,600);
+ $('glideS').innerHTML=s;$('glideR').innerHTML=i<0?p_('ผลักด้วยความเร็วเท่ากันทุกครั้ง แล้วปล่อย','ถ้าพื้นลื่นขึ้นเรื่อย ๆ จะเป็นอย่างไร?'):k<1&&j<2?p_('กำลังช้าลง','<span class="red">ลูกศรแดง</span> แรงเสียดทานจากพื้น'):[p_('หยุดเร็ว','เพราะแรงเสียดทานมาก'),p_('ไปไกลขึ้น','เพราะแรงเสียดทานน้อย'),p_('<b>ไม่หยุดเลย</b>','ไม่มีแรงมาเปลี่ยนการเคลื่อนที่')][j]},{d:[1.6,2.2,2.6]});
+
+/* ---------- 3.4 inertia ---------- */
+scene('iner',(i,k)=>{const t=i<0?0:k,cx=t<.55?t/.55*330:330+Math.sin(Math.min(1,(t-.55)/.1)*Math.PI)*6,o=i===0?Math.max(0,t-.55)/.45:i===1?Math.max(0,Math.sin(Math.max(0,t-.55)/.45*Math.PI))*.16:0,y=400,f=Math.min(1,o*2.2)*74,X=70+cx;let s=fl(y);
+ if(i>=0&&t<.55)for(let n=0;n<3;n++)s+=ln(X-20,y-90-n*50,X-80-n*14,y-90-n*50,'var(--line)',7);
+ s+='<path d="M'+X+' '+(y-26)+'v-86q4 -22 30 -26l50 -118q8 -16 28 -16h150q18 0 28 16l54 112l70 14q24 6 24 30v74z" fill="#d85a4a"/><path d="M'+(X+66)+' '+(y-142)+'l44 -98q4 -8 14 -8h130q10 0 14 8l48 98z" fill="#e9f3fb"/>'+whl(X+90,y-24,34)+whl(X+340,y-24,34);
+ s+='<path d="M'+(X+116)+' '+(y-228)+'q-8 0 -8 10v92h92v-20h-70v-72q0 -10 -14 -10z" fill="#5b6472"/>';
+ s+='<g transform="rotate('+(o>0&&i===0?Math.min(1,o*2)*16:0)+' '+(X+160+f)+' '+(y-150)+')" stroke="'+US+'" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="'+(X+154+f)+'" cy="'+(y-216)+'" r="17" fill="'+US+'" stroke="none"/><path d="M'+(X+152+f)+' '+(y-184)+'L'+(X+156+f)+' '+(y-144)+'"/></g>';
+ if(i===1)s+=ln(X+136,y-196,X+172+f,y-146,'#10131a',7);if(i===0&&o>.45)s+='<path d="M'+(X+268)+' '+(y-236)+'l14 -22M'+(X+284)+' '+(y-220)+'l28 -10M'+(X+290)+' '+(y-200)+'l28 4" stroke="'+R+'" stroke-width="7" stroke-linecap="round"/>';
+ if(i>=0&&t>.55&&t<1)s+=tx(X+214,80,'เบรก!',46,R,null,700).replace('!','');
+ $('inerS').innerHTML=s;$('inerR').innerHTML=i<0?p_('รถกับคนไปด้วยความเร็วเท่ากัน','เบรกแล้วใครหยุดบ้าง?'):k<1?p_(t<.55?'รถกับคนไปพร้อมกัน':'รถหยุดแล้ว'):i===0?p_('ตัวไปต่อจน<b class="red">ชนกระจก</b>','รถหยุด แต่ไม่มีอะไรหยุดตัวเรา'):p_('เข็มขัดออกแรง<b>ดึงตัวไว้</b>','จึงหยุดไปพร้อมรถ')},{t:2.8});
+
+/* ---------- 3.4 net force ---------- */
+scene('net',(i,k)=>{const j=Math.max(0,i),y=400,x=(i<0?0:[90,180,0][j]*k*k)+330,p=i<0||j===2||k===1?.6:k*[10,16][j];let s=fl(y)+cart(x,y,150)+crate(x,y-34,130,112,'20 kg',34)+push_(x-128,y+2,1.05,US,1,p);if(i===1)s+=push_(x-222,y+2,1.05,FR,1,p+1.4);if(i===2)s+=push_(x+128,y+2,1.05,FR,-1,.6);
+ if(i>=0){s+=arrow(x-160,190,x-60,190,US,11)+tx(x-110,166,'40 N',32,US,null,600);if(i===1)s+=arrow(x-270,190,x-170,190,FR,11)+tx(x-220,166,'40 N',32,'#b56d14',null,600);if(i===2)s+=arrow(x+160,190,x+60,190,FR,11)+tx(x+110,166,'40 N',32,'#b56d14',null,600);
+  if(j<2)s+=arrow(x-100,490,x-100+[100,200][j],490,R,14)+tx(x-100+[50,100][j],552,'แรงลัพธ์',32,R,null,600);else s+='<circle cx="'+x+'" cy="490" r="9" fill="'+R+'"/>'+tx(x,552,'แรงลัพธ์เป็นศูนย์',32,R,null,600)}
+ $('netS').innerHTML=s;$('netR').innerHTML=i<0?p_('แต่ละคนผลักได้ 40 N','วางกล่องบนรถเข็น จึงยังไม่คิดแรงเสียดทาน'):'<p class="eq">'+['40 N','40 + 40','40 − 40'][j]+'</p>'+big('แรงลัพธ์',['40 N','80 N','0 N'][j],'red')+(k===1&&j===2?'<p class="k">มีแรงสองแรง แต่กล่องไม่ขยับ</p>':'')},{t:1.8});
+
+/* ---------- 3.4 second law ---------- */
+let fmN=-1;
+scene('fma',(i,k)=>{if(i>fmN)fmN=i;let s='';[[40,1,2],[80,1,4],[40,2,1]].forEach(([F,n,a],j)=>{const y=180+j*190,q=j===i?k*k:j<=fmN?1:0,x=110+a*95*q,on=j<=Math.max(0,fmN);if(!on)return;s+='<g opacity="'+(j===Math.max(0,i)?1:.45)+'">'+fl(y)+cart(x,y,96)+crate(x,y-34,84,58,'20 kg',24)+(n>1?crate(x,y-92,84,58,'20 kg',24):'')+arrow(x+50,y-62,x+50+F*1.6,y-62,R,11)+tx(x+62+F*1.6,y-52,F+' N',30,R,'start',600)+'</g>'});
+ $('fmaS').innerHTML=s;$('fmaR').innerHTML=i<0?p_('ผลัก 40 N กล่อง 20 kg','แล้วเทียบกับแรง 2 เท่า และมวล 2 เท่า'):'<p>'+['40 N ผลัก 20 kg','80 N ผลัก 20 kg','40 N ผลัก 40 kg'][i]+'</p>'+(k===1?big('ความเร่ง',['2 m/s²','4 m/s²','1 m/s²'][i],'red')+'<p class="k">'+['ใช้เป็นตัวเทียบ','แรง 2 เท่า เร่ง 2 เท่า','มวล 2 เท่า เร่งเหลือครึ่งเดียว'][i]+'</p>':'')},{t:2,reset:()=>{fmN=-1}});
+
+/* ---------- 3.4 third law ---------- */
+scene('act',(i,k)=>{let s='';const y=420;if(i<1){const x=i<0?300:240+190*k,p=i<0||k===1?.9:.9+k*4*Math.PI;s=fl(y,'var(--line)')+man(x,y+2,2,US,1,p);if(i===0&&k===1)s+=arrow(x-46,y+44,x-196,y+44,B_,13)+tx(x-120,y+98,'เท้าดันพื้น',34,B_,null,600)+arrow(x-30,y-26,x+140,y-26,R,13)+tx(x+160,y-16,'พื้นดันเท้า',34,R,'start',600)}
+ else{const x=210+k*330;s='<rect x="30" y="170" width="800" height="330" rx="12" fill="#a9d5ee"/><rect x="30" y="140" width="110" height="360" fill="#c3cad4"/><path d="M140 170H830" stroke="#fff" stroke-width="5" stroke-dasharray="40 18"/>';const q=1-Math.min(1,k*2.2);s+='<g transform="translate('+x+' 310)" stroke="'+US+'" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="152" cy="-8" r="30" fill="'+US+'" stroke="none"/><path d="M110 0H30M110 0L190 -26L250 -8M30 0L'+(-20+30*q)+' '+(-44*q-8)+'L'+(-110+46*q)+' 8"/></g>';if(k<.45||k===1)s+=(k===1?'':'')+arrow(128,390,40,390,B_,13)+tx(90,446,'เท้าดันขอบ',28,B_,null,600)+arrow(160,390,320,390,R,13)+tx(335,402,'ขอบดันเท้า',32,'#b0101c','start',600)}
+ $('actS').innerHTML=s;$('actR').innerHTML=i<0?p_('ลองลุกขึ้นเดินสองก้าว','เท้าหลังดันพื้นไปทางไหน?'):k<1?p_(i?'ถีบออกจากขอบสระ':'ก้าวเดิน'):i===0?p_('เราดันพื้นไป<b class="blue">ข้างหลัง</b>','พื้นจึงดันเราไป<span class="red">ข้างหน้า</span>'):p_('ถีบขอบไป<b class="blue">ข้างหลัง</b>','ขอบจึงดันเราไป<span class="red">ข้างหน้า</span>')},{t:2.4});
+
+/* ---------- 3.4 the pair acts on two bodies ---------- */
+scene('pair',(i,k)=>{const y=390,q=i<0?0:k*k,a=370-75*q,b=540+150*q,sk=(x,w)=>'<rect x="'+(x-w/2)+'" y="'+(y-26)+'" width="'+w+'" height="10" rx="5" fill="#7d8796"/>'+whl(x-w*.3,y-8,8)+whl(x+w*.3,y-8,8),arm=q<.08;let s=fl(y)+sk(a,130)+sk(b,104);
+ const PJ=(r)=>({h:[2,-134],n:[0,-106],p:[-2,-60],a:[[[r*.55,-92],[r,-96]]],l:STD.l});s+=fig(a,y-22,1.35,US,1,PJ(62))+fig(b,y-22,.95,FR,-1,PJ(84));
+ if(i>=0)s+=arrow(a-44,240,a-164,240,R,13)+tx(a-104,214,'60 N',34,R,null,600)+arrow(b+34,290,b+154,290,R,13)+tx(b+94,264,'60 N',34,R,null,600);
+ s+=tx(a,y+62,'พี่ 60 kg',34,K_,null,600)+tx(b,y+62,'น้อง 30 kg',34,K_,null,600);
+ $('pairS').innerHTML=s;$('pairR').innerHTML=i<0?p_('พี่ผลักน้อง','ใครจะถอยไปไกลกว่า?'):k<1?p_('ถอยทั้งคู่'):p_('ถอยทั้งคู่ <b>น้องไปไกลกว่า</b>','แรงที่ได้รับเท่ากัน คนละ 60 N')},{t:2.2});
+
+/* ---------- 3.5 normal force ---------- */
+let noF=196;
+scene('norm',(i,k)=>{const V=[196,246,146],j=Math.max(0,i),N=i<0?196:noF+(V[j]-noF)*k,y=400,x=430;if(i>=0&&k===1)noF=V[j];let s='<rect x="150" y="'+y+'" width="560" height="22" rx="6" fill="#b98a4a"/><path d="M172 422V590M688 422V590" stroke="#a07640" stroke-width="20"/>'+crate(x,y,210,150,'20 kg',38);
+ s+=arrow(x-78,y-75,x-78,y-75+196*.95,R,14)+tx(x-102,y+80,'w 196 N',36,R,'end',700);
+ if(i>=0)s+=arrow(x+78,y,x+78,y-N*.95,B_,14)+tx(x+106,y-N*.95+22,'N '+fmt(N,0)+' N',38,B_,'start',700);
+ if(i===1)s+=arrow(x-78,y-250,x-78,y-158,'#7a4bb0',12)+tx(x-106,y-196,'กด 50 N',34,'#7a4bb0','end',600);if(i===2)s+=arrow(x-78,y-156,x-78,y-246,'#7a4bb0',12)+tx(x-106,y-196,'ยก 50 N',34,'#7a4bb0','end',600);
+ $('normS').innerHTML=s;$('normR').innerHTML=i<0?p_('กล่องหนัก 196 N แต่อยู่นิ่ง','ต้องมีแรงอะไรอีกแรงหนึ่ง?'):big('แรงที่โต๊ะดันขึ้น',fmt(N,0)+' N','blue')+'<p class="eq">'+['196','196 + 50','196 − 50'][j]+'</p>'+(k===1?'<p class="k">'+['เท่าน้ำหนักพอดี จึงอยู่นิ่ง','โต๊ะต้องดันมากขึ้น','โต๊ะดันน้อยลง'][j]+'</p>':'')},{t:1.2,ease:1,reset:()=>{noF=196}});
+
+/* ---------- 3.5 friction ---------- */
+function drawFric(){const F=+$('fricI').value,mv=F>98,f=mv?59:F,y=190,g=gr(110,330,690,220,140,0,120,20,40,'แรงที่ผลัก (N)','แรงเสียดทาน (N)'),x=360+(mv?(F-98)*4.4:0);let s=fl(y)+push_(x-124,y+2,1,US,1,mv?F*.3:.6)+crate(x,y,130,100,'20 kg',32)+(mv?ln(x-190,y-40,x-240,y-40,'var(--line)',6)+ln(x-190,y-80,x-260,y-80,'var(--line)',6):'');
+ if(F>0)s+=arrow(x+68,y-60,x+68+F*1.1,y-60,B_,11)+arrow(x-68,y-12,x-68-f*1.1,y-12,R,11);
+ s+=g.s;let p='M'+g.px(0)+' '+g.py(0)+'L'+g.px(Math.min(F,98))+' '+g.py(Math.min(F,98));if(mv)p+='L'+g.px(101)+' '+g.py(59)+'H'+g.px(Math.max(F,101));s+=ln(g.px(98),g.py(0),g.px(98),g.py(98),L_,3,'6 8')+'<path d="'+p+'" fill="none" stroke="'+R+'" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+g.px(F)+'" cy="'+g.py(f)+'" r="12" fill="'+R+'"/>'+(F>=98?tx(g.px(98),g.py(98)-22,'98 N',30,R,null,600):'')+(F>120?tx(g.px(128),g.py(59)-22,'59 N',30,R,null,600):'');
+ $('fricS').innerHTML=s;$('fricV').textContent=F+' N';$('fricR').innerHTML=F===0?p_('ยังไม่ผลัก ยังไม่มีแรงเสียดทาน'):big('แรงเสียดทาน',f+' N','red')+p_(mv?'<b>ขยับแล้ว</b> แรงต้านลดลง':F===98?'<b>ถึงขีดสูงสุด</b> จะขยับแล้ว':'ยังไม่ขยับ เท่ากับที่ผลักพอดี')}
+$('fricI').oninput=drawFric;
+
+/* ---------- 3.5 coefficients ---------- */
+const MU=[['ข้อเข่าที่มีน้ำไขข้อ',.016,'0.016','ลื่นกว่าน้ำแข็งประมาณ 6 เท่า'],['รองเท้าบนน้ำแข็ง',.1,'0.1','ก้าวสั้น ๆ จึงไม่ลื่นล้ม'],['ไม้กับไม้',.5,'0.5','กล่องไม้บนพื้นไม้'],['ยางบนถนนเปียก',.7,'0.7','เบรกได้แย่ลงกว่าถนนแห้ง'],['ยางบนถนนแห้ง',1,'1.0','เกาะถนนดีที่สุดในกลุ่มนี้']];
+let muN=-1;
+scene('mu',(i,k)=>{if(i>muN)muN=i;let s=ln(30,20,30,590,'var(--line)',4);MU.forEach((m,j)=>{if(j>muN)return;const y=30+j*114,w=700*m[1]*(j===i?k:1);s+=tx(46,y+26,m[0],30,j===i?K_:L_,'start',600)+'<rect x="30" y="'+(y+42)+'" width="'+Math.max(5,w)+'" height="40" rx="6" fill="'+(j===i?R:B_)+'" opacity="'+(j===i?1:.55)+'"/>'+tx(Math.max(5,w)+46,y+73,m[2],32,j===i?R:L_,'start',600)});
+ $('muS').innerHTML=s;$('muR').innerHTML=i<0?p_('ลองเรียงจากลื่นไปฝืด','μ (มิว) ยิ่งน้อย ยิ่งลื่น'):big(MU[i][0],'μ = '+MU[i][2],'red')+'<p class="k">'+MU[i][3]+'</p>'},{t:1,ease:1,reset:()=>{muN=-1}});
+
+/* ---------- 3.5 tension ---------- */
+const kg3=(x,y)=>'<path d="M'+(x-20)+' '+y+'q20 -26 40 0" fill="none" stroke="#5b6472" stroke-width="8"/><path d="M'+(x-34)+' '+(y+4)+'h68l16 84h-100z" fill="#5b6472"/><text x="'+x+'" y="'+(y+62)+'" font-size="32" font-weight="600" fill="#fff" text-anchor="middle">3 kg</text>';
+scene('ten',(i,k)=>{let s='';const e=k===1;if(i<1){s=ln(280,50,580,50,L_,12)+ln(430,56,430,300,'#a87b45',7)+kg3(430,310);if(i===0)s+=arrow(430,296,430,296-150*k,B_,14)+arrow(430,404,430,404+150*k,R,14)+(e?tx(462,190,'T = 29.4 N',40,B_,'start',700)+tx(462,520,'w = 29.4 N',40,R,'start',700):'')}
+ else{const y=330;s='<rect x="300" y="'+y+'" width="500" height="28" rx="10" fill="#e9eef5" stroke="#9aa5b5" stroke-width="4"/>'+ln(340,y+30,340,540,'#9aa5b5',12)+ln(760,y+30,760,540,'#9aa5b5',12)+fl(540)+'<g stroke="'+US+'" stroke-width="24" stroke-linecap="round" fill="none"><circle cx="362" cy="'+(y-32)+'" r="27" fill="'+US+'" stroke="none"/><path d="M410 '+(y-22)+'H560L770 '+(y-16)+'M420 '+(y-22)+'L540 '+(y-14)+'"/></g><path d="M118 '+(y-32)+'H336" stroke="#a87b45" stroke-width="7"/><circle cx="118" cy="'+(y-2)+'" r="30" fill="var(--pale)" stroke="'+L_+'" stroke-width="7"/><circle cx="118" cy="'+(y-2)+'" r="6" fill="'+L_+'"/><path d="M118 '+(y-2)+'L190 '+(y+60)+'H300" stroke="'+L_+'" stroke-width="7" fill="none"/>'+ln(88,y-2,88,420,'#a87b45',7)+kg3(88,430);
+  s+=arrow(334,y-32,334-150*k,y-32,B_,14)+(e?tx(258,y-66,'T = 29.4 N',38,B_,null,700):'')+(e?arrow(88,424,88,360,B_,12)+tx(112,404,'T',36,B_,'start',700):'')}
+ $('tenS').innerHTML=s;$('tenR').innerHTML=i<0?p_('ลูกตุ้ม 3 kg แขวนอยู่นิ่ง ๆ','เชือกต้องดึงขึ้นแรงเท่าไร?'):i===0?p_('ลูกตุ้มนิ่ง แรงขึ้นเท่ากับแรงลง')+(e?'<p class="eq">T = 3 × 9.8 = <b class="red">29.4 N</b></p><p class="k">แรงตึงเชือก (tension, T)</p>':''):p_('รอกเปลี่ยนแนวดิ่งเป็นแนวนอน')+(e?big('ดึงผู้ป่วยด้วยแรง','29.4 N','red')+'<p class="k">เท่าเดิม ใช้จริงในการดึงถ่วงน้ำหนัก</p>':'')},{t:1.4,ease:1});
+
+/* ---------- 3.6 zero net force but turning ---------- */
+scene('spin',(i,k)=>{const d=i===1?70:0,an=i===1?-80*k*k:0,cx=430,cy=290;let s='<rect x="60" y="40" width="740" height="490" rx="24" fill="var(--pale)"/><g transform="rotate('+an+' '+cx+' '+cy+')"><rect x="'+(cx-140)+'" y="'+(cy-100)+'" width="280" height="200" rx="8" fill="#5a9bd0" stroke="#2f6796" stroke-width="5"/><rect x="'+(cx-128)+'" y="'+(cy-100)+'" width="14" height="200" fill="#2f6796"/><text x="'+(cx+12)+'" y="'+(cy-30)+'" font-size="34" font-weight="600" fill="#fff" text-anchor="middle">ฟิสิกส์</text>'+cgDot(cx,cy,12);
+ if(i>=0)s+=arrow(cx-290,cy+d,cx-146,cy+d,R,14)+arrow(cx+290,cy-d,cx+146,cy-d,B_,14)+(k<1&&i?'':'');s+='</g>';if(i>=0&&(i===0||k<.05))s+=tx(cx-226,cy+d-26,'10 N',34,R,null,600)+tx(cx+226,cy-d-26,'10 N',34,B_,null,600);
+ $('spinS').innerHTML=s;$('spinR').innerHTML=i<0?p_('มองจากด้านบน หนังสือวางบนโต๊ะ','จุดแดงคือจุดศูนย์ถ่วง'):'<p class="eq">10 − 10 = 0 N</p>'+(i===0?p_('ไม่ขยับ <b>ไม่หมุน</b>','แรงสองแรงอยู่ในแนวเดียวกัน'):p_('ไม่เลื่อนไปไหน แต่<b class="red">หมุน</b>','แรงสองแรงอยู่คนละแนว'))},{t:2.2});
+
+/* ---------- 3.6 torque on a door ---------- */
+const DR=[[.8,16,52],[.4,8,26],[.1,2,6.5],[0,0,0]];
+scene('door',(i,k)=>{const j=Math.max(0,i),[l,t,A]=DR[j],an=i<0?0:-A*k*k,hx=120,hy=480,W=620;let s='<rect x="20" y="'+(hy-22)+'" width="86" height="44" fill="#c3cad4"/><rect x="'+(hx+W*.86)+'" y="'+(hy-22)+'" width="60" height="44" fill="#c3cad4"/>';if(an)s+=ln(hx,hy,hx+W*.84,hy,'var(--line)',8,'4 16');
+ s+='<g transform="rotate('+an+' '+hx+' '+hy+')"><rect x="'+hx+'" y="'+(hy-10)+'" width="'+W*.84+'" height="20" rx="5" fill="#b98a4a" stroke="#8d6530" stroke-width="3"/><path d="M'+(hx+W*.8)+' '+(hy+10)+'v20h-34" fill="none" stroke="#5b6472" stroke-width="9"/>';
+ if(i>=0){if(j<3)s+=arrow(hx+W*l,hy+140,hx+W*l,hy+16,R,14)+ln(hx,hy-34,hx+W*l,hy-34,B_,6);else s+=arrow(hx+W*.84+128,hy,hx+W*.84+6,hy,R,14)}s+='</g><circle cx="'+hx+'" cy="'+hy+'" r="17" fill="'+K_+'"/>'+tx(hx,hy+66,'บานพับ',30,K_,null,600);
+ $('doorS').innerHTML=s;$('doorR').innerHTML=i<0?p_('มองจากด้านบน ผลักด้วยแรง 20 N เท่ากัน','จุดดำคือจุดหมุน'):'<p class="eq">'+(j<3?l+' m × 20 N':'0 m × 20 N')+'</p>'+big('ทอร์ค',t+' N·m','red')+'<p class="k">'+['เปิดง่ายที่สุด','ระยะครึ่งเดียว ทอร์คครึ่งเดียว','แทบไม่ขยับ','แนวแรงผ่านจุดหมุน จึงไม่หมุนเลย'][j]+'</p>'},{t:1.6});
+
+/* ---------- 3.6 see-saw ---------- */
+function drawBal(){const d=+$('balI').value,t=588*d,an=clamp((d-1)*9,-9,9),cx=430,cy=370,X=m=>cx+m*112,sit=(x,k,c,f)=>fig(x,cy-14,k,c,f,{h:[-2,-104],n:[-4,-76],p:[-6,-16],a:[[[14,-50],[30,-34]]],l:[[[26,-18],[30,16]]]});let s=fl(cy+116)+tri(cx,cy+2,112)+'<g transform="rotate('+an+' '+cx+' '+cy+')"><rect x="60" y="'+(cy-14)+'" width="740" height="16" rx="7" fill="#d85a4a"/>'+sit(X(-3),1,FR,1)+sit(X(d),1.5,US,-1)+ln(X(0),cy+22,X(-3),cy+22,'#b56d14',5)+tx(X(-1.5),cy+58,'3 m',30,'#b56d14',null,600)+ln(X(0),cy+22,X(d),cy+22,B_,5)+(d>.9?tx(X(d/2)+16,cy+58,fmt(d,1)+' m',30,B_,null,600):'')+'</g>';
+ s+=tx(110,90,'น้อง 20 kg',34,'#b56d14','start',600)+tx(750,90,'พี่ 60 kg',34,B_,'end',600);
+ $('balS').innerHTML=s;$('balV').textContent=fmt(d,1)+' m';$('balR').innerHTML='<div><p class="k">ทอร์คฝั่งน้อง</p><p class="eq">196 × 3 = 588 N·m</p></div><div><p class="k">ทอร์คฝั่งพี่</p><p class="eq">588 × '+fmt(d,1)+' = <b class="blue">'+fmt(t,0)+' N·m</b></p></div><p>'+(d===1?'<b class="red">สมดุลพอดี</b>':d>1?'ฝั่งพี่ลง':'ฝั่งน้องลง')+'</p>'}
+$('balI').oninput=drawBal;
+
+/* ---------- 3.6 levers in the body ---------- */
+const SK='#f0c8a4',SK2='#c99a76';
+scene('lever',(i,k)=>{let s='';const w=Math.sin(k*Math.PI*2),j=Math.max(0,i),lab=(x,y,t,c,a)=>tx(x,y,t,32,c,a,600);
+ if(i<=0){s+='<path d="M380 400V300h90v100z" fill="'+SK+'" stroke="'+SK2+'" stroke-width="4"/><path d="M250 420q30 -40 130 -44h90q90 6 120 44z" fill="'+US+'"/><g transform="rotate('+(i<0?0:-w*9)+' 425 262)"><path d="M330 120q30 -80 130 -66q90 14 84 110q-2 60 -46 96l-86 14l-44 14q-14 0 -14 -18l-2 -30l-20 -6q-10 -4 -4 -16l16 -34z" fill="'+SK+'" stroke="'+SK2+'" stroke-width="4"/><path d="M340 96q40 -66 128 -50q92 18 80 128q-20 -10 -30 -58q-90 10 -178 -20z" fill="#4a3426"/><circle cx="368" cy="154" r="7" fill="#2b2f38"/></g>';if(i===0)s+=arrow(352,250,352,360,R,12)+arrow(520,262,520,366,B_,12)+'<circle cx="425" cy="266" r="15" fill="'+K_+'"/>'+lab(330,330,'น้ำหนักศีรษะ',R,'end')+lab(556,330,'กล้ามเนื้อต้นคอ',B_,'start')}
+ if(i===1)s+=fl(400)+'<g transform="rotate('+(-10-9*Math.abs(w))+' 250 392)"><path d="M160 398q-10 -30 30 -36q90 -10 170 -76l10 -190h110l6 200q30 40 14 80q-10 22 -60 20z" fill="'+SK+'" stroke="'+SK2+'" stroke-width="4"/></g>'+'<circle cx="250" cy="394" r="15" fill="'+K_+'"/>'+arrow(400,130,400,270,R,12)+arrow(572,330,572,180,B_,12)+lab(300,190,'น้ำหนักตัว',R,'end')+lab(596,260,'กล้ามเนื้อน่อง',B_,'start')+lab(240,452,'โคนนิ้วเท้า',K_);
+ if(i===2)s+='<g transform="rotate('+(-8-7*Math.abs(w))+' 250 330)"><path d="M230 300h330q40 -8 70 8q16 40 -30 50q-150 0 -370 6z" fill="'+SK+'" stroke="'+SK2+'" stroke-width="4"/>'+crate(585,304,110,86,'',20)+'</g><path d="M205 50h100v240q0 72 -50 72t-50 -72z" fill="'+SK+'" stroke="'+SK2+'" stroke-width="4"/><circle cx="252" cy="326" r="15" fill="'+K_+'"/>'+arrow(350,300,350,130,B_,12)+arrow(596,300,596,420,R,12)+lab(374,160,'กล้ามเนื้อแขน',B_,'start')+lab(620,400,'น้ำหนักของ',R,'start')+lab(170,336,'ข้อศอก',K_,'end');
+ if(i>=0){const y=540,P=[['R','F','E'],['F','R','E'],['F','E','R']][j];s+=ln(200,y,660,y,'#b98a4a',14);P.forEach((c,n)=>{const x=[220,430,640][n];s+=c==='F'?tri(x,y+8,56):c==='E'?arrow(x,j===0?y-64:y+70,x,j===0?y-10:y+10,B_,12).replace(/$/,''):arrow(x,y-74,x,y-10,R,12)})}
+ $('leverS').innerHTML=s;$('leverR').innerHTML=i<0?p_('คานมีสามอย่าง','จุดหมุน · น้ำหนัก · แรงจากกล้ามเนื้อ'):[p_('<b>เงยหน้า</b>','จุดหมุนอยู่ตรงกลาง แบบกรรไกร'),p_('<b>เขย่งเท้า</b>','น้ำหนักอยู่ตรงกลาง แบบรถเข็นปูน<br>กล้ามเนื้อออกแรงน้อยกว่าน้ำหนัก'),p_('<b>ถือของ</b>','กล้ามเนื้ออยู่ตรงกลาง แบบคีมคีบ<br>กล้ามเนื้อออกแรงมากกว่าน้ำหนัก')][i]},{t:2.4});
+
+/* ---------- 3.6 biceps ---------- */
+scene('bic',(i,k)=>{const an=i<0?13:13*(1-k),x=170,y=390,S=1400,H=x+.36*S,M=x+.04*S,r=an*Math.PI/180,rot=(X,Y)=>[x+(X-x)*Math.cos(r)-(Y-y)*Math.sin(r),y+(X-x)*Math.sin(r)+(Y-y)*Math.cos(r)],m=rot(M,y-26),h=rot(H,y);
+ let s='<path d="M'+(x-52)+' 40h104v310q0 80 -52 80t-52 -80z" fill="'+SK+'" stroke="'+SK2+'" stroke-width="4"/><g transform="rotate('+an+' '+x+' '+y+')"><path d="M'+(x-10)+' '+(y-34)+'H'+(H-30)+'q50 -6 60 30q-4 34 -60 34H'+(x-10)+'q-30 -4 -30 -34t30 -30z" fill="'+SK+'" stroke="'+SK2+'" stroke-width="4"/>'+crate(H+6,y-32,100,84,'2 kg',30)+'</g><path d="M'+(x+18)+' 90Q'+(x+72+(13-an)*1.2)+' 210 '+m[0]+' '+m[1]+'" fill="none" stroke="#b5474f" stroke-width="24" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="16" fill="'+K_+'"/>';
+ s+=arrow(h[0]+6,h[1]+4,h[0]+6,h[1]+84,R,12)+tx(h[0]-14,h[1]+76,'19.6 N',34,R,'end',600)+G(2,arrow(m[0],m[1],m[0],m[1]-190,B_,14)+tx(m[0]+36,m[1]-160,'F กล้ามเนื้อ',34,B_,'start',600)+ln(x,y+66,M,y+66,B_,6)+tx(x+90,y+76,'0.04 m',30,B_,'start',600))+G(1,ln(x,y+110,H+6,y+110,R,6)+ln(H+6,y+98,H+6,y+122,R,4)+ln(x,y+54,x,y+122,L_,4)+tx((x+H)/2,y+152,'0.36 m',32,R,null,600));
+ $('bicS').innerHTML=s},{t:1.6,ease:1});
+
+/* ---------- 3.6 lifting ---------- */
+const BK=[{h:[62,-86],n:[42,-80],p:[-12,-68],a:[[[42,-54],[38,-28]],[[46,-54],[42,-28]]],l:[[[-8,-36],[-6,-6]],[[-2,-36],[4,-6]]]},{h:[2,-112],n:[-8,-86],p:[-28,-38],a:[[[6,-62],[4,-34]],[[10,-62],[8,-34]]],l:[[[14,-44],[-2,-6]],[[20,-42],[6,-6]]]}];
+scene('back',(i,k)=>{const j=Math.max(0,i),J={...BK[j],w:10},z=3.05,X=330,y=540,P=J.p,px=X+P[0]*z,py=y+P[1]*z,bx=X+(J.a[0][1][0]+(j?2:2))*z,by=y+(J.a[0][1][1]+4)*z+66,tx_=px+(j?10:29)*z,ty=y+(j?-70:-76)*z,U=i<0?0:Math.round(7*Math.sin(k*Math.PI));let s=fl(y)+fig(X,y+2,z,US,1,J)+crate(bx,by,130,88,'20 kg',32)+'<circle cx="'+px+'" cy="'+py+'" r="17" fill="'+K_+'"/>';
+ if(i>=0){const a=k;s+=cgDot(tx_,ty,13)+ln(px,py,px,58,L_,3,'6 10')+ln(tx_,ty-18,tx_,110,L_,3,'6 10')+ln(px,110,px+(tx_-px)*a,110,B_,7)+ln(bx,by-90,bx,62,L_,3,'6 10')+ln(px,62,px+(bx-px)*a,62,R,7);if(k===1)s+=tx(bx+16,74,(j?'0.30':'0.50')+' m ถึงกล่อง',32,R,'start',600)+tx((j?bx:tx_)+16,122,(j?'0.10':'0.30')+' m ถึงตัวส่วนบน',30,B_,'start',600)}
+ $('backS').innerHTML=s;$('backR').innerHTML=i<0?p_('จุดดำที่หลังส่วนล่างคือจุดหมุน','ท่าไหนกล้ามเนื้อหลังทำงานหนักกว่า?'):k<1?p_('วัดระยะจากจุดหมุน'):big('ทอร์คที่หลังต้องต้าน',j?'98 N·m':'216 N·m','blue')+big('กล้ามเนื้อหลังออกแรงประมาณ',j?'2,000 N':'4,300 N','red')+'<p class="k">'+(j?'ลดลงเกินครึ่ง ของชิดตัวมากขึ้น':'22 เท่าของน้ำหนักกล่อง')+'</p>'},{t:1.6,ease:1});
+
+/* ---------- 3.7 over the edge ---------- */
+function drawEdge(){const p=+$('edgeI').value,ex=520,y=300,W=320,x=ex-W+W*p/100+W/2,o=p>50,an=o?Math.min(46,(p-50)*2.8):0;let s='<rect x="40" y="'+y+'" width="'+(ex-40)+'" height="24" rx="5" fill="#b98a4a"/><path d="M100 324V520M470 324V520" stroke="#a07640" stroke-width="20"/>'+fl(520)+'<g transform="rotate('+an+' '+ex+' '+y+')">'+crate(x,y,W,150,'20 kg',40).replace(/<text.*?<\/text>/,'')+'</g>';
+ const a=an*Math.PI/180,cx=ex+(x-ex)*Math.cos(a)+75*Math.sin(a),cy=y+(x-ex)*Math.sin(a)-75*Math.cos(a);s+=ln(cx,cy+20,cx,500,R,5,'8 10')+cgDot(cx,cy,17)+tx(cx-28,cy-20,'c.g.',38,R,'end',700)+ln(ex,y-6,ex,y+34,B_,5);
+ $('edgeS').innerHTML=s;$('edgeV').textContent=p+'% ของกล่อง';$('edgeR').innerHTML=p<50?p_('ยังอยู่','เส้นประจาก c.g. ตกบนโต๊ะ'):p===50?p_('<b>พอดีขอบ</b>','เส้นประตกตรงขอบโต๊ะพอดี'):p_('<b class="red">ตก</b>','เส้นประเลยขอบโต๊ะออกไปแล้ว')}
+$('edgeI').oninput=drawEdge;
+
+/* ---------- 3.7 base of support ---------- */
+scene('base',(i,k)=>{const j=Math.max(0,i),z=2.7,y=500,X=[430,430,430][j],hw=[40,112,40][j],L=j===2?-40:-hw,Rr=j===2?170:hw,h=84*z,sh=i<0?0:Rr*k,q=sh/h,ft=(j===1?112:26)/z,sk=yy=>sh/h*(-yy);
+ const J={h:[0,-134],n:[0,-106],p:[0,-60],a:j===2?[[[-15,-84],[-13,-58]],[[24,-88],[44,-70]]]:STD.a,l:[[[-ft*.55,-32],[-ft+4,-6]],[[ft*.55,-32],[ft-4,-6]]]},S=([a,b])=>[a+sk(b)/1,b].map((v,n)=>n?v:a+(-b)*q);
+ const T={h:S(J.h),n:S(J.n),p:S(J.p),a:J.a.map(u=>u.map(S)),l:J.l.map(u=>[S(u[0]),u[1]])};if(j===2)T.a[1][1]=[J.a[1][1][0]+30*q,-72];
+ let s=fl(y)+'<rect x="'+(X+L)+'" y="'+(y-4)+'" width="'+(Rr-L)+'" height="22" rx="8" fill="#3f9a55"/>'+(j===2?ln(X+T.a[1][1][0]*z,y+T.a[1][1][1]*z,X+166,y-6,'#8d6530',11):'')+fig(X,y+2,z,US,1,T);
+ const cx=X+sh;s+=ln(cx,y-h+22,cx,y-4,R,5,'8 10')+cgDot(cx,y-h,17)+tx(X+(L+Rr)/2,y+64,'พื้นที่รองรับ',32,'#2f7d42',null,600);
+ $('baseS').innerHTML=s;$('baseR').innerHTML=i<0?p_('แถบเขียวคือพื้นที่ที่รองรับตัวเรา','เอียงได้จนกว่าเส้นประจะเลยแถบเขียว'):k<1?p_('ค่อย ๆ เอียงตัว'):[p_('เอียงได้<b>นิดเดียว</b>','แถบเขียวแคบ'),p_('เอียงได้<b>มากขึ้น</b>','แถบเขียวกว้างขึ้น'),p_('เอียงไปทางไม้เท้าได้<b>มากที่สุด</b>','ไม้เท้าช่วยขยายแถบเขียว')][j]},{t:1.8,ease:1});
+
+/* ---------- 3.7 low centre of gravity ---------- */
+scene('tip',(i,k)=>{const j=Math.max(0,i),y=530,x0=170,W=210,H=430,cx=x0+W;let an=0;if(i>=0){if(k<.4)an=22*k/.4;else{const q=(k-.4)/.6;an=j===0?22+68*q*q:22*(1-q)*(1-q)}}const cgx=x0+W/2,cgy=y-(j===0?310:120);let s=fl(y)+'<g transform="rotate('+an+' '+cx+' '+y+')"><rect x="'+x0+'" y="'+(y-H)+'" width="'+W+'" height="'+H+'" rx="6" fill="var(--pale)" stroke="#8d6530" stroke-width="12"/>'+[1,2].map(n=>ln(x0,y-n*H/3,cx,y-n*H/3,'#8d6530',10)).join('')+crate(cgx,j===0?y-2*H/3-6:y-8,150,100,'20 kg',34)+[j===0?0:1].map(n=>'<g fill="#e6c56a"><rect x="'+(x0+30)+'" y="'+(y-n*H/3-86)+'" width="22" height="78"/><rect x="'+(x0+56)+'" y="'+(y-n*H/3-72)+'" width="18" height="64" fill="#86bb6d"/></g>').join('')+'</g>';
+ const a=an*Math.PI/180,gx=cx+(cgx-cx)*Math.cos(a)-(cgy-y)*Math.sin(a),gy=y+(cgx-cx)*Math.sin(a)+(cgy-y)*Math.cos(a);s+=ln(gx,gy+20,gx,Math.max(gy+20,y-4),R,5,'8 10')+cgDot(gx,gy,17);if(i>=0&&k<.4)s+=arrow(40,y-H+60,152,y-H+60,'#7a4bb0',13)+tx(100,y-H+30,'ดันเบา ๆ',32,'#7a4bb0',null,600);
+ $('tipS').innerHTML=s;$('tipR').innerHTML=i<0?p_('ดันให้เอียงเท่ากันทั้งสองแบบ','แบบไหนล้ม?'):k<1?p_('ดันให้เอียงแล้วปล่อย'):j===0?p_('<b class="red">ล้ม</b>','จุดศูนย์ถ่วงสูง เส้นประเลยมุมชั้นไป'):p_('<b>กลับมาตั้งเอง</b>','จุดศูนย์ถ่วงต่ำ เส้นประยังอยู่ในฐาน')},{t:2.8});
+
+/* ---------- extras ---------- */
+scene('high',(i,k)=>{const cx=230,cy=330,Rr=170,D=[0,.3,10.7,170],H=[['588 N','g = 9.8 m/s²','บนพื้น'],['586 N','g = 9.77 m/s²','สูง 10 km แทบไม่ต่างเลย'],['521 N','g = 8.7 m/s²','สูง 400 km ยังดึงอยู่เกือบเท่าเดิม'],['147 N','g = 2.45 m/s²','ห่างจากศูนย์กลาง 2 เท่า เหลือ 1 ใน 4']],j=Math.max(0,i),d=i<0?0:D[j]*k;let s='<circle cx="'+cx+'" cy="'+cy+'" r="'+Rr+'" fill="#7db3dd"/><path d="M130 240q60 -60 120 -30t30 90q-60 60 -110 20zM260 380q60 -20 80 10t-50 70q-40 -20 -30 -80z" fill="#86bb6d"/>'+tx(cx,cy+12,'โลก',38,'#10131a',null,600);
+ const x=cx+Rr+d;s+=ln(cx,cy+Rr+50,x,cy+Rr+50,L_,4)+tx((cx+x)/2,cy+Rr+92,'d',38,K_,null,700)+'<circle cx="'+(x+(i<0?0:3))+'" cy="'+cy+'" r="9" fill="'+R+'"/>'+ln(x+3,cy-14,x+60,cy-110,R,3)+tx(x+66,cy-118,['บนพื้น','เครื่องบิน','สถานีอวกาศ','ไกล 2 เท่า'][j],34,R,'start',600);
+ $('highS').innerHTML=s;$('highR').innerHTML=i<0?p_('คนมวล 60 kg ภาพวาดตามสัดส่วนจริง','เดาก่อน: บนสถานีอวกาศหนักเท่าไร?'):big('น้ำหนัก',H[i][0],'red')+'<p class="eq">'+H[i][1]+'</p><p class="k">'+H[i][2]+'</p>'},{t:1.2,ease:1});
+scene('pool',(i,k)=>{const y=500,R2='#d3303f';let s='';if(i<1){const q=i<0?0:k,X=430,z=2.9;s=fl(y)+fig(X,y+2,z,'var(--line)',1,STD);const P=(n)=>{const side=n%2?1:-1,u=(n*.37)%1,leg=n<10+q*16;return leg?[X+side*(8+6*u*2)*z*.8,y-14-u*(150-20*q)]:[X+((n*.61)%1-.5)*18,y-190-u*190]};for(let n=0;n<30;n++){const p=P(n);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="'+R2+'"/>'}if(i===0)s+=arrow(620,230,620,420,B_,13)+tx(645,335,'แรงโน้มถ่วง',34,B_,'start',600)}
+ else{s=fl(y)+'<rect x="120" y="440" width="560" height="60" rx="14" fill="var(--pale)" stroke="'+L_+'" stroke-width="4"/><g stroke="var(--line)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="170" cy="404" r="38" fill="var(--line)" stroke="none"/><path d="M240 416H420L690 '+(416-150*k)+'"/></g>';for(let n=0;n<30;n++){const u=(n*.37)%1,v=((n*.61)%1-.5)*18,inLeg=n<26-k*18;s+=inLeg?'<circle cx="'+(430+u*250)+'" cy="'+(416+v-150*k*(10+u*250)/270)+'" r="8" fill="'+R2+'"/>':'<circle cx="'+(150+u*270)+'" cy="'+(412+v)+'" r="8" fill="'+R2+'"/>'}if(k===1)s+=arrow(600,230,460,308,R,13)+tx(500,210,'เลือดไหลกลับ',34,R,null,600)}
+ $('poolS').innerHTML=s;$('poolR').innerHTML=i<0?p_('จุดแดงแทนเลือดในตัว','ยืนนานขึ้น จุดแดงไปอยู่ตรงไหน?'):k<1?p_(i?'นอนแล้วยกขาขึ้น':'ยืนไปเรื่อย ๆ'):i===0?p_('เลือดไป<b class="red">คั่งที่ขา</b>','โลกดึงเลือดลงเหมือนดึงของอื่น'):p_('เลือด<b>ไหลกลับ</b>มาที่ลำตัว','คนหน้ามืดจึงให้นอนยกขาสูง')},{t:2.4,ease:1});
+scene('sys',(i,k)=>{const y=360,a=i<0?0:(i===0?90*k*k:90),x1=230+a,x2=500+a;let s=fl(y)+crate(x1,y,170,140,'20 kg',38)+crate(x2,y,120,104,'10 kg',32)+ln(x1+85,y-50,x2-60,y-50,'#a87b45',7)+arrow(x2+60,y-50,x2+190,y-50,R,13)+tx(x2+124,y-80,'60 N',36,R,null,600);
+ if(i===0)s+='<rect x="'+(x1-104)+'" y="'+(y-168)+'" width="'+(x2-x1+184)+'" height="196" rx="18" fill="none" stroke="'+B_+'" stroke-width="6" stroke-dasharray="14 12"/>'+tx((x1+x2)/2,y-190,'ระบบ = ทั้งสองใบ',34,B_,null,600);
+ if(i===1)s+='<rect x="'+(x1-104)+'" y="'+(y-168)+'" width="208" height="196" rx="18" fill="none" stroke="'+B_+'" stroke-width="6" stroke-dasharray="14 12"/>'+tx(x1,y-190,'ระบบ = ใบหลัง',34,B_,null,600)+arrow(x1+85,y-50,x1+85+70*k+20,y-50,B_,13)+tx(x1+150,y-76,'T',38,B_,null,700);
+ $('sysS').innerHTML=s;$('sysR').innerHTML=i<0?p_('ดึงด้วยแรง 60 N พื้นไม่มีแรงเสียดทาน','เชือกเส้นกลาง: 60 N หรือน้อยกว่า?'):i===0?'<p class="k">มวลรวม 10 + 20 = 30 kg</p><p class="eq">a = 60 ÷ 30 = <b class="red">2 m/s²</b></p>'+(k===1?'<p class="k">เชือกเส้นกลางเป็นแรงภายใน ยังหาไม่ได้</p>':''):'<p class="k">ใบหลังเร่ง 2 m/s² เหมือนกัน</p><p class="eq">T = 20 × 2 = <b class="red">40 N</b></p><p class="k">น้อยกว่า 60 N เพราะลากแค่ใบเดียว</p>'},{t:1.8,ease:1});
+scene('lift',(i,k)=>{const j=Math.max(0,i),q=i<=0?0:k*k,off=[0,-110,110][j]*q+[0,40,-60][j],N=[490,590,390][j],y=440+off;let s=ln(210,10,210,610,'var(--line)',8)+ln(570,10,570,610,'var(--line)',8)+ln(390,0,390,y-340,L_,7)+'<rect x="230" y="'+(y-340)+'" width="320" height="370" rx="10" fill="var(--pale)" stroke="'+L_+'" stroke-width="7"/><rect x="330" y="'+(y-14)+'" width="120" height="16" rx="6" fill="#5b6472"/>'+fig(390,y-12,1.7,US,1,STD);if(i>=0)s+=arrow(460,y-20,460,y-20-N*.32,B_,13)+tx(480,y-60,'N',38,B_,'start',700)+arrow(320,y-250,320,y-250+490*.32,R,13)+tx(300,y-160,'w',38,R,'end',700);if(i>0)s+=arrow(660,j===1?370:240,660,j===1?240:370,K_,12)+tx(690,320,'a',40,K_,'start',700);
+ $('liftS').innerHTML=s;$('liftR').innerHTML=i<0?p_('ยืนบนตาชั่งในลิฟต์ มวล 50 kg','ตาชั่งบอกแรงที่ดันเราขึ้น'):big('น้ำหนักจริง (w)','490 N','red')+big('ตาชั่งอ่านได้ (N)',N+' N','blue')+(k===1?'<p class="k">'+['เท่ากัน รู้สึกปกติ','พื้นดันมากขึ้น รู้สึกตัวหนัก','พื้นดันน้อยลง รู้สึกตัวเบา'][j]+'</p>':'')},{t:1.8});
+scene('ear',(i,k)=>{const cx=390,cy=290,j=Math.max(0,i),head=i<0?0:j===0?k*300:j===1?300+k*500:800,fl_=i<0?0:j===0?k*60:j===1?60+k*500:560+(1-(1-k)*(1-k))*260,ben=i<0?0:j===0?-1:j===1?-(1-k):(k<1?1:.75);let s='<circle cx="'+cx+'" cy="'+cy+'" r="190" fill="none" stroke="'+L_+'" stroke-width="92"/><circle cx="'+cx+'" cy="'+cy+'" r="190" fill="none" stroke="#bfe0f2" stroke-width="80"/>';
+ for(let n=0;n<8;n++){const a=(n*45+fl_)*Math.PI/180;s+='<circle cx="'+(cx+190*Math.cos(a))+'" cy="'+(cy+190*Math.sin(a))+'" r="10" fill="#3f86c6"/>'}s+='<g transform="rotate('+head+' '+cx+' '+cy+')">'+[0,120,240].map(a=>'<path transform="rotate('+a+' '+cx+' '+cy+')" d="M'+(cx-14)+' '+(cy-240)+'h28" stroke="'+R+'" stroke-width="10"/>').join('')+'<g transform="translate('+cx+' '+(cy-150)+')">'+[-20,0,20].map(d=>'<path d="M'+d+' 0Q'+d+' -26 '+(d+ben*34)+' '+(-56+Math.abs(ben)*8)+'" fill="none" stroke="#7a4bb0" stroke-width="8" stroke-linecap="round"/>').join('')+'</g></g>'+man(cx,cy+62,.8,US,1,.5)+tx(720,180,'ท่อ',30,L_,null,600)+tx(720,240,'ของเหลว',30,B_,null,600)+tx(720,300,'เซลล์ขน',30,'#7a4bb0',null,600);
+ $('earS').innerHTML=s;$('earR').innerHTML=i<0?p_('ในหูชั้นในมีท่อใส่ของเหลว','เซลล์ขนเอนเมื่อของเหลวไหลผ่าน'):[p_('ท่อหมุน ของเหลว<b>ตามไม่ทัน</b>','เซลล์ขนเอน สมองรู้ว่ากำลังหมุน'),p_('ของเหลวหมุน<b>ทันแล้ว</b>','เซลล์ขนตั้งตรง เหมือนไม่ได้หมุน'),p_('ท่อหยุด ของเหลว<b class="red">ยังไปต่อ</b>','เซลล์ขนเอนอีกทาง จึงรู้สึกว่ายังหมุน')][i]},{t:2.6});
+
+/* ---------- summary ---------- */
+const RTP=[['wt','w = mg','มวลเท่าเดิมทุกที่ น้ำหนักคือแรงที่โลกดึง'],['fma','F = ma','แรงลัพธ์ทำให้เกิดความเร่ง'],['pair','แรงเป็นคู่','ขนาดเท่ากัน ทิศตรงข้าม อยู่คนละตัว'],['fric','แรงเสียดทาน','ยังไม่ขยับ เท่ากับแรงที่ผลัก'],['bal','τ = lF','สมดุลเมื่อทวนเข็มเท่ากับตามเข็ม']];
+$('rtpCards').innerHTML=RTP.map((c,i)=>'<button data-go="'+c[0]+'" style="min-height:330px;justify-content:flex-start;gap:16px;font-size:28px;padding:24px 22px"><i style="font-size:28px">'+(i+1)+'</i><b style="font-size:40px;min-height:98px;font-family:STIX Two Text,Kanit,serif">'+c[1]+'</b><span>'+c[2]+'</span></button>').join('');
+$('rtpCards').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+$('rtpX').onclick=()=>openOv(true);
+
+/* ---------- step order ---------- */
+const setR=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+const slide_=(id,to)=>inst=>{const a=+$(id).value;tween(inst,k=>setR(id,k===1?to:a+(to-a)*k))};
+const all=(id,n)=>Array.from({length:n},(_,i)=>go_(id,i));
+Object.assign(seq,{mass:[go_('mass',0),'r','r'],wt:[...all('wt',2),'r','r'],grav:[...all('grav',2),'r'],broom:[...all('broom',2),'r','r'],cgc:[...all('cgc',2),'r','r','r'],cgb:[...all('cgb',3),'r'],glide:[...all('glide',3),'r','r'],iner:[...all('iner',2),'r','r'],net:[...all('net',3),'r','r'],fma:[...all('fma',3),'r','r','r'],act:[...all('act',2),'r','r'],pair:[go_('pair',0),'r','r'],
+ norm:[...all('norm',3),'r','r'],fric:[slide_('fricI',60),slide_('fricI',98),slide_('fricI',140),'r','r'],mu:[...all('mu',5),'r'],ten:[...all('ten',2),'r'],spin:[...all('spin',2),'r','r'],door:[...all('door',4),'r','r'],bal:[slide_('balI',2),slide_('balI',1),'r','r'],lever:[...all('lever',3),'r','r'],bic:[go_('bic',0),'r','r','r','r'],back:[...all('back',2),'r','r'],edge:[slide_('edgeI',30),slide_('edgeI',50),slide_('edgeI',65),'r','r'],base:[...all('base',3),'r','r'],tip:[...all('tip',2),'r'],
+ high:[...all('high',4),'r'],pool:[...all('pool',2),'r'],sys:[...all('sys',2),'r'],lift:[...all('lift',3),'r'],ear:[...all('ear',3),'r']});
+Object.assign(enter,{fric:()=>setR('fricI',0),bal:()=>setR('balI',3),edge:()=>setR('edgeI',0)});
+Object.values(enter).forEach(f=>f());
+
+/* ---------- practice: the first tap plays the situation (draw(k,1): no answers, "?" instead), then the working, the last tap plays it with the numbers ---------- */
+const PB='var(--blue)',PR_='var(--red)',PK='var(--ink)',PS='var(--soft)',PL='var(--line)';
+const pl=(x1,y1,x2,y2,c,w,d)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(c||PS)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" fill="none"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
+/* a "?" that gives way to the answer when step n is revealed */
+const ask=(n,q,a)=>'<g class="q'+n+'">'+q+'</g><g class="st'+n+'">'+a+'</g>';
+function prob(id,draw,sec,sec0){let pre=1;const put=k=>{$(id+'S').innerHTML=draw(k,pre)},run=(m,d)=>inst=>{pre=m;put(0);tween(inst,put,d,1)},intro=run(1,sec0||sec),play=run(0,sec);
+ enter[id]=()=>{pre=1;put(0)};seq[id]=[intro,...Array(+$(id).dataset.steps).fill('r'),play];$(id+'G').onclick=()=>play(false);$(id+'S').style.cursor='pointer';$(id+'S').onclick=()=>{if(!step)next();else run(pre,pre?sec0||sec:sec)(false)};put(0)}
+const pcar=(x,y,c)=>'<g transform="translate('+x+' '+y+') scale(1.5)"><path d="M-62 -14V-32Q-60 -40 -48 -42L-30 -66Q-26 -72 -18 -72H16Q24 -72 28 -66L42 -44Q62 -42 64 -28V-14z" fill="'+c+'"/><path d="M-26 -46L-14 -62H-2V-46zM6 -46V-62H16L26 -46z" fill="#e6f1fa"/><circle cx="-34" cy="-13" r="13" fill="#2b2f38"/><circle cx="36" cy="-13" r="13" fill="#2b2f38"/></g>';
+prob('pTug',(k,pre)=>{const y=400,x=430+(k>0?90*k*k:0),pull=(X,f,c,z)=>fig(X,y+2,z,c,f,{h:[-22,-128],n:[-14,-102],p:[-8,-56],a:[[[14,-84],[44,-70]]],l:[[[10,-34],[26,-6]],[[-14,-30],[-20,-6]]]});let s=fl(y)+'<rect x="'+(x-80)+'" y="'+(y-86)+'" width="160" height="56" rx="14" fill="#d85a4a"/><path d="M'+(x-44)+' '+(y-86)+'l18 -36h50l22 36z" fill="#e6f1fa" stroke="#d85a4a" stroke-width="7"/>'+whl(x-46,y-22,22)+whl(x+46,y-22,22)+pull(x-140,1,FR,1.1).replace('scale(1.1 ','scale(1.1 ')+pull(x+140,-1,US,1.25);
+ s+=arrow(x-90,180,x-90-30*2.6,180,FR,12)+tx(x-130,150,'30 N',36,'#b56d14',null,600)+arrow(x+90,180,x+90+50*2.6,180,US,12)+tx(x+150,150,'50 N',36,PB,null,600);
+ if(k===1)s+=ask(1,tx(x,490,'แรงลัพธ์ ? N',36,PR_,null,600),arrow(x-26,470,x+26,470,PR_,13)+tx(x,526,'แรงลัพธ์ 20 N',36,PR_,null,600));return s+(k===1&&!pre?tx(x,80,'a = 2 m/s²',52,PR_,null,600):'')},2.4);
+prob('pStop',(k,pre)=>{const t=5*k,d=20*t-2*t*t,X=m=>120+m*11.6,y=370,v=20-4*t;let s=fl(y)+pcar(X(d),y,'#3f86c6');if(k<1)s+=arrow(X(d)+100,y-60,X(d)+100+v*6,y-60,PB,12);if(k>0&&k<1)s+=arrow(X(d)-100,y-24,X(d)-190,y-24,PR_,12);
+ s+=tx(430,90,fmt(v,0)+' m/s',58,PK,null,600);if(!pre&&k>0)s+=tx(430,150,fmt(t,1)+' s',40,PS,null,600);if(k===1)s+=pl(X(0),y+36,X(0),y+72,PR_,4)+pl(X(50),y+36,X(50),y+72,PR_,4)+arrow(X(25),y+54,X(.6),y+54,PR_,6)+arrow(X(25),y+54,X(49.4),y+54,PR_,6)+ask(3,tx(X(25),y+118,'? m',44,PR_,null,600),tx(X(25),y+118,'50 m',44,PR_,null,600))+(pre?ask(2,tx(430,150,'หยุดแล้ว ใช้เวลา ? s',38,PR_,null,600),tx(430,150,'หยุดแล้ว ใช้เวลา 5 s',38,PR_,null,600)):'');return s},4);
+prob('pBed',(k,pre)=>{const y=400,x=330+230*k*k;let s=fl(y)+'<rect x="'+(x-130)+'" y="'+(y-110)+'" width="290" height="26" rx="10" fill="#e9eef5" stroke="#9aa5b5" stroke-width="4"/>'+pl(x-100,y-84,x-100,y-30,'#9aa5b5',9)+pl(x+130,y-84,x+130,y-30,'#9aa5b5',9)+pl(x-130,y-150,x-130,y-90,'#9aa5b5',9)+whl(x-100,y-16,16)+whl(x+130,y-16,16)+'<g stroke="'+FR+'" stroke-width="22" stroke-linecap="round" fill="none"><circle cx="'+(x-84)+'" cy="'+(y-138)+'" r="22" fill="'+FR+'" stroke="none"/><path d="M'+(x-44)+' '+(y-128)+'H'+(x+140)+'"/></g>'+push_(x-198,y+2,1.2,US,1,k===0||k===1?.6:k*14);
+ s+=arrow(x+20,200,x+180,200,PB,13)+tx(x+100,170,'80 N',38,PB,null,600)+arrow(x+20,y+50,x-40,y+50,PR_,13)+ask(3,tx(x+10,y+110,'แรงเสียดทาน ? N',36,PR_,null,600),tx(x+10,y+110,'แรงเสียดทาน 30 N',36,PR_,null,600));return s+(k>0?tx(430,90,'เร่ง 0.5 m/s²',44,PK,null,600):'')},2.8);
+prob('pLie',(k,pre)=>{const y=330,X=m=>150+m*350,a=Math.min(1,k*1.5),D=(x,w)=>'<rect x="'+(x-72)+'" y="'+(y+44)+'" width="144" height="92" rx="14" fill="#5b6472"/><rect x="'+(x-58)+'" y="'+(y+66)+'" width="116" height="48" rx="8" fill="#eaf3e2"/><text x="'+x+'" y="'+(y+102)+'" font-size="32" font-weight="700" fill="#10131a" text-anchor="middle">'+fmt(w*a,0)+' N</text><path d="M'+x+' '+(y+18)+'l20 26h-40z" fill="'+PS+'"/>';
+ let s=fl(y+138)+'<rect x="90" y="'+y+'" width="680" height="18" rx="6" fill="#b98a4a"/>'+D(X(0),240)+D(X(1.6),360)+'<g transform="translate(0 '+(-80*(1-a))+')" stroke="'+US+'" stroke-width="30" stroke-linecap="round" fill="none"><circle cx="722" cy="'+(y-34)+'" r="34" fill="'+US+'" stroke="none"/><path d="M660 '+(y-26)+'H440L160 '+(y-18)+'M640 '+(y-26)+'L500 '+(y-18)+'"/></g>';
+ if(k===1){s+=cgDot(X(.96),y-26)+pl(X(.96),y-50,X(.96),y-170,PR_,4,'8 8')+pl(X(0),y-60,X(0),y-170,PR_,4,'8 8')+arrow(X(.5),y-150,X(.01),y-150,PR_,6)+arrow(X(.5),y-150,X(.95),y-150,PR_,6)+ask(3,tx(X(.48),y-176,'x = ?',44,PR_,null,600),tx(X(.48),y-176,'0.96 m',44,PR_,null,600))}
+ return s+pl(X(0),y+170,X(1.6),y+170,PS,3)+tx(X(.8),y+212,'1.6 m',32)},2.6);
+/* ---------- block page zoom (iPad pinch / double-tap) ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+
+/* ---------- start ---------- */
+window.deck={show,next,prev,page,at:()=>[S[cur].id,step,nst(cur)],ink:()=>ikAll()};
+const m0=/^#slide-(\d+)$/.exec(location.hash);show(m0?+m0[1]-1:0,0);
+/* ---------- phones: finger-size buttons beside the slide (landscape) or under it (portrait) ---------- */
+{const ph=document.createElement('nav'),L=document.createElement('div'),R=document.createElement('div');ph.id='ph';ph.setAttribute('aria-label','ปุ่มสำหรับมือถือ');ph.append(L,R);view.append(ph);
+ const add=(box,b,c)=>{if(!b||b.style.display==='none')return;const q=b.cloneNode(true);q.removeAttribute('id');q.onclick=()=>b.click();const s=()=>{q.className=c+(b.classList.contains('on')?' on':'')+(b.classList.contains('more')?' more':'')};s();new MutationObserver(s).observe(b,{attributes:true,attributeFilter:['class']});box.append(q)};
+ $('bar').querySelectorAll('.x').forEach(b=>add(L,b,'o7'));add(L,$('bBack'),'o1');add(L,$('bPrev'),'o2 lg');add(R,$('bPen'),'o5');add(R,$('bSv'),'o6 pdf');add(R,$('bNext'),'o4');add(R,$('bStep'),'o3 lg');
+ phK=(w,h)=>{const l=w>h&&h<=500,p=w<=h&&w<=500,c=document.body.classList;c.toggle('pl',l);c.toggle('pp',p);if(l||p)$('bar').classList.remove('open');
+  const k=Math.min((l?w-136:w)/1600,h/1000),g=(w-1600*k)/2;ph.style.setProperty('--g',Math.min(84,g-12)+'px');ph.style.setProperty('--m',Math.max(6,(g-Math.min(84,g-12))/2)+'px');ph.style.setProperty('--t',(h/2+500*k+18)+'px');return k};
+ fit();new ResizeObserver(fit).observe(view);addEventListener('orientationchange',()=>[100,400,900].forEach(t=>setTimeout(fit,t)))}
+}
+</script>
+</body>
+</html>
