@@ -672,7 +672,7 @@
         return `
           <article class="week-card ${week.status === 'closed' && !existing && !hasMakeup ? 'locked' : ''}">
             <div class="week-card-top">
-              <span class="week-num">สัปดาห์ที่ ${week.weekNumber} • ${escapeHtml(week.chapter)}</span>
+              <span class="week-num">${escapeHtml(week.chapter)}</span>
               ${statusHtml}
             </div>
             <h3>${escapeHtml(week.title)}</h3>
@@ -735,7 +735,7 @@
     state.remainingSec = week.timeLimitMinutes * 60;
     state.isSubmitting = false;
 
-    el.quizWeekBadge.textContent = `สัปดาห์ที่ ${week.weekNumber}`;
+    el.quizWeekBadge.textContent = week.chapter;
     el.quizTitleInline.textContent = week.title;
     const setCode = window.QuizRNG.shortCode(`${state.student.studentId}:${week.id}`);
     el.seedInfoText.textContent = `ชุดโจทย์ #${setCode}`;
@@ -939,7 +939,7 @@
   function renderResultScreen(record, week) {
     const showSolutions = week ? week.showSolutionsAfterSubmit : true;
 
-    el.resultWeekLabel.textContent = `สัปดาห์ที่ ${record.weekNumber} • ${record.weekTitle}`;
+    el.resultWeekLabel.textContent = `บทที่ ${record.weekNumber} • ${record.weekTitle}`;
     el.resultScoreBig.textContent = `${record.score}/${record.maxScore}`;
     el.resultScorePct.textContent = `${record.percent}%`;
 
