@@ -235,6 +235,7 @@ input[type=range]{accent-color:var(--blue)}
 .pl #tools,.pp #tools,.pl #stage.pen #tools,.pp #stage.pen #tools{left:50%;transform:translateX(-50%) scale(2);transform-origin:50% 100%}.pl .pen .foot,.pp .pen .foot{visibility:hidden}
 .pl #sv,.pp #sv{bottom:18px;transform:scale(1.6);transform-origin:100% 100%}
 @media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
+.slide.k1 .q1,.slide.k2 .q2,.slide.k3 .q3{display:none}
 .br{position:absolute;left:96px;bottom:104px;margin:0;font:500 32px/1.3 Kanit,sans-serif;color:var(--blue)}
 .map{display:block;width:100%}.map [data-go]{cursor:pointer}.mapR{min-height:150px;text-align:center}
 #opSecs{gap:44px}#opSecs button{position:relative;overflow:visible}#opSecs button+button::before{content:"→";position:absolute;left:-42px;width:40px;text-align:center;top:50%;transform:translateY(-50%);font:600 34px Kanit,sans-serif;color:#fff}
@@ -509,7 +510,7 @@ input[type=range]{accent-color:var(--blue)}
 </section>
 
 <section class="slide" data-sec="6" data-b="2.3" id="pBike" data-steps="4" data-t="ลองทำ: ปั่นไปกลับ เฉลี่ยเท่าไร">
-  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
   <p class="sec">ลองทำ · ข้อ 1 จาก 4</p>
   <h2>ปั่นไปเรียน 1,200 m แล้วปั่นกลับ อัตราเร็วเฉลี่ยเท่าไร?</h2>
   <div class="lay">
@@ -523,7 +524,7 @@ input[type=range]{accent-color:var(--blue)}
 </section>
 
 <section class="slide" data-sec="6" data-b="2.6" id="pPlane" data-steps="4" data-t="ลองทำ: เครื่องบินก่อนขึ้น">
-  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
   <p class="sec">ลองทำ · ข้อ 2 จาก 4</p>
   <h2>เครื่องบินเร่ง 30 วินาทีก่อนขึ้น ใช้รันเวย์ยาวแค่ไหน?</h2>
   <div class="lay">
@@ -537,7 +538,7 @@ input[type=range]{accent-color:var(--blue)}
 </section>
 
 <section class="slide" data-sec="6" data-b="2.3" id="pChase" data-steps="3" data-t="ลองทำ: วิ่งตามเพื่อน">
-  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
   <p class="sec">ลองทำ · ข้อ 3 จาก 4</p>
   <h2>เพื่อนเดินนำไป 60 m วิ่งตามกี่วินาทีถึงทัน?</h2>
   <div class="lay">
@@ -551,7 +552,7 @@ input[type=range]{accent-color:var(--blue)}
 </section>
 
 <section class="slide" data-sec="6" data-b="2.7" id="pCoco" data-steps="4" data-t="ลองทำ: มะพร้าวตก">
-  <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
+  <p class="hint" aria-hidden="true">👆 แตะภาพเพื่อดูอีกครั้ง</p>
   <p class="sec">ลองทำ · ข้อ 4 จาก 4</p>
   <h2>มะพร้าวตกจากต้นสูง 19.6 m วินาทีสุดท้ายตกไปกี่เมตร?</h2>
   <div class="lay">
@@ -1051,25 +1052,28 @@ Object.assign(seq,{pos:[...all('pos',3),'r'],walk:[...all('walk',2),'r'],line:[.
 Object.assign(enter,{slope:()=>setR('slopeI',2),inst:()=>setR('instI',4),react:()=>setR('rcI',0)});
 Object.values(enter).forEach(f=>f());
 
-/* ---------- practice: picture stays still while the answer is worked out, the last tap plays it ---------- */
+/* ---------- practice: the first tap plays the situation (draw(k,1): no answers, "?" instead), then the working, the last tap plays it with the numbers ---------- */
 const PB='var(--blue)',PR_='var(--red)',PK='var(--ink)',PS='var(--soft)',PL='var(--line)';
 const pl=(x1,y1,x2,y2,c,w,d)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(c||PS)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" fill="none"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
-function prob(id,draw,sec){const put=k=>{$(id+'S').innerHTML=draw(k)},play=inst=>{put(0);tween(inst,put,sec,1)};
- enter[id]=()=>put(0);seq[id]=[...Array(+$(id).dataset.steps).fill('r'),play];$(id+'G').onclick=()=>play(false);put(0)}
+/* a "?" that gives way to the answer when step n is revealed */
+const ask=(n,q,a)=>'<g class="q'+n+'">'+q+'</g><g class="st'+n+'">'+a+'</g>';
+function prob(id,draw,sec,sec0){let pre=1;const put=k=>{$(id+'S').innerHTML=draw(k,pre)},run=(m,d)=>inst=>{pre=m;put(0);tween(inst,put,d,1)},intro=run(1,sec0||sec),play=run(0,sec);
+ enter[id]=()=>{pre=1;put(0)};seq[id]=[intro,...Array(+$(id).dataset.steps).fill('r'),play];$(id+'G').onclick=()=>play(false);$(id+'S').style.cursor='pointer';$(id+'S').onclick=()=>{if(!step)next();else run(pre,pre?sec0||sec:sec)(false)};put(0)}
 const bike=(x,y,f,p)=>{const r=30,w=a=>'<circle cx="'+a+'" cy="-30" r="'+r+'" fill="none" stroke="var(--ink)" stroke-width="6"/><path d="M'+(a+26*Math.cos(p))+' '+(-30+26*Math.sin(p))+'L'+(a-26*Math.cos(p))+' '+(-30-26*Math.sin(p))+'" stroke="#8a93a3" stroke-width="3"/>',fx=10*Math.cos(p),fy=10*Math.sin(p);return'<g transform="translate('+x+' '+y+') scale('+f+' 1)" stroke-linecap="round" stroke-linejoin="round" fill="none">'+w(-46)+w(46)+'<path d="M-46 -30L-20 -74L30 -74L46 -30M-20 -74L0 -32L30 -74M-46 -30L0 -32M30 -74L26 -92L40 -96" stroke="#d85a4a" stroke-width="7"/><path d="M-20 -86L12 -62L'+fx+' '+(-28+fy)+'M-20 -86L2 -134L32 -98" stroke="#3f86c6" stroke-width="12"/><circle cx="10" cy="-160" r="19" fill="#3f86c6"/></g>'};
-prob('pBike',k=>{const t=600*k,x=t<=200?t*6:1200-(t-200)*3,X=m=>130+m*.5,y=400;return'<rect x="40" y="'+(y-4)+'" width="790" height="16" rx="8" fill="var(--line)"/><path d="M80 '+(y-4)+'v-90l50 -44 50 44v90z" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/><path d="M670 '+(y-4)+'v-130h120v130zM730 '+(y-134)+'v-60h44l-10 15 10 15h-44" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/>'+tx(130,y+56,'บ้าน',32,PK)+tx(730,y+56,'โรงเรียน',32,PK)+tx(430,y+56,'1,200 m',32)+bike(X(x),y-6,t<=200?1:-1,t*.13)+tx(430,130,fmt(t,0)+' s',60,PK,null,600)+(k>0?tx(430,184,k===1?'ถึงบ้านแล้ว':t<=200?'ขาไป 6 m/s':'ขากลับ 3 m/s',34,PB,null,600):'')},4.5);
-prob('pPlane',k=>{const t=30*k,x=1.25*t*t,X=m=>150+m*.5,y=400;let s='<rect x="20" y="'+(y-4)+'" width="820" height="26" rx="6" fill="#5b6472"/><path d="M40 '+(y+9)+'H830" stroke="#fff" stroke-width="4" stroke-dasharray="26 20"/>';for(let m=0;m<=1250;m+=250)s+=pl(X(m),y+30,X(m),y+44,PS,3)+tx(X(m),y+80,fmt(m)+(m===1250?' m':''),26);
- if(k===1)s+=pl(X(1125),y-180,X(1125),y-6,PR_,4,'6 8')+tx(X(1125),y-196,'1,125 m',36,PR_,null,600);
+prob('pBike',(k,pre)=>{const t=600*k,x=t<=200?t*6:1200-(t-200)*3,X=m=>130+m*.5,y=400;return'<rect x="40" y="'+(y-4)+'" width="790" height="16" rx="8" fill="var(--line)"/><path d="M80 '+(y-4)+'v-90l50 -44 50 44v90z" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/><path d="M670 '+(y-4)+'v-130h120v130zM730 '+(y-134)+'v-60h44l-10 15 10 15h-44" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/>'+tx(130,y+56,'บ้าน',32,PK)+tx(730,y+56,'โรงเรียน',32,PK)+tx(430,y+56,'1,200 m',32)+bike(X(x),y-6,t<=200?1:-1,t*.13)+(pre?tx(250,130,'ขาไป',32,PS)+tx(250,190,fmt(Math.min(t,200),0)+' s',54,PK,null,600)+tx(610,130,'ขากลับ',32,PS)+tx(610,190,fmt(Math.max(0,t-200),0)+' s',54,PK,null,600):tx(430,130,fmt(t,0)+' s',60,PK,null,600))+(k>0&&!pre?tx(430,184,k===1?'ถึงบ้านแล้ว':t<=200?'ขาไป 6 m/s':'ขากลับ 3 m/s',34,PB,null,600):'')},4.5);
+prob('pPlane',(k,pre)=>{const t=30*k,x=1.25*t*t,X=m=>150+m*.5,y=400;let s='<rect x="20" y="'+(y-4)+'" width="820" height="26" rx="6" fill="#5b6472"/><path d="M40 '+(y+9)+'H830" stroke="#fff" stroke-width="4" stroke-dasharray="26 20"/>';if(!pre)for(let m=0;m<=1250;m+=250)s+=pl(X(m),y+30,X(m),y+44,PS,3)+tx(X(m),y+80,fmt(m)+(m===1250?' m':''),26);
+ if(pre&&k===1)s+=pl(X(0),y+30,X(0),y+70,PR_,4)+pl(X(1125),y+30,X(1125),y+70,PR_,4)+arrow(X(560),y+50,X(6),y+50,PR_,6)+arrow(X(560),y+50,X(1119),y+50,PR_,6)+ask(2,tx(X(562),y+108,'? m',44,PR_,null,600),tx(X(562),y+108,'1,125 m',44,PR_,null,600));
+ if(k===1&&!pre)s+=pl(X(1125),y-180,X(1125),y-6,PR_,4,'6 8')+tx(X(1125),y-196,'1,125 m',36,PR_,null,600);
  s+='<g transform="translate('+X(x)+' '+(y-8)+')'+(k===1?' rotate(-7)':'')+'"><path d="M-128 -84L-104 -34H-90L-100 -84z" fill="'+PB+'"/><path d="M-118 -46H-34Q0 -44 0 -30Q0 -16 -34 -14H-96Q-112 -18 -118 -46z" fill="#f4f6f9" stroke="'+PS+'" stroke-width="4"/><path d="M-76 -28L-96 -4H-82L-46 -28z" fill="'+PB+'"/><path d="M-94 -36H-30" stroke="#8fb9dc" stroke-width="6" stroke-dasharray="6 6"/><circle cx="-26" cy="-4" r="6" fill="#2b2f38"/><circle cx="-66" cy="-4" r="6" fill="#2b2f38"/></g>';
  return s+tx(430,90,fmt(t,0)+' s · '+fmt(2.5*t,0)+' m/s',58,PK,null,600)},4.5);
-prob('pChase',k=>{const t=20*k,X=m=>70+m*8.4,y=400,a=4*t,b=60+t;let s='<rect x="30" y="'+(y-4)+'" width="800" height="16" rx="8" fill="var(--line)"/>';for(let m=0;m<=80;m+=20)s+=pl(X(m),y+16,X(m),y+32,PS,3)+tx(X(m),y+70,m+(m===80?' m':''),28);
+prob('pChase',(k,pre)=>{const t=20*k,X=m=>70+m*8.4,y=400,a=4*t,b=60+t;let s='<rect x="30" y="'+(y-4)+'" width="800" height="16" rx="8" fill="var(--line)"/>';if(!pre)for(let m=0;m<=80;m+=20)s+=pl(X(m),y+16,X(m),y+32,PS,3)+tx(X(m),y+70,m+(m===80?' m':''),28);
  s+=man(X(b)+(k===1?26:0),y-6,1,'#d98a2b',1,t*3)+man(X(a)-(k===1?26:0),y-6,1,'#3f86c6',1,t*6)+tx(X(b)+(k===1?34:0),y-172,'เพื่อน',30,'#b56d14',null,600)+tx(X(a)-(k===1?34:0),y-172,'เรา',30,PB,null,600);
- const g=b-a;if(g>12)s+=pl(X(a)+34,y-60,X(b)-34,y-60,PR_,4,'8 8')+tx((X(a)+X(b))/2,y-76,'ห่าง '+fmt(g,0)+' m',32,PR_,null,600);return s+tx(430,110,fmt(t,0)+' s'+(k===1?' ทันพอดี':''),58,PK,null,600)},5);
-prob('pCoco',k=>{const t=2*k,Y=m=>80+m*23,d=4.9*t*t,x=470;let s='<rect x="40" y="'+(Y(19.6)+26)+'" width="780" height="14" rx="7" fill="'+PS+'"/><path d="M250 '+(Y(19.6)+26)+'Q290 330 262 62" fill="none" stroke="#a87b4a" stroke-width="30"/><g fill="none" stroke="#3f9a55" stroke-width="20" stroke-linecap="round"><path d="M262 60Q340 6 430 62M262 60Q330 40 370 128M262 60Q180 6 96 62M262 60Q196 40 158 128M262 60Q262 26 300 12"/></g>';
- for(const m of [0,5,10,15,19.6])s+=pl(x+250,Y(m),x+268,Y(m),PS,3)+tx(x+280,Y(m)+9,m+(m>15?' m':''),28,PS,'start');s+=pl(x+250,Y(0),x+250,Y(19.6),PL,4);
+ const g=b-a;if(g>12)s+=pl(X(a)+34,y-60,X(b)-34,y-60,PR_,4,'8 8')+(pre&&k>0?'':tx((X(a)+X(b))/2,y-76,'ห่าง '+fmt(g,0)+' m',32,PR_,null,600));if(pre)return s+(k===1?tx(430,60,'ทันแล้ว ใช้เวลา',32,PS)+ask(2,tx(430,124,'? s',58,PR_,null,600),tx(430,124,'20 s',58,PR_,null,600)):'');return s+tx(430,110,fmt(t,0)+' s'+(k===1?' ทันพอดี':''),58,PK,null,600)},5);
+prob('pCoco',(k,pre)=>{const t=2*k,Y=m=>80+m*23,d=4.9*t*t,x=470;let s='<rect x="40" y="'+(Y(19.6)+26)+'" width="780" height="14" rx="7" fill="'+PS+'"/><path d="M250 '+(Y(19.6)+26)+'Q290 330 262 62" fill="none" stroke="#a87b4a" stroke-width="30"/><g fill="none" stroke="#3f9a55" stroke-width="20" stroke-linecap="round"><path d="M262 60Q340 6 430 62M262 60Q330 40 370 128M262 60Q180 6 96 62M262 60Q196 40 158 128M262 60Q262 26 300 12"/></g>';
+ for(const m of pre?[0,19.6]:[0,5,10,15,19.6])s+=pl(x+250,Y(m),x+268,Y(m),PS,3)+tx(x+280,Y(m)+9,m+(m>15?' m':''),28,PS,'start');s+=pl(x+250,Y(0),x+250,Y(19.6),PL,4);
  s+=G(2,pl(x+70,Y(0),x+70,Y(4.9)-4,PB,8)+tx(x+88,Y(2.5)+10,'4.9 m',36,PB,'start',600))+G(3,pl(x+70,Y(4.9)+4,x+70,Y(19.6),PR_,8)+tx(x+88,Y(12.5)+10,'14.7 m',36,PR_,'start',600));
- [0,1,2].forEach(n=>{if(k>0&&t>=n&&n<2)s+='<circle cx="'+x+'" cy="'+Y(4.9*n*n)+'" r="24" fill="#7a5230" opacity=".3"/>'+(n?tx(x-40,Y(4.9)+10,'1 s',30,PK,'end',600):'')});
- return s+'<circle cx="'+x+'" cy="'+Y(d)+'" r="24" fill="#7a5230"/>'+tx(x-40,Y(19.6)-6,k===1?'2 s':'',30,PK,'end',600)},4);
+ [0,1,2].forEach(n=>{if(!pre&&k>0&&t>=n&&n<2)s+='<circle cx="'+x+'" cy="'+Y(4.9*n*n)+'" r="24" fill="#7a5230" opacity=".3"/>'+(n?tx(x-40,Y(4.9)+10,'1 s',30,PK,'end',600):'')});
+ return s+'<circle cx="'+x+'" cy="'+Y(d)+'" r="24" fill="#7a5230"/>'+tx(x-40,Y(19.6)-6,k===1&&!pre?'2 s':'',30,PK,'end',600)},4,2);
 /* ---------- block page zoom (iPad pinch / double-tap) ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
