@@ -14,6 +14,7 @@
     instructorUnlocked: false,
     instructorPinEntered: '',
     cloudSettings: null,
+    cloudSettingsLoaded: false,
     cloudQuestionOverrides: {},
     cloudSubmittedByWeek: {},
     cloudMakeups: {}, // { [weekId]: expiresAtIso | null }
@@ -449,6 +450,16 @@
    * สัปดาห์ในอนาคต ('hidden') จะถูกซ่อนไม่ให้นักศึกษาเห็นล่วงหน้า
    */
   function renderWeeksGrid() {
+    if (window.QuizAPI.isCloudEnabled() && !state.cloudSettingsLoaded) {
+      el.weeksGrid.innerHTML = `
+        <div class="empty-weeks-card">
+          <strong>กำลังโหลดรายการแบบทดสอบ...</strong>
+          <p>กำลังตรวจสอบสถานะแบบทดสอบล่าสุดจากฐานข้อมูล</p>
+        </div>
+      `;
+      return;
+    }
+
     const weeks = getEffectiveWeeks();
     const visibleWeeks = weeks.filter((week) => {
       const localExisting = state.student
@@ -1335,23 +1346,25 @@
     bindEvents();
 
     if (window.QuizAPI.isCloudEnabled()) {
-      const cloudData = await window.QuizAPI.fetchCloudSettings();
+      const settingsPromise = window.QuizAPI.fetchCloudSettings();
+      const lookupPromise = state.student
+        ? window.QuizAPI.lookupStudentCloud(state.student.studentId)
+        : Promise.resolve(null);
+
+      const [cloudData, lookup] = await Promise.all([settingsPromise, lookupPromise]);
+      state.cloudSettingsLoaded = true;
       if (cloudData) {
         state.cloudSettings = cloudData.settings || cloudData;
         state.cloudQuestionOverrides = cloudData.questionOverrides || {};
-        renderWeeksGrid();
       }
-      if (state.student) {
-        const lookup = await window.QuizAPI.lookupStudentCloud(state.student.studentId);
-        if (lookup) {
-          if (lookup.submitted) {
-            state.cloudSubmittedByWeek = lookup.submitted;
-            reconcileLocalSubmissionsWithCloud(state.student.studentId, lookup.submitted);
-          }
-          if (Array.isArray(lookup.makeups)) state.cloudMakeups = normalizeMakeupsMap(lookup.makeups);
-          renderWeeksGrid();
+      if (state.student && lookup) {
+        if (lookup.submitted) {
+          state.cloudSubmittedByWeek = lookup.submitted;
+          reconcileLocalSubmissionsWithCloud(state.student.studentId, lookup.submitted);
         }
+        if (Array.isArray(lookup.makeups)) state.cloudMakeups = normalizeMakeupsMap(lookup.makeups);
       }
+      renderWeeksGrid();
     }
   }
 
