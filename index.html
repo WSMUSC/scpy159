@@ -26,15 +26,15 @@ li a:hover,li a:focus-visible{border-color:var(--blue);outline:none}
 li b{display:block;font:600 16px Kanit,sans-serif;color:var(--blue)}
 li span{opacity:.45;cursor:default}
 li span,li span b{color:var(--soft)}
-.quiz{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 28px;padding:20px 24px;border-radius:16px;background:#0b4f8a;color:#fff;text-decoration:none;border:2px solid transparent}
-.quiz b{display:block;font:600 22px/1.3 Kanit,sans-serif}
-.quiz i{font:600 28px Kanit,sans-serif}
-.quiz:hover,.quiz:focus-visible{border-color:#72b6ff;outline:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px 24px}
+.quiz{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;border:2px solid #9cc3e6;color:#fff;font:500 17px/1.2 Kanit,sans-serif;text-decoration:none}
+.quiz:hover,.quiz:focus-visible{background:#fff;color:#0b4f8a;outline:none}
+@media (max-width:640px){header{align-items:flex-start;padding-top:32px}.quiz{padding:8px 16px;font-size:16px}}
 </style>
 </head>
 <body>
-<header><p>SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p><h1>สไลด์ประกอบการสอน</h1><p>Elementary Physics for Health Science</p></header>
-<main><a class="quiz" href="quiz/"><span><b>แบบทดสอบประจำสัปดาห์</b></span><i aria-hidden="true">›</i></a><ol id="list"></ol></main>
+<header><div><p>SCPY159 ฟิสิกส์เบื้องต้นสำหรับวิทยาศาสตร์สุขภาพ</p><h1>สไลด์ประกอบการสอน</h1><p>Elementary Physics for Health Science</p></div><a class="quiz" href="quiz/">แบบทดสอบ</a></header>
+<main><ol id="list"></ol></main>
 <script>
 {
 const ch=[['บทนำ: หน่วยและเวกเตอร์','ch01.html'],['การเคลื่อนที่','ch02.html'],['แรงและสมดุล'],['งานและพลังงาน'],['ความร้อน'],['ของไหลสถิต'],['ของไหลพลศาสตร์'],['คลื่น'],['เสียง'],['ไฟฟ้าสถิต'],['ไฟฟ้ากระแส'],['แม่เหล็ก'],['คลื่นแม่เหล็กไฟฟ้า'],['ทัศนศาสตร์']];
