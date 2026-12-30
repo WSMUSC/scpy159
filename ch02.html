@@ -235,6 +235,10 @@ input[type=range]{accent-color:var(--blue)}
 .pl #tools,.pp #tools,.pl #stage.pen #tools,.pp #stage.pen #tools{left:50%;transform:translateX(-50%) scale(2);transform-origin:50% 100%}.pl .pen .foot,.pp .pen .foot{visibility:hidden}
 .pl #sv,.pp #sv{bottom:18px;transform:scale(1.6);transform-origin:100% 100%}
 @media (prefers-reduced-motion:reduce){.f{transition:none}*{animation-duration:0s!important;animation-iteration-count:1!important}}
+.br{position:absolute;left:96px;bottom:104px;margin:0;font:500 32px/1.3 Kanit,sans-serif;color:var(--blue)}
+.map{display:block;width:100%}.map [data-go]{cursor:pointer}.mapR{min-height:150px;text-align:center}
+#opSecs{gap:44px}#opSecs button{position:relative;overflow:visible}#opSecs button+button::before{content:"→";position:absolute;left:-42px;width:40px;text-align:center;top:50%;transform:translateY(-50%);font:600 34px Kanit,sans-serif;color:#fff}
+#react .br{left:1008px;width:500px}
 </style>
 </head>
 <body>
@@ -250,19 +254,20 @@ input[type=range]{accent-color:var(--blue)}
   <div class="rc ix" id="opSecs" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:90px"></div>
 </section>
 
-<section class="slide" data-sec="1" data-b="2.1" id="pos" data-steps="0" data-t="บอกตำแหน่งต้องมีจุดอ้างอิง">
+<section class="slide" data-sec="1" data-b="2.1" id="pos" data-steps="1" data-t="บอกตำแหน่งต้องมีจุดอ้างอิง">
   <p class="hint" aria-hidden="true">👆 เลือกจุดเริ่มนับ</p>
-  <h2>“อยู่ตรงไหนแล้ว?” จะตอบยังไงให้เข้าใจตรงกัน</h2>
+  <h2>“อยู่ตรงไหนแล้ว?” ตอบอย่างไรให้เข้าใจตรงกัน?</h2>
   <div class="lay">
     <svg id="posS" viewBox="0 0 860 560" role="img" aria-label="บอกตำแหน่งต้องมีจุดอ้างอิง"></svg>
     <div class="side ix">
-      <div class="row" id="posB"><button data-v="0">ที่ร้านน้ำ</button><button data-v="1">ที่ตัวเรา</button><button data-v="2">ตรงกลาง</button></div>
+      <div class="row" id="posB"><button data-v="0">ที่ห้องเรียน</button><button data-v="1">ที่ตัวเรา</button><button data-v="2">ตรงกลาง</button></div>
       <div id="posR"></div>
     </div>
   </div>
+  <p class="br st1">→ บอกได้แล้วว่าอยู่ตรงไหน ถ้าเดินต่อไปห้องเรียน จะไปไกลแค่ไหน?</p>
 </section>
 
-<section class="slide" data-sec="1" data-b="2.2" id="walk" data-steps="0" data-t="ระยะทางกับการกระจัด">
+<section class="slide" data-sec="1" data-b="2.2" id="walk" data-steps="1" data-t="ระยะทางกับการกระจัด">
   <p class="hint" aria-hidden="true">👆 เลือกเส้นทาง</p>
   <h2>เดินไปเรียน 420 m แต่ทำไมแผนที่บอกว่าห่างแค่ 300 m?</h2>
   <div class="lay">
@@ -272,21 +277,23 @@ input[type=range]{accent-color:var(--blue)}
       <div id="walkR" style="gap:14px"></div>
     </div>
   </div>
+  <p class="br st1">→ ถ้าเดินไปแล้วย้อนกลับ จะบอกทิศอย่างไร?</p>
 </section>
 
-<section class="slide" data-sec="1" data-b="2.2" id="line" data-steps="1" data-t="เดินไปแล้วเดินกลับ ใช้เครื่องหมาย">
-  <h2>น้องหมาวิ่งไปแล้ววิ่งกลับ สรุปไปไกลแค่ไหน?</h2>
+<section class="slide" data-sec="1" data-b="2.2" id="line" data-steps="2" data-t="เดินไปแล้วเดินกลับ ใช้เครื่องหมาย">
+  <h2>เดินไปเรียน แล้วย้อนมาซื้อน้ำ ไปไกลแค่ไหน?</h2>
   <div class="lay">
     <svg id="lineS" viewBox="0 0 860 560" role="img" aria-label="เดินไปแล้วเดินกลับ ใช้เครื่องหมาย"></svg>
     <div class="side ix">
       <div id="lineR" style="gap:14px"></div><div class="card st1"><p>Δx = x<sub>จบ</sub> − x<sub>เริ่ม</sub></p><p class="k">เครื่องหมายบอกแค่ทิศ + ไปขวา, − ไปซ้าย</p></div>
-      <div class="row"><button id="lineG" class="go">วิ่งอีกรอบ</button></div>
+      <div class="row"><button id="lineG" class="go">เดินอีกรอบ</button></div>
     </div>
   </div>
+  <p class="br st2">→ อยากรู้ว่าตอนไหนอยู่ตรงไหน ต้องดูจากกราฟ</p>
 </section>
 
 <section class="slide" data-sec="1" data-b="2.2" id="xt" data-steps="0" data-t="อ่านกราฟตำแหน่งกับเวลา">
-  <h2>กราฟเส้นนี้กำลังเล่าเรื่องอะไร?</h2>
+  <h2>เดินไป หยุด แล้วเดินกลับ กราฟจะเป็นอย่างไร?</h2>
   <div class="lay">
     <svg id="xtS" viewBox="0 0 860 640" role="img" aria-label="อ่านกราฟตำแหน่งกับเวลา"></svg>
     <div class="side ix">
@@ -296,15 +303,47 @@ input[type=range]{accent-color:var(--blue)}
   </div>
 </section>
 
-<section class="slide" data-sec="2" data-b="2.3" id="avg" data-steps="2" data-t="อัตราเร็วเฉลี่ยกับความเร็วเฉลี่ย">
-  <h2>วิ่งไปซื้อชานมแล้ววิ่งกลับ เร็วเฉลี่ยเท่าไร?</h2>
+<section class="slide" data-sec="2" id="m2" data-steps="1" data-t="แผนที่: ตำแหน่ง → ความเร็ว">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>รู้ตำแหน่งแล้ว ยังไม่รู้อะไร?</h2>
+  <svg id="m2S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: ตำแหน่ง → ความเร็ว"></svg>
+  <div id="m2R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="2" data-b="2.3" id="avg" data-steps="3" data-t="อัตราเร็วเฉลี่ยกับความเร็วเฉลี่ย">
+  <h2>วิ่งจากหอไปซื้อชานมแล้ววิ่งกลับ เร็วเฉลี่ยเท่าไร?</h2>
   <div class="lay">
     <svg id="avgS" viewBox="0 0 860 560" role="img" aria-label="อัตราเร็วเฉลี่ยกับความเร็วเฉลี่ย"></svg>
     <div class="side ix">
-      <div id="avgR"></div><div class="st1"><p class="k">อัตราเร็วเฉลี่ย (speed) = ระยะทาง ÷ เวลา</p><p class="eq"><span class="frac"><span>200 m</span><span>100 s</span></span> = <b class="red">2 m/s</b></p></div><div class="st2"><p class="k">ความเร็วเฉลี่ย (velocity) = การกระจัด ÷ เวลา</p><p class="eq"><span class="frac"><span>0 m</span><span>100 s</span></span> = <b class="red">0 m/s</b></p><p class="k">เหนื่อยแทบแย่ แต่กลับมาที่เดิม</p></div>
+      <div id="avgR"></div><div class="st1"><p class="k">อัตราเร็วเฉลี่ย (speed) = ระยะทาง ÷ เวลา</p><p class="eq"><span class="frac"><span>200 m</span><span>100 s</span></span> = <b class="red">2 m/s</b></p></div><div class="st2"><p class="k">ความเร็วเฉลี่ย (velocity) = การกระจัด ÷ เวลา</p><p class="eq"><span class="frac"><span>0 m</span><span>100 s</span></span> = <b class="red">0 m/s</b></p><p class="k">เพราะกลับมาที่เดิม</p></div>
       <div class="row"><button id="avgG" class="go">วิ่งอีกรอบ</button></div>
     </div>
   </div>
+  <p class="br st3">→ ค่าเฉลี่ยบอกแค่ภาพรวม ถ้าอยากเห็นทีละช่วง ดูจากกราฟได้</p>
+</section>
+
+<section class="slide" data-sec="2" data-b="2.3–2.4" id="slope" data-steps="3" data-t="ความชันคือความเร็ว">
+  <p class="hint" aria-hidden="true">👆 เลื่อนความเร็ว</p>
+  <h2>เดินไปเรียนกับเพื่อน กราฟบอกได้ไหมว่าใครเร็วกว่า?</h2>
+  <div class="lay">
+    <svg id="slopeS" viewBox="0 0 860 640" role="img" aria-label="ความชันคือความเร็ว"></svg>
+    <div class="side ix">
+      <div><p>เส้น<b>ยิ่งชัน ยิ่งเร็ว</b></p></div><div class="st1"><p class="k">ความชัน = ขึ้นไปเท่าไร ÷ ไปทางขวาเท่าไร</p><p class="eq" id="slopeE"></p></div><div class="st2"><label class="sl">ความเร็ว <b id="slopeV"></b><input type="range" id="slopeI" min="-1" max="3" step="0.5" value="2"></label><p class="k" id="slopeK" style="min-height:76px"></p></div>
+    </div>
+  </div>
+  <p class="br st3">→ ถ้าความเร็วเปลี่ยนตลอด เส้นกราฟจะโค้ง แล้วตอนนี้เร็วเท่าไร?</p>
+</section>
+
+<section class="slide" data-sec="2" data-b="2.4" id="inst" data-steps="3" data-t="ความเร็วขณะใดขณะหนึ่ง">
+  <p class="hint" aria-hidden="true">👆 เลื่อนช่วงเวลาให้สั้นลง</p>
+  <h2>ขึ้นรถไปเรียน หน้าปัดบอกความเร็ว “ตอนนี้” ได้อย่างไร?</h2>
+  <div class="lay">
+    <svg id="instS" viewBox="0 0 860 640" role="img" aria-label="ความเร็วขณะใดขณะหนึ่ง"></svg>
+    <div class="side ix">
+      <div><p>ดูเฉพาะช่วงเวลา<b>สั้น ๆ</b></p></div><div class="st1"><label class="sl">ช่วงเวลา Δt = <b id="instD"></b><input type="range" id="instI" min="0.1" max="4" step="0.1" value="4"></label><p class="eq" id="instE"></p></div><div class="card st2"><p><b>ความเร็วขณะใดขณะหนึ่ง</b></p><p class="k">คือความชันของเส้นที่แตะกราฟพอดี ณ จุดนั้น (เส้นสัมผัส)</p></div>
+    </div>
+  </div>
+  <p class="br st3">→ รู้วิธีวัดความเร็วแล้ว ของรอบตัวเราเร็วแค่ไหนบ้าง?</p>
 </section>
 
 <section class="slide" data-sec="2" data-b="2.3" id="fast" data-steps="0" data-t="อะไรเร็วแค่ไหน">
@@ -319,30 +358,15 @@ input[type=range]{accent-color:var(--blue)}
   </div>
 </section>
 
-<section class="slide" data-sec="2" data-b="2.3–2.4" id="slope" data-steps="2" data-t="ความชันคือความเร็ว">
-  <p class="hint" aria-hidden="true">👆 เลื่อนความเร็ว</p>
-  <h2>ดูกราฟแล้วรู้ได้ไงว่าใครเดินเร็วกว่า?</h2>
-  <div class="lay">
-    <svg id="slopeS" viewBox="0 0 860 640" role="img" aria-label="ความชันคือความเร็ว"></svg>
-    <div class="side ix">
-      <div><p>เส้น<b>ยิ่งชัน ยิ่งเร็ว</b></p></div><div class="st1"><p class="k">ความชัน = ขึ้นไปเท่าไร ÷ ไปทางขวาเท่าไร</p><p class="eq" id="slopeE"></p></div><div class="st2"><label class="sl">ความเร็ว <b id="slopeV"></b><input type="range" id="slopeI" min="-1" max="3" step="0.5" value="2"></label><p class="k" id="slopeK" style="min-height:76px"></p></div>
-    </div>
-  </div>
+<section class="slide" data-sec="3" id="m3" data-steps="1" data-t="แผนที่: ความเร็ว → ความเร่ง">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>รู้ความเร็วแล้ว ยังไม่รู้อะไร?</h2>
+  <svg id="m3S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: ความเร็ว → ความเร่ง"></svg>
+  <div id="m3R" class="mapR"></div>
 </section>
 
-<section class="slide" data-sec="2" data-b="2.4" id="inst" data-steps="2" data-t="ความเร็วขณะใดขณะหนึ่ง">
-  <p class="hint" aria-hidden="true">👆 เลื่อนช่วงเวลาให้สั้นลง</p>
-  <h2>หน้าปัดรถบอกความเร็ว “ตอนนี้” มันรู้ได้ยังไง?</h2>
-  <div class="lay">
-    <svg id="instS" viewBox="0 0 860 640" role="img" aria-label="ความเร็วขณะใดขณะหนึ่ง"></svg>
-    <div class="side ix">
-      <div><p>ดูเฉพาะช่วงเวลา<b>สั้น ๆ</b></p></div><div class="st1"><label class="sl">ช่วงเวลา Δt = <b id="instD"></b><input type="range" id="instI" min="0.1" max="4" step="0.1" value="4"></label><p class="eq" id="instE"></p></div><div class="card st2"><p><b>ความเร็วขณะใดขณะหนึ่ง</b></p><p class="k">คือความชันของเส้นที่แตะกราฟพอดี ณ จุดนั้น (เส้นสัมผัส)</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-sec="3" data-b="2.5" id="acc" data-steps="2" data-t="ความเร่งคืออะไร">
-  <h2>เหยียบคันเร่ง แล้วความเร็วเพิ่มยังไง?</h2>
+<section class="slide" data-sec="3" data-b="2.5" id="acc" data-steps="3" data-t="ความเร่งคืออะไร">
+  <h2>เหยียบคันเร่ง ความเร็วเพิ่มอย่างไร?</h2>
   <div class="lay">
     <svg id="accS" viewBox="0 0 860 620" role="img" aria-label="ความเร่งคืออะไร"></svg>
     <div class="side ix">
@@ -350,11 +374,12 @@ input[type=range]{accent-color:var(--blue)}
       <div class="row"><button id="accG" class="go">ออกตัวอีกที</button></div>
     </div>
   </div>
+  <p class="br st3">→ แล้วตอนเบรก ความเร่งเป็นอย่างไร?</p>
 </section>
 
-<section class="slide" data-sec="3" data-b="2.5" id="sign" data-steps="1" data-t="ความเร่งเป็นลบ แปลว่าช้าลงจริงไหม">
+<section class="slide" data-sec="3" data-b="2.5" id="sign" data-steps="2" data-t="ความเร่งเป็นลบ แปลว่าช้าลงจริงไหม">
   <p class="hint" aria-hidden="true">👆 เลือกทีละแบบ</p>
-  <h2>ความเร่งติดลบ แปลว่ารถช้าลงเสมอเหรอ?</h2>
+  <h2>ความเร่งติดลบ แปลว่ารถช้าลงเสมอไหม?</h2>
   <div class="lay">
     <svg id="signS" viewBox="0 0 860 520" role="img" aria-label="ความเร่งเป็นลบ แปลว่าช้าลงจริงไหม"></svg>
     <div class="side ix">
@@ -362,11 +387,12 @@ input[type=range]{accent-color:var(--blue)}
       <div id="signR" style="min-height:190px;gap:12px"></div><div class="card st1"><p><b>ทางเดียวกัน</b> เร็วขึ้น</p><p><b>สวนทางกัน</b> ช้าลง</p></div>
     </div>
   </div>
+  <p class="br st2">→ ถ้าต้องหยุดในเวลาสั้นมาก ความเร่งจะมากแค่ไหน?</p>
 </section>
 
 <section class="slide" data-sec="3" data-b="2.5" id="helm" data-steps="1" data-t="หมวกกันน็อกลดความเร่ง">
   <p class="hint" aria-hidden="true">👆 สลับใส่/ไม่ใส่</p>
-  <h2>หมวกกันน็อกช่วยหัวเราได้ยังไง?</h2>
+  <h2>หมวกกันน็อกช่วยป้องกันศีรษะอย่างไร?</h2>
   <div class="lay">
     <svg id="helmS" viewBox="0 0 860 620" role="img" aria-label="หมวกกันน็อกลดความเร่ง"></svg>
     <div class="side ix">
@@ -376,9 +402,16 @@ input[type=range]{accent-color:var(--blue)}
   </div>
 </section>
 
-<section class="slide" data-sec="4" data-b="2.6" id="area" data-steps="1" data-t="พื้นที่ใต้กราฟคือระยะ">
+<section class="slide" data-sec="4" id="m4" data-steps="1" data-t="แผนที่: ความเร่ง → เร่งคงที่">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>รู้ความเร่งแล้ว เอาไปคำนวณอะไรได้?</h2>
+  <svg id="m4S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: ความเร่ง → เร่งคงที่"></svg>
+  <div id="m4R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="4" data-b="2.6" id="area" data-steps="2" data-t="พื้นที่ใต้กราฟคือระยะ">
   <p class="hint" aria-hidden="true">👆 เลือกกราฟ</p>
-  <h2>มีแค่กราฟความเร็ว จะรู้ได้ไงว่าไปไกลแค่ไหน?</h2>
+  <h2>รถคันเดิมเร่ง 5 วินาที ไปได้ไกลแค่ไหน?</h2>
   <div class="lay">
     <svg id="areaS" viewBox="0 0 860 620" role="img" aria-label="พื้นที่ใต้กราฟคือระยะ"></svg>
     <div class="side ix">
@@ -386,29 +419,32 @@ input[type=range]{accent-color:var(--blue)}
       <div id="areaR" style="min-height:190px;gap:12px"></div><div class="card st1"><p class="eq">x = ½ (u + v) t</p><p class="k">u คือความเร็วตอนเริ่ม · v คือตอนจบ</p></div>
     </div>
   </div>
+  <p class="br st2">→ ไม่ต้องวาดกราฟทุกครั้ง ใช้สมการแทนได้</p>
 </section>
 
-<section class="slide" data-sec="4" data-b="2.6" id="eqs" data-steps="0" data-t="เลือกสมการให้ถูก">
+<section class="slide" data-sec="4" data-b="2.6" id="eqs" data-steps="1" data-t="เลือกสมการให้ถูก">
   <p class="hint" aria-hidden="true">👆 แตะตัวที่โจทย์ไม่พูดถึง</p>
-  <h2>สมการตั้ง 4 ตัว จะหยิบตัวไหนดี?</h2>
+  <h2>มีสมการ 4 ตัว เลือกใช้ตัวไหน?</h2>
   <div class="lay">
     <svg id="eqsS" viewBox="0 0 860 560" role="img" aria-label="เลือกสมการให้ถูก"></svg>
     <div class="side ix">
       <div class="row" id="eqsB"><button data-v="0">x</button><button data-v="1">a</button><button data-v="2">v</button><button data-v="3">t</button></div>
-      <div><p>โจทย์<b>ไม่พูดถึง</b>ตัวไหน</p><p class="k">ก็หยิบสมการที่ไม่มีตัวนั้น</p></div><div id="eqsR" style="gap:12px"></div>
+      <div><p>โจทย์<b>ไม่พูดถึง</b>ตัวไหน</p><p class="k">ให้เลือกสมการที่ไม่มีตัวนั้น</p></div><div id="eqsR" style="gap:12px"></div>
     </div>
   </div>
+  <p class="br st1">→ ลองใช้กับโจทย์จริง</p>
 </section>
 
-<section class="slide" data-sec="4" data-b="2.6" id="solve" data-steps="4" data-t="ลองแก้โจทย์รถไฟฟ้า">
+<section class="slide" data-sec="4" data-b="2.6" id="solve" data-steps="5" data-t="ลองแก้โจทย์รถไฟฟ้า">
   <h2>รถไฟฟ้าออกจากสถานี 20 วินาที ไปถึงไหนแล้ว?</h2>
   <div class="lay">
     <svg id="solveS" viewBox="0 0 860 560" role="img" aria-label="ลองแก้โจทย์รถไฟฟ้า"></svg>
     <div class="side ix">
-      <div class="st1"><p class="k">1 · รู้อะไรบ้าง</p><p>u = 0, a = 1 m/s², t = 20 s</p></div><div class="st2"><p class="k">2 · เร็วเท่าไร?</p><p class="eq">v = u + at = 0 + 1×20 = <b class="red">20 m/s</b></p></div><div class="st3"><p class="k">3 · ไปได้ไกลแค่ไหน?</p><p class="eq">x = ½at² = ½×1×20² = <b class="red">200 m</b></p></div><p class="k st4">4 · เช็กหน่อย: 20 m/s = 72 km/h สมเหตุสมผล</p>
+      <div class="st1"><p class="k">1 · รู้อะไรบ้าง</p><p>u = 0, a = 1 m/s², t = 20 s</p></div><div class="st2"><p class="k">2 · เร็วเท่าไร?</p><p class="eq">v = u + at = 0 + 1×20 = <b class="red">20 m/s</b></p></div><div class="st3"><p class="k">3 · ไปได้ไกลแค่ไหน?</p><p class="eq">x = ½at² = ½×1×20² = <b class="red">200 m</b></p></div><p class="k st4">4 · ตรวจ: เฉลี่ย 10 m/s × 20 s = 200 m</p>
       <div class="row"><button id="solveG" class="go">ออกจากสถานี</button></div>
     </div>
   </div>
+  <p class="br st5">→ ออกตัวได้แล้ว ถ้าต้องเบรก ใช้ระยะเท่าไร?</p>
 </section>
 
 <section class="slide" data-sec="4" data-b="2.6" id="brake" data-steps="1" data-t="ระยะเบรก">
@@ -417,33 +453,41 @@ input[type=range]{accent-color:var(--blue)}
   <div class="lay">
     <svg id="brakeS" viewBox="0 0 860 560" role="img" aria-label="ระยะเบรก"></svg>
     <div class="side ix">
-      <div class="row" id="brakeB"><button data-v="0">36 km/h</button><button data-v="1">72 km/h</button><button data-v="2">108 km/h</button></div>
+      <div class="row" id="brakeB"><button data-v="0">10 m/s</button><button data-v="1">20 m/s</button><button data-v="2">30 m/s</button></div>
       <div id="brakeR" style="min-height:190px;gap:12px"></div><div class="card st1"><p>เร็ว 2 เท่า เบรกไกล <b class="red">4 เท่า</b></p><p class="k">เร็ว 3 เท่า เบรกไกล 9 เท่า เพราะ x ขึ้นกับ u²</p></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-sec="5" data-b="2.7" id="fall" data-steps="2" data-t="ตกอิสระ">
-  <h2>ทำของหล่น ผ่านไป 3 วินาที มันเร็วแค่ไหนแล้ว?</h2>
+<section class="slide" data-sec="5" id="m5" data-steps="1" data-t="แผนที่: เร่งคงที่ → ตกอิสระ">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>เร่งคงที่ มีให้เห็นใกล้ตัวไหม?</h2>
+  <svg id="m5S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: เร่งคงที่ → ตกอิสระ"></svg>
+  <div id="m5R" class="mapR"></div>
+</section>
+
+<section class="slide" data-sec="5" data-b="2.7" id="fall" data-steps="3" data-t="ตกอิสระ">
+  <h2>ทำของหล่น ผ่านไป 3 วินาที เร็วแค่ไหน?</h2>
   <div class="lay">
     <svg id="fallS" viewBox="0 0 860 660" role="img" aria-label="ตกอิสระ"></svg>
     <div class="side ix">
-      <div id="fallR"></div><div class="st1"><p>เร็วขึ้นวินาทีละ<b class="red">ราว 10 m/s</b></p><p class="k">เพราะโลกดึงลงด้วยความเร่ง g ≈ 9.8 m/s²</p></div><div class="st2"><p class="eq">v = gt</p><p class="eq">y = ½gt²</p><p class="k">ปล่อยเฉย ๆ ก็คือ u = 0</p></div>
+      <div id="fallR"></div><div class="st1"><p>เร็วขึ้นวินาทีละ<b class="red">9.8 m/s</b></p><p class="k">เพราะโลกดึงลงด้วยความเร่ง g = 9.8 m/s²</p></div><div class="st2"><p class="eq">v = gt</p><p class="eq">y = ½gt²</p><p class="k">ปล่อยจากมือ คือ u = 0</p></div>
       <div class="row"><button id="fallG" class="go">ปล่อยอีกที</button></div>
     </div>
   </div>
+  <p class="br st3">→ รู้เวลาก็หาระยะได้ กลับกัน ถ้ารู้ระยะ หาเวลาได้ไหม?</p>
 </section>
 
-<section class="slide" data-sec="5" data-b="2.7" id="react" data-steps="1" data-t="วัดเวลาตอบสนองด้วยไม้บรรทัด">
-  <p class="hint" aria-hidden="true">👆 กดปล่อย แล้วกดอีกทีเพื่อจับ</p>
-  <h2>เราไวแค่ไหน? ลองจับไม้บรรทัดกัน</h2>
+<section class="slide" data-sec="5" data-b="2.7" id="react" data-steps="3" data-t="วัดเวลาตอบสนองด้วยไม้บรรทัด">
+  <p class="hint" aria-hidden="true">👆 เลื่อนไปที่ระยะที่จับได้</p>
+  <h2>เราไวแค่ไหน? ลองจับไม้บรรทัดกับเพื่อน</h2>
   <div class="lay">
     <svg id="reactS" viewBox="0 0 860 770" role="img" aria-label="วัดเวลาตอบสนองด้วยไม้บรรทัด"></svg>
     <div class="side ix">
-      <div id="reactR" style="min-height:170px;gap:10px"></div><div class="st1"><p class="k">รู้ว่าตกไปไกลเท่าไร ก็รู้ว่าใช้เวลาเท่าไร</p><p class="eq">t = √(2y ÷ g)</p></div>
-      <div class="row"><button id="reactG" class="go">พร้อม… ปล่อย!</button></div>
+      <div><p>เพื่อนปล่อย เรารีบหนีบ</p><p class="k">วางนิ้วไว้ที่เลข 0 แล้วอ่านเลขตรงที่จับได้</p></div><div class="st1"><label class="sl">ไม้บรรทัดตกไป <b id="rcY"></b><input type="range" id="rcI" min="0" max="0.3" step="0.01" value="0"></label></div><div class="st2"><p class="k">ใช้เวลา</p><p class="eq">t = √(2y ÷ g) = <b class="red" id="rcE"></b></p></div>
     </div>
   </div>
+  <p class="br st3">→ ที่ผ่านมาปล่อยลงอย่างเดียว ถ้าโยนขึ้นไปก่อนล่ะ?</p>
 </section>
 
 <section class="slide" data-sec="5" data-b="2.7" id="toss" data-steps="1" data-t="โยนของขึ้นไป">
@@ -452,21 +496,28 @@ input[type=range]{accent-color:var(--blue)}
     <svg id="tossS" viewBox="0 0 860 660" role="img" aria-label="โยนของขึ้นไป"></svg>
     <div class="side ix">
       <div class="row" id="tossB"><button data-v="0">ขาขึ้น</button><button data-v="1">ขาลง</button></div>
-      <div id="tossR" style="min-height:190px;gap:12px"></div><div class="card st1"><p>สูงสุด: v = 0 แต่ <b class="red">a ยังเท่าเดิม</b></p><p class="k">ถ้า a เป็นศูนย์ด้วย กุญแจจะลอยค้างอยู่ตรงนั้น!</p></div>
+      <div id="tossR" style="min-height:190px;gap:12px"></div><div class="card st1"><p>สูงสุด: v = 0 แต่ <b class="red">a ยังเท่าเดิม</b></p><p class="k">ถ้า a เป็นศูนย์ด้วย กุญแจจะลอยค้างอยู่ตรงนั้น</p></div>
     </div>
   </div>
+</section>
+
+<section class="slide" data-sec="6" id="m6" data-steps="1" data-t="แผนที่: ทวนทั้งบทก่อนลองทำ">
+  <p class="hint" aria-hidden="true">👆 แตะกล่องเพื่อไปที่หัวข้อนั้น</p>
+  <h2>ครบทั้งเส้นทางแล้ว ลองทำโจทย์กัน</h2>
+  <svg id="m6S" class="map" viewBox="0 0 1500 540" role="img" aria-label="แผนที่: ทวนทั้งบทก่อนลองทำ"></svg>
+  <div id="m6R" class="mapR"></div>
 </section>
 
 <section class="slide" data-sec="6" data-b="2.3" id="pBike" data-steps="4" data-t="ลองทำ: ปั่นไปกลับ เฉลี่ยเท่าไร">
   <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
   <p class="sec">ลองทำ · ข้อ 1 จาก 4</p>
-  <h2>ปั่นไปเรียน 3 km แล้วปั่นกลับ อัตราเร็วเฉลี่ยเท่าไร?</h2>
+  <h2>ปั่นไปเรียน 1,200 m แล้วปั่นกลับ อัตราเร็วเฉลี่ยเท่าไร?</h2>
   <div class="lay">
     <svg id="pBikeS" viewBox="0 0 860 560" role="img" aria-label="ปั่นไปกลับ เฉลี่ยเท่าไร"></svg>
     <div class="side ix" style="gap:22px">
-      <p>ขาไป 10 นาที<br>ขากลับ 20 นาที</p>
-      <div class="st1"><p class="k">ระยะทางทั้งหมด</p><p class="eq">3 + 3 = 6 km</p></div><div class="st2"><p class="k">เวลาทั้งหมด</p><p class="eq">10 + 20 = 30 min = 0.5 h</p></div><div class="st3"><p class="k">ทั้งหมดหารทั้งหมด</p><p class="eq">6 ÷ 0.5 = <b class="red">12 km/h</b></p></div><div class="card st4"><p>อย่าเอา 18 กับ 9 มาเฉลี่ยกัน</p><p class="k">ได้ 13.5 ซึ่งผิด เพราะขากลับนานกว่า</p></div>
-      <div class="row st4"><button id="pBikeG" class="go">ปั่นเลย</button></div>
+      <p>ขาไป 200 s<br>ขากลับ 400 s</p>
+      <div class="st1"><p class="k">ระยะทางทั้งหมด</p><p class="eq">1,200 + 1,200 = 2,400 m</p></div><div class="st2"><p class="k">เวลาทั้งหมด</p><p class="eq">200 + 400 = 600 s</p></div><div class="st3"><p class="k">ทั้งหมดหารทั้งหมด</p><p class="eq">2,400 ÷ 600 = <b class="red">4 m/s</b></p></div><div class="card st4"><p>อย่าเอา 6 กับ 3 มาเฉลี่ยกัน</p><p class="k">ได้ 4.5 ซึ่งผิด เพราะขากลับนานกว่า</p></div>
+      <div class="row st4"><button id="pBikeG" class="go">ดูการปั่น</button></div>
     </div>
   </div>
 </section>
@@ -478,8 +529,8 @@ input[type=range]{accent-color:var(--blue)}
   <div class="lay">
     <svg id="pPlaneS" viewBox="0 0 860 560" role="img" aria-label="เครื่องบินก่อนขึ้น"></svg>
     <div class="side ix" style="gap:22px">
-      <p>เริ่มจากหยุดนิ่ง เร่งคงที่<br>จนได้ 270 km/h</p>
-      <div class="st1"><p class="k">เปลี่ยนหน่วยก่อน</p><p class="eq">270 ÷ 3.6 = 75 m/s</p></div><div class="st2"><p class="k">ความเร่ง</p><p class="eq">a = 75 ÷ 30 = <b class="red">2.5 m/s²</b></p></div><div class="st3"><p class="k">ระยะทาง</p><p class="eq">x = ½ × 2.5 × 30² = <b class="red">1,125 m</b></p></div><p class="k st4">รันเวย์จริงมักยาว 3–4 km เผื่อเบรก</p>
+      <p>เริ่มจากหยุดนิ่ง เร่งคงที่<br>จนได้ 75 m/s</p>
+      <div class="st1"><p class="k">ความเร่ง</p><p class="eq">a = 75 ÷ 30 = <b class="red">2.5 m/s²</b></p></div><div class="st2"><p class="k">ระยะทาง</p><p class="eq">x = ½ × 2.5 × 30² = <b class="red">1,125 m</b></p></div><div class="st3"><p class="k">ตรวจคำตอบด้วยความเร็วเฉลี่ย</p><p class="eq">37.5 × 30 = 1,125 m</p></div><p class="k st4">รันเวย์จริงมักยาว 3,000–4,000 m เผื่อเบรก</p>
       <div class="row st4"><button id="pPlaneG" class="go">ขึ้นบิน</button></div>
     </div>
   </div>
@@ -494,7 +545,7 @@ input[type=range]{accent-color:var(--blue)}
     <div class="side ix" style="gap:22px">
       <p>เพื่อนเดิน 1 m/s<br>เราวิ่ง 4 m/s</p>
       <div class="st1"><p class="k">ทุกวินาที ใกล้เข้าไปเท่าไร?</p><p class="eq">4 − 1 = 3 m</p></div><div class="st2"><p class="k">ต้องไล่ 60 m</p><p class="eq">60 ÷ 3 = <b class="red">20 s</b></p></div><div class="st3"><p class="k">เช็ก: อยู่ที่เดียวกันไหม?</p><p class="eq">เรา 4 × 20 = 80 m<br>เพื่อน 60 + 1 × 20 = 80 m</p></div>
-      <div class="row st3"><button id="pChaseG" class="go">วิ่ง!</button></div>
+      <div class="row st3"><button id="pChaseG" class="go">ดูการวิ่ง</button></div>
     </div>
   </div>
 </section>
@@ -502,12 +553,12 @@ input[type=range]{accent-color:var(--blue)}
 <section class="slide" data-sec="6" data-b="2.7" id="pCoco" data-steps="4" data-t="ลองทำ: มะพร้าวตก">
   <p class="hint" aria-hidden="true">✎ ลองคิดเองก่อน แล้วค่อยกด ›</p>
   <p class="sec">ลองทำ · ข้อ 4 จาก 4</p>
-  <h2>มะพร้าวตกจากต้นสูง 20 m วินาทีสุดท้ายตกไปกี่เมตร?</h2>
+  <h2>มะพร้าวตกจากต้นสูง 19.6 m วินาทีสุดท้ายตกไปกี่เมตร?</h2>
   <div class="lay">
     <svg id="pCocoS" viewBox="0 0 860 640" role="img" aria-label="มะพร้าวตก"></svg>
     <div class="side ix" style="gap:22px">
-      <p>หล่นเอง ไม่มีใครโยน<br>ใช้ g ≈ 10 m/s²</p>
-      <div class="st1"><p class="k">ตกนานเท่าไร?</p><p class="eq">20 = ½ × 10 × t² → t = 2 s</p></div><div class="st2"><p class="k">วินาทีแรกตกไป</p><p class="eq">½ × 10 × 1² = 5 m</p></div><div class="st3"><p class="k">วินาทีสุดท้ายตกไป</p><p class="eq">20 − 5 = <b class="red">15 m</b></p></div><p class="k st4">ถึงพื้นเร็ว 72 km/h อย่ายืนใต้ต้น!</p>
+      <p>หล่นเอง ไม่มีใครโยน<br>ใช้ g = 9.8 m/s²</p>
+      <div class="st1"><p class="k">ตกนานเท่าไร?</p><p class="eq">19.6 = ½ × 9.8 × t² → t = 2 s</p></div><div class="st2"><p class="k">วินาทีแรกตกไป</p><p class="eq">½ × 9.8 × 1² = 4.9 m</p></div><div class="st3"><p class="k">วินาทีสุดท้ายตกไป</p><p class="eq">19.6 − 4.9 = <b class="red">14.7 m</b></p></div><p class="k st4">ถึงพื้นเร็ว 19.6 m/s จึงอันตรายมาก</p>
       <div class="row st4"><button id="pCocoG" class="go">ปล่อยอีกที</button></div>
     </div>
   </div>
@@ -515,7 +566,7 @@ input[type=range]{accent-color:var(--blue)}
 
 <section class="slide dark" id="rtp" data-sec="6" data-t="สรุปบทที่ 2">
   <p class="hint" aria-hidden="true" style="color:#c9dcef">👆 แตะการ์ดเพื่อย้อนไปส่วนนั้น</p>
-  <h2 style="margin-top:60px">บทนี้ จำแค่ 5 เรื่องพอ</h2>
+  <h2 style="margin-top:60px">สรุปบทนี้ 5 เรื่อง</h2>
   <div class="rc ix" id="rtpCards" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin-top:40px"></div>
   <div class="row ix" style="margin-top:40px;justify-content:space-between"><p class="cap">เจอกันบทที่ 3: แรงและสมดุล</p><button id="rtpX">เรื่องเสริม ›</button></div>
 </section>
@@ -528,7 +579,7 @@ input[type=range]{accent-color:var(--blue)}
     <svg id="sixS" viewBox="0 0 860 560" role="img" aria-label="ความเร็วการเดินบอกสุขภาพได้"></svg>
     <div class="side ix">
       <div class="row" id="sixB"><button data-v="0">7 วินาที</button><button data-v="1">10 วินาที</button><button data-v="2">20 วินาที</button></div>
-      <div id="sixR" style="min-height:190px;gap:12px"></div><p class="k st1">เกณฑ์ที่ใช้กันบ่อย: ราว 0.8 m/s ขึ้นไป ถึงจะเดินนอกบ้านได้คล่อง</p>
+      <div id="sixR" style="min-height:190px;gap:12px"></div><p class="k st1">เกณฑ์ที่ใช้กันบ่อย: ประมาณ 0.8 m/s ขึ้นไป ถึงจะเดินนอกบ้านได้คล่อง</p>
     </div>
   </div>
 </section>
@@ -539,7 +590,7 @@ input[type=range]{accent-color:var(--blue)}
   <div class="lay">
     <svg id="projS" viewBox="0 0 860 620" role="img" aria-label="ปล่อยกับขว้าง อันไหนถึงก่อน"></svg>
     <div class="side ix">
-      <div id="projR"></div><div class="card st1"><p>ถึง<b class="red">พร้อมกัน</b></p><p class="k">แนวดิ่งตกเหมือนกันเป๊ะ แนวราบก็วิ่งของมันไป ไม่ยุ่งกัน</p></div>
+      <div id="projR"></div><div class="card st1"><p>ถึง<b class="red">พร้อมกัน</b></p><p class="k">แนวดิ่งตกเหมือนกัน แนวราบไม่มีผลต่อเวลาตก</p></div>
       <div class="row"><button id="projG" class="go">ปล่อยพร้อมกัน</button></div>
     </div>
   </div>
@@ -727,7 +778,7 @@ addEventListener('pagehide',ikStore);document.addEventListener('visibilitychange
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');(o._b||[]).forEach(([id,p,k])=>{const i=S.findIndex(s=>s.id===p);if(i>=0)blankPut(i,id,k)});S.forEach((s,i)=>{const r=o[s.id];if(r&&Array.isArray(r.s)&&r.s.length){strokes[i]=r.s;ikStep[i]=r.k}});ikLast=ikText()}catch(e){}
 
 let svAsk=false;
-function svUi(){const n=inked().length;$('svI').textContent=ikBad?'เครื่องนี้ไม่ยอมให้บันทึก ปิดหน้าแล้วงานเขียนจะหาย บันทึก PDF ไว้ก่อนนะ':n?'เขียนไว้ '+n+' หน้า เก็บไว้ในเครื่องนี้ให้อัตโนมัติแล้ว':'ยังไม่ได้เขียนอะไร พอเขียนแล้วจะเก็บไว้ในเครื่องนี้ให้เอง';
+function svUi(){const n=inked().length;$('svI').textContent=ikBad?'เครื่องนี้บันทึกไม่ได้ ปิดหน้าแล้วงานเขียนจะหาย บันทึก PDF ไว้ก่อน':n?'เขียนไว้ '+n+' หน้า เก็บไว้ในเครื่องนี้ให้อัตโนมัติแล้ว':'ยังไม่ได้เขียนอะไร พอเขียนแล้วจะเก็บไว้ในเครื่องนี้ให้เอง';
   $('svA').disabled=pdfBusy;$('svD').disabled=!n||pdfBusy;$('svC').disabled=!(n||blanks().length)||pdfBusy;$('svC').textContent=svAsk?'แตะอีกครั้งเพื่อล้างทั้ง '+n+' หน้า'+(blanks().length?' และเอากระดานเปล่าออก':''):'ล้างงานเขียนทุกหน้า';$('svC').classList.toggle('ask',svAsk)}
 function svShow(v){if(pdfBusy)return;svAsk=false;bkNew=null;bkUi();pdfReset();if(v)ikStore();svUi();$('sv').classList.toggle('open',v);$('bSv').classList.toggle('on',v)}
 $('bSv').onclick=()=>svShow(!$('sv').classList.contains('open'));
@@ -772,7 +823,7 @@ async function pdfOut(id,L){if(pdfBusy)return;if(pdfOne&&pdfOne.id===id)return p
     const d=new Date(),z=v=>String(v).padStart(2,'0'),f=new File([pdfFile(J,2400,1500)],'SCPY159-ch'+KEY.split('-').pop()+'-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.pdf',{type:'application/pdf'});
     pdfOne={id,f};pdfBusy=false;svUi();const sh=navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]});
     b.textContent=sh?'เสร็จแล้ว แตะเพื่อเปิดหรือแชร์':'เสร็จแล้ว แตะเพื่อดาวน์โหลด';b.classList.add('go');pdfOne.sh=sh}
-  catch(e){pdfBusy=false;pdfReset();svUi();$('svI').textContent='ทำ PDF ไม่สำเร็จ ลองใหม่อีกครั้งนะ';console.warn(e)}}
+  catch(e){pdfBusy=false;pdfReset();svUi();$('svI').textContent='ทำ PDF ไม่สำเร็จ ลองใหม่อีกครั้ง';console.warn(e)}}
 /* sharing needs its own tap, so it is the second press of the same button */
 function pdfGive(){const o=pdfOne;if(o.sh){navigator.share({files:[o.f]}).catch(()=>{});return}
   const a=document.createElement('a');a.href=URL.createObjectURL(o.f);a.download=o.f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
@@ -825,17 +876,28 @@ function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>
 function sci(v,d){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v))+1e-9);let m=v/10**e;m=Math.round(m*10**(d==null?1:d))/10**(d==null?1:d);let ee=e;if(m>=10){m/=10;ee++}return(e===0?fmt(m,3):fmt(m,3)+' × 10'+sup(ee))}
 function onBtn(row,sel){[...row.children].forEach(x=>x.classList.toggle('on',x===sel))}
 
+/* ---------- the map between topics (all chapters): finished boxes stay lit, the walker is where we are ----------
+   ops: [[slide id, name, symbol] x5], arrows: 4 labels, q: {map slide id: [next box 1-4, or 5 = whole chain, question, detail]} */
+const man=(x,y,k,c,f,p)=>{const a=26*Math.sin(p||0);return'<g transform="translate('+x+' '+y+') scale('+k*(f||1)+' '+k+')" stroke="'+c+'" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="4" cy="-134" r="19" fill="'+c+'"/><path d="M0 -106L-3 -58M-3 -58L'+(a*.8+3)+' -30L'+a+' -6M-3 -58L'+(-a*.8+3)+' -30L'+(-a)+' -6M0 -98L'+(-a*.7)+' -66M0 -98L'+a*.7+' -66"/></g>'};
+const mapCards=ops=>{$('opSecs').innerHTML=ops.map(o=>'<button data-go="'+o[0]+'" style="min-height:210px;justify-content:center;gap:12px"><b style="font:600 '+(o[2].length>1?46:64)+'px/78px STIX Two Text,Kanit,serif">'+o[2]+'</b><span style="font:600 32px/1.25 Kanit,sans-serif;color:#fff">'+o[1]+'</span></button>').join('');
+ $('opSecs').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)}};
+const mapRun=(ops,arrows,q)=>Object.entries(q).forEach(([id,[n,ask,more]])=>{
+ const T=(x,y,t,sz,c,w)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" font-weight="'+w+'">'+t+'</text>',BL='var(--blue)',RD='var(--red)',end=n===5,X=j=>118+j*316;
+ const draw=k=>{let s='';ops.forEach((o,j)=>{const on=!end&&j===n&&k===1,lit=j<n||on;
+   s+='<g data-go="'+o[0]+'"><rect x="'+(X(j)-112)+'" y="130" width="224" height="190" rx="24" fill="'+(on?BL:lit?'var(--pale)':'var(--bg)')+'" stroke="'+(lit?BL:'var(--line)')+'" stroke-width="'+(on?6:4)+'"'+(lit?'':' stroke-dasharray="12 10"')+'/><text x="'+X(j)+'" y="226" text-anchor="middle" font-size="'+(o[2].length>1?54:80)+'" font-weight="600" font-family="STIX Two Text,Kanit,serif" fill="'+(on?'var(--bg)':lit?BL:'var(--soft)')+'">'+o[2]+'</text>'+T(X(j),288,o[1],34,on?'var(--bg)':lit?'var(--ink)':'var(--soft)',600)+'</g>';
+   if(j<4){const p=j<n-1?1:j===n-1?k:0;if(p>0)s+=arrow(X(j)+116,225,X(j)+116+84*p,225,RD,8)+(p===1?T((X(j)+X(j+1))/2,96,arrows[j],30,RD,500):'')}});
+  s+='<path d="M20 516H1480" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>'+man(X(end?4*k:n-1+k),510,1,'#3f86c6',1,(end?4*k:k)*6*Math.PI+.8);
+  $(id+'S').innerHTML=s;$(id+'R').innerHTML=k===1?'<p style="font:600 44px/1.4 Kanit,sans-serif">'+ask+'</p>'+(more?'<p class="k">'+more+'</p>':''):''};
+ seq[id]=[inst=>tween(inst,draw,end?3:1.6,1)];enter[id]=()=>draw(0);draw(0);
+ $(id+'S').onclick=e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)}});
+
 /* ---------- title ---------- */
-const OPS=[['pos','อยู่ตรงไหน'],['avg','เร็วแค่ไหน'],['acc','เร่งหรือหน่วง'],['area','เร่งคงที่'],['fall','ตกอิสระ']];
-$('opSecs').innerHTML=OPS.map((o,i)=>'<button data-go="'+o[0]+'" style="min-height:210px;justify-content:center;gap:12px"><b style="font-size:60px">'+(i+1)+'</b><span style="font:600 32px/1.25 Kanit,sans-serif;color:#fff">'+o[1]+'</span></button>').join('');
-$('opSecs').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+const OPS=[['pos','ตำแหน่ง','x'],['m2','ความเร็ว','v'],['m3','ความเร่ง','a'],['m4','เร่งคงที่','a คงที่'],['m5','ตกอิสระ','g']];
+mapCards(OPS);
 const tx=(x,y,t,sz,c,a,w)=>'<text x="'+x+'" y="'+y+'" font-size="'+(sz||28)+'" fill="'+(c||'var(--soft)')+'" text-anchor="'+(a||'middle')+'"'+(w?' font-weight="'+w+'"':'')+'>'+t+'</text>';
 const G=(k,s)=>'<g class="st'+k+'">'+s+'</g>',B_='var(--blue)',R='var(--red)',K_='var(--ink)',L_='var(--soft)';
 const ln=(x1,y1,x2,y2,c,w,d)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+(c||L_)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" fill="none"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
 const sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v),1),mn=v=>(v<0?'−':'')+fmt(Math.abs(v),1);
-/* a walker (feet at y), facing f, leg phase p */
-const man=(x,y,k,c,f,p)=>{const a=26*Math.sin(p||0);return'<g transform="translate('+x+' '+y+') scale('+k*(f||1)+' '+k+')" stroke="'+c+'" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="4" cy="-134" r="19" fill="'+c+'"/><path d="M0 -106L-3 -58M-3 -58L'+(a*.8+3)+' -30L'+a+' -6M-3 -58L'+(-a*.8+3)+' -30L'+(-a)+' -6M0 -98L'+(-a*.7)+' -66M0 -98L'+a*.7+' -66"/></g>'};
-const dog=(x,y,f,p)=>{const a=14*Math.sin(p||0);return'<g transform="translate('+x+' '+y+') scale('+f+' 1)" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 -30L'+(-34+a)+' -4M-22 -30L'+(-22-a)+' -4M22 -30L'+(22+a)+' -4M32 -30L'+(32-a)+' -4" stroke="#a86a1c" stroke-width="9"/><rect x="-44" y="-56" width="86" height="32" rx="16" fill="#c98a3a"/><path d="M-42 -46Q-62 -58 -58 -76" stroke="#c98a3a" stroke-width="9" fill="none"/><circle cx="48" cy="-68" r="21" fill="#c98a3a"/><path d="M38 -86l-8 24 14 4z" fill="#8a5514"/><circle cx="55" cy="-72" r="3.500" fill="#222"/><circle cx="69" cy="-64" r="5" fill="#222"/></g>'};
 const car=(x,y,c,f,k)=>'<g transform="translate('+x+' '+y+') scale('+(k||1)*(f||1)+' '+(k||1)+')"><path d="M-62 -14V-32Q-60 -40 -48 -42L-30 -66Q-26 -72 -18 -72H16Q24 -72 28 -66L42 -44Q62 -42 64 -28V-14z" fill="'+c+'"/><path d="M-26 -46L-14 -62H-2V-46zM6 -46V-62H16L26 -46z" fill="#e6f1fa"/><circle cx="-34" cy="-13" r="13" fill="#2b2f38"/><circle cx="36" cy="-13" r="13" fill="#2b2f38"/><circle cx="-34" cy="-13" r="5" fill="#b9c0cb"/><circle cx="36" cy="-13" r="5" fill="#b9c0cb"/></g>';
 /* graph frame */
 const gr=(x,y,w,h,X,Y0,Y1,dx,dy,xl,yl)=>{const px=t=>x+t/X*w,py=v=>y+h-(v-Y0)/(Y1-Y0)*h;let s='<g stroke="var(--line)" stroke-width="2">';for(let t=dx;t<=X+1e-9;t+=dx)s+='<path d="M'+px(t)+' '+y+'V'+(y+h)+'"/>';for(let v=Y0;v<=Y1+1e-9;v+=dy)s+='<path d="M'+x+' '+py(v)+'H'+(x+w)+'"/>';s+='</g>'+ln(x,y-10,x,y+h,L_,4)+ln(x,py(0),x+w+10,py(0),L_,4);
@@ -851,13 +913,18 @@ function scene(id,draw,o){o=o||{};const i0=o.i0==null?-1:o.i0,st={i:i0,k:0},show
 const go_=(id,i)=>inst=>SC[id].run(i,inst);
 const big=(a,b,c)=>'<div><p class="k">'+a+'</p><p style="font:600 48px/1.2 STIX Two Text,Kanit,serif" class="'+(c||'')+'">'+b+'</p></div>';
 
+/* ---------- the map between topics: finished boxes stay lit, the walker is where we are ---------- */
+const MAPQ={m2:[1,'ตำแหน่งเปลี่ยนเร็วแค่ไหน?','ไปเรียนทางเดียวกัน บางคนใช้ 200 s บางคนใช้ 300 s'],m3:[2,'ความเร็วเปลี่ยนเร็วแค่ไหน?','รถสองคันทำความเร็วได้ 20 m/s เท่ากัน คันหนึ่งใช้ 5 s อีกคันใช้ 10 s'],m4:[3,'ถ้าเร่งคงที่ จะไปได้ไกลแค่ไหน?','รถเร่ง 4 m/s² นาน 5 s'],m5:[4,'ของที่หล่นจากมือ เร่งคงที่ไหม?','ถ้าใช่ ก็ใช้สมการชุดเดิมได้'],m6:[5,'ก่อนคิด ดูก่อนว่าโจทย์ถามเรื่องในกล่องไหน','']};
+const MAPA=['เปลี่ยนเร็วแค่ไหน','เปลี่ยนเร็วแค่ไหน','ถ้าไม่เปลี่ยน','ตัวอย่างใกล้ตัว'];
+mapRun(OPS,MAPA,MAPQ);
+
 /* ---------- 2.1 position ---------- */
 let poF=690;
 scene('pos',(i,k)=>{const O=[690,190,440],o=i<0?null:poF+(O[i]-poF)*k,y=430;if(i>=0&&k===1)poF=O[i];
- let s=ln(40,y,820,y,L_,6)+man(190,y-8,1.2,'#3f86c6',1,.7)+'<g transform="translate(690 '+(y-8)+')"><rect x="-62" y="-120" width="124" height="120" rx="6" fill="#f7e3c4" stroke="#b98a4a" stroke-width="4"/><path d="M-74 -120H74L60 -160H-60z" fill="#d85a4a"/><rect x="-44" y="-92" width="88" height="42" fill="#bfe0f2"/><path d="M8 -58l6 -44" stroke="#d85a4a" stroke-width="5"/></g>'+tx(190,220,'เรา',34,K_,null,600)+tx(690,232,'ร้านน้ำ',34,K_,null,600);
+ let s=ln(40,y,820,y,L_,6)+man(190,y-8,1.2,'#3f86c6',1,.7)+'<g transform="translate(690 '+(y-8)+')"><rect x="-62" y="-120" width="124" height="120" rx="6" fill="#f7e3c4" stroke="#b98a4a" stroke-width="4"/><path d="M-74 -120H74L60 -160H-60z" fill="#d85a4a"/><rect x="-44" y="-92" width="88" height="42" fill="#bfe0f2"/><path d="M0 -92v42" stroke="#b98a4a" stroke-width="4"/><rect x="-16" y="-38" width="32" height="38" fill="#b98a4a"/></g>'+tx(190,220,'เรา',34,K_,null,600)+tx(690,232,'ห้องเรียน',34,K_,null,600);
  if(o!=null){for(let m=-16;m<=16;m++){const x=o+m*50;if(x<45||x>815)continue;s+=ln(x,y-(m%5?8:14),x,y+(m%5?8:14),L_,3);if(m%5===0&&m)s+=tx(x,y+50,mn(m),28)}s+='<circle cx="'+o+'" cy="'+y+'" r="13" fill="'+R+'"/>'+tx(o,y+56,'0',40,R,null,700)}
  if(k===1)s+=arrow(420,320,240,320,B_,6)+arrow(450,320,615,320,B_,6)+tx(435,300,'10 m',36,B_,null,600);
- $('posS').innerHTML=s;$('posR').innerHTML=i<0?'<p>ยังตอบไม่ได้</p><p class="k">เพราะยังไม่มีจุดเริ่มนับ</p>':'<p>นับ 0 <b>'+['ที่ร้านน้ำ','ที่ตัวเรา','ตรงกลาง'][i]+'</b></p>'+big('เราอยู่ที่',['−10 m','0 m','−5 m'][i],'red')+big('ร้านอยู่ที่',['0 m','+10 m','+5 m'][i])+'<p class="k">แต่ยังห่างกัน 10 m เหมือนเดิม</p>'},{t:1.2,ease:1,reset:()=>{poF=690}});
+ $('posS').innerHTML=s;$('posR').innerHTML=i<0?'<p>ยังตอบไม่ได้</p><p class="k">เพราะยังไม่มีจุดเริ่มนับ</p>':'<p>นับ 0 <b>'+['ที่ห้องเรียน','ที่ตัวเรา','ตรงกลาง'][i]+'</b></p>'+big('เราอยู่ที่',['−10 m','0 m','−5 m'][i],'red')+big('ห้องเรียนอยู่ที่',['0 m','+10 m','+5 m'][i])+'<p class="k">แต่ยังห่างกัน 10 m เหมือนเดิม</p>'},{t:1.2,ease:1,reset:()=>{poF=690}});
 
 /* ---------- 2.2 distance and displacement ---------- */
 const WP=[[150,540],[150,400],[390,400],[390,180],[630,180]];
@@ -868,13 +935,13 @@ scene('walk',(i,k)=>{let s='',D,dx;
   s+=man(p[0],p[1]+8,.62,'#3f86c6',1,t*40);D=420*t;dx=Math.hypot(p[0]-150,p[1]-540)/2}
  else{const L=260,r=130,cx=430,cy=310,P=2*L+2*Math.PI*r,d=P*k,pt=d=>{d%=P;if(d<L)return[cx-L/2+d,cy+r];d-=L;if(d<Math.PI*r){const a=Math.PI/2-d/r;return[cx+L/2+r*Math.cos(a),cy+r*Math.sin(a)]}d-=Math.PI*r;if(d<L)return[cx+L/2-d,cy-r];d-=L;const a=-Math.PI/2-d/r;return[cx-L/2+r*Math.cos(a),cy+r*Math.sin(a)]},p=pt(k===1?0:d),o=pt(0);
   s='<rect x="'+(cx-L/2-r)+'" y="'+(cy-r)+'" width="'+(L+2*r)+'" height="'+2*r+'" rx="'+r+'" fill="#a9cf9a" fill-opacity=".45" stroke="#cf7a5a" stroke-width="34"/>'+ln(o[0],o[1]-17,o[0],o[1]+17,'#fff',6)+tx(o[0],o[1]+62,'เริ่ม/จบ',30,K_)+(k<1?arrow(o[0],o[1],p[0],p[1],R,11):'')+man(p[0],p[1]+10,.62,'#3f86c6',d%P<L?1:-1,k*50);D=400*k;dx=Math.hypot(p[0]-o[0],p[1]-o[1])*400/P}
- $('walkS').innerHTML=s;$('walkR').innerHTML=i<0?'<p class="k">เดาก่อน: เลขสองตัวนี้ต่างกันตรงไหน?</p>':big('ระยะทาง (distance)',fmt(D,0)+' m','blue')+big('การกระจัด (displacement)',fmt(dx,0)+' m','red')+(k<1?'':i===0?'<p class="k">ระยะทาง: เดินจริงเท่าไร<br>การกระจัด: ลูกศรตรงจากเริ่มถึงจบ</p>':'<p class="k">วิ่งเหงื่อท่วม แต่การกระจัดเป็นศูนย์!</p>')},{t:4});
+ $('walkS').innerHTML=s;$('walkR').innerHTML=i<0?'<p class="k">เดาก่อน: เลขสองตัวนี้ต่างกันตรงไหน?</p>':big('ระยะทาง (distance)',fmt(D,0)+' m','blue')+big('การกระจัด (displacement)',fmt(dx,0)+' m','red')+(k<1?'':i===0?'<p class="k">ระยะทาง: เดินจริงเท่าไร<br>การกระจัด: ลูกศรตรงจากเริ่มถึงจบ</p>':'<p class="k">วิ่งครบรอบ การกระจัดเป็นศูนย์</p>')},{t:4});
 
 /* ---------- 2.2 signs ---------- */
 scene('line',(i,k)=>{const X=x=>300+x*50,y=400,x=i<0?2:i===0?2+6*k:8-12*k;let s=ln(40,y,830,y,L_,6);for(let m=-5;m<=10;m++)s+=ln(X(m),y-9,X(m),y+9,L_,3)+(m%2===0?tx(X(m),y+48,mn(m),28,m?L_:R,null,m?400:700):'');
- s+=tx(X(2),y+92,'เริ่ม',28,K_);if(i>=0)s+=ln(X(2),250,i?X(8):X(x),250,B_,9)+(i||k===1?tx(X(5),232,'6 m',32,B_,null,600):'');if(i===1)s+=ln(X(8),200,X(x),200,B_,9)+(k===1?tx(X(2),182,'12 m',32,B_,null,600):'');
+ s+=tx(X(2),y+92,'หน้าหอ',30,K_,null,600)+tx(X(-4),y+92,'ร้านน้ำ',30,K_,null,600)+tx(X(9),y+92,'ไปห้องเรียน →',30,K_,null,600);if(i>=0)s+=ln(X(2),250,i?X(8):X(x),250,B_,9)+(i||k===1?tx(X(5),232,'6 m',32,B_,null,600):'');if(i===1)s+=ln(X(8),200,X(x),200,B_,9)+(k===1?tx(X(2),182,'12 m',32,B_,null,600):'');
  if(i>=0&&Math.abs(x-2)>.15)s+=arrow(X(2),300,X(x),300,R,12);
- s+=dog(X(x),y-6,i===1?-1:1,k*40);$('lineS').innerHTML=s;const D=i<0?0:i===0?6*k:6+12*k;$('lineR').innerHTML=big('ระยะทาง',fmt(D,0)+' m','blue')+big('การกระจัด',(Math.round(x-2)?sg(Math.round(x-2)):'0')+' m','red')},{t:2.4});
+ s+=man(X(x),y-6,.82,'#3f86c6',i===1?-1:1,i<0?.7:k*(i?26:14)+.7);$('lineS').innerHTML=s;const D=i<0?0:i===0?6*k:6+12*k;$('lineR').innerHTML=big('ระยะทาง',fmt(D,0)+' m','blue')+big('การกระจัด',(Math.round(x-2)?sg(Math.round(x-2)):'0')+' m','red')},{t:2.4});
 $('lineG').onclick=()=>{SC.line.run(0,false);const q=tw,f=q.f;q.f=v=>{f(v);if(v>=1&&S[cur].id==='line')setTimeout(()=>{if(S[cur].id==='line'&&!tw&&SC.line.st.i===0)SC.line.run(1,false)},300)}};
 
 /* ---------- 2.2 position–time graph ---------- */
@@ -882,17 +949,17 @@ const XT=t=>t<4?2*t:t<6?8:Math.max(0,8-2*(t-6));
 scene('xt',(i,k)=>{const t=i<0?0:[4*k,4+2*k,6+4*k][i],x=XT(t),g=gr(110,250,700,300,10,0,8,2,2,'เวลา t (s)','ตำแหน่ง x (m)');let s=ln(110,150,810,150,L_,6);for(let m=0;m<=8;m+=2)s+=ln(110+m*80,142,110+m*80,158,L_,3)+tx(110+m*80,186,m+(m===8?' m':''),24);
  s+=man(110+x*80,144,.8,'#3f86c6',i===2?-1:1,i===1?0:t*7)+g.s;let p='M'+g.px(0)+' '+g.py(0);[4,6,10].forEach(q=>{if(t>=q)p+='L'+g.px(q)+' '+g.py(XT(q))});p+='L'+g.px(t)+' '+g.py(x);if(t>0)s+='<path d="'+p+'" fill="none" stroke="'+R+'" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>';
  s+='<circle cx="'+g.px(t)+'" cy="'+g.py(x)+'" r="13" fill="'+R+'"/>';$('xtS').innerHTML=s;
- $('xtR').innerHTML=i<0?'<p>คนเดินแค่ซ้าย–ขวา</p><p class="k">แล้วเส้นกราฟจะหน้าตาเป็นยังไง?</p>':['<p>เส้น<b>เฉียงขึ้น</b></p><p class="k">เดินห่างออกไปเรื่อย ๆ</p>','<p>เส้น<b>ราบ</b></p><p class="k">หยุดเม้าท์กับเพื่อน อยู่กับที่ แต่เวลายังเดิน</p>','<p>เส้น<b>เฉียงลง</b></p><p class="k">เดินกลับมาที่เดิม ไม่ได้เดินลงเขานะ!</p>'][i]},{d:[2.6,1.6,2.6]});
+ $('xtR').innerHTML=i<0?'<p>เดินแค่ซ้าย–ขวาบนทางเส้นเดิม</p><p class="k">เส้นกราฟจะเป็นอย่างไร?</p>':['<p>เส้น<b>เฉียงขึ้น</b></p><p class="k">เดินห่างออกไปเรื่อย ๆ</p>','<p>เส้น<b>ราบ</b></p><p class="k">หยุดอยู่กับที่ แต่เวลายังเดิน</p>','<p>เส้น<b>เฉียงลง</b></p><p class="k">เดินกลับ ไม่ได้แปลว่าเดินลงเนิน</p>'][i]},{d:[2.6,1.6,2.6]});
 
 /* ---------- 2.3 average speed / velocity ---------- */
-scene('avg',(i,k)=>{const x=i<0?0:i===0?100*k:100-100*k,t=i<0?0:i===0?40*k:40+60*k,X=m=>110+m*6.2,y=420;let s='<rect x="40" y="'+(y-4)+'" width="790" height="16" rx="8" fill="var(--line)"/>'+tx(X(0),y+58,'บ้าน',32,K_,null,600)+tx(X(100),y+58,'ร้านชานม',32,K_,null,600)+tx(X(50),y+58,'100 m',30);
+scene('avg',(i,k)=>{const x=i<0?0:i===0?100*k:100-100*k,t=i<0?0:i===0?40*k:40+60*k,X=m=>110+m*6.2,y=420;let s='<rect x="40" y="'+(y-4)+'" width="790" height="16" rx="8" fill="var(--line)"/>'+tx(X(0),y+58,'หอ',32,K_,null,600)+tx(X(100),y+58,'ร้านชานม',32,K_,null,600)+tx(X(50),y+58,'100 m',30);
  s+='<path d="M'+(X(0)-60)+' '+(y-4)+'v-90l60 -50 60 50v90z" fill="var(--pale)" stroke="'+L_+'" stroke-width="4" stroke-linejoin="round"/><g transform="translate('+X(100)+' '+(y-4)+')"><path d="M-34 -110H34L24 0H-24z" fill="#e8cfae" stroke="#a8763c" stroke-width="4"/><path d="M8 -112L20 -160" stroke="'+R+'" stroke-width="8"/><g fill="#4a2f1a"><circle cx="-10" cy="-16" r="7"/><circle cx="8" cy="-14" r="7"/><circle cx="0" cy="-32" r="7"/></g></g>';
  s+=man(X(x),y-6,.95,'#3f86c6',i===1?-1:1,t*.9)+tx(430,130,fmt(t,0)+' s',80,K_,null,600);$('avgS').innerHTML=s;
  $('avgR').innerHTML='<p>'+(i<0?'ขาไป 40 s · ขากลับ 60 s':i===0?'ขาไป '+fmt(x,0)+' m':'รวมวิ่ง '+fmt(200-x,0)+' m')+'</p>'},{t:2.6});
 $('avgG').onclick=()=>{SC.avg.run(0,false);const q=tw,f=q.f;q.f=v=>{f(v);if(v>=1&&S[cur].id==='avg')setTimeout(()=>{if(S[cur].id==='avg'&&!tw&&SC.avg.st.i===0)SC.avg.run(1,false)},200)}};
 
 /* ---------- 2.3 how fast ---------- */
-const FA=[['เลือดในหลอดเลือดฝอย',5e-4,'0.5 mm/s','ช้ามาก เพราะต้องแวะส่งออกซิเจน'],['คนเดิน',1.4,'1.4 m/s','ราว 5 km/h'],['นักวิ่ง 100 m',10,'10 m/s','36 km/h เร็วกว่าจักรยานในซอย'],['สัญญาณประสาท',100,'100 m/s','จากปลายเท้าถึงสมอง แค่ 0.02 วินาที'],['เสียง',340,'340 m/s','ฟ้าร้องเลยมาช้ากว่าฟ้าแลบ'],['แสง',3e8,'3 × 10⁸ m/s','เร็วที่สุดในจักรวาล']];
+const FA=[['เลือดในหลอดเลือดฝอย',5e-4,'0.0005 m/s','ช้า จึงมีเวลาส่งออกซิเจน'],['คนเดิน',1.4,'1.4 m/s','เดินตามปกติ'],['นักวิ่ง 100 m',10,'10 m/s','เร็วกว่าปั่นจักรยานทั่วไป'],['สัญญาณประสาท',100,'100 m/s','จากปลายเท้าถึงสมอง แค่ 0.02 วินาที'],['เสียง',340,'340 m/s','ฟ้าร้องเลยมาช้ากว่าฟ้าแลบ'],['แสง',3e8,'3 × 10⁸ m/s','เร็วที่สุดในจักรวาล']];
 let faN=-1;
 scene('fast',(i,k)=>{if(i>faN)faN=i;let s='<g stroke="var(--line)" stroke-width="2">';for(let e=0;e<=13;e++)s+='<path d="M'+(30+e*60)+' 20V600"/>';s+='</g>';FA.forEach((f,j)=>{if(j>faN)return;const y=30+j*96,w=(Math.log10(f[1])+4)*60*(j===i?k:1);s+=tx(30,y+22,f[0],28,j===i?K_:L_,'start',600)+'<rect x="30" y="'+(y+34)+'" width="'+Math.max(6,w)+'" height="34" rx="8" fill="'+(j===i?R:B_)+'" opacity="'+(j===i?1:.55)+'"/>'});
  $('fastS').innerHTML=s+tx(830,630,'1 ช่อง = เร็วขึ้น 10 เท่า',24,null,'end');$('fastR').innerHTML=i<0?'<p>ลองเรียงดูก่อน ช้าไปเร็ว</p><p class="k">เลือด · คนเดิน · เสียง · แสง · ประสาท · นักวิ่ง</p>':big(FA[i][0],FA[i][2],'red')+'<p class="k">'+FA[i][3]+'</p>'},{t:1.2,ease:1,reset:()=>{faN=-1}});
@@ -901,7 +968,7 @@ scene('fast',(i,k)=>{if(i>faN)faN=i;let s='<g stroke="var(--line)" stroke-width=
 function drawSlope(){const v=+$('slopeI').value,g=gr(110,50,690,500,4,-4,12,1,4,'เวลา t (s)','ตำแหน่ง x (m)');let s=g.s+ln(g.px(0),g.py(0),g.px(4),g.py(4),L_,6,'2 14')+tx(g.px(4)-6,g.py(4)+(v===.5?-30:v===1?50:70),'เพื่อน 1 m/s',26,null,'end');
  s+=G(1,Math.abs(v)>.1?'<path d="M'+g.px(1)+' '+g.py(v)+'H'+g.px(3)+'V'+g.py(3*v)+'" fill="'+B_+'" fill-opacity=".1" stroke="'+B_+'" stroke-width="5" stroke-dasharray="10 8"/>'+tx(g.px(2.75),g.py(v)+(v>2.5?-10:v===.5?46:30),'2 s',28,B_,null,600)+tx(g.px(3)+12,g.py(2*v)+10,sg(2*v)+' m',28,B_,'start',600):'');
  s+=ln(g.px(0),g.py(0),g.px(4),g.py(4*v),R,10);$('slopeS').innerHTML=s;$('slopeV').textContent=mn(v)+' m/s';$('slopeE').innerHTML=F_(mn(2*v)+' m','2 s')+' = <b class="red">'+mn(v)+' m/s</b>';
- $('slopeK').textContent=v===0?'เส้นราบ = ยืนเฉย ๆ':v<0?'เส้นลง = เดินถอยกลับ ความเร็วเป็นลบ':v>1?'ชันกว่าเพื่อน แซงไปแล้ว!':v===1?'ชันเท่ากัน เดินคู่กันไป':'ชันน้อยกว่า โดนเพื่อนทิ้งห่าง'}
+ $('slopeK').textContent=v===0?'เส้นราบ = ยืนเฉย ๆ':v<0?'เส้นลง = เดินถอยกลับ ความเร็วเป็นลบ':v>1?'ชันกว่า จึงเร็วกว่าเพื่อน':v===1?'ชันเท่ากัน เดินคู่กันไป':'ชันน้อยกว่า จึงช้ากว่าเพื่อน'}
 $('slopeI').oninput=drawSlope;
 
 /* ---------- 2.4 instantaneous ---------- */
@@ -922,11 +989,11 @@ scene('sign',(i,k)=>{let s=ln(30,400,830,400,'var(--line)',12)+tx(800,450,'+',44
 /* ---------- 2.5 helmet ---------- */
 scene('helm',(i,k)=>{const f=Math.min(1,k/.45),q=clamp((k-.45)/.55,0,1),h=i===1,y=150+f*f*(h?276:300);let s='<rect x="40" y="520" width="440" height="18" rx="9" fill="'+L_+'"/><g transform="translate(250 '+y+')">'+(h?'<path d="M-92 26A92 '+(98-12*q)+' 0 0 1 92 26L84 60H-84z" transform="rotate(180) translate(0 -8)" fill="#d85a4a"/>':'')+'<circle r="64" fill="#f2c9a7" stroke="#c99a76" stroke-width="4"/><circle cx="-22" cy="-10" r="6" fill="#333"/><circle cx="22" cy="-10" r="6" fill="#333"/><path d="M-16 -36q16 '+(q>0&&!h?20:-16)+' 32 0" stroke="#333" stroke-width="5" fill="none"/></g>';
  const H=v=>v/3000*430;s+=ln(560,520,840,520,L_,4);[[3000,'ไม่ใส่',620],[750,'ใส่หมวก',760]].forEach(([v,n,x],j)=>{if(i<0||(j===0&&i===0&&k<.45)||(j===1&&i===0))return;const u=j===i?q:1;s+='<rect x="'+(x-46)+'" y="'+(520-H(v)*u)+'" width="92" height="'+H(v)*u+'" rx="8" fill="'+(j?B_:R)+'"/>'+(u===1?tx(x,506-H(v),fmt(v,0),32,j?B_:R,null,600):'')+tx(x,560,n,28,K_)});
- if(i>=0)s+=tx(690,34,'ความเร่ง (m/s²)',26);$('helmS').innerHTML=s;$('helmR').innerHTML=i<0?'<p>หัวกระแทกพื้นด้วย 6 m/s</p><p class="k">ต้องหยุดให้ได้ แต่หยุดในเวลาเท่าไร?</p>':'<p>หยุดใน <b>'+(h?8:2)+' ms</b></p>'+(k===1?'<p class="eq">'+F_('6 m/s',h?'0.008 s':'0.002 s')+' = <b class="red">'+(h?'750':'3,000')+' m/s²</b></p><p class="k">'+(h?'โฟมยุบตัว ซื้อเวลาให้หัวเรา':'ราว 300 เท่าของ g เลยนะ')+'</p>':'')},{t:2.4});
+ if(i>=0)s+=tx(690,34,'ความเร่ง (m/s²)',26);$('helmS').innerHTML=s;$('helmR').innerHTML=i<0?'<p>หัวกระแทกพื้นด้วย 6 m/s</p><p class="k">ต้องหยุดให้ได้ แต่หยุดในเวลาเท่าไร?</p>':'<p>หยุดใน <b>'+(h?'0.008':'0.002')+' s</b></p>'+(k===1?'<p class="eq">'+F_('6 m/s',h?'0.008 s':'0.002 s')+' = <b class="red">'+(h?'750':'3,000')+' m/s²</b></p><p class="k">'+(h?'โฟมยุบตัว ทำให้หยุดนานขึ้น':'ประมาณ 300 เท่าของ g')+'</p>':'')},{t:2.4});
 
 /* ---------- 2.6 area ---------- */
-const AR=[[5,5,'5 × 4','20'],[0,10,'½ × 4 × 10','20'],[4,10,'½ × (4 + 10) × 4','28']];
-scene('area',(i,k)=>{const g=gr(110,60,690,470,5,0,12,1,2,'เวลา t (s)','ความเร็ว v (m/s)');let s=g.s;if(i>=0){const [u,v]=AR[i],t=4*k,w=u+(v-u)*k;s+='<path d="M'+g.px(0)+' '+g.py(0)+'V'+g.py(u)+'L'+g.px(t)+' '+g.py(w)+'V'+g.py(0)+'z" fill="'+B_+'" fill-opacity=".25"/>'+ln(g.px(0),g.py(u),g.px(4),g.py(v),R,9)+(k===1?tx(g.px(i===1?2.7:2),g.py(i===1?2:2.4),AR[i][3]+' m',60,B_,null,600):'')}
+const AR=[[10,10,'10 × 5','50'],[0,20,'½ × 5 × 20','50'],[10,20,'½ × (10 + 20) × 5','75']];
+scene('area',(i,k)=>{const g=gr(110,60,690,470,6,0,25,1,5,'เวลา t (s)','ความเร็ว v (m/s)');let s=g.s;if(i>=0){const [u,v]=AR[i],t=5*k,w=u+(v-u)*k;s+='<path d="M'+g.px(0)+' '+g.py(0)+'V'+g.py(u)+'L'+g.px(t)+' '+g.py(w)+'V'+g.py(0)+'z" fill="'+B_+'" fill-opacity=".25"/>'+ln(g.px(0),g.py(u),g.px(5*k),g.py(w),R,9)+(k===1?tx(g.px(i===1?3.4:2.5),g.py(i===1?4:4.5),AR[i][3]+' m',60,B_,null,600):'')}
  $('areaS').innerHTML=s;$('areaR').innerHTML=i<0?'<p>คำใบ้: ความเร็ว × เวลา = ระยะ</p><p class="k">ลองมองหาในกราฟดู</p>':'<p><b>พื้นที่ใต้กราฟ</b> คือระยะที่ไปได้</p>'+(k===1?'<p class="eq">'+AR[i][2]+' = <b class="red">'+AR[i][3]+' m</b></p><p class="k">'+['สี่เหลี่ยม','สามเหลี่ยม','สี่เหลี่ยมคางหมู'][i]+'</p>':'')},{t:2});
 
 /* ---------- 2.6 which equation ---------- */
@@ -941,39 +1008,36 @@ scene('solve',(i,k)=>{const t=i<0?0:20*k,x=t*t/2,X=m=>90+m*3.4,y=400;let s=ln(30
 
 /* ---------- 2.6 braking ---------- */
 let brN=-1;
-scene('brake',(i,k)=>{if(i>brN)brN=i;const X=m=>70+m*7.4;let s='';for(let j=0;j<3;j++){const y=170+j*150,u=10*(j+1),D=u*u/10;s+='<rect x="30" y="'+(y-10)+'" width="800" height="22" rx="8" fill="var(--line)"/>';if(j>brN){s+=car(X(0),y,'#aeb6c2',1,.95);continue}const q=j===i?k:1,x=D*(2*q-q*q);s+='<rect x="'+X(0)+'" y="'+(y-4)+'" width="'+(X(x)-X(0))+'" height="10" fill="'+R+'"/>'+car(X(x),y,['#3f86c6','#e39a2d','#d85a4a'][j],1,.95)+(q===1?tx(X(D/2)+(j?0:175),y-26,D+' m',40,R,null,600):'')+tx(40,y-88,u*3.6+' km/h',26,null,'start')}
+scene('brake',(i,k)=>{if(i>brN)brN=i;const X=m=>70+m*7.4;let s='';for(let j=0;j<3;j++){const y=170+j*150,u=10*(j+1),D=u*u/10;s+='<rect x="30" y="'+(y-10)+'" width="800" height="22" rx="8" fill="var(--line)"/>';if(j>brN){s+=car(X(0),y,'#aeb6c2',1,.95);continue}const q=j===i?k:1,x=D*(2*q-q*q);s+='<rect x="'+X(0)+'" y="'+(y-4)+'" width="'+(X(x)-X(0))+'" height="10" fill="'+R+'"/>'+car(X(x),y,['#3f86c6','#e39a2d','#d85a4a'][j],1,.95)+(q===1?tx(X(D/2)+(j?0:175),y-26,D+' m',40,R,null,600):'')+tx(40,y-88,u+' m/s',26,null,'start')}
  for(let m=0;m<=100;m+=20)s+=tx(X(m),532,m+(m===100?' m':''),24);$('brakeS').innerHTML=s;const u=10*(i+1);$('brakeR').innerHTML=i<0?'<p>เบรกแรงเท่ากันทุกคัน</p><p class="k">a = −5 m/s² ลองทายดูก่อน</p>':'<p>u = '+u+' m/s แล้วเบรกจนหยุด</p>'+(k===1?'<p class="eq">x = '+F_('u²','2 × 5')+' = '+F_(fmt(u*u,0),'10')+' = <b class="red">'+u*u/10+' m</b></p>':'')},{d:[1.6,2.6,3.6],reset:()=>{brN=-1}});
 
 /* ---------- 2.7 free fall ---------- */
-scene('fall',(i,k)=>{const t=i<0?0:3*k,Y=t=>60+5*t*t*12,x=330;let s=ln(140,Y(0)-28,140,Y(3)+28,'var(--line)',4);for(let m=0;m<=45;m+=5)s+=ln(130,60+m*12,150,60+m*12,L_,3)+(m%10===0||m===45||m===5?tx(118,68+m*12,m+(m===45?' m':''),24,null,'end'):'');s+='<rect x="180" y="'+(Y(3)+26)+'" width="640" height="12" rx="6" fill="'+L_+'"/>';
- for(let n=0;n<=Math.floor(t+1e-6);n++)s+='<circle cx="'+x+'" cy="'+Y(n)+'" r="24" fill="#d85a4a" opacity=".3"/>'+(n?arrow(x+60,Y(n)-(n===3?70:0),x+60,Y(n)-(n===3?70:0)+n*24,B_,9)+tx(x+92,Y(n)+(n===3?-26:12),n*10+' m/s',34,B_,'start',600)+tx(700,Y(n)+(n===3?-26:12),n+' s',34,K_,null,600):'');
- s+='<circle cx="'+x+'" cy="'+Y(t)+'" r="24" fill="#d85a4a"/>';$('fallS').innerHTML=s;$('fallR').innerHTML='<p>'+(i<0?'ปล่อยลูกบอลจากตึกสูง 45 m':'ผ่านไป <b>'+t.toFixed(1)+' วินาที</b>')+'</p>'},{t:3});
+scene('fall',(i,k)=>{const t=i<0?0:3*k,Y=t=>60+4.9*t*t*12,x=330;let s=ln(140,Y(0)-28,140,Y(3)+28,'var(--line)',4);for(const m of [0,5,10,15,20,25,30,35,40,44.1])s+=ln(130,60+m*12,150,60+m*12,L_,3)+(m%10===0||m>40||m===5?tx(118,68+m*12,m+(m>40?' m':''),24,null,'end'):'');s+='<rect x="180" y="'+(Y(3)+26)+'" width="640" height="12" rx="6" fill="'+L_+'"/>';
+ for(let n=0;n<=Math.floor(t+1e-6);n++)s+='<circle cx="'+x+'" cy="'+Y(n)+'" r="24" fill="#d85a4a" opacity=".3"/>'+(n?arrow(x+60,Y(n)-(n===3?70:0),x+60,Y(n)-(n===3?70:0)+n*24,B_,9)+tx(x+92,Y(n)+(n===3?-26:12),fmt(n*9.8,1)+' m/s',34,B_,'start',600)+tx(700,Y(n)+(n===3?-26:12),n+' s',34,K_,null,600):'');
+ s+='<circle cx="'+x+'" cy="'+Y(t)+'" r="24" fill="#d85a4a"/>';$('fallS').innerHTML=s;$('fallR').innerHTML='<p>'+(i<0?'ปล่อยลูกบอลจากตึกสูง 44.1 m':'ผ่านไป <b>'+t.toFixed(1)+' วินาที</b>')+'</p>'},{t:3});
 
 /* ---------- 2.7 reaction ruler ---------- */
 $('reactS').style.overflow='hidden';
-let rcT=0,rcS=0,rcW=0;/* 0 ready 1 waiting 2 falling 3 caught 4 missed 5 demo */
-function drawRc(){const y=Math.min(.36,4.9*rcT*rcT),o=y*1500,cm=y*100;let s='<g transform="translate(0 '+(o-90)+')"><rect x="390" y="0" width="84" height="450" rx="6" fill="#f3d27a" stroke="#b98a1c" stroke-width="4"/>';for(let c=0;c<=30;c++){const Y=450-c*15;if(c&&c<30)s+='<path d="M390 '+Y+'h'+(c%5?18:34)+'" stroke="#6b4a1e" stroke-width="3"/>';if(c%5===0&&c&&c<30)s+='<text x="462" y="'+(Y+9)+'" font-size="24" text-anchor="end" fill="#6b4a1e">'+c+'</text>'}s+='</g>';
- const gap=rcS===3||rcS===5&&rcT>=.2?0:26,sk='fill="#f2c9a7" stroke="#c99a76" stroke-width="4"';s+='<rect x="'+(474+gap)+'" y="340" width="230" height="40" rx="20" '+sk+'/><rect x="'+(230-gap)+'" y="344" width="160" height="34" rx="17" '+sk+'/><path d="M'+(560+gap)+' 330h240v110h-240q-40 -20 -40 -50t40 -60z" '+sk+'/>'+ln(200,360,340-gap,360,R,3,'6 8')+tx(190,370,rcS>=2?Math.min(30,cm).toFixed(0)+' cm':'0 cm',38,R,'end',600);
- $('reactS').innerHTML='<g transform="translate(0 100)">'+s+'</g>';$('reactR').innerHTML=[ '<p>ให้เพื่อนปล่อย แล้วเรารีบหนีบให้ทัน</p>','<p><b>รอ… อย่าเพิ่งกด</b></p>','<p style="font:600 60px Kanit,sans-serif" class="red">จับเลย!</p>','',"<p><b class='red'>หลุดมือ!</b></p><p class='k'>เกิน 30 cm แปลว่าช้ากว่า 0.25 s ลองใหม่นะ</p>",''][rcS]+(rcS===3||rcS===5?big('ตกไป '+cm.toFixed(0)+' cm แปลว่าใช้เวลา',rcT.toFixed(2)+' s','red')+(rcS===3?'<p class="k">'+(rcT<.18?'ไวมาก! หรือแอบเดา?':rcT<.24?'ไวกำลังดี':'พักผ่อนบ้างนะ')+'</p>':'<p class="k">ภาพช้า</p>'):'');
- $('reactG').textContent=rcS===1||rcS===2?'จับ!':'พร้อม… ปล่อย!'}
-$('reactG').onclick=()=>{tw=null;if(rcS===1){rcS=0;rcT=0;drawRc();$('reactR').innerHTML='<p>ใจร้อน! ไม้บรรทัดยังไม่ตกเลย</p>'}else if(rcS===2){rcS=3;drawRc()}else{rcS=1;rcT=0;rcW=1+Math.random()*2;drawRc()}};
-anim.react=(t,dt)=>{if(rcS===1){rcW-=dt;if(rcW<=0){rcS=2;rcT=0;drawRc()}}else if(rcS===2){rcT+=dt;if(4.9*rcT*rcT>.3)rcS=4;drawRc()}};
+function drawRc(){const y=+$('rcI').value,o=y*1500;let s='<g transform="translate(0 '+(o-90)+')"><rect x="390" y="0" width="84" height="450" rx="6" fill="#f3d27a" stroke="#b98a1c" stroke-width="4"/>';for(let c=1;c<30;c++){const Y=450-c*15;s+='<path d="M390 '+Y+'h'+(c%5?12:20)+'" stroke="#6b4a1e" stroke-width="3"/>';if(c%5===0)s+='<text x="467" y="'+(Y+9)+'" font-size="25" text-anchor="end" fill="#6b4a1e">'+(c/100).toFixed(2)+'</text>'}s+='</g>';
+ const gap=y>0?0:26,sk='fill="#f2c9a7" stroke="#c99a76" stroke-width="4"';s+='<rect x="'+(474+gap)+'" y="340" width="230" height="40" rx="20" '+sk+'/><rect x="'+(230-gap)+'" y="344" width="160" height="34" rx="17" '+sk+'/><path d="M'+(560+gap)+' 330h240v110h-240q-40 -20 -40 -50t40 -60z" '+sk+'/>'+ln(200,360,340-gap,360,R,3,'6 8')+tx(190,370,y?y.toFixed(2)+' m':'0 m',38,R,'end',600);
+ $('reactS').innerHTML='<g transform="translate(60 82) scale(.84)">'+s+'</g>';$('rcY').textContent=y.toFixed(2)+' m';$('rcE').textContent=Math.sqrt(2*y/9.8).toFixed(2)+' s'}
+$('rcI').oninput=drawRc;
 
 /* ---------- 2.7 toss ---------- */
-scene('toss',(i,k)=>{const t=i<0?0:i+k,y=10*t-5*t*t,v=10-10*t,Y=m=>560-m*88,x=400;let s=ln(150,Y(0),150,Y(5),'var(--line)',4);for(let m=0;m<=5;m++)s+=ln(140,Y(m),160,Y(m),L_,3)+tx(126,Y(m)+9,m+(m===5?' m':''),26,null,'end');
- s+='<path d="M330 590q0 -14 18 -14h104q18 0 18 14v26h-140z" fill="#f2c9a7" stroke="#c99a76" stroke-width="4"/>';if(i>=0)s+=ln(x,Y(0),x,Y(i?5:y),L_,3,'4 10');
+scene('toss',(i,k)=>{const t=i<0?0:i+k,y=9.8*t-4.9*t*t,v=Math.round((9.8-9.8*t)*10)/10,Y=m=>560-m*88,x=400;let s=ln(150,Y(0),150,Y(5),'var(--line)',4);for(let m=0;m<=5;m++)s+=ln(140,Y(m),160,Y(m),L_,3)+tx(126,Y(m)+9,m+(m===5?' m':''),26,null,'end');
+ s+='<path d="M330 590q0 -14 18 -14h104q18 0 18 14v26h-140z" fill="#f2c9a7" stroke="#c99a76" stroke-width="4"/>';if(i>=0)s+=ln(x,Y(0),x,Y(i?4.9:y),L_,3,'4 10');
  s+='<g transform="translate('+x+' '+(Y(y)-10)+') rotate('+t*220+')" fill="none" stroke="#c9971c" stroke-width="9" stroke-linecap="round"><circle cx="-14" r="15"/><path d="M1 0H34M22 0v12M32 0v10"/></g>';
  if(i>=0){if(Math.abs(v)>.8)s+=arrow(x-90,Y(y)-10,x-90,Y(y)-10-v*11,B_,12);else s+='<circle cx="'+(x-90)+'" cy="'+(Y(y)-10)+'" r="8" fill="'+B_+'"/>';s+=tx(x-122,Y(y)+(Math.abs(v)>.8?-v*5:4),'v',42,B_,'end',700)+arrow(x+100,Y(y)-50,x+100,Y(y)+50,R,12)+tx(x+128,Y(y)+12,'a',42,R,'start',700)}
- $('tossS').innerHTML=s;$('tossR').innerHTML=i<0?'<p>โยนขึ้นด้วยความเร็ว 10 m/s</p><p class="k">ลองโหวตก่อน: ใช่ หรือ ไม่ใช่?</p>':big('ความเร็ว',sg(Math.round(v))+' m/s','blue')+big('ความเร่ง','−10 m/s²','red')+'<p class="k">'+(i===0?(k===1?'สูงสุดที่ 5 m ใน 1 วินาที':'สวนทางกัน เลยช้าลง'):k===1?'กลับถึงมือ เร็วเท่าตอนโยนเป๊ะ':'ทางเดียวกัน เลยเร็วขึ้น')+'</p>'},{t:2.2});
+ $('tossS').innerHTML=s;$('tossR').innerHTML=i<0?'<p>โยนขึ้นด้วยความเร็ว 9.8 m/s</p><p class="k">ลองโหวตก่อน: ใช่ หรือ ไม่ใช่?</p>':big('ความเร็ว',(v?sg(v):'0')+' m/s','blue')+big('ความเร่ง','−9.8 m/s²','red')+'<p class="k">'+(i===0?(k===1?'สูงสุดที่ 4.9 m ใน 1 วินาที':'สวนทางกัน เลยช้าลง'):k===1?'กลับถึงมือ เร็วเท่าตอนโยน':'ทางเดียวกัน เลยเร็วขึ้น')+'</p>'},{t:2.2});
 
 /* ---------- extras ---------- */
 scene('six',(i,k)=>{const T=[7,10,20],X=m=>110+m*64,y=400;let s='<rect x="'+X(0)+'" y="'+(y-4)+'" width="640" height="16" fill="var(--line)"/>'+[0,5,10].map(m=>ln(X(m),y-30,X(m),y+16,L_,4)+tx(X(m),y+56,m+' m',30)).join('');const x=i<0?0:10*k;s+=man(X(x),y-6,1.1,['#2f9e5b','#3f86c6','#a86a1c'][Math.max(0,i)],1,i<0?0:k*[26,30,44][i])+(i===2?ln(X(x)+44,y-90,X(x)+48,y-4,'#a86a1c',7):'')+tx(430,120,i<0?'0 s':(T[i]*k).toFixed(1)+' s',72,K_,null,600);$('sixS').innerHTML=s;
- $('sixR').innerHTML=i<0?'<p>จับเวลาเดิน 10 m แค่นั้นเอง</p>':'<p class="eq">'+F_('10 m',T[i]+' s')+' '+(i===0?'≈':'=')+' <b class="red">'+['1.4','1.0','0.5'][i]+' m/s</b></p>'+(k===1?'<p class="k">'+['เดินคล่องปร๋อ','เดินสบาย ๆ','ข้ามถนนอาจไม่ทันไฟเขียว'][i]+'</p>':'')},{d:[2,2.9,5.7]});
+ $('sixR').innerHTML=i<0?'<p>จับเวลาเดิน 10 m</p>':'<p class="eq">'+F_('10 m',T[i]+' s')+' '+(i===0?'≈':'=')+' <b class="red">'+['1.4','1.0','0.5'][i]+' m/s</b></p>'+(k===1?'<p class="k">'+['เดินคล่องปร๋อ','เดินสบาย ๆ','ข้ามถนนอาจไม่ทันไฟเขียว'][i]+'</p>':'')},{d:[2,2.9,5.7]});
 scene('proj',(i,k)=>{const Y=q=>90+430*q*q,x=q=>230+500*q;let s='<rect x="40" y="540" width="790" height="14" rx="7" fill="'+L_+'"/><rect x="60" y="112" width="190" height="430" fill="var(--pale)"/>';for(let n=0;n<=4;n++){const q=n/4;if(i<0?n:q>k+1e-6)continue;s+=ln(200,Y(q),x(q)+(n?0:30),Y(q),L_,2,'6 8')+'<circle cx="200" cy="'+Y(q)+'" r="20" fill="'+B_+'" opacity=".3"/><circle cx="'+(x(q)+(n?0:30))+'" cy="'+Y(q)+'" r="20" fill="'+R+'" opacity=".3"/>'}
  const q=i<0?0:k;s+='<circle cx="200" cy="'+Y(q)+'" r="20" fill="'+B_+'"/><circle cx="'+(x(q)+(q?0:30))+'" cy="'+Y(q)+'" r="20" fill="'+R+'"/>';$('projS').innerHTML=s;$('projR').innerHTML='<p><b class="blue">น้ำเงิน</b> ปล่อยลงตรง ๆ<br><b class="red">แดง</b> ขว้างไปข้างหน้า</p>'},{t:2.6});
 
 /* ---------- summary ---------- */
-const RTP=[['walk','เดินจริง vs ลูกศร','ระยะทาง กับ การกระจัด'],['slope','ความชัน = ความเร็ว','ชันมาก เร็วมาก ชี้ลงคือเดินกลับ'],['sign','v กับ a','ทางเดียวกันเร็วขึ้น สวนทางช้าลง'],['brake','เร็ว 2 เท่า เบรก 4 เท่า','เพราะระยะเบรกขึ้นกับ u²'],['fall','g ≈ 10 m/s²','ตกเร็วขึ้นวินาทีละ 10 m/s']];
+const RTP=[['walk','ระยะทาง การกระจัด','เส้นทางจริง กับ ลูกศรจากเริ่มถึงจบ'],['slope','ความชัน = ความเร็ว','ชันมาก เร็วมาก ชี้ลงคือเดินกลับ'],['sign','v กับ a','ทางเดียวกันเร็วขึ้น สวนทางช้าลง'],['brake','เร็ว 2 เท่า เบรก 4 เท่า','เพราะระยะเบรกขึ้นกับ u²'],['fall','g = 9.8 m/s²','ตกเร็วขึ้นวินาทีละ 9.8 m/s']];
 $('rtpCards').innerHTML=RTP.map((c,i)=>'<button data-go="'+c[0]+'" style="min-height:330px;justify-content:flex-start;gap:16px;font-size:28px;padding:24px 22px"><i style="font-size:28px">'+(i+1)+'</i><b style="font-size:40px;min-height:98px;font-family:STIX Two Text,Kanit,serif">'+c[1]+'</b><span>'+c[2]+'</span></button>').join('');
 $('rtpCards').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
 $('rtpX').onclick=()=>openOv(true);
@@ -981,11 +1045,10 @@ $('rtpX').onclick=()=>openOv(true);
 /* ---------- step order ---------- */
 const setR=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
 const slide_=(id,to)=>inst=>{const a=+$(id).value;tween(inst,k=>setR(id,k===1?to:a+(to-a)*k))};
-const rcDemo=inst=>{rcS=5;tween(inst,k=>{rcT=.2*k;drawRc()},2.4,1)};
 const all=(id,n)=>Array.from({length:n},(_,i)=>go_(id,i));
-Object.assign(seq,{pos:all('pos',3),walk:all('walk',2),line:[...all('line',2),'r'],xt:all('xt',3),avg:[...all('avg',2),'r','r'],fast:all('fast',6),slope:['r','r',slide_('slopeI',3),slide_('slopeI',0),slide_('slopeI',-1)],inst:['r',slide_('instI',.1),'r'],
- acc:[go_('acc',0),'r','r'],sign:[...all('sign',4),'r'],helm:[...all('helm',2),'r'],area:[...all('area',3),'r'],eqs:all('eqs',4),solve:['r','r','r','r',go_('solve',0)],brake:[go_('brake',0),go_('brake',1),'r',go_('brake',2)],fall:[go_('fall',0),'r','r'],react:[rcDemo,'r'],toss:[...all('toss',2),'r'],six:[...all('six',3),'r'],proj:[go_('proj',0),'r']});
-Object.assign(enter,{slope:()=>setR('slopeI',2),inst:()=>setR('instI',4),react:()=>{rcS=0;rcT=0;drawRc()}});
+Object.assign(seq,{pos:[...all('pos',3),'r'],walk:[...all('walk',2),'r'],line:[...all('line',2),'r','r'],xt:all('xt',3),avg:[...all('avg',2),'r','r','r'],fast:all('fast',6),slope:['r','r',slide_('slopeI',3),slide_('slopeI',0),slide_('slopeI',-1),'r'],inst:['r',slide_('instI',.1),'r','r'],
+ acc:[go_('acc',0),'r','r','r'],sign:[...all('sign',4),'r','r'],helm:[...all('helm',2),'r'],area:[...all('area',3),'r','r'],eqs:[...all('eqs',4),'r'],solve:['r','r','r','r',go_('solve',0),'r'],brake:[go_('brake',0),go_('brake',1),'r',go_('brake',2)],fall:[go_('fall',0),'r','r','r'],react:['r',slide_('rcI',.2),'r','r'],toss:[...all('toss',2),'r'],six:[...all('six',3),'r'],proj:[go_('proj',0),'r']});
+Object.assign(enter,{slope:()=>setR('slopeI',2),inst:()=>setR('instI',4),react:()=>setR('rcI',0)});
 Object.values(enter).forEach(f=>f());
 
 /* ---------- practice: picture stays still while the answer is worked out, the last tap plays it ---------- */
@@ -994,19 +1057,19 @@ const pl=(x1,y1,x2,y2,c,w,d)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+
 function prob(id,draw,sec){const put=k=>{$(id+'S').innerHTML=draw(k)},play=inst=>{put(0);tween(inst,put,sec,1)};
  enter[id]=()=>put(0);seq[id]=[...Array(+$(id).dataset.steps).fill('r'),play];$(id+'G').onclick=()=>play(false);put(0)}
 const bike=(x,y,f,p)=>{const r=30,w=a=>'<circle cx="'+a+'" cy="-30" r="'+r+'" fill="none" stroke="var(--ink)" stroke-width="6"/><path d="M'+(a+26*Math.cos(p))+' '+(-30+26*Math.sin(p))+'L'+(a-26*Math.cos(p))+' '+(-30-26*Math.sin(p))+'" stroke="#8a93a3" stroke-width="3"/>',fx=10*Math.cos(p),fy=10*Math.sin(p);return'<g transform="translate('+x+' '+y+') scale('+f+' 1)" stroke-linecap="round" stroke-linejoin="round" fill="none">'+w(-46)+w(46)+'<path d="M-46 -30L-20 -74L30 -74L46 -30M-20 -74L0 -32L30 -74M-46 -30L0 -32M30 -74L26 -92L40 -96" stroke="#d85a4a" stroke-width="7"/><path d="M-20 -86L12 -62L'+fx+' '+(-28+fy)+'M-20 -86L2 -134L32 -98" stroke="#3f86c6" stroke-width="12"/><circle cx="10" cy="-160" r="19" fill="#3f86c6"/></g>'};
-prob('pBike',k=>{const t=30*k,x=t<=10?t*.3:3-(t-10)*.15,X=m=>130+m*200,y=400;return'<rect x="40" y="'+(y-4)+'" width="790" height="16" rx="8" fill="var(--line)"/><path d="M80 '+(y-4)+'v-90l50 -44 50 44v90z" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/><path d="M670 '+(y-4)+'v-130h120v130zM730 '+(y-134)+'v-60h44l-10 15 10 15h-44" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/>'+tx(130,y+56,'บ้าน',32,PK)+tx(730,y+56,'โรงเรียน',32,PK)+tx(430,y+56,'3 km',32)+bike(X(x),y-6,t<=10?1:-1,t*2.6)+tx(430,130,fmt(t,0)+' นาที',60,PK,null,600)+(k>0?tx(430,184,k===1?'ถึงบ้านแล้ว':t<=10?'ขาไป 18 km/h':'ขากลับ 9 km/h',34,PB,null,600):'')},4.5);
+prob('pBike',k=>{const t=600*k,x=t<=200?t*6:1200-(t-200)*3,X=m=>130+m*.5,y=400;return'<rect x="40" y="'+(y-4)+'" width="790" height="16" rx="8" fill="var(--line)"/><path d="M80 '+(y-4)+'v-90l50 -44 50 44v90z" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/><path d="M670 '+(y-4)+'v-130h120v130zM730 '+(y-134)+'v-60h44l-10 15 10 15h-44" fill="var(--pale)" stroke="'+PS+'" stroke-width="4"/>'+tx(130,y+56,'บ้าน',32,PK)+tx(730,y+56,'โรงเรียน',32,PK)+tx(430,y+56,'1,200 m',32)+bike(X(x),y-6,t<=200?1:-1,t*.13)+tx(430,130,fmt(t,0)+' s',60,PK,null,600)+(k>0?tx(430,184,k===1?'ถึงบ้านแล้ว':t<=200?'ขาไป 6 m/s':'ขากลับ 3 m/s',34,PB,null,600):'')},4.5);
 prob('pPlane',k=>{const t=30*k,x=1.25*t*t,X=m=>150+m*.5,y=400;let s='<rect x="20" y="'+(y-4)+'" width="820" height="26" rx="6" fill="#5b6472"/><path d="M40 '+(y+9)+'H830" stroke="#fff" stroke-width="4" stroke-dasharray="26 20"/>';for(let m=0;m<=1250;m+=250)s+=pl(X(m),y+30,X(m),y+44,PS,3)+tx(X(m),y+80,fmt(m)+(m===1250?' m':''),26);
  if(k===1)s+=pl(X(1125),y-180,X(1125),y-6,PR_,4,'6 8')+tx(X(1125),y-196,'1,125 m',36,PR_,null,600);
  s+='<g transform="translate('+X(x)+' '+(y-8)+')'+(k===1?' rotate(-7)':'')+'"><path d="M-128 -84L-104 -34H-90L-100 -84z" fill="'+PB+'"/><path d="M-118 -46H-34Q0 -44 0 -30Q0 -16 -34 -14H-96Q-112 -18 -118 -46z" fill="#f4f6f9" stroke="'+PS+'" stroke-width="4"/><path d="M-76 -28L-96 -4H-82L-46 -28z" fill="'+PB+'"/><path d="M-94 -36H-30" stroke="#8fb9dc" stroke-width="6" stroke-dasharray="6 6"/><circle cx="-26" cy="-4" r="6" fill="#2b2f38"/><circle cx="-66" cy="-4" r="6" fill="#2b2f38"/></g>';
- return s+tx(430,90,fmt(t,0)+' s · '+fmt(9*t,0)+' km/h',58,PK,null,600)},4.5);
+ return s+tx(430,90,fmt(t,0)+' s · '+fmt(2.5*t,0)+' m/s',58,PK,null,600)},4.5);
 prob('pChase',k=>{const t=20*k,X=m=>70+m*8.4,y=400,a=4*t,b=60+t;let s='<rect x="30" y="'+(y-4)+'" width="800" height="16" rx="8" fill="var(--line)"/>';for(let m=0;m<=80;m+=20)s+=pl(X(m),y+16,X(m),y+32,PS,3)+tx(X(m),y+70,m+(m===80?' m':''),28);
  s+=man(X(b)+(k===1?26:0),y-6,1,'#d98a2b',1,t*3)+man(X(a)-(k===1?26:0),y-6,1,'#3f86c6',1,t*6)+tx(X(b)+(k===1?34:0),y-172,'เพื่อน',30,'#b56d14',null,600)+tx(X(a)-(k===1?34:0),y-172,'เรา',30,PB,null,600);
- const g=b-a;if(g>12)s+=pl(X(a)+34,y-60,X(b)-34,y-60,PR_,4,'8 8')+tx((X(a)+X(b))/2,y-76,'ห่าง '+fmt(g,0)+' m',32,PR_,null,600);return s+tx(430,110,fmt(t,0)+' s'+(k===1?' ทันแล้ว!':''),58,PK,null,600)},5);
-prob('pCoco',k=>{const t=2*k,Y=m=>80+m*23,d=5*t*t,x=470;let s='<rect x="40" y="'+(Y(20)+26)+'" width="780" height="14" rx="7" fill="'+PS+'"/><path d="M250 '+(Y(20)+26)+'Q290 330 262 62" fill="none" stroke="#a87b4a" stroke-width="30"/><g fill="none" stroke="#3f9a55" stroke-width="20" stroke-linecap="round"><path d="M262 60Q340 6 430 62M262 60Q330 40 370 128M262 60Q180 6 96 62M262 60Q196 40 158 128M262 60Q262 26 300 12"/></g>';
- for(let m=0;m<=20;m+=5)s+=pl(x+250,Y(m),x+268,Y(m),PS,3)+tx(x+280,Y(m)+9,m+(m===20?' m':''),28,PS,'start');s+=pl(x+250,Y(0),x+250,Y(20),PL,4);
- s+=G(2,pl(x+70,Y(0),x+70,Y(5)-4,PB,8)+tx(x+88,Y(2.5)+10,'5 m',36,PB,'start',600))+G(3,pl(x+70,Y(5)+4,x+70,Y(20),PR_,8)+tx(x+88,Y(12.5)+10,'15 m',36,PR_,'start',600));
- [0,1,2].forEach(n=>{if(k>0&&t>=n&&n<2)s+='<circle cx="'+x+'" cy="'+Y(5*n*n)+'" r="24" fill="#7a5230" opacity=".3"/>'+(n?tx(x-40,Y(5)+10,'1 s',30,PK,'end',600):'')});
- return s+'<circle cx="'+x+'" cy="'+Y(d)+'" r="24" fill="#7a5230"/>'+tx(x-40,Y(20)-6,k===1?'2 s':'',30,PK,'end',600)},4);
+ const g=b-a;if(g>12)s+=pl(X(a)+34,y-60,X(b)-34,y-60,PR_,4,'8 8')+tx((X(a)+X(b))/2,y-76,'ห่าง '+fmt(g,0)+' m',32,PR_,null,600);return s+tx(430,110,fmt(t,0)+' s'+(k===1?' ทันพอดี':''),58,PK,null,600)},5);
+prob('pCoco',k=>{const t=2*k,Y=m=>80+m*23,d=4.9*t*t,x=470;let s='<rect x="40" y="'+(Y(19.6)+26)+'" width="780" height="14" rx="7" fill="'+PS+'"/><path d="M250 '+(Y(19.6)+26)+'Q290 330 262 62" fill="none" stroke="#a87b4a" stroke-width="30"/><g fill="none" stroke="#3f9a55" stroke-width="20" stroke-linecap="round"><path d="M262 60Q340 6 430 62M262 60Q330 40 370 128M262 60Q180 6 96 62M262 60Q196 40 158 128M262 60Q262 26 300 12"/></g>';
+ for(const m of [0,5,10,15,19.6])s+=pl(x+250,Y(m),x+268,Y(m),PS,3)+tx(x+280,Y(m)+9,m+(m>15?' m':''),28,PS,'start');s+=pl(x+250,Y(0),x+250,Y(19.6),PL,4);
+ s+=G(2,pl(x+70,Y(0),x+70,Y(4.9)-4,PB,8)+tx(x+88,Y(2.5)+10,'4.9 m',36,PB,'start',600))+G(3,pl(x+70,Y(4.9)+4,x+70,Y(19.6),PR_,8)+tx(x+88,Y(12.5)+10,'14.7 m',36,PR_,'start',600));
+ [0,1,2].forEach(n=>{if(k>0&&t>=n&&n<2)s+='<circle cx="'+x+'" cy="'+Y(4.9*n*n)+'" r="24" fill="#7a5230" opacity=".3"/>'+(n?tx(x-40,Y(4.9)+10,'1 s',30,PK,'end',600):'')});
+ return s+'<circle cx="'+x+'" cy="'+Y(d)+'" r="24" fill="#7a5230"/>'+tx(x-40,Y(19.6)-6,k===1?'2 s':'',30,PK,'end',600)},4);
 /* ---------- block page zoom (iPad pinch / double-tap) ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
