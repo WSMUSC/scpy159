@@ -26,20 +26,20 @@ const QUIZ_WEB_URL = 'https://wsmusc.github.io/scpy159/quiz/';
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
 const DEFAULT_WEEKS = [
-  ['w01', 1, 'บทนำ หน่วย และการแปลงหน่วย', true, true],
-  ['w02', 2, 'การเคลื่อนที่ (Kinematics)', true, true],
-  ['w03', 3, 'แรงและกฎการเคลื่อนที่ของนิวตัน', true, true],
-  ['w04', 4, 'งาน พลังงาน กำลัง และประสิทธิภาพของมนุษย์', false, true],
-  ['w05', 5, 'ความร้อนและอุณหพลศาสตร์', false, true],
-  ['w06', 6, 'สถิตศาสตร์ของไหล (Static Fluids)', false, true],
-  ['w07', 7, 'พลศาสตร์ของไหล (Dynamic Fluids)', false, true],
-  ['w08', 8, 'คลื่น (Waves)', false, true],
-  ['w09', 9, 'เสียงและอัลตราซาวด์ทางการแพทย์', false, true],
-  ['w10', 10, 'ไฟฟ้าสถิต (Electrostatics)', false, true],
-  ['w11', 11, 'กระแสไฟฟ้าและวงจรไฟฟ้า', false, true],
-  ['w12', 12, 'แม่เหล็กไฟฟ้า (Magnetism)', false, true],
-  ['w13', 13, 'คลื่นแม่เหล็กไฟฟ้า (EM Waves)', false, true],
-  ['w14', 14, 'ทัศนศาสตร์และการมองเห็น (Optics)', false, true],
+  ['w01', 1, 'บทนำ: หน่วยและเวกเตอร์', true, true],
+  ['w02', 2, 'การเคลื่อนที่', true, true],
+  ['w03', 3, 'แรงและสมดุล', true, true],
+  ['w04', 4, 'งานและพลังงาน', false, true],
+  ['w05', 5, 'ความร้อน', false, true],
+  ['w06', 6, 'ของไหลสถิต', false, true],
+  ['w07', 7, 'ของไหลพลศาสตร์', false, true],
+  ['w08', 8, 'คลื่น', false, true],
+  ['w09', 9, 'เสียง', false, true],
+  ['w10', 10, 'ไฟฟ้าสถิต', false, true],
+  ['w11', 11, 'ไฟฟ้ากระแส', false, true],
+  ['w12', 12, 'แม่เหล็ก', false, true],
+  ['w13', 13, 'คลื่นแม่เหล็กไฟฟ้า', false, true],
+  ['w14', 14, 'ทัศนศาสตร์', false, true],
 ];
 
 function jsonOutput_(obj) {
