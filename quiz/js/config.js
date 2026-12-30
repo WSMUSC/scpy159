@@ -19,8 +19,14 @@ window.QUIZ_CONFIG = {
   instructorPin: '1590',
 
   /**
-   * บังคับตรวจสอบรหัสนักศึกษากับรายชื่อลงทะเบียนใน js/roster.js
-   * เมื่อเป็น true และมีรายชื่อใน roster.js นักศึกษาพิมพ์แค่รหัส 7 หลัก ระบบจะดึงชื่อ-คณะ-สาขาให้อัตโนมัติ
+   * Google OAuth 2.0 Web Client ID สำหรับยืนยันตัวตนด้วยบัญชี Mahidol (@student.mahidol.edu)
+   */
+  googleClientId: '448196846067-i7m4uf4maqnuvjd8ubffmbi58ao0d5gl.apps.googleusercontent.com',
+  requireGoogleSignIn: true,
+  allowedEmailDomains: ['student.mahidol.edu', 'mahidol.edu', 'mahidol.ac.th'],
+
+  /**
+   * บังคับตรวจสอบรหัสนักศึกษากับรายชื่อลงทะเบียนในฐานข้อมูล
    */
   requireRoster: true,
 

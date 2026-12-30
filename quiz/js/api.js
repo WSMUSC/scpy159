@@ -602,6 +602,36 @@ window.QuizAPI = (function () {
     );
   }
 
+  async function googleSignInCloud(idToken) {
+    const url = getAppsScriptUrl();
+    if (!url) return { status: 'error', message: 'ยังไม่ได้เชื่อมต่อฐานข้อมูล' };
+    try {
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'googleSignIn', idToken }),
+      });
+      return await resp.json();
+    } catch (err) {
+      return { status: 'error', message: 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองใหม่อีกครั้ง' };
+    }
+  }
+
+  async function linkGoogleStudentCloud(idToken, studentId) {
+    const url = getAppsScriptUrl();
+    if (!url) return { status: 'error', message: 'ยังไม่ได้เชื่อมต่อฐานข้อมูล' };
+    try {
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'linkGoogleStudent', idToken, studentId }),
+      });
+      return await resp.json();
+    } catch (err) {
+      return { status: 'error', message: 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองใหม่อีกครั้ง' };
+    }
+  }
+
   return {
     getAppsScriptUrl,
     setScriptUrlOverride,
@@ -622,6 +652,8 @@ window.QuizAPI = (function () {
     resetCloudSubmission,
     restoreCloudSubmission,
     lookupStudentCloud,
+    googleSignInCloud,
+    linkGoogleStudentCloud,
     updateCloudWeekSetting,
     fetchCloudSummary,
     checkAlreadySubmittedCloud,

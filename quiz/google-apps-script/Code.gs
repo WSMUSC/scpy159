@@ -23,6 +23,9 @@ const SHEET_DELETED_SCORES = 'DeletedScores';
 const SHEET_CLASSROOM = 'Classroom';
 const SHEET_CLASSROOM_MAP = 'ClassroomMap';
 const QUIZ_WEB_URL = 'https://wsmusc.github.io/scpy159/quiz/';
+const GOOGLE_CLIENT_ID = '448196846067-i7m4uf4maqnuvjd8ubffmbi58ao0d5gl.apps.googleusercontent.com';
+const ALLOWED_EMAIL_DOMAINS = ['student.mahidol.edu', 'mahidol.edu', 'mahidol.ac.th'];
+const ALLOWED_TEST_EMAILS = ['w.singhsomroje@gmail.com'];
 const INSTRUCTOR_PIN = '1590'; // เปลี่ยนให้ตรงกับ js/config.js
 
 const DEFAULT_WEEKS = [
@@ -791,11 +794,110 @@ function doPost(e) {
       });
     }
 
+    // 1.9) ยืนยันตัวตนด้วย Google Sign-In (@student.mahidol.edu)
+    if (data.action === 'googleSignIn') {
+      const auth = verifyGoogleIdToken_(data.idToken);
+      if (!auth.ok) {
+        return jsonOutput_({ status: 'error', message: auth.message });
+      }
+      const existingLink = findClassroomMapByEmail_(auth.email);
+      if (existingLink && existingLink.studentId) {
+        const lookup = lookupRosterStudent_(existingLink.studentId);
+        if (lookup.student) {
+          return jsonOutput_({
+            status: 'ok',
+            linked: true,
+            email: auth.email,
+            googleName: auth.name,
+            student: lookup.student,
+            submitted: getSubmittedWeeksForStudent_(existingLink.studentId),
+            makeups: getMakeupsForStudent_(existingLink.studentId),
+          });
+        }
+      }
+      return jsonOutput_({
+        status: 'ok',
+        linked: false,
+        email: auth.email,
+        googleName: auth.name,
+      });
+    }
+
+    // 1.10) ผูกบัญชี Google (@student.mahidol.edu) กับรหัสนักศึกษา 7 หลัก (ทำครั้งเดียวตลอดเทอม)
+    if (data.action === 'linkGoogleStudent') {
+      const auth = verifyGoogleIdToken_(data.idToken);
+      if (!auth.ok) {
+        return jsonOutput_({ status: 'error', message: auth.message });
+      }
+      const studentId = String(data.studentId || '').trim();
+      if (!studentId) {
+        return jsonOutput_({ status: 'error', message: 'กรุณากรอกรหัสนักศึกษา 7 หลัก' });
+      }
+      const rosterCheck = lookupRosterStudent_(studentId);
+      if (rosterCheck.hasRoster && !rosterCheck.student) {
+        return jsonOutput_({
+          status: 'error',
+          message: `ไม่พบรหัสนักศึกษา ${studentId} ในรายชื่อลงทะเบียน SCPY159`,
+        });
+      }
+
+      const byEmail = findClassroomMapByEmail_(auth.email);
+      if (byEmail && byEmail.studentId && byEmail.studentId !== studentId) {
+        return jsonOutput_({
+          status: 'error',
+          code: 'EMAIL_ALREADY_BOUND',
+          message: `บัญชี ${auth.email} ถูกผูกกับรหัสนักศึกษา ${byEmail.studentId} ไปแล้ว หากเกิดข้อผิดพลาดกรุณาแจ้งอาจารย์ผู้สอน`,
+        });
+      }
+
+      const bySid = findClassroomMapByStudentId_(studentId);
+      if (bySid && bySid.email && bySid.email.toLowerCase() !== auth.email.toLowerCase()) {
+        return jsonOutput_({
+          status: 'error',
+          code: 'ID_ALREADY_BOUND',
+          message: `รหัสนักศึกษา ${studentId} ถูกผูกกับบัญชี Google อื่นไปแล้ว หากไม่ใช่ตัวนักศึกษาเองกรุณาแจ้งอาจารย์ผู้สอน`,
+        });
+      }
+
+      upsertClassroomMapLink_(
+        studentId,
+        rosterCheck.student ? rosterCheck.student.studentName : '',
+        auth.email,
+        auth.name
+      );
+
+      return jsonOutput_({
+        status: 'ok',
+        linked: true,
+        email: auth.email,
+        googleName: auth.name,
+        student: rosterCheck.student || {
+          studentId,
+          studentName: auth.name || studentId,
+          faculty: '',
+          program: '',
+          programShort: '',
+        },
+        submitted: getSubmittedWeeksForStudent_(studentId),
+        makeups: getMakeupsForStudent_(studentId),
+      });
+    }
+
     // 2) นักศึกษาส่งคะแนนควิซ
     const studentId = String(data.studentId || '').trim();
     const weekId = String(data.weekId || '').trim();
     if (!studentId || !weekId) {
       return jsonOutput_({ status: 'error', message: 'Missing studentId or weekId' });
+    }
+
+    // ตรวจสอบการผูกบัญชี Google (ถ้ามีการส่ง googleEmail หรือมีข้อมูลผูกไว้ใน ClassroomMap)
+    const boundRow = findClassroomMapByStudentId_(studentId);
+    const submittedEmail = String(data.googleEmail || '').trim().toLowerCase();
+    if (boundRow && boundRow.email && submittedEmail && boundRow.email.toLowerCase() !== submittedEmail) {
+      return jsonOutput_({
+        status: 'error',
+        message: 'บัญชี Google ไม่ตรงกับรหัสนักศึกษาที่ผูกไว้',
+      });
     }
 
     // ตรวจกับ Roster ฝั่งเซิร์ฟเวอร์ (ถ้ามีข้อมูลในแท็บ Roster)
@@ -844,6 +946,114 @@ function doPost(e) {
     try {
       lock.releaseLock();
     } catch (_) {}
+  }
+}
+
+/* ============================================================================
+ * GOOGLE SIGN-IN TOKEN VERIFICATION & STUDENT BINDING (ClassroomMap)
+ * ========================================================================== */
+
+function verifyGoogleIdToken_(idToken) {
+  const token = String(idToken || '').trim();
+  if (!token) return { ok: false, message: 'ไม่พบโทเค็นยืนยันตัวตนจาก Google' };
+  try {
+    const resp = UrlFetchApp.fetch(
+      'https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(token),
+      { muteHttpExceptions: true }
+    );
+    if (resp.getResponseCode() !== 200) {
+      return { ok: false, message: 'เซสชัน Google หมดอายุหรือไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่อีกครั้ง' };
+    }
+    const info = JSON.parse(resp.getContentText() || '{}');
+    if (GOOGLE_CLIENT_ID && String(info.aud || '') !== GOOGLE_CLIENT_ID) {
+      return { ok: false, message: 'Client ID ไม่ตรงกับระบบ SCPY159' };
+    }
+    if (String(info.email_verified) !== 'true') {
+      return { ok: false, message: 'อีเมล Google นี้ยังไม่ได้ยืนยัน' };
+    }
+    const email = String(info.email || '').trim().toLowerCase();
+    const domain = email.includes('@') ? email.split('@')[1] : '';
+    const isAllowedDomain = ALLOWED_EMAIL_DOMAINS.indexOf(domain) >= 0;
+    const isAllowedTest = ALLOWED_TEST_EMAILS.indexOf(email) >= 0;
+    if (!isAllowedDomain && !isAllowedTest) {
+      return {
+        ok: false,
+        message: 'กรุณาใช้บัญชี Google ของมหาวิทยาลัยมหิดล (@student.mahidol.edu) เท่านั้น',
+      };
+    }
+    return {
+      ok: true,
+      email,
+      name: String(info.name || '').trim(),
+      sub: String(info.sub || '').trim(),
+    };
+  } catch (err) {
+    return { ok: false, message: 'ตรวจสอบบัญชี Google ไม่สำเร็จ: ' + String(err) };
+  }
+}
+
+function findClassroomMapByEmail_(email) {
+  const target = String(email || '').trim().toLowerCase();
+  if (!target) return null;
+  const sheet = getOrCreateClassroomMapSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return null;
+  const values = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+  for (let i = 0; i < values.length; i++) {
+    const rowEmail = String(values[i][2] || '').trim().toLowerCase();
+    if (rowEmail === target) {
+      return {
+        rowIndex: i + 2,
+        studentId: String(values[i][0] || '').trim(),
+        rosterName: String(values[i][1] || '').trim(),
+        email: rowEmail,
+        userId: String(values[i][3] || '').trim(),
+        classroomName: String(values[i][4] || '').trim(),
+        status: String(values[i][5] || '').trim(),
+      };
+    }
+  }
+  return null;
+}
+
+function findClassroomMapByStudentId_(studentId) {
+  const target = String(studentId || '').trim();
+  if (!target) return null;
+  const sheet = getOrCreateClassroomMapSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return null;
+  const values = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][0] || '').trim() === target) {
+      return {
+        rowIndex: i + 2,
+        studentId: target,
+        rosterName: String(values[i][1] || '').trim(),
+        email: String(values[i][2] || '').trim().toLowerCase(),
+        userId: String(values[i][3] || '').trim(),
+        classroomName: String(values[i][4] || '').trim(),
+        status: String(values[i][5] || '').trim(),
+      };
+    }
+  }
+  return null;
+}
+
+function upsertClassroomMapLink_(studentId, rosterName, email, googleName) {
+  const sheet = getOrCreateClassroomMapSheet_();
+  const existing = findClassroomMapByStudentId_(studentId);
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (existing) {
+    sheet.getRange(existing.rowIndex, 1, 1, 6).setValues([[
+      studentId,
+      rosterName || existing.rosterName,
+      cleanEmail,
+      existing.userId || '',
+      googleName || existing.classroomName,
+      'GOOGLE_SIGNIN',
+    ]]);
+  } else {
+    sheet.appendRow([studentId, rosterName || '', cleanEmail, '', googleName || '', 'GOOGLE_SIGNIN']);
   }
 }
 

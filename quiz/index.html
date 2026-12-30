@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261222" />
+  <link rel="stylesheet" href="styles.css?v=20261230d" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -50,7 +51,23 @@
             <h1 id="heroQuote">“ในชีวิตนี้ไม่มีสิ่งใดที่ต้องหวาดกลัว มีเพียงสิ่งที่ต้องทำความเข้าใจ”</h1>
             <div id="heroQuoteAuthor" class="hero-quote-author">— มารี กูรี (Marie Curie)</div>
           </div>
+          <!-- Step 1: Google Sign-In (@student.mahidol.edu) -->
+          <div id="googleSignInCard" class="google-signin-card hidden">
+            <div class="google-signin-title">เข้าสู่ระบบด้วยบัญชีมหาวิทยาลัย</div>
+            <p class="google-signin-sub">ใช้บัญชี Google ของมหิดล (<code>@student.mahidol.edu</code>) เพื่อยืนยันตัวตนก่อนทำแบบทดสอบ</p>
+            <div id="googleSignInBtnWrap" class="google-btn-wrap"></div>
+            <div id="googleAuthStatus" class="google-auth-status hidden">กำลังตรวจสอบบัญชี Google...</div>
+            <div id="googleAuthError" class="form-error hidden"></div>
+          </div>
+
           <form id="studentForm" class="student-form" novalidate>
+            <div id="googleLinkedEmailBanner" class="google-email-banner hidden">
+              <div class="google-email-banner-row">
+                <span class="google-email-pill" id="googlePendingEmail">-</span>
+                <button type="button" class="link-btn-sm" id="btnCancelGoogleLink">เปลี่ยนบัญชี</button>
+              </div>
+              <div class="google-email-hint">กรอกรหัสนักศึกษา 7 หลักเพื่อผูกกับบัญชีนี้ (ทำเพียงครั้งเดียวตลอดเทอม)</div>
+            </div>
             <div class="field">
               <label for="inputStudentId">รหัสนักศึกษา 7 หลัก <span class="req">*</span></label>
               <input
@@ -108,6 +125,7 @@
             </div>
             <div class="verified-name" id="verifiedStudentName">-</div>
             <div class="verified-meta" id="verifiedStudentMeta">-</div>
+            <div class="verified-email hidden" id="verifiedStudentEmail">-</div>
             <button type="button" class="btn btn-ghost btn-full btn-sm" id="btnChangeUser">
               เปลี่ยนผู้ใช้งาน
             </button>
@@ -250,12 +268,12 @@
   <!-- Toast -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=20261222"></script>
+  <script src="js/config.js?v=20261230d"></script>
   <script src="js/quotes.js?v=20261222"></script>
   <script src="js/roster.js?v=20261222"></script>
   <script src="js/rng.js?v=20261222"></script>
   <script src="js/quizzes.js?v=20261230c"></script>
-  <script src="js/api.js?v=20261222"></script>
-  <script src="js/app.js?v=20261230c"></script>
+  <script src="js/api.js?v=20261230d"></script>
+  <script src="js/app.js?v=20261230d"></script>
 </body>
 </html>

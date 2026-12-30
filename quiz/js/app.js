@@ -4,6 +4,8 @@
 (function () {
   const state = {
     student: null,
+    googleAuth: null, // { email, name, idToken } เมื่อเข้าสู่ระบบด้วย Google แล้วแต่ยังไม่ได้ผูกรหัส 7 หลัก
+    googleGsiInitialized: false,
     activeWeek: null,
     activeQuestions: [],
     answers: {},
@@ -42,10 +44,18 @@
 
     studentForm: document.getElementById('studentForm'),
     btnSaveStudent: document.getElementById('btnSaveStudent'),
+    googleSignInCard: document.getElementById('googleSignInCard'),
+    googleSignInBtnWrap: document.getElementById('googleSignInBtnWrap'),
+    googleAuthStatus: document.getElementById('googleAuthStatus'),
+    googleAuthError: document.getElementById('googleAuthError'),
+    googleLinkedEmailBanner: document.getElementById('googleLinkedEmailBanner'),
+    googlePendingEmail: document.getElementById('googlePendingEmail'),
+    btnCancelGoogleLink: document.getElementById('btnCancelGoogleLink'),
     verifiedStudentCard: document.getElementById('verifiedStudentCard'),
     verifiedStudentId: document.getElementById('verifiedStudentId'),
     verifiedStudentName: document.getElementById('verifiedStudentName'),
     verifiedStudentMeta: document.getElementById('verifiedStudentMeta'),
+    verifiedStudentEmail: document.getElementById('verifiedStudentEmail'),
     btnChangeUser: document.getElementById('btnChangeUser'),
     inputStudentId: document.getElementById('inputStudentId'),
     rosterPreview: document.getElementById('rosterPreview'),
@@ -323,6 +333,86 @@
     return match;
   }
 
+  function isGoogleAuthRequired() {
+    return Boolean(
+      window.QuizAPI.isCloudEnabled() &&
+        window.QUIZ_CONFIG.requireGoogleSignIn &&
+        window.QUIZ_CONFIG.googleClientId
+    );
+  }
+
+  function initGoogleSignInButton() {
+    if (!isGoogleAuthRequired() || !el.googleSignInBtnWrap) return;
+    if (window.google && window.google.accounts && window.google.accounts.id) {
+      if (!state.googleGsiInitialized) {
+        window.google.accounts.id.initialize({
+          client_id: window.QUIZ_CONFIG.googleClientId,
+          callback: handleGoogleCredentialResponse,
+          auto_select: false,
+          cancel_on_tap_outside: true,
+        });
+        state.googleGsiInitialized = true;
+      }
+      el.googleSignInBtnWrap.innerHTML = '';
+      window.google.accounts.id.renderButton(el.googleSignInBtnWrap, {
+        theme: 'outline',
+        size: 'large',
+        shape: 'rectangular',
+        text: 'signin_with',
+        locale: 'th',
+        width: 280,
+      });
+    } else {
+      setTimeout(initGoogleSignInButton, 250);
+    }
+  }
+
+  async function handleGoogleCredentialResponse(response) {
+    if (!response || !response.credential) return;
+    if (el.googleAuthError) el.googleAuthError.classList.add('hidden');
+    if (el.googleAuthStatus) {
+      el.googleAuthStatus.textContent = 'กำลังตรวจสอบบัญชี Google กับฐานข้อมูล...';
+      el.googleAuthStatus.classList.remove('hidden');
+    }
+
+    const res = await window.QuizAPI.googleSignInCloud(response.credential);
+    if (el.googleAuthStatus) el.googleAuthStatus.classList.add('hidden');
+
+    if (!res || res.status !== 'ok') {
+      if (el.googleAuthError) {
+        el.googleAuthError.textContent = (res && res.message) || 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ';
+        el.googleAuthError.classList.remove('hidden');
+      }
+      return;
+    }
+
+    if (res.linked && res.student) {
+      state.googleAuth = null;
+      state.cloudSubmittedByWeek = res.submitted || {};
+      reconcileLocalSubmissionsWithCloud(res.student.studentId, state.cloudSubmittedByWeek);
+      state.cloudMakeups = normalizeMakeupsMap(res.makeups);
+      state.student = {
+        ...res.student,
+        googleEmail: res.email,
+        section: res.student.programShort || res.student.section || '',
+      };
+      window.QuizAPI.saveStudent(state.student);
+      updateStudentUI();
+      renderWeeksGrid();
+      showToast(`เข้าสู่ระบบในนาม ${state.student.studentName} เรียบร้อยแล้ว`);
+      return;
+    }
+
+    // เข้าสู่ระบบ Google สำเร็จครั้งแรก แต่ยังไม่ได้ผูกรหัสนักศึกษา 7 หลัก
+    state.googleAuth = {
+      email: res.email,
+      name: res.googleName || '',
+      idToken: response.credential,
+    };
+    updateStudentUI();
+    setTimeout(() => el.inputStudentId.focus(), 50);
+  }
+
   function updateStudentUI() {
     if (state.student) {
       el.inputStudentId.value = state.student.studentId;
@@ -330,6 +420,7 @@
       if (el.inputSection) el.inputSection.value = state.student.section || '';
 
       // ซ่อนฟอร์มยืนยันตัวตน และแสดงการ์ดข้อมูลผู้ใช้พร้อมปุ่มเปลี่ยนผู้ใช้งาน
+      if (el.googleSignInCard) el.googleSignInCard.classList.add('hidden');
       el.studentForm.classList.add('hidden');
       el.verifiedStudentCard.classList.remove('hidden');
       el.verifiedStudentId.textContent = `รหัส ${state.student.studentId}`;
@@ -340,6 +431,14 @@
           ? `คณะ ${state.student.faculty || '-'} • ${state.student.programShort || state.student.program || '-'}${yearTxt}`
           : state.student.section || 'นักศึกษา SCPY159';
       el.verifiedStudentMeta.textContent = facProg;
+      if (el.verifiedStudentEmail) {
+        if (state.student.googleEmail) {
+          el.verifiedStudentEmail.textContent = `✓ ${state.student.googleEmail}`;
+          el.verifiedStudentEmail.classList.remove('hidden');
+        } else {
+          el.verifiedStudentEmail.classList.add('hidden');
+        }
+      }
 
       const tagPart = state.student.faculty
         ? ` (${state.student.faculty})`
@@ -350,12 +449,32 @@
       el.studentChip.classList.remove('hidden');
       const progPart = state.student.programShort ? ` — ${state.student.programShort}` : '';
       el.weekSummaryText.textContent = `พร้อมทำแบบทดสอบในนาม ${state.student.studentName} (${state.student.studentId}${progPart})`;
+    } else if (isGoogleAuthRequired() && !state.googleAuth) {
+      if (el.googleSignInCard) el.googleSignInCard.classList.remove('hidden');
+      el.studentForm.classList.add('hidden');
+      el.verifiedStudentCard.classList.add('hidden');
+      el.studentChip.classList.add('hidden');
+      el.weekSummaryText.textContent =
+        'กรุณาเข้าสู่ระบบด้วยบัญชี Google ของมหาวิทยาลัย (@student.mahidol.edu) ก่อนเริ่มทำแบบทดสอบ';
+      initGoogleSignInButton();
     } else {
+      if (el.googleSignInCard) el.googleSignInCard.classList.add('hidden');
       el.studentForm.classList.remove('hidden');
       el.verifiedStudentCard.classList.add('hidden');
       el.studentChip.classList.add('hidden');
+      if (el.googleLinkedEmailBanner) {
+        if (state.googleAuth && state.googleAuth.email) {
+          if (el.googlePendingEmail) el.googlePendingEmail.textContent = `✓ ${state.googleAuth.email}`;
+          el.googleLinkedEmailBanner.classList.remove('hidden');
+        } else {
+          el.googleLinkedEmailBanner.classList.add('hidden');
+        }
+      }
       updateRosterLookupPreview(el.inputStudentId.value);
-      if (window.QuizAPI.isCloudEnabled()) {
+      if (state.googleAuth && state.googleAuth.email) {
+        el.weekSummaryText.textContent =
+          'กรอกรหัสนักศึกษา 7 หลักเพื่อผูกกับบัญชี Google ของนักศึกษา (ทำเพียงครั้งเดียวตลอดเทอม)';
+      } else if (window.QuizAPI.isCloudEnabled()) {
         el.weekSummaryText.textContent =
           'กรุณากรอกรหัสนักศึกษา 7 หลัก แล้วกดยืนยัน (ระบบจะตรวจสอบรายชื่อกับฐานข้อมูล)';
       } else if (isRosterModeActive()) {
@@ -771,6 +890,7 @@
       weekTitle: week.title,
       studentId: state.student.studentId,
       studentName: state.student.studentName,
+      googleEmail: state.student.googleEmail || '',
       faculty: state.student.faculty || '',
       program: state.student.program || '',
       section: state.student.section || state.student.programShort || '',
@@ -1048,7 +1168,36 @@
         return;
       }
 
-      if (window.QuizAPI.isCloudEnabled()) {
+      if (isGoogleAuthRequired()) {
+        if (!state.googleAuth || !state.googleAuth.idToken) {
+          updateStudentUI();
+          return;
+        }
+        const btn = document.getElementById('btnSaveStudent');
+        btn.disabled = true;
+        btn.textContent = 'กำลังผูกบัญชีกับรหัสนักศึกษา...';
+        const linkRes = await window.QuizAPI.linkGoogleStudentCloud(state.googleAuth.idToken, studentId);
+        btn.disabled = false;
+        btn.textContent = 'ยืนยันตัวตน';
+
+        if (!linkRes || linkRes.status !== 'ok') {
+          el.studentFormError.textContent =
+            (linkRes && linkRes.message) || 'ไม่สามารถผูกบัญชีได้ กรุณาลองใหม่อีกครั้ง';
+          el.studentFormError.classList.remove('hidden');
+          return;
+        }
+
+        el.studentFormError.classList.add('hidden');
+        state.googleAuth = null;
+        state.cloudSubmittedByWeek = linkRes.submitted || {};
+        reconcileLocalSubmissionsWithCloud(studentId, state.cloudSubmittedByWeek);
+        state.cloudMakeups = normalizeMakeupsMap(linkRes.makeups);
+        state.student = {
+          ...linkRes.student,
+          googleEmail: linkRes.email,
+          section: linkRes.student.programShort || linkRes.student.section || '',
+        };
+      } else if (window.QuizAPI.isCloudEnabled()) {
         const cached = state.cloudLookupCache[studentId];
         let res = cached || null;
         if (!res) {
@@ -1142,22 +1291,34 @@
         return;
       }
       state.student = null;
+      state.googleAuth = null;
       state.cloudSubmittedByWeek = {};
       state.cloudMakeups = {};
       localStorage.removeItem('scpy159_student_v1');
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        try {
+          window.google.accounts.id.disableAutoSelect();
+        } catch {}
+      }
       el.inputStudentId.value = '';
       if (el.inputStudentName) el.inputStudentName.value = '';
       if (el.inputSection) el.inputSection.value = '';
       el.rosterPreview.classList.add('hidden');
       el.studentFormError.classList.add('hidden');
+      if (el.googleAuthError) el.googleAuthError.classList.add('hidden');
       updateStudentUI();
       renderWeeksGrid();
       showScreen('home');
-      setTimeout(() => el.inputStudentId.focus(), 50);
+      if (!isGoogleAuthRequired()) {
+        setTimeout(() => el.inputStudentId.focus(), 50);
+      }
     }
 
     el.btnSwitchStudent.addEventListener('click', handleSwitchUser);
     el.btnChangeUser.addEventListener('click', handleSwitchUser);
+    if (el.btnCancelGoogleLink) {
+      el.btnCancelGoogleLink.addEventListener('click', handleSwitchUser);
+    }
 
     async function handleReloadData() {
       if (el.btnReloadHome) {
@@ -1329,6 +1490,12 @@
     el.headerCourseCode.textContent = window.QUIZ_CONFIG.courseCode;
     el.headerCourseName.textContent = window.QUIZ_CONFIG.courseName;
     state.student = window.QuizAPI.loadStudent();
+
+    // หากเปิดใช้ Google Sign-In แต่ข้อมูลที่จำไว้เดิมยังไม่เคยยืนยันด้วย Google ให้เข้าสู่ระบบด้วย Google ใหม่
+    if (state.student && isGoogleAuthRequired() && !state.student.googleEmail) {
+      state.student = null;
+      localStorage.removeItem('scpy159_student_v1');
+    }
 
     if (
       state.student &&

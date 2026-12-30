@@ -1761,3 +1761,88 @@ html, body {
     align-items: flex-start;
   }
 }
+
+/* Google Sign-In Card & Linking Banner */
+.google-signin-card {
+  background: var(--bg-soft, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.google-signin-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-main, #0f172a);
+}
+
+.google-signin-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted, #475569);
+  line-height: 1.5;
+}
+
+.google-btn-wrap {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+}
+
+.google-auth-status {
+  font-size: 0.85rem;
+  color: #0b4f8a;
+  font-weight: 500;
+}
+
+.google-email-banner {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.google-email-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.google-email-pill {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #065f46;
+  word-break: break-all;
+}
+
+.google-email-hint {
+  font-size: 0.8rem;
+  color: #047857;
+  margin-top: 4px;
+}
+
+.link-btn-sm {
+  background: none;
+  border: none;
+  color: #0b4f8a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.verified-email {
+  font-size: 0.8rem;
+  color: #047857;
+  margin-top: 2px;
+  margin-bottom: 10px;
+  word-break: break-all;
+}
